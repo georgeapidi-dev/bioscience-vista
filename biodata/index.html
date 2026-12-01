@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioData Lab · EduVista Science</title>
+<meta name="description" content="BioData Lab — an interactive lesson with questions, activities and feedback on EduVista.">
+<link rel="canonical" href="https://biosciencevista.com/biodata/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EduVista">
+<meta property="og:title" content="BioData Lab">
+<meta property="og:description" content="BioData Lab — an interactive lesson with questions, activities and feedback on EduVista.">
+<meta property="og:url" content="https://biosciencevista.com/biodata/">
+<meta property="og:image" content="https://biosciencevista.com/assets/share/biology.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EduVista — Biology">
+<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex">
+<style>
+:root{--bg:#f6f8f6;--card:#fff;--ink:#1f2a24;--muted:#5d6b62;--green:#1b6b3a;--line:#d5e0d8}
+@media (prefers-color-scheme:dark){:root{--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--line:#2f3d34}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:16px}
+#box{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:none}
+h1{margin:0 0 6px;font-size:1.3rem}p{margin:0 0 14px;color:var(--muted);font-size:.93rem}
+a.btn{display:block;text-align:center;font-weight:600;border-radius:9px;padding:11px;background:var(--green);color:#fff;text-decoration:none;margin-top:8px}
+a.btn.alt{background:transparent;color:var(--green);border:1px solid var(--line)}
+@media (prefers-color-scheme:dark){a.btn{color:#0d1510}a.btn.alt{color:var(--green)}}
+#wait{color:var(--muted)}
+</style></head><body>
+<div id="wait">Opening…</div><div id="box" role="alert"></div>
+<script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script>
+<script>
+var P = {"z": 1, "v": "1d5badf4", "iv": "8sJiLZ64nsoDlMsS", "ct": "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"};
+(function () {
+  if (location.protocol === 'http:' && location.hostname !== 'localhost') { location.replace('https:' + location.href.slice(5)); return; }
+  var te = new TextDecoder(), here = location.pathname + location.search + location.hash;
+  function u8(b) { var s = atob(b), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+  function say(h) { document.getElementById('wait').style.display = 'none'; var b = document.getElementById('box'); b.innerHTML = h + (typeof VIS !== 'undefined' && VIS ? '<p style="margin-top:14px;font-size:.9rem">👁 Visitor view. <a href="' + location.pathname + '?visitor=0">Leave visitor view</a></p>' : ''); b.style.display = 'block'; }
+  function login() { location.replace('/login/?next=' + encodeURIComponent(here)); }
+  function unz(b) {   // 1 Dec 2026: pages are stored gzip-compressed (P.z); older browsers without DecompressionStream load a small inflater
+    if (!P.z) return Promise.resolve(te.decode(b));
+    if (window.DecompressionStream) return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    return new Promise(function (ok, no) { var x = document.createElement('script'); x.src = '/assets/pako_inflate.min.js';
+      x.onload = function () { try { ok(window.pako.inflate(new Uint8Array(b), { to: 'string' })); } catch (e) { no(e); } }; x.onerror = no; document.head.appendChild(x); });
+  }
+  function showPv() { unz(u8(P.pv)).then(function (h) { document.open(); document.write(h); document.close(); }); }   // visitors: the lesson's outline and step 1 (25 Nov 2026)
+  function open(k) {
+    return crypto.subtle.importKey('raw', u8(k), 'AES-GCM', false, ['decrypt'])
+      .then(function (key) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8(P.iv) }, key, u8(P.ct)); })
+      .then(unz).then(function (html) { if (/[?&]edx=/.test(location.search)) html += '<script src="/assets/edx-label.js"><\/script>'; document.open(); document.write(html); document.close(); });
+  }
+  if (!window.crypto || !crypto.subtle) { say('<h1>Browser not supported</h1><p>Please use Chrome, Edge, Safari or Firefox.</p>'); return; }
+  var BV = window.BV || {};
+  if (!window.supabase || !BV.sbUrl) { say('<h1>Could not open this page</h1><p>Check your internet connection and reload.</p>'); return; }
+  try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('mas-key-') === 0) localStorage.removeItem(k); }); } catch (e) {}
+  var VIS = (function(){try{if(/[?&]visitor=1/.test(location.search))sessionStorage.setItem('bv-visitor','1');if(/[?&]visitor=0/.test(location.search))sessionStorage.removeItem('bv-visitor');return sessionStorage.getItem('bv-visitor')==='1';}catch(e){return false;}})();   // visitor view (admin): no saved sign-in in this tab
+  var db = window.supabase.createClient(BV.sbUrl, BV.sbKey, VIS ? { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'bv-visitor-view' } } : { auth: { persistSession: true, autoRefreshToken: true } });
+  db.auth.getSession().then(function (r) {
+    var s = r.data && r.data.session, T = (document.title || '').replace(/ · EduVista$/, '').replace(/</g, '&lt;');
+    if (!s && P.p) return db.rpc('page_key', { p: P.p }).then(function (x) {   // a page the admin made Public opens without an account (migration 078)
+      if (x && x.data) return open(x.data);
+      if (P.pv) return showPv();
+      say('<h1>🔒 ' + T + '</h1><p>Create a free EduVista account to open this page. It takes about a minute, needs no payment, and you can start straight away. Your answers and progress are saved.</p><a class="btn" href="/register/">Create a free account</a><a class="btn alt" href="/login/?next=' + encodeURIComponent(here) + '">I already have an account: sign in</a><a class="btn alt" href="/catalogue/">Browse the catalogue</a>');
+    }, function () { login(); });
+    if (!s && P.pv) { try { sessionStorage.removeItem('bvpv-member'); } catch (e) {} return showPv(); }
+    if (!s) return say('<h1>🔒 ' + T + '</h1><p>Create a free EduVista account to open this page. It takes about a minute, needs no payment, and you can start straight away. Your answers and progress are saved.</p><a class="btn" href="/register/">Create a free account</a><a class="btn alt" href="/login/?next=' + encodeURIComponent(here) + '">I already have an account: sign in</a><a class="btn alt" href="/catalogue/">Browse the catalogue</a>');
+    var C = 'lv-k-' + P.v + '-' + s.user.id + (P.p || '*'), k = null;
+    try { k = sessionStorage.getItem(C); } catch (e) {}
+    if (k) return open(k).catch(function () { try { sessionStorage.removeItem(C); } catch (e) {} fetchKey(); });
+    return fetchKey();
+    function fetchKey() {
+      return (P.p ? db.rpc('page_key', { p: P.p }) : db.rpc('site_key')).then(function (x) {
+        if (x.error) throw x.error;
+        if (!x.data) return db.rpc('admin_ok').then(function (ok) { if (false) return say('<h1>⏳ Waiting for approval</h1><p>Thank you for signing up. The site admin checks every new account before it can open materials. You will be able to open this page as soon as your account is approved.</p><a class="btn" href="/dashboard/">Go to my dashboard</a><a class="btn alt" href="/catalogue/">Browse the catalogue</a>'); notOpen(); }, notOpen);
+        function notOpen() {   // signed in: no read-only copies of other levels; students without a level choose one first (migration 115)
+          return db.rpc('my_access').then(function (r) { var A = (r && r.data) || {};
+            if (A.account_type === 'student' && (!A.level || A.level_subjects === 0)) { location.href = '/dashboard/'; return; }
+            if (A.account_type === 'teacher') return say('<h1>This page is not in your courses</h1><p>You see the materials of the courses you teach. Add this course to your courses on My account, and it opens.</p><a class="btn" href="/account/">Choose my courses</a><a class="btn alt" href="/teach/">My classes</a>');
+            if (A.account_type === 'parent') return say('<h1>For students</h1><p>Lesson pages are for students and teachers. See your child\'s progress on your parent page.</p><a class="btn" href="/parent/">My child\'s progress</a>');
+            say(P.p ? '<h1>Not part of your level</h1><p>This page belongs to another level' + (A.level_name ? ', not ' + A.level_name.replace(/</g, '&lt;') : '') + '. You see the lessons, labs, quizzes and examinations of your own level, and what your teacher shares with your class. To study another level, change your level on My account: your work and results are kept.</p><a class="btn" href="/dashboard/">Go to my lessons</a><a class="btn alt" href="/account/">Change my level</a>'
+              : '<h1>This page belongs to a class</h1><p>This page is part of a teacher\'s class: join the class with its code or invitation to open it.</p><a class="btn" href="/dashboard/">Go to my lessons</a><a class="btn alt" href="/join/">Join a class</a>');
+          }, function () { say('<h1>Not open</h1><p>This page is not part of your level.</p><a class="btn" href="/dashboard/">Go to my lessons</a>'); }); }
+        return open(x.data).then(function () { try { sessionStorage.setItem(C, x.data); } catch (e) {} },
+          function () { say('<h1>This page was updated</h1><p>Reload to open the newest version.</p><a class="btn" href="' + here + '">Reload</a>'); });
+      });
+    }
+  }).catch(function () { say('<h1>Could not open this page</h1><p>Please sign in again.</p><a class="btn" href="/login/?next=' + encodeURIComponent(here) + '">Sign in</a>'); });
+})();
+</script></body></html>
