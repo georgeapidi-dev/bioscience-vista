@@ -174,3 +174,14 @@ body.t-research{background:radial-gradient(1200px 500px at 0% 0%,color-mix(in sr
 .rh-main .rh-card.rh-lead [role=tab][aria-selected=true]{background:#fff!important;color:var(--pc)!important;border-color:#fff!important}
 .rh-main .rh-card.rh-lead input,.rh-main .rh-card.rh-lead select{background:#fff;color:#0f172a;border-color:transparent}
 .rh-main .rh-card.rh-lead .muted,.rh-main .rh-card.rh-lead .small{color:rgba(255,255,255,.95)}
+
+/* 1 Dec 2026: dashboard tiles show live status and can be filtered */
+.rh-find{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0 14px}
+.rh-find label{font-weight:700}
+.rh-find input{flex:1 1 260px;min-width:0;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--raised);color:var(--ink);font:inherit}
+.rh-find input:focus-visible{outline:3px solid #7C3AED;outline-offset:2px}
+.rh-live{font-style:normal;font-size:.8rem;font-weight:700;color:var(--c);min-height:1em}
+.rh-live:empty{display:none}
+.rh-live.warn{color:#B45309}
+.rh-tile:active{transform:translateY(-1px) scale(.99)}
+.rh-tile[hidden],.rh-tk[hidden]{display:none}
