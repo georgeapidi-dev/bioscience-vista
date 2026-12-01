@@ -1,0 +1,247 @@
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-01.png" alt="Figure 1 from how to use statistical tests" loading="lazy"></p>
+<h1>Data interpretation</h1>
+<p>Once we have collected our data we need to then use that data to discover trends or patterns.</p>
+<p>We can make hypotheses about what is happening and then use <strong>statistics</strong> to test these hypotheses.</p>
+<p>We will consider the use of the following statistical tests:</p>
+<ul>
+<li>1. Student’s T test</li>
+<li>2. Spearman’s rank</li>
+<li>3. Chi squared</li>
+<li>4. ANOVA</li>
+</ul>
+<h1>Student’s T test</h1>
+<p>The student’s T test is used to compare two means.</p>
+<p>Imagine we have two fields (A and B) where we are growing oranges. We can use the student’s T test to find out which field has the most fruitful trees.</p>
+<p>First we need a <strong>null hypothesis</strong>. The null hypothesis states that the effect we are studying <strong>does not </strong> <strong>exist</strong>.</p>
+<p>Here the null hypothesis would be that there is no difference between the amount of fruit on the trees in field A and the trees in field B.</p>
+<p>We will need to count the number of oranges on a sample of trees in both field A and field B.</p>
+<p>Then we need to calculate the mean average and the standard deviation.</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-02.png" alt="Figure 2 from how to use statistical tests" loading="lazy"></p>
+<p>For example:</p>
+<table><tr><th>Number of oranges on trees of field A</th><th>Number of oranges on trees of field B</th></tr><tr><td>20</td><td>20</td></tr><tr><td>55</td><td>12</td></tr><tr><td>78</td><td>88</td></tr><tr><td>63</td><td>18</td></tr><tr><td>74</td><td>32</td></tr><tr><td>Mean = 58</td><td>Mean = 34</td></tr><tr><td>Standard deviation = 23</td><td>Standard deviation = 31</td></tr></table>
+<p>We then need to use the following equation for the student’s T test:</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-03.png" alt="Figure 3 from how to use statistical tests" loading="lazy"></p>
+<p>In this example t = (58 − 34) ÷ √(23.1² ÷ 5 + 31.0² ÷ 5) = 24 ÷ 17.3 ≈ 1.39</p><p class="rv-key">Corrected on 1 Dec 2026: the printed version gave t ≈ 2.5. With these data t ≈ 1.39, so the decision below changes.</p>
+<p><em>But what does this mean? Should we accept the null hypothesis that there is no difference between </em> <em>the two fields? </em></p>
+<p>The answer depends on our sample size.</p>
+<p>If we take a huge sample and there is consistently a small difference between the two fields you might be confident that there is indeed a difference.</p>
+<p>However, if you took only a small sample but found a big difference you might not be confident that a difference exists because your findings might have just been because of the trees you picked!</p>
+<p>We therefore have to compare our t-value to a table of critical values.</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-04.png" alt="Figure 4 from how to use statistical tests" loading="lazy"></p>
+<p class="rv-cap">Source: Rice University critical values table</p>
+<p>To use a critical values table we first have to locate our row for the degrees of freedom we have.</p>
+<p>The degrees of freedom is the total number of samples taken minus 2.</p>
+<p>n<sub>1</sub> + n<sub>2</sub> − 2</p>
+<p>For our example the degrees of freedom will be 5 + 5 - 2 = 8</p>
+<p>The p value indicates the probability that an apparent difference between the groups was solely due to chance.</p>
+<p>In science we are usually happy that an apparent difference is <strong>statistically significant</strong> if the p value is less than 0.05 (This means that there is less than 5% probability that the difference is due to chance).</p>
+<p>So we go along our row for the degrees of freedom and down the p =0.05 column.</p>
+<p>This value is our <strong>critical value</strong>.</p>
+<p>In our example, the critical value is 2.31</p>
+<p>If our t value is greater than the critical value then we will reject the null hypothesis (that is to say there is a significant difference between the means of the two groups).</p>
+<p>If our t value is less than the critical value then we will accept the null hypothesis (that is to say there is no significant difference between the means of the two groups).</p>
+<p>It might help to remember:</p>
+<p class="rv-key">Right reject, Left accept</p>
+<p>So in our example, as 1.39 is smaller than 2.31 we accept the null hypothesis.</p>
+<p>There is no significant difference between the amount of fruit on the trees in field A and the trees in field B: the trees vary so much within each field that five trees per field are not enough to show a difference. A bigger sample might.</p>
+<p>We indicate the significance of our findings by stating the p value.</p>
+<p>Here we write p &gt; 0.05, because t lies to the left of the critical value. Had t been bigger than 2.31, we would write p &lt; 0.05.</p>
+<h1>Practice activities</h1>
+<p>The following example looks at whether tutoring can improve exam grades. The students were split into two groups, one with two weeks of tutoring and one with no tutoring. They all took an exam before and an exam after the intervention period.</p>
+<p>Use the following data to:</p>
+<ul class="rv-tasks">
+<li>State a null hypothesis.</li>
+<li>Calculate the percentage change in exam grade.</li>
+<li>Create a graph of the findings.</li>
+<li>Calculate the t-value.</li>
+<li>Calculate the degrees of freedom and find the critical value (you can use the table in the appendix).</li>
+<li>Compare the t-value to the critical value.</li>
+<li>Reject or accept the null hypothesis.</li>
+</ul>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-05.png" alt="Figure 5 from how to use statistical tests" loading="lazy"></p>
+<p><strong>Table comparing test scores before and after intervention. Group A had two weeks of tutoring and Group B had no </strong> <strong>tutoring</strong></p>
+<h1>Spearman’s rank</h1>
+<p>If we want to investigate the correlation between two variables we can use Spearman’s rank. This will simply tell us whether there is a positive correlation, a negative correlation, or no correlation between the variables. Spearman’s rank correlation coefficient is often represented by the letter rho, <em>ρ</em>.</p>
+<p>A perfect positive correlation will give an <em>ρ</em> of 1</p>
+<p>A perfect negative correlation will give an <em>ρ</em> of -1</p>
+<p>No correlation will give an <em>ρ</em> of 0</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-06.png" alt="Figure 6 from how to use statistical tests" loading="lazy"></p>
+<p class="rv-cap">Source: SimplyPsychology</p>
+<p>Note that Spearman’s rank only tells us the order of the values, the “monotonic” relationship. For example, both the following relationships will give a Spearman’s rank correlation coefficient, <em>ρ</em> of 1.</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-07.png" alt="Figure 7 from how to use statistical tests" loading="lazy"></p>
+<p class="rv-cap">Source: Statisticsbyjim</p>
+<p>Now imagine we want to know if there is a relationship between the height of our orange trees and the number of oranges that they produce.</p>
+<p>First you need to formulate a <strong>null hypothesis</strong>.</p>
+<p>In our example it would be that there is no correlation between the height of the trees and the number of oranges that they produce.</p>
+<p>To investigate this hypothesis you simply need to take a sample of trees and measure their height and the number of oranges that they have.</p>
+<p>For example:</p>
+<table><tr><th>Height of orange tree</th><th>Number of oranges on the tree</th></tr><tr><td>210</td><td>50</td></tr><tr><td>155</td><td>45</td></tr><tr><td>155</td><td>35</td></tr><tr><td>195</td><td>20</td></tr><tr><td>105</td><td>40</td></tr></table>
+<p>We now need to give each value in each column a rank.</p>
+<p>For example:</p>
+<table><tr><th>Height of orange tree</th><th>Rank 1</th><th>Number of oranges on the tree</th><th>Rank 2</th></tr><tr><td>210</td><td>5</td><td>50</td><td>5</td></tr><tr><td>155</td><td>2.5</td><td>45</td><td>4</td></tr><tr><td>155</td><td>2.5</td><td>35</td><td>2</td></tr><tr><td>195</td><td>4</td><td>20</td><td>1</td></tr><tr><td>105</td><td>1</td><td>40</td><td>3</td></tr></table>
+<p>As you can see, if more than one value shares the same rank then you should give all the values the mean average rank. For example if ranks 2,3 and 4 have the same value then they should each get rank 3. The next rank in the list should then be 5.</p>
+<p>You should then find the difference in ranks, d, and square that number.</p>
+<p>For example:</p>
+<table><tr><th>Height of orange tree</th><th>Rank 1</th><th>Number of oranges on the tree</th><th>Rank 2</th><th>d (Rank 1 − Rank 2)</th><th>d²</th></tr><tr><td>210</td><td>5</td><td>50</td><td>5</td><td>0</td><td>0</td></tr><tr><td>155</td><td>2.5</td><td>45</td><td>4</td><td>-1.5</td><td>2.25</td></tr><tr><td>155</td><td>2.5</td><td>35</td><td>2</td><td>0.5</td><td>0.25</td></tr><tr><td>195</td><td>4</td><td>20</td><td>1</td><td>3</td><td>9</td></tr><tr><td>105</td><td>1</td><td>40</td><td>3</td><td>-2</td><td>4</td></tr></table>
+<p>Spearman’s rank correlation coefficient is calculated by using the following equation:</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-08.png" alt="Figure 8 from how to use statistical tests" loading="lazy"></p>
+<p>In our example n is the number of trees (5) and so <em>ρ</em> = 1 − (6 × 15.5) ÷ (5 × 24) = 1 − 0.775 = 0.225</p><p class="rv-key">Corrected on 1 Dec 2026: the printed version gave 0.775, which leaves out the “1 −” step. The conclusion is the same.</p>
+<p><em>Is this value high enough to be considered statistically significant? </em></p>
+<p>Again, we have to consider the number of trees we looked at (our sample size).</p>
+<p>Instead of calculating the degrees of freedom (as with the student’s T test) we can simply use our sample size, n to find the critical value on a table:*</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-09.png" alt="Figure 9 from how to use statistical tests" loading="lazy"></p>
+<p>(*Note that sometimes the degrees of freedom are referred to instead of the n value. The degrees of freedom is n-2. So here the the degrees of freedom would be 5-2 = 3)</p>
+<p>In our example the critical value with sample size of 5 and a p value of 0.05 is 0.9000</p>
+<p>Remember, If our <em>ρ</em> value is greater than the critical value then we will reject the null hypothesis.</p>
+<p>If our <em>ρ</em> value is less than the critical value then we will accept the null hypothesis.</p>
+<p class="rv-key">Right reject, Left accept</p>
+<p>As our <em>ρ</em> of 0.225 is smaller than the critical value of 0.9000 we should accept the null hypothesis.</p>
+<p>In other words, there is no correlation between the height of the trees and the number of oranges they produce.</p>
+<h1>Practice activities</h1>
+<p>The following example looks at whether hours studying correlates with exam grades.</p>
+<p>Use the following data to:</p>
+<ul class="rv-tasks">
+<li>State a null hypothesis.</li>
+<li>Create a graph of the findings.</li>
+<li>Calculate the <em>ρ</em>-value.</li>
+<li>Calculate the degrees of freedom and find the critical value (you can use the table in the appendix).</li>
+<li>Compare the <em>ρ</em>-value to the critical value.</li>
+<li>Reject or accept the null hypothesis.</li>
+</ul>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-10.png" alt="Figure 10 from how to use statistical tests" loading="lazy"></p>
+<p class="rv-cap">Table looking at correlation between hours studied and exam results.</p>
+<h1>Chi squared</h1>
+<p>Chi (pronounced like “sky” without the “s”) squared is used to compare observed results with expected results. This is often appropriate when comparing the number of individuals in different groups.</p>
+<p>There are two main ways in which chi squared is used:</p>
+<ul>
+<li>1. Testing for independence</li>
+<li>2. Goodness of fit</li>
+</ul>
+<h1>Chi squared - Testing for independence</h1>
+<p>When we are testing for independence we are asking whether the presence of one thing affects the presence of another.</p>
+<p>Imagine you have the hypothesis that nettle plant is usually found together with the dock leaf plant. You would then need to survey a particular area to see if this is true.</p>
+<p>If you are looking at two plants then there are only 4 possible combinations:</p>
+<ul>
+<li>Plant A is present and plant B is present together</li>
+<li>Plant A is present but plant B is absent</li>
+<li>Plant A is absent and plant B is present</li>
+<li>Neither Plant A nor plant B are present</li>
+</ul>
+<p>If your hypothesis was true then you would expect to find plant A and plant B present together more frequently than the other combinations.</p>
+<p>As always, we must first formulate our <strong>null hypothesis </strong></p>
+<p>Plant A and plant B grow independently of one another (the presence of A does not affect the presence of B, and vice versa)</p>
+<p>To calculate chi squared we first need to create a contingency table.</p>
+<p>Imagine you have sampled 50 quadrats in a field. You might get the following data:</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-11.png" alt="Figure 11 from how to use statistical tests" loading="lazy"></p>
+<p>You then have to create a table of what you would expect the frequencies to be if the two plants were completely independent of one another.</p>
+<p>To do that, simply use the following equation for each cell in your table:</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-12.png" alt="Figure 12 from how to use statistical tests" loading="lazy"></p>
+<p>This would give you the following values:</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-13.png" alt="Figure 13 from how to use statistical tests" loading="lazy"></p>
+<p>The next step is the same for any type of chi squared test.</p>
+<p>You must compare the observed with the expected values.</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-14.png" alt="Figure 14 from how to use statistical tests" loading="lazy"></p>
+<p>In this example:</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-15.png" alt="Figure 15 from how to use statistical tests" loading="lazy"></p>
+<p>So what does this chi squared value mean? Are they independent of each other or not?</p>
+<p>Should we accept or reject the null hypothesis?</p>
+<p>To answer this question we need to look at the statistical significance of this chi squared value. To do that we need to use a critical values table.</p>
+<p>We find our critical value based on the number of degrees of freedom and our chosen p value (which should be 0.05).</p>
+<p>The degrees of freedom are:</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-16.png" alt="Figure 16 from how to use statistical tests" loading="lazy"></p>
+<p>In this case:</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-17.png" alt="Figure 17 from how to use statistical tests" loading="lazy"></p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-18.png" alt="Figure 18 from how to use statistical tests" loading="lazy"></p>
+<p>For our test, our critical value is 3.84</p>
+<p>As our chi squared value (0.397) is less than the critical value (3.84) then we accept our null hypothesis.</p>
+<p>Remember:</p>
+<p class="rv-key">Right reject, Left accept</p>
+<p>We have accepted our null hypothesis that the presence of plant A appears to be independent of the presence of plant B.</p>
+<h1>Chi squared - Goodness of fit</h1>
+<p>You can use chi squared to see if the values that you find are close enough to theoretical values to back up your theory.</p>
+<p>The classic example of this in biology is Mendel’s pea plant experiment.</p>
+<p>Mendel made thousands of observations of the phenotype of peas. As inheritance is to do with probability, it is unlikely that results will give the exact numbers that are expected based on the theory of inheritance. The chi squared test allows you to determine whether they are close enough that any similarity is unlikely to be due to random chance.</p>
+<p>As always, we first need a <strong>null hypothesis</strong>.</p>
+<p>Here it is that there is no difference between the observed and expected values.</p>
+<p>To carry out a goodness of fit test you need a table of observed and expected values.</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-19.png" alt="Figure 19 from how to use statistical tests" loading="lazy"></p>
+<p>Chi squared is calculated using the same formula as before:</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-20.png" alt="Figure 20 from how to use statistical tests" loading="lazy"></p>
+<p>In this example: <strong>Chi-Square Value (χ²)</strong>: <strong>2.133 </strong></p>
+<p>To determine whether this value is statistically significant we need to use our critical values table.</p>
+<p>Here, degrees of freedom are the number of categories - 1. Here df = 1</p>
+<p>Again our p value should be 0.05</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-21.png" alt="Figure 21 from how to use statistical tests" loading="lazy"></p>
+<p>As our chi squared value (2.133) is less than the critical value (3.84) then we accept our null hypothesis.</p>
+<p>Remember:</p>
+<p class="rv-key">Right reject, Left accept</p>
+<p>We have accepted our null hypothesis that there is no difference between our expected numbers and our observed numbers. While the observed and the expected are not identical, they are close enough for us to treat them as the same.</p>
+<h1>Practice activities</h1>
+<p>The following example looks at whether gender affects film genre preference.</p>
+<p>Use the following data to:</p>
+<ul class="rv-tasks">
+<li>State a null hypothesis.</li>
+<li>Calculate the expected value.</li>
+<li>Calculate the χ² value.</li>
+<li>Calculate the degrees of freedom and find the critical value (you can use the table in the appendix).</li>
+<li>Compare the χ² value to the critical value.</li>
+<li>Reject or accept the null hypothesis.</li>
+</ul>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-22.png" alt="Figure 22 from how to use statistical tests" loading="lazy"></p>
+<p class="rv-cap">Table looking at film genre preference and gender</p>
+<p>The following example looks at whether four different drink types are equally as popular, as has been hypothesised.</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-23.png" alt="Figure 23 from how to use statistical tests" loading="lazy"></p>
+<p class="rv-cap">Table of soda type popularity</p>
+<p>Use the following data to:</p>
+<ul class="rv-tasks">
+<li>State a null hypothesis.</li>
+<li>Calculate the expected value.</li>
+<li>Calculate the χ² value.</li>
+<li>Calculate the degrees of freedom and find the critical value (you can use the table in the appendix).</li>
+<li>Compare the χ² value to the critical value.</li>
+<li>Reject or accept the null hypothesis.</li>
+</ul>
+<h1>ANOVA</h1>
+<p>While the student’s T test allows us to compare the means of two groups, it can not be used to compare the means of more than two groups. To see if there is any difference between the means of more than two groups we must use ANOVA.</p>
+<p>Note that ANOVA only allows us to establish whether any of the groups is different from the others.</p>
+<p>It does not tell us which group is different!</p>
+<p>Imagine we are interested in whether swimming stroke style affects speed of swimming.</p>
+<p>Our null hypothesis is that swimming stroke style does not affect the speed of swimming</p>
+<p>We set up an experiment where 10 people each swim 100m with different swimming styles (backstroke, breaststroke, front crawl, butterfly).</p>
+<p>We can measure how fast they swim the 100m then calculate an average.</p>
+<p>The results might look something like this:</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-24.png" alt="Figure 24 from how to use statistical tests" loading="lazy"></p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-25.png" alt="Figure 25 from how to use statistical tests" loading="lazy"></p>
+<p>As well as variation between swimming stroke styles, there is also variation between the different swimmers.</p>
+<p>ANOVA uses this detail to determine whether there is any real difference between the groups.</p>
+<p>You are not expected to know how to calculate ANOVA, so you should use a statistical calculator.</p>
+<p>The ANOVA result will give you an F- statistic.</p>
+<p>The F-statistic compares the variance between groups with variance within groups.</p>
+<p>A high F-statistic indicates a high level of difference between groups.</p>
+<p>To know the statistical significance of the F-statistic we need to find the p-value. This should be provided by our calculator.</p>
+<p>If the p value is less than or equal to 0.05 then we consider this statistically significant. Therefore we reject our null hypothesis.</p>
+<p>In this example:</p>
+<p>F-statistic = 45.32</p>
+<p>P-value &lt;0.0001</p>
+<p>As the p value is less than 0.05 we can confidently reject the null hypothesis.</p>
+<p>However, this does not tell us which swimming stroke style is fastest!</p>
+<p>In our example, you might think that front crawl is the fastest (as it takes the least amount of time to complete the 100m). However it might not be significantly faster than the next fastest, backstroke.</p>
+<p>To test which pairs are significantly different you need to do a <strong>post-hoc Tukey test </strong></p>
+<p>The post-hoc Tukey test will look at all the groups compared with each other to find how different each pair is.</p>
+<p>With this data we would get:</p>
+<p>Pairwise Comparisons:</p>
+<p>Front Crawl vs Backstroke: p = 0.052 (ns)</p>
+<p>Front Crawl vs Breaststroke: p &lt; 0.0001 (sig)</p>
+<p>Front Crawl vs Butterfly: p &lt; 0.0001 (sig)</p>
+<p>Backstroke vs Breaststroke: p &lt; 0.0001 (sig)</p>
+<p>Backstroke vs Butterfly: p = 0.023 (sig)</p>
+<p>Breaststroke vs Butterfly: p = 0.047 (sig)</p>
+<p>As you can see Front crawl appears fastest, but the difference between Front crawl and backstroke is not statistically significant!</p>
+<p>Statistically, both backstroke and front crawl are faster than the other swimming stroke styles.</p>
+<h1>Appendix</h1>
+<p>Critical values table for Student T test</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-26.png" alt="Figure 26 from how to use statistical tests" loading="lazy"></p>
+<p class="rv-cap">Critical values table for Spearman’s rank</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-27.png" alt="Figure 27 from how to use statistical tests" loading="lazy"></p>
+<p class="rv-cap">Critical values table for chi squared</p>
+<p class="rv-fig"><img src="/assets/research-resources/view/img/how-to-use-statistical-tests-28.png" alt="Figure 28 from how to use statistical tests" loading="lazy"></p>

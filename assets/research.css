@@ -213,3 +213,18 @@ body.t-research{background:radial-gradient(1200px 500px at 0% 0%,color-mix(in sr
 .testing .rv-cmt:not(.seen):focus-visible{outline:2px solid #7C3AED}
 @media (prefers-reduced-motion:reduce){.rv-pb i{transition:none}}
 @media print{.rv-bar{display:none!important}.rv-in,.rv-write{background:none;border:0;outline:0}.rv-in:empty::before{content:''}.testing .rv-cmt{filter:none}}
+
+/* 1 Dec 2026: PDFs and the IA exemplar as web pages */
+.rv-doc .rv-fig{text-align:center;margin:14px 0}.rv-doc .rv-fig img,.rv-doc img{max-width:100%;height:auto;border-radius:8px}
+.rv-doc .rv-cap{font-size:.9rem;color:var(--muted);font-style:italic;margin-top:-4px}
+.rv-doc .rv-key{margin:12px 0;padding:10px 14px;border-left:4px solid #7C3AED;background:color-mix(in srgb,#7C3AED 8%,transparent);border-radius:0 10px 10px 0;font-weight:600}
+.rv-doc .rv-frac{display:inline-grid;text-align:center;margin:8px 0}.rv-doc .rv-frac span:first-child{border-bottom:2px solid currentColor;padding-bottom:4px}.rv-doc .rv-frac span:last-child{padding-top:4px}
+.rv-doc .rv-tasks .rv-write{margin:6px 0 10px}
+.rv-doc li.sub{margin-left:1.5em;list-style:circle}
+.rv-doc .rv-note{padding:12px 16px;border-radius:12px;background:color-mix(in srgb,#0284C7 8%,transparent);border:1px solid color-mix(in srgb,#0284C7 25%,transparent);margin:12px 0}
+.rv-doc .rv-meta{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin:14px 0}
+.rv-doc .rv-meta>div{padding:10px 14px;border-radius:12px;background:var(--raised);border:1px solid var(--line)}
+.rv-doc .rv-meta dt{font-size:.8rem;color:var(--muted);font-weight:700}.rv-doc .rv-meta dd{margin:2px 0 0;font-weight:600}
+@media (max-width:700px){.rv-doc .rv-meta{grid-template-columns:1fr}}
+.rv-doc .rv-calc-box{padding:10px 16px;border-radius:12px;background:color-mix(in srgb,#16A34A 7%,transparent);border:1px dashed color-mix(in srgb,#16A34A 45%,transparent);margin:12px 0}
+.rv-doc .rv-crit{margin:16px 0;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,#DB2777 7%,transparent);border-left:4px solid #DB2777}
