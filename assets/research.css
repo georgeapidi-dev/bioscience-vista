@@ -185,3 +185,31 @@ body.t-research{background:radial-gradient(1200px 500px at 0% 0%,color-mix(in sr
 .rh-live.warn{color:#B45309}
 .rh-tile:active{transform:translateY(-1px) scale(.99)}
 .rh-tile[hidden],.rh-tk[hidden]{display:none}
+
+/* 1 Dec 2026: interactive templates and samples in the Research Hub viewer */
+.rv-bar{position:sticky;top:0;z-index:5;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:var(--raised);border:1px solid var(--line);box-shadow:var(--shadow)}
+.rv-bar-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.rv-bar-in .btns{margin:0 0 0 auto}
+.rv-bar select{padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--raised);color:var(--ink);font:inherit;max-width:60vw}
+.rv-pb{display:inline-block;width:120px;height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;vertical-align:middle;margin-left:6px}
+.rv-pb i{display:block;height:100%;width:0;background:#16A34A;border-radius:inherit;transition:width .2s}
+.rv-bar-in>.rv-pb{flex:1 1 100%;width:auto;margin:0}
+.rv-in{background:#fffbe6;outline:1px dashed #d4a72c;outline-offset:-3px;min-width:3em;cursor:text;color:#1c1917}
+.rv-in:focus{outline:2px solid #7C3AED;background:#fff}
+.rv-in:empty::before{content:'Type here';color:#a8a29e;font-style:italic}
+.rv-num:empty::before{content:'#'}
+.rv-calc{font-weight:700;text-align:center}.rv-calc.hot{background:#fee2e2;color:#991b1b}
+.rv-tick{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.rv-tick input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#16A34A}
+.rv-tick input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:#16A34A}
+.rv-write{display:block;width:100%;box-sizing:border-box;margin:4px 0 14px;padding:10px 12px;border-radius:10px;border:1px dashed #d4a72c;background:#fffbe6;font:inherit;color:#1c1917;resize:vertical}
+.rv-write:focus{outline:2px solid #7C3AED;background:#fff}
+.noguide .rv-guide{display:none}
+.rv-sec h1{display:flex;align-items:center;gap:6px}
+.rv-fold{border:0;background:none;cursor:pointer;font-size:1rem;color:inherit;padding:2px 4px;border-radius:6px}
+.rv-fold:focus-visible{outline:2px solid #7C3AED}
+.rv-sec.shut .rv-fold span{display:inline-block;transform:rotate(-90deg)}
+.testing .rv-cmt:not(.seen){filter:blur(5px);cursor:pointer;user-select:none}
+.testing .rv-cmt:not(.seen):focus-visible{outline:2px solid #7C3AED}
+@media (prefers-reduced-motion:reduce){.rv-pb i{transition:none}}
+@media print{.rv-bar{display:none!important}.rv-in,.rv-write{background:none;border:0;outline:0}.rv-in:empty::before{content:''}.testing .rv-cmt{filter:none}}
