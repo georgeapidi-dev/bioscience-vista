@@ -1,7 +1,7 @@
 {
- "name": "EduVista",
- "short_name": "EduVista",
- "description": "EduVista: interactive lessons, virtual labs, exam practice and an AI tutor for sciences, mathematics and computing (IB, Cambridge, Pearson Edexcel and Kenya CBE).",
+ "name": "BioScienceVista",
+ "short_name": "BioScienceVista",
+ "description": "BioScienceVista: interactive lessons, virtual labs, exam practice and an AI tutor for sciences, mathematics and computing (IB, Cambridge, Pearson Edexcel and Kenya CBE).",
  "id": "/",
  "start_url": "/?source=app",
  "scope": "/",

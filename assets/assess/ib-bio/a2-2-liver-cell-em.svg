@@ -288,4 +288,4 @@
 <line x1="250" y1="135" x2="640" y2="180" stroke="#000" stroke-width="1"/><text x="646" y="186" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold">X</text>
 <line x1="565" y1="272" x2="640" y2="272" stroke="#000" stroke-width="1"/><text x="646" y="278" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold">Y</text>
 <line x1="540" y1="85" x2="640" y2="85" stroke="#000" stroke-width="1"/><text x="646" y="91" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold">Z</text>
-<text x="692" y="452" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#888" text-anchor="end">Diagram drawn for EduVista Science</text></svg>
+<text x="692" y="452" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#888" text-anchor="end">Diagram drawn for BSV Science</text></svg>

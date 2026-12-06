@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Science Help Desk · EduVista Science</title><meta name="robots" content="noindex">
+<title>Science Help Desk · BSV Science</title><meta name="robots" content="noindex">
 <style>
 :root{--bg:#f6f8f6;--card:#fff;--ink:#1f2a24;--muted:#5d6b62;--green:#1b6b3a;--line:#d5e0d8}
 @media (prefers-color-scheme:dark){:root{--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--line:#2f3d34}}
@@ -17,7 +17,7 @@ a.btn.alt{background:transparent;color:var(--green);border:1px solid var(--line)
 <div id="wait">Opening…</div><div id="box" role="alert"></div>
 <script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script>
 <script>
-var P = {"z": 1, "v": "1d5badf4", "iv": "/V7GDbtUqcgwp9Zb", "ct": "0F8WCLu9ie3MQHbXvrs3jfMxbhqPYAwS2w9N90WLe38YQnaCfsO3Ulokpwikw1gS5gCPpO8zz7mN8r2lvw/1GB+/6uJkOwcob3SsAK4LHzW8re5z7Q6SOvDWhaCUGXY+S0HwFRNf2Mto7i8B9cYaarSEE8OuU+y7NClCPm+tdWIrDE+UvX7scJc7uBqZXpxppePl7G/EDm6YVtI24HJX+r/59dnY8zYo+q9tMwvbknU/4iYlvL+q46iYCPSeBnkpYMicNIiZ1jemjq2oq1KqhymNUqc5yJtKooMgG6A9kykZe/OPkgmKcKW9BM2klt+8UcVMBn4GVsLcQ2dOdK03J5/nLTYSImMPlAlbRdnIPtxHSaLh63Pk919vEvtcenB7ZdTRru9dJowf4gU3yRS7lh5X70TZL0fiyCgR0uMhyENJPqqPHo95MgEBeqOALakChiIozjbF547DAEztBcS9W1HK5INrMhGajN1zVuuqZPeZ"};
+var P = {"z": 1, "v": "1d5badf4", "iv": "G7FKGT+bFojc9/D2", "ct": "x473eJ3HxevEssv2VXDzhqtc6fg3nItArmLqIw+9KBhtzrBeVnee951ydMo4oHL6ao9U+TuO0RYGzXhPwTxlqndCoO04RyT27B28aKdXyZCRwdidsAeuTkID9ZVkWnvejemSiaFTzXEfiDEj5x92+/W3hZ0ljP689bsVvTnd/Zpqz0m1cZ1lY0k23Yk+t111HvFx+oct2bogCztV+qTBCN/utN2K5G5sVwfKmCiH+SbzO9lRX5NMpTHOTptmjQW3jdSwY9gNcZ1D9j0Kl5NOoLP3IPbwzm+P2jLCWR8LKjNkFdt1oQIlyQ/k+c5zI2hcmvC0bni79BB3n5w26BT1Rmsh2fFBp/r2LPQ0YV8DdloNMiJoh1OhLuDmv/1Ohk8WD402pUh8cg5/fNvdERJpg/N8m65A2yiMci6SjW1WoiurRtLbDLHSo1PELmo1xdggwpqfzPaeOLBHPDRtQgK6OLwi1e27w/+AT67IGLLq"};
 (function () {
   if (location.protocol === 'http:' && location.hostname !== 'localhost') { location.replace('https:' + location.href.slice(5)); return; }
   var te = new TextDecoder(), here = location.pathname + location.search + location.hash;
@@ -43,14 +43,14 @@ var P = {"z": 1, "v": "1d5badf4", "iv": "/V7GDbtUqcgwp9Zb", "ct": "0F8WCLu9ie3MQ
   var VIS = (function(){try{if(/[?&]visitor=1/.test(location.search))sessionStorage.setItem('bv-visitor','1');if(/[?&]visitor=0/.test(location.search))sessionStorage.removeItem('bv-visitor');return sessionStorage.getItem('bv-visitor')==='1';}catch(e){return false;}})();   // visitor view (admin): no saved sign-in in this tab
   var db = window.supabase.createClient(BV.sbUrl, BV.sbKey, VIS ? { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'bv-visitor-view' } } : { auth: { persistSession: true, autoRefreshToken: true } });
   db.auth.getSession().then(function (r) {
-    var s = r.data && r.data.session, T = (document.title || '').replace(/ · EduVista$/, '').replace(/</g, '&lt;');
+    var s = r.data && r.data.session, T = (document.title || '').replace(/ · BioScienceVista$/, '').replace(/</g, '&lt;');
     if (!s && P.p) return db.rpc('page_key', { p: P.p }).then(function (x) {   // a page the admin made Public opens without an account (migration 078)
       if (x && x.data) return open(x.data);
       if (P.pv) return showPv();
-      say('<h1>🔒 ' + T + '</h1><p>Create a free EduVista account to open this page. It takes about a minute, needs no payment, and you can start straight away. Your answers and progress are saved.</p><a class="btn" href="/register/">Create a free account</a><a class="btn alt" href="/login/?next=' + encodeURIComponent(here) + '">I already have an account: sign in</a><a class="btn alt" href="/catalogue/">Browse the catalogue</a>');
+      say('<h1>🔒 ' + T + '</h1><p>Create a free BioScienceVista account to open this page. It takes about a minute, needs no payment, and you can start straight away. Your answers and progress are saved.</p><a class="btn" href="/register/">Create a free account</a><a class="btn alt" href="/login/?next=' + encodeURIComponent(here) + '">I already have an account: sign in</a><a class="btn alt" href="/catalogue/">Browse the catalogue</a>');
     }, function () { login(); });
     if (!s && P.pv) { try { sessionStorage.removeItem('bvpv-member'); } catch (e) {} return showPv(); }
-    if (!s) return say('<h1>🔒 ' + T + '</h1><p>Create a free EduVista account to open this page. It takes about a minute, needs no payment, and you can start straight away. Your answers and progress are saved.</p><a class="btn" href="/register/">Create a free account</a><a class="btn alt" href="/login/?next=' + encodeURIComponent(here) + '">I already have an account: sign in</a><a class="btn alt" href="/catalogue/">Browse the catalogue</a>');
+    if (!s) return say('<h1>🔒 ' + T + '</h1><p>Create a free BioScienceVista account to open this page. It takes about a minute, needs no payment, and you can start straight away. Your answers and progress are saved.</p><a class="btn" href="/register/">Create a free account</a><a class="btn alt" href="/login/?next=' + encodeURIComponent(here) + '">I already have an account: sign in</a><a class="btn alt" href="/catalogue/">Browse the catalogue</a>');
     var C = 'lv-k-' + P.v + '-' + s.user.id + (P.p || '*'), k = null;
     try { k = sessionStorage.getItem(C); } catch (e) {}
     if (k) return open(k).catch(function () { try { sessionStorage.removeItem(C); } catch (e) {} fetchKey(); });
