@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>School information · BSV</title>
+<style>
+:root{--ink:#0f172a;--mute:#475569;--line:#e2e8f0;--acc:#0d9488;--soft:#f0fdfa}
+*{box-sizing:border-box}html,body{margin:0;background:transparent}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);padding:2px}
+h2{font-size:1.15rem;margin:0 0 10px}
+.it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;background:#fff}
+.it b{display:block}.m{color:var(--mute);font-size:.88rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--soft);color:#115e59;margin-right:4px}
+form{display:grid;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+label{display:grid;gap:3px;font-size:.88rem;font-weight:600}
+input,textarea{font:inherit;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;width:100%}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.ck{display:flex;gap:8px;align-items:flex-start;font-weight:400}.ck input{width:auto;margin-top:4px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;background:var(--acc);color:#fff;padding:10px 16px;cursor:pointer;justify-self:start}
+button:disabled{opacity:.6}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{padding:10px 12px;border-radius:10px;background:#fef3c7;color:#92400e}.ok{background:#dcfce7;color:#14532d}
+.ft{font-size:.75rem;color:#94a3b8;margin-top:8px}.ft a{color:inherit}
+</style><script src="/assets/icons.js?v=dad9c568" defer></script><script src="/assets/search.js?v=dad9c568" defer></script><script src="/assets/guard.js?v=dad9c568" defer></script></head>
+<body><h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">School information</h1><main id="w" aria-live="polite"><p class="m">Loading…</p></main>
+<p class="ft">Powered by <a href="https://biosciencevista.com/" target="_blank" rel="noopener">BSV</a></p>
+<script src="/assets/site-config.js"></script>
+<script>
+(function () {
+  var P = new URLSearchParams(location.search), K = P.get('k') || '', WID = P.get('w') || 'calendar', FID = P.get('f') || '', box = document.getElementById('w');
+  var E = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var size = function () { try { parent.postMessage({ bsvWidget: FID, h: document.documentElement.scrollHeight }, '*'); } catch (e) {} };
+  if (window.ResizeObserver) new ResizeObserver(size).observe(document.body); window.addEventListener('load', size);
+  var call = function (fn, args) {
+    if (!window.BV || !BV.sbUrl) return Promise.reject(new Error('This section is not available right now.'));
+    return fetch(BV.sbUrl + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: BV.sbKey, Authorization: 'Bearer ' + BV.sbKey, 'Content-Type': 'application/json' }, body: JSON.stringify(args) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j && j.message) || 'Something went wrong. Please try again.'); return j; }); });
+  };
+  var dt = function (d) { return d ? new Date(d + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : ''; };
+  var CAT = { club: 'Club', sport: 'Sport', arts: 'Arts', music: 'Music', service: 'Service', academic: 'Academic', trip: 'Trip', other: 'Other' };
+  var DAYS = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  var fail = function (e) { box.innerHTML = '<p class="msg">' + E(e.message) + '</p>'; size(); };
+  if (!K) return fail(new Error('This section has no school key.'));
+  if (WID === 'enquiry') {
+    box.innerHTML = '<h2>Admissions enquiry</h2><form id="f" novalidate>' +
+      '<label>Child\'s name<input name="child" required maxlength="120" autocomplete="off"></label>' +
+      '<label>Grade or year wanted<input name="grade" maxlength="60" placeholder="For example Grade 7, Year 10"></label>' +
+      '<label>Your name<input name="guardian" required maxlength="120" autocomplete="name"></label>' +
+      '<label>Phone or email for the reply<input name="contact" required maxlength="200" autocomplete="email"></label>' +
+      '<label>Message<textarea name="message" rows="3" maxlength="1000"></textarea></label>' +
+      '<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>' +
+      '<label class="ck"><input type="checkbox" name="consent"> <span>I agree that the school keeps these details to reply to my enquiry.</span></label>' +
+      '<button type="submit">Send enquiry</button><p id="fm" role="status"></p></form>';
+    var f = box.querySelector('#f');
+    f.onsubmit = function (e) {
+      e.preventDefault(); var b = f.querySelector('button'), m = f.querySelector('#fm'), v = {};
+      ['child', 'grade', 'guardian', 'contact', 'message', 'website'].forEach(function (n) { v[n] = f.elements[n].value.trim(); }); v.consent = f.elements.consent.checked;
+      if (!v.child || !v.guardian || !v.contact) { m.className = 'msg'; m.textContent = 'Please give the child\'s name, your name and a phone number or email.'; size(); return; }
+      if (!v.consent) { m.className = 'msg'; m.textContent = 'Please tick the box so the school can keep these details to reply.'; size(); return; }
+      b.disabled = true; m.className = ''; m.textContent = 'Sending…';
+      call('sms_public_enquiry', { k: K, f: v }).then(function () { box.innerHTML = '<p class="msg ok"><b>Thank you.</b> The school has your enquiry and will reply using the details you gave.</p>'; size(); },
+        function (er) { b.disabled = false; m.className = 'msg'; m.textContent = er.message; size(); });
+    };
+    size(); return;
+  }
+  call('sms_public_widget', { k: K, w: WID }).then(function (r) {
+    var D = r.data || [], h = '';
+    if (WID === 'calendar') h = '<h2>Term dates</h2>' + (D.length ? D.map(function (t) { return '<div class="it"><b>' + E(t.name) + (t.year ? ' <span class="m">· ' + E(t.year) + '</span>' : '') + '</b><span class="m">' + E(dt(t.starts_on)) + ' to ' + E(dt(t.ends_on)) + '</span></div>'; }).join('') : '<p class="m">Term dates will appear here when the school adds them.</p>');
+    else if (WID === 'exams') h = '<h2>Upcoming exams</h2>' + (D.length ? D.map(function (x) { return '<div class="it"><b>' + E(x.title) + '</b><span class="m">' + E(dt(x.on_date)) + (x.starts ? ', ' + E(x.starts) : '') + (x.minutes ? ' · ' + E(x.minutes) + ' min' : '') + (x.class_name ? ' · ' + E(x.class_name) : '') + '</span></div>'; }).join('') : '<p class="m">No exams are published for the coming months.</p>');
+    else if (WID === 'activities') h = '<h2>Activities</h2>' + (D.length ? D.map(function (a) { return '<div class="it"><b>' + E(a.name) + '</b>' + (a.category ? '<span class="tag">' + E(CAT[a.category] || a.category) + '</span>' : '') + '<span class="m">' + E([a.day ? DAYS[a.day] || '' : '', a.starts ? a.starts + (a.ends ? '–' + a.ends : '') : ''].filter(Boolean).join(', ')) + (a.left != null ? ' · ' + (a.left ? E(a.left) + ' place' + (a.left === 1 ? '' : 's') + ' left' : 'full') : '') + (a.cost ? ' · cost ' + E(a.cost) : '') + '</span>' + (a.description ? '<div class="m">' + E(a.description) + '</div>' : '') + (a.eligible ? '<div class="m">For ' + E(a.eligible) + '</div>' : '') + '</div>'; }).join('') + '<p class="m">Students sign up in BSV; a parent approves.</p>' : '<p class="m">No activities are open for sign-up right now.</p>');
+    else h = '<p class="msg">Unknown section.</p>';
+    box.innerHTML = h; size();
+  }, fail);
+})();
+</script></body></html>
