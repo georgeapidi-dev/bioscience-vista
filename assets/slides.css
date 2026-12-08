@@ -29,3 +29,7 @@
 .sd-vid b{display:block;color:#0f172a;line-height:1.25}.sd-vid small{color:#64748b;font-size:.75em}
 .sd-play{flex:none;width:2.6em;height:2.6em;border-radius:50%;background:#dc2626;color:#fff;display:grid;place-items:center;font-size:1.1em}
 @media (max-width:640px){.sd-vids{grid-template-columns:1fr}}
+.sd-body figure[data-vd]{margin:.2em 0}.sd-body figure[data-vd] .vd-bar,.sd-body figure[data-vd] .vd-ptitle,.sd-body figure[data-vd]>figcaption,.sd-body figure[data-vd] .vd-info,.sd-body figure[data-vd] .vd-hint,.sd-body figure[data-vd] .vd-src,.sd-body figure[data-vd] .vd-orig{display:none}
+.sd-body figure[data-vd] svg.vd-svg{max-height:var(--ih,30cqw)}.sd-figonly .sd-body figure[data-vd] svg.vd-svg{max-height:var(--ih,40cqw)}
+.sd-body .vd-player svg,.sd-body .vd-bar svg{max-height:none;display:inline-block;margin:0}.sd-body figure[data-vd] .vd-cc{font-size:.8em}
+.sd-body figure[data-vd] .vd-player{padding:.2em .4em;margin:.2em 0;gap:.3em;font-size:.8em}.sd-body figure[data-vd] .vd-player button,.sd-body figure[data-vd] .vd-player select{padding:.15em .5em;min-height:0}.sd-body figure[data-vd] .vd-step{padding:.2em .6em;margin:.2em 0;font-size:.85em;text-align:left}.sd-body figure[data-vd] .credit{margin-top:.1em}
