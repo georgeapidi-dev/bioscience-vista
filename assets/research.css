@@ -40,6 +40,7 @@ body.t-research .wrap{max-width:1360px}
 .rh-field{display:grid;gap:5px}
 .rh-field label,.rh-field .lab{font-weight:700;font-size:.92rem}
 .rh-field .tip{font-size:.82rem;color:var(--muted)}
+.rh-field .bvk-mini{justify-self:start}   /* the ⌨ button on one-line worksheet answers stays small (8 Dec 2026) */
 .rh input[type=text],.rh input[type=number],.rh input[type=date],.rh input[type=datetime-local],.rh select,.rh textarea{width:100%;font:inherit;font-size:.95rem;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .rh textarea{min-height:90px;resize:vertical;line-height:1.5}
 .rh textarea.tall{min-height:180px}
