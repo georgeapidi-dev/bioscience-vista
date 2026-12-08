@@ -1087,32 +1087,45 @@
 "n": 2,
 "path": "b22-lesson2",
 "id": "DP1-B22-L2",
-"title": "B2.2.4–B2.2.6 Mitochondria, chloroplasts and the nucleus (HL)",
+"title": "B2.2.4–B2.2.5 Mitochondria and chloroplasts (HL)",
 "level": "HL",
-"range": "B2.2.4 – B2.2.6",
+"range": "B2.2.4 – B2.2.5",
 "understandings": [
 "B2.2.4",
-"B2.2.5",
-"B2.2.6"
+"B2.2.5"
 ],
 "skills": [],
-"minutes": 60,
+"minutes": 40,
 "hour": "Hour 2"
 },
 {
 "n": 3,
 "path": "b22-lesson3",
 "id": "DP1-B22-L3",
-"title": "B2.2.7–B2.2.9 Ribosomes, rough ER, Golgi apparatus and vesicles (HL)",
+"title": "B2.2.6–B2.2.7 The nucleus and ribosomes (HL)",
 "level": "HL",
-"range": "B2.2.7 – B2.2.9",
+"range": "B2.2.6 – B2.2.7",
 "understandings": [
-"B2.2.7",
+"B2.2.6",
+"B2.2.7"
+],
+"skills": [],
+"minutes": 40,
+"hour": "Hours 2–3"
+},
+{
+"n": 4,
+"path": "b22-lesson4",
+"id": "DP1-B22-L4",
+"title": "B2.2.8–B2.2.9 The Golgi apparatus and vesicles (HL)",
+"level": "HL",
+"range": "B2.2.8 – B2.2.9",
+"understandings": [
 "B2.2.8",
 "B2.2.9"
 ],
 "skills": [],
-"minutes": 60,
+"minutes": 40,
 "hour": "Hour 3"
 }
 ]
