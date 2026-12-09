@@ -21,6 +21,7 @@ Disallow: /join/
 Disallow: /school/
 Disallow: /progress/
 Disallow: /mastery/
+Disallow: /readiness/
 Disallow: /journey/
 Disallow: /lab-results/
 Disallow: /practice/
