@@ -1,87 +1,12 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Simulation library · BSV Labs</title>
-<meta name="description" content="Simulation library — an interactive lesson with questions, activities and feedback on BioScienceVista.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Simulation library · BioScienceVista</title>
+<meta name="description" content="Simulation library on BioScienceVista: interactive science learning for IB and Cambridge students.">
 <link rel="canonical" href="https://biosciencevista.com/library/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BioScienceVista">
 <meta property="og:title" content="Simulation library">
-<meta property="og:description" content="Simulation library — an interactive lesson with questions, activities and feedback on BioScienceVista.">
+<meta property="og:description" content="Simulation library on BioScienceVista: interactive science learning for IB and Cambridge students.">
 <meta property="og:url" content="https://biosciencevista.com/library/">
 <meta property="og:image" content="https://biosciencevista.com/assets/share/generic.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="BioScienceVista — Science you can explore">
-<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex">
-<style>
-:root{--bg:#f6f8f6;--card:#fff;--ink:#1f2a24;--muted:#5d6b62;--green:#1b6b3a;--line:#d5e0d8}
-@media (prefers-color-scheme:dark){:root{--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--line:#2f3d34}}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:16px}
-#box{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:none}
-h1{margin:0 0 6px;font-size:1.3rem}p{margin:0 0 14px;color:var(--muted);font-size:.93rem}
-a.btn{display:block;text-align:center;font-weight:600;border-radius:9px;padding:11px;background:var(--green);color:#fff;text-decoration:none;margin-top:8px}
-a.btn.alt{background:transparent;color:var(--green);border:1px solid var(--line)}
-@media (prefers-color-scheme:dark){a.btn{color:#0d1510}a.btn.alt{color:var(--green)}}
-#wait{color:var(--muted)}
-#seo{max-width:860px;margin:14px auto 0;color:var(--ink)}#seo img{max-width:100%;height:auto}#seo h1{font-size:1.5rem}
-</style></head><body>
-<div id="wait">Opening…</div><div id="box" role="alert"></div>
-<script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script>
-<script>
-var P = {"z": 1, "v": "1d5badf4", "iv": "h+wSgIoeJXQeZp3v", "ct": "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", "pv": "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"};
-(function () {
-  if (location.protocol === 'http:' && location.hostname !== 'localhost') { location.replace('https:' + location.href.slice(5)); return; }
-  var te = new TextDecoder(), here = location.pathname + location.search + location.hash;
-  function u8(b) { var s = atob(b), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
-  function say(h) { document.getElementById('wait').style.display = 'none'; var b = document.getElementById('box'); b.innerHTML = h + (typeof VIS !== 'undefined' && VIS ? '<p style="margin-top:14px;font-size:.9rem">👁 Visitor view. <a href="' + location.pathname + '?visitor=0">Leave visitor view</a></p>' : ''); b.style.display = 'block'; }
-  function login() { location.replace('/login/?next=' + encodeURIComponent(here)); }
-  function unz(b) {   // 1 Dec 2026: pages are stored gzip-compressed (P.z); older browsers without DecompressionStream load a small inflater
-    if (!P.z) return Promise.resolve(te.decode(b));
-    if (window.DecompressionStream) return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-    return new Promise(function (ok, no) { var x = document.createElement('script'); x.src = '/assets/pako_inflate.min.js';
-      x.onload = function () { try { ok(window.pako.inflate(new Uint8Array(b), { to: 'string' })); } catch (e) { no(e); } }; x.onerror = no; document.head.appendChild(x); });
-  }
-  function showPv() { unz(u8(P.pv)).then(function (h) { document.open(); document.write(h); document.close(); }); }   // visitors: the lesson's outline and step 1 (25 Nov 2026)
-  function open(k) {
-    return crypto.subtle.importKey('raw', u8(k), 'AES-GCM', false, ['decrypt'])
-      .then(function (key) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8(P.iv) }, key, u8(P.ct)); })
-      .then(unz).then(function (html) { if (/[?&]edx=/.test(location.search)) html += '<script src="/assets/edx-label.js"><\/script>'; document.open(); document.write(html); document.close(); });
-  }
-  if (!window.crypto || !crypto.subtle) { say('<h1>Browser not supported</h1><p>Please use Chrome, Edge, Safari or Firefox.</p>'); return; }
-  var BV = window.BV || {};
-  if (!window.supabase || !BV.sbUrl) { say('<h1>Could not open this page</h1><p>Check your internet connection and reload.</p>'); return; }
-  try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('mas-key-') === 0) localStorage.removeItem(k); }); } catch (e) {}
-  var VIS = (function(){try{if(/[?&]visitor=1/.test(location.search))sessionStorage.setItem('bv-visitor','1');if(/[?&]visitor=0/.test(location.search))sessionStorage.removeItem('bv-visitor');return sessionStorage.getItem('bv-visitor')==='1';}catch(e){return false;}})();   // visitor view (admin): no saved sign-in in this tab
-  var db = window.supabase.createClient(BV.sbUrl, BV.sbKey, VIS ? { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'bv-visitor-view' } } : { auth: { persistSession: true, autoRefreshToken: true } });
-  db.auth.getSession().then(function (r) {
-    var s = r.data && r.data.session, T = (document.title || '').replace(/ · BioScienceVista$/, '').replace(/</g, '&lt;');
-    if (!s && P.p) return db.rpc('page_key', { p: P.p }).then(function (x) {   // a page the admin made Public opens without an account (migration 078)
-      if (x && x.data) return open(x.data);
-      if (P.pv) return showPv();
-      say('<h1>🔒 ' + T + '</h1><p>Create a free BioScienceVista account to open this page. It takes about a minute, needs no payment, and you can start straight away. Your answers and progress are saved.</p><a class="btn" href="/register/">Create a free account</a><a class="btn alt" href="/login/?next=' + encodeURIComponent(here) + '">I already have an account: sign in</a><a class="btn alt" href="/catalogue/">Browse the catalogue</a>');
-    }, function () { login(); });
-    if (!s && P.pv) { try { sessionStorage.removeItem('bvpv-member'); } catch (e) {} return showPv(); }
-    if (!s) return say('<h1>🔒 ' + T + '</h1><p>Create a free BioScienceVista account to open this page. It takes about a minute, needs no payment, and you can start straight away. Your answers and progress are saved.</p><a class="btn" href="/register/">Create a free account</a><a class="btn alt" href="/login/?next=' + encodeURIComponent(here) + '">I already have an account: sign in</a><a class="btn alt" href="/catalogue/">Browse the catalogue</a>');
-    var C = 'lv-k-' + P.v + '-' + s.user.id + (P.p || '*'), k = null;
-    try { k = sessionStorage.getItem(C); } catch (e) {}
-    if (k) return open(k).catch(function () { try { sessionStorage.removeItem(C); } catch (e) {} fetchKey(); });
-    return fetchKey();
-    function fetchKey() {
-      return (P.p ? db.rpc('page_key', { p: P.p }) : db.rpc('site_key')).then(function (x) {
-        if (x.error) throw x.error;
-        if (!x.data) return db.rpc('admin_ok').then(function (ok) { if (false) return say('<h1>⏳ Waiting for approval</h1><p>Thank you for signing up. The site admin checks every new account before it can open materials. You will be able to open this page as soon as your account is approved.</p><a class="btn" href="/dashboard/">Go to my dashboard</a><a class="btn alt" href="/catalogue/">Browse the catalogue</a>'); notOpen(); }, notOpen);
-        function notOpen() {   // signed in: no read-only copies of other levels; students without a level choose one first (migration 115)
-          return db.rpc('my_access').then(function (r) { var A = (r && r.data) || {};
-            if (A.account_type === 'student' && (!A.level || A.level_subjects === 0)) { location.href = '/dashboard/'; return; }
-            if (A.account_type === 'teacher') return say('<h1>This page is not in your courses</h1><p>You see the materials of the courses you teach. Add this course to your courses on My account, and it opens.</p><a class="btn" href="/account/">Choose my courses</a><a class="btn alt" href="/teach/">My classes</a>');
-            if (A.account_type === 'parent') return say('<h1>For students</h1><p>Lesson pages are for students and teachers. See your child\'s progress on your parent page.</p><a class="btn" href="/parent/">My child\'s progress</a>');
-            say(P.p ? '<h1>Not part of your level</h1><p>This page belongs to another level' + (A.level_name ? ', not ' + A.level_name.replace(/</g, '&lt;') : '') + '. You see the lessons, labs, quizzes and examinations of your own level, and what your teacher shares with your class. To study another level, change your level on My account: your work and results are kept.</p><a class="btn" href="/dashboard/">Go to my lessons</a><a class="btn alt" href="/account/">Change my level</a>'
-              : '<h1>This page belongs to a class</h1><p>This page is part of a teacher\'s class: join the class with its code or invitation to open it.</p><a class="btn" href="/dashboard/">Go to my lessons</a><a class="btn alt" href="/join/">Join a class</a>');
-          }, function () { say('<h1>Not open</h1><p>This page is not part of your level.</p><a class="btn" href="/dashboard/">Go to my lessons</a>'); }); }
-        return open(x.data).then(function () { try { sessionStorage.setItem(C, x.data); } catch (e) {} },
-          function () { say('<h1>This page was updated</h1><p>Reload to open the newest version.</p><a class="btn" href="' + here + '">Reload</a>'); });
-      });
-    }
-  }).catch(function () { say('<h1>Could not open this page</h1><p>Please sign in again.</p><a class="btn" href="/login/?next=' + encodeURIComponent(here) + '">Sign in</a>'); });
-})();
-</script></body></html>
+<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex"><link rel="canonical" href="/simulations/#library"><meta http-equiv="refresh" content="0;url=/simulations/#library"><script>location.replace("/simulations/"+(location.search||"")+"#library")</script></head><body><p>The simulation library is now part of the <a href="/simulations/#library">Virtual Lab</a>.</p></body></html>
