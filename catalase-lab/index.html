@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><style id="bv-mobile">img,video,iframe,canvas,svg{max-width:100%}img,video{height:auto}select,input,textarea{max-width:100%}h1,h2,h3,h4{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap;overflow-x:auto}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}html,body{overflow-x:clip}}html body .notes>.say,html body button.say{position:static!important;float:right;margin:0 0 6px 10px!important;padding:2px 7px!important;font-size:.85rem!important;line-height:1.3!important;box-shadow:none!important}.totalbar{padding:3px 12px!important;font-size:.8rem!important}body{padding-bottom:64px}html body #dlkit-btn,html body #dlkit-pdf,html body #bvdock-btn{font-size:0!important;max-width:38px!important;width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;left:auto!important;right:calc(10px + env(safe-area-inset-right,0px))!important;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)!important}#dlkit-btn:hover,#dlkit-pdf:hover,#bvdock-btn:hover,#dlkit-btn:focus-visible,#dlkit-pdf:focus-visible,#bvdock-btn:focus-visible{opacity:1}html body #dlkit-btn{bottom:calc(44px + env(safe-area-inset-bottom,0px))!important}html body #dlkit-pdf{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}html body #bvdock-btn{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}#dlkit-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-pdf::before{content:"PDF";font:700 11px/1 system-ui,Arial,sans-serif}#bvdock-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-toast{bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}html body nav.a11y{display:grid!important;grid-template-columns:max-content repeat(3,max-content);gap:8px;align-items:stretch;justify-content:start;margin:0 0 14px!important}html body nav.a11y>span{align-self:center}html body nav.a11y>span{margin:0 4px 0 0!important;font-size:.95rem}html body nav.a11y button{position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:0!important;padding:6px 14px!important;font-size:.9rem!important;line-height:1.2;text-align:center;white-space:nowrap;border-radius:10px!important;border:2px solid #1f2937!important}html body nav.a11y button::before{font:700 .85rem/1 system-ui,Arial,sans-serif;display:inline-block;min-width:1.4em}nav.a11y button[data-a11y=big]::before{content:"A+"}nav.a11y button[data-a11y=dys]::before{content:"Aa"}nav.a11y button[data-a11y=hc]::before{content:"";width:14px;height:14px;min-width:0!important;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}body.a11y-hc nav.a11y button,html.a11y-hc nav.a11y button{border-color:#fff!important}nav.a11y button[aria-pressed=true]{padding-right:24px!important}nav.a11y button[aria-pressed=true]::after{content:"✓";font-weight:700;position:absolute;top:3px;right:7px;font-size:.8rem}@media (max-width:640px){html body nav.a11y{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;width:100%}html body nav.a11y>span{grid-column:1/-1}html body nav.a11y button{width:100%}html body nav.a11y button{flex-direction:column;gap:2px;white-space:normal;padding:6px 4px!important;font-size:.8rem!important;min-height:56px}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Catalase Rate Lab · BSV Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+/* Layout: one reading column for the six inquiry steps; the Test step widens into a lab bench (apparatus | controls) with the results table and live graph beneath; a sticky step bar carries the running score */
+:root{
+  --bg:#ffffff; --surface:#eef6f0; --raised:#ffffff; --ink:#17231c; --muted:#4f6157; --line:#cfe0d5;
+  --accent:#2d6a4f; --accent-ink:#ffffff; --deep:#1b4332; --deep-ink:#eef6f0; --warm:#b9472a; --ex:#fff3ea;
+  --good:#1f7a4a; --good-bg:#e3f4ea; --bad:#b3261e; --bad-bg:#fbe9e7; --part:#9a6200; --part-bg:#fff4dc;
+  --bench:#e9eef0; --glass:#f7fbfd; --glass-line:#8aa1ad; --chart-ink:#4f6157; --grid:#dde7e1; --series:#2d6a4f; --model:#b9472a;
+  --display:"Literata", Georgia, "Times New Roman", serif;
+  --body:"Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){
+  --bg:#0e1612; --surface:#17231c; --raised:#1c2a22; --ink:#e4eee8; --muted:#a2b5aa; --line:#2b3c32;
+  --accent:#74c69d; --accent-ink:#0e1612; --deep:#22382c; --deep-ink:#e4eee8; --warm:#f19a74; --ex:#2a2019;
+  --good:#7fd6a4; --good-bg:#16301f; --bad:#ff9b8f; --bad-bg:#3a1d1a; --part:#f2c066; --part-bg:#352a12;
+  --bench:#1a2328; --glass:#22313a; --glass-line:#7f97a4; --chart-ink:#a2b5aa; --grid:#2b3c32; --series:#74c69d; --model:#f19a74; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1612; --surface:#17231c; --raised:#1c2a22; --ink:#e4eee8; --muted:#a2b5aa; --line:#2b3c32;
+  --accent:#74c69d; --accent-ink:#0e1612; --deep:#22382c; --deep-ink:#e4eee8; --warm:#f19a74; --ex:#2a2019;
+  --good:#7fd6a4; --good-bg:#16301f; --bad:#ff9b8f; --bad-bg:#3a1d1a; --part:#f2c066; --part-bg:#352a12;
+  --bench:#1a2328; --glass:#22313a; --glass-line:#7f97a4; --chart-ink:#a2b5aa; --grid:#2b3c32; --series:#74c69d; --model:#f19a74; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 80px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(1.9rem,4.6vw,2.7rem)} h2{font-size:clamp(1.45rem,3.2vw,1.9rem)} h3{font-size:1.2rem}
+p{margin:0} a{color:var(--accent)}
+.label{font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--warm)}
+.muted{color:var(--muted)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* header */
+.intro{display:grid;gap:14px;padding-bottom:22px}
+.intro .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem;color:var(--muted)}
+.intro .meta b{color:var(--ink)}
+.objectives{display:grid;gap:4px;margin:0;padding-left:20px}
+.linkrow{display:flex;flex-wrap:wrap;gap:10px}
+.chiplink{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-decoration:none;font-weight:700;font-size:.92rem;background:var(--surface)}
+.chiplink span{font-weight:400;color:var(--muted)}
+
+/* step bar */
+.stepbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.steps{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+.steps a{display:inline-flex;gap:6px;align-items:center;text-decoration:none;font-size:.84rem;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 11px 3px 4px;white-space:nowrap}
+.steps a i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--surface);color:var(--accent);font-size:.78rem}
+.steps a.done i{background:var(--accent);color:var(--accent-ink)}
+.score{font-family:var(--mono);font-size:.9rem;background:var(--deep);color:var(--deep-ink);border-radius:8px;padding:5px 12px;white-space:nowrap}
+
+/* sections */
+section.step{padding-top:38px;display:grid;gap:18px;scroll-margin-top:64px}
+.stephead{display:grid;gap:6px}
+.stephead .label{color:var(--accent)}
+.card{background:var(--surface);border-radius:12px;padding:18px 20px;display:grid;gap:12px}
+.notes{margin:0;padding-left:20px;display:grid;gap:6px;max-width:72ch}
+.hook{background:var(--deep);color:var(--deep-ink);border-radius:10px;padding:12px 16px;font-family:var(--display)}
+.hook span{display:block;font-family:var(--body);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+figure{margin:0;display:grid;gap:6px}
+figure img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:.86rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.two>*{min-width:0}
+.video{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none}
+.video b{display:block}
+.video .play{flex:none;width:30px;height:30px;border-radius:50%;background:var(--warm);color:#fff;display:grid;place-items:center;font-size:.8rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:center}
+thead th{background:var(--accent);color:var(--accent-ink);font-weight:700}
+tbody th{background:var(--surface);text-align:left}
+.sketches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.sketches figure{background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:8px}
+.sketches svg{width:100%;height:auto;display:block}
+
+/* questions */
+.q{border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:10px;background:var(--raised)}
+.q .qhead{display:flex;gap:10px;align-items:baseline}
+.q .qn{font-family:var(--mono);color:var(--warm);font-weight:500;flex:none}
+.q .qtext{font-weight:700}
+.q .marks{margin-left:auto;font-size:.82rem;color:var(--muted);white-space:nowrap}
+.q .hint{font-size:.88rem;color:var(--accent);font-style:italic}
+.q textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);resize:vertical}
+.q input[type=text]{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);width:100%}
+.q .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.q .numrow input{width:9rem;font-family:var(--mono)}
+.varsgrid{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center}
+.opts{display:grid;gap:6px}
+.opts label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+.opts label:has(input:checked){border-color:var(--accent);background:var(--surface)}
+.opts label.right{border-color:var(--good);background:var(--good-bg)}
+.opts label.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.warn{border-color:var(--bad);color:var(--bad);background:transparent}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.fb{border-radius:8px;padding:10px 14px;display:grid;gap:6px;font-size:.95rem}
+.fb.good{background:var(--good-bg)} .fb.good b.s{color:var(--good)}
+.fb.part{background:var(--part-bg)} .fb.part b.s{color:var(--part)}
+.fb.bad{background:var(--bad-bg)} .fb.bad b.s{color:var(--bad)}
+.fb ul{margin:0;padding-left:0;list-style:none;display:grid;gap:2px}
+.fb li.hit::before{content:"✓ ";color:var(--good);font-weight:700}
+.fb li.miss::before{content:"○ ";color:var(--muted)}
+.model{background:var(--ex);border-radius:8px;padding:10px 14px;font-size:.95rem}
+.ai{border-left:3px solid var(--accent);padding:8px 12px;background:var(--surface);border-radius:0 8px 8px 0;font-size:.95rem;white-space:pre-wrap}
+.note{font-size:.8rem;color:var(--muted)}
+.challenge{border-color:var(--warm)}
+.challenge .qn{color:var(--warm)}
+
+/* lab bench */
+.bench{background:var(--bench);border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.bench{grid-template-columns:1fr}}
+.apparatus{background:var(--raised);border-radius:10px;border:1px solid var(--line);padding:6px}
+.apparatus svg{width:100%;height:auto;display:block}
+.svgtext{fill:var(--ink);font-family:var(--body)}
+.svgmuted{fill:var(--muted);font-family:var(--body)}
+.glass{fill:var(--glass);stroke:var(--glass-line);stroke-width:2}
+.controls{display:grid;gap:12px;align-content:start}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--raised)}
+.seg button{flex:1;border:0;background:transparent;padding:7px 6px;font-size:.86rem;font-weight:700;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.ctl{display:grid;gap:4px;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ctl .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ctl output{font-family:var(--mono);font-size:1.25rem}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.fixed{font-size:.86rem;color:var(--muted)}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout{background:var(--deep);color:var(--deep-ink);border-radius:10px;padding:8px 12px}
+.readout small{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.readout b{font-family:var(--mono);font-size:1.5rem;font-weight:500}
+.status{font-size:.92rem;min-height:1.6em}
+.status.flag{color:var(--warm);font-weight:700}
+.mini svg{width:100%;height:auto;display:block}
+.results{display:grid;gap:12px}
+.results td.trial{cursor:pointer}
+.results td.trial.excluded{text-decoration:line-through;color:var(--muted)}
+.results td.trial.anom{background:var(--part-bg)}
+.results td.sample{font-style:italic}
+.results tbody th{text-align:center}
+.graphcard{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}
+.graphcard svg{width:100%;max-width:760px;height:auto;display:block;margin-inline:auto}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:.9rem}
+.toolbar label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.ax{stroke:var(--chart-ink);stroke-width:1.2}
+.gridl{stroke:var(--grid);stroke-width:1}
+.tick{fill:var(--chart-ink);font-family:var(--body);font-size:12px}
+.axlab{fill:var(--ink);font-family:var(--body);font-size:13px;font-weight:700}
+.ser{stroke:var(--series);stroke-width:2.5;fill:none}
+.pt{fill:var(--series);stroke:var(--raised);stroke-width:1.5}
+.bar{stroke:var(--series);stroke-width:1.5}
+.mdl{stroke:var(--model);stroke-width:2;stroke-dasharray:6 5;fill:none}
+.tan{stroke:var(--model);stroke-width:2.5}
+.ann{fill:var(--warm);font-family:var(--body);font-size:12.5px;font-weight:700}
+.empty{fill:var(--muted);font-family:var(--body);font-size:14px}
+
+/* reflect */
+.rating{display:grid;gap:8px}
+.rating .r{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
+.rating .r>span{min-width:0}
+.dots{display:flex;gap:4px}
+.dots label{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-family:var(--mono)}
+.dots input{position:absolute;opacity:0;pointer-events:none}
+.dots label:has(input:checked){background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.dots label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.summary{background:var(--deep);color:var(--deep-ink);border-radius:14px;padding:20px;display:grid;gap:12px}
+.summary .big{font-family:var(--display);font-size:2.4rem;line-height:1}
+.summary table{font-size:.9rem}
+.summary th,.summary td{border-color:rgba(255,255,255,.18)}
+.summary thead th{background:transparent;color:inherit;border-bottom:2px solid currentColor}
+.summary tbody th{background:transparent}
+.summary input{border:1px solid rgba(255,255,255,.3);background:transparent;border-radius:8px;padding:8px 10px;color:inherit}
+.summary .btn{background:var(--deep-ink);color:var(--deep);border-color:var(--deep-ink)}
+.summary .btn.ghost{background:transparent;color:var(--deep-ink)}
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted);display:grid;gap:6px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script src="/assets/icons.js?v=91ade111" defer></script><script src="/assets/search.js?v=91ade111" defer></script><script src="/assets/guard.js?v=91ade111" defer></script></head>
+<body><div id="ev-subj" data-s="s" hidden></div><div style="font:600 14px/1.4 system-ui,Arial,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;max-width:100%;overflow-wrap:anywhere"><a href="/bio/" style="color:#2d6a4f;text-decoration:none">← IB Biology lessons</a> · <a href="/lessons/" style="color:#2d6a4f;text-decoration:none">All classes</a> · <a href="/dashboard/" style="color:#be185d;text-decoration:none">My dashboard</a> · <a href="/" style="color:#2d6a4f;text-decoration:none">BioScienceVista home</a><span style="display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle"><a href="/international-baccalaureate/" style="padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">IB</a><a href="/cambridge-international/" style="padding:2px 10px;border-radius:999px;background:#0369a1;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Cambridge</a><a href="/cbe/" style="padding:2px 10px;border-radius:999px;background:#15803d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Kenya CBE</a><a href="/edexcel/" style="padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Edexcel</a></span></div>
+
+
+<div class="wrap">
+  <header class="intro">
+    <p class="label">IB DP Biology · C1.1 Enzymes &amp; Metabolism · Lesson 3 of 5</p>
+    <h1>C1.1.8–C1.1.9 Factors Affecting Enzyme Activity &amp; Measuring Reaction Rates</h1>
+    <div class="meta"><span><b>C1.1.8 – C1.1.9</b></span><span>SL &amp; HL</span><span>75 minutes</span><span>Author: <b>BioScienceVista</b></span></div>
+    <p><b>Guiding question:</b> <i>How do temperature, pH and substrate concentration change the rate of an enzyme-catalysed reaction – and how do we measure it?</i></p>
+    <div><p class="label" style="color:var(--accent)">By the end of this lesson I can…</p>
+      <ul class="objectives">
+        <li>Explain the effects of temperature, pH and substrate concentration using collision theory and denaturation.</li>
+        <li>Interpret and sketch graphs of enzyme activity; recognise sketch graphs as models (NOS).</li>
+        <li>Determine reaction rates from experiments and secondary data, including initial rate from a tangent.</li>
+      </ul></div>
+    <p class="muted">Work through the six steps in order. Type your answers here, press <b>Mark my answer</b>, then use the feedback to improve. Your work is saved in this browser. Copy your answers into your exercise book as well.</p>
+    <div class="linkrow">
+      <a class="chiplink" href="https://www.youtube.com/watch?v=WphDfJ87Css" target="_blank" rel="noopener">Video: C1.1 SL/HL lecture</a>
+      <a class="chiplink" href="https://www.youtube.com/watch?v=hoqC1w6bUx8" target="_blank" rel="noopener">Video: potato catalase practical</a>
+    </div>
+  </header>
+
+  <nav class="stepbar" aria-label="Lesson steps">
+    <div class="steps" id="steps">
+      <a href="#question" data-step="question"><i>1</i>Question</a>
+      <a href="#explore" data-step="explore"><i>2</i>Explore</a>
+      <a href="#test" data-step="test"><i>3</i>Test</a>
+      <a href="#explain" data-step="explain"><i>4</i>Explain</a>
+      <a href="#challenge" data-step="challenge"><i>5</i>Challenge</a>
+      <a href="#reflect" data-step="reflect"><i>6</i>Reflect</a>
+    </div>
+    <div class="score" id="scorebar">Score 0 / 0</div>
+  </nav>
+
+  <!-- STEP 1 -->
+  <link rel="stylesheet" href="/assets/slides.css?v=91ade111"><div id="lv-deck" class="card"><p class="small muted">Loading the lesson slides…</p></div><script src="/assets/slides.js?v=91ade111" defer></script><section class="step" id="question">
+    <div class="stephead"><p class="label">Step 1 · Question · 5 min</p><h2>Start with a puzzle</h2></div>
+    <div class="two">
+      <figure><img loading="lazy" decoding="async" src="/assets/img/0b705c5485240a1ce122.jpg" alt="Two slides: hydrogen peroxide added to cells; no bubbles on the left, oxygen bubbles on the right where catalase is present"><figcaption>Catalase test: oxygen bubbles form when hydrogen peroxide is added to cells that contain catalase (right). Source: OpenStax Microbiology (openstax.org), CC BY 4.0.</figcaption></figure>
+      <div class="card" style="align-content:start">
+        <p>Biological washing powders contain enzymes (proteases, lipases, amylases) that digest stains. The packet says to wash at 30–40 °C. Hotter water usually cleans better, so why not wash at 90 °C?</p>
+        <p class="muted">Talk with a partner for 2 minutes, then write your ideas. You will come back to them in Step 6.</p>
+      </div>
+    </div>
+    <div class="q" data-q="h1"></div>
+    <div class="q" data-q="h2"></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" id="explore">
+    <div class="stephead"><p class="label">Step 2 · Explore · 15 min</p><h2>Task 1 – Temperature, pH and substrate concentration</h2></div>
+    <div class="card">
+      <h3>C1.1.8 Effect of temperature</h3>
+      <ul class="notes">
+        <li><b>Below the optimum:</b> as temperature rises, molecules gain kinetic energy → more frequent successful collisions between substrate and active site → more enzyme–substrate complexes → rate increases.</li>
+        <li><b>Optimum temperature:</b> the temperature at which the rate is highest (≈37–40 °C for most human enzymes).</li>
+        <li><b>Above the optimum:</b> vibrations break hydrogen and ionic bonds in the tertiary structure → active site changes shape → <b>denaturation</b> → rate falls steeply.</li>
+        <li>The curve is not symmetrical. At low temperatures the enzyme is inactive but not denatured.</li>
+      </ul>
+      <p class="hook"><span>Memory hook</span>Rise = collisions · Fall = denaturation</p>
+    </div>
+    <div class="card">
+      <h3>C1.1.8 Effect of pH</h3>
+      <ul class="notes">
+        <li>pH measures H⁺ concentration; each 1 unit change = 10× change in [H⁺].</li>
+        <li>Either side of the optimum, changes in [H⁺] alter the charges on R-groups in the active site → substrate binds less well → rate falls.</li>
+        <li>At extreme pH, ionic and hydrogen bonds in the tertiary structure break → denaturation.</li>
+        <li>Pepsin (stomach) ≈ pH 2; salivary amylase ≈ pH 7; trypsin (small intestine) ≈ pH 8.</li>
+      </ul>
+      <p class="hook"><span>Memory hook</span>pH changes Charges → Changes binding</p>
+    </div>
+    <div class="card">
+      <h3>C1.1.8 Effect of substrate concentration</h3>
+      <ul class="notes">
+        <li>With a fixed amount of enzyme, more substrate → more frequent collisions with active sites → rate increases (steeply at first).</li>
+        <li>Eventually all active sites are occupied (<b>saturated</b>) → the curve plateaus; enzyme concentration is now the limiting factor.</li>
+        <li><b>NOS:</b> these sketch graphs are models. You will test the temperature model with your own data in Step 3.</li>
+      </ul>
+      <p class="hook"><span>Memory hook</span>More substrate → more collisions … until every seat (active site) is taken.</p>
+    </div>
+    <div class="sketches" id="sketches"></div>
+    <a class="video" href="https://www.youtube.com/watch?v=WphDfJ87Css" target="_blank" rel="noopener"><span class="play">▶</span><span><b>IB Biology C1.1 Enzymes &amp; Metabolism [SL/HL] – Interactive Lecture</b><span class="muted">Watch before or while you answer. Pause to take notes.</span></span></a>
+    <div class="q" data-q="1.1"></div>
+    <div class="q" data-q="1.2"></div>
+    <div class="q" data-q="1.3"></div>
+    <div class="q" data-q="1.4"></div>
+    <div class="q challenge" data-q="c1"></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" id="test">
+    <div class="stephead"><p class="label">Step 3 · Test · 25 min</p><h2>Task 2 – Practical: effect of temperature on catalase</h2>
+      <p>Test the model sketch graph with data. Catalase from potato breaks down hydrogen peroxide: <b>2H₂O₂ → 2H₂O + O₂</b>. Run the simulator below, or carry out the real practical and type your results into the simulator's table, or press <b>Use sample data</b>.</p></div>
+    <details class="card"><summary><b>Method (real practical and simulator follow the same steps)</b></summary>
+      <ol class="notes">
+        <li>Put 5 cm³ of 3% hydrogen peroxide + 2 cm³ pH 7 buffer in a boiling tube in a water bath. Leave 5 min to reach temperature.</li>
+        <li>Add five 1 cm³ potato cubes at the same temperature; seal with a bung and delivery tube into an upturned measuring cylinder of water.</li>
+        <li>Record the volume of oxygen collected after 60 s.</li>
+        <li>Repeat at 10, 20, 30, 40, 50 and 60 °C. Do three repeats at each temperature.</li>
+        <li>Safety: wear eye protection; H₂O₂ is an irritant; take care with hot water.</li>
+      </ol>
+    </details>
+
+    <div class="bench">
+      <div class="apparatus" aria-label="Apparatus: boiling tube in a water bath connected by a delivery tube to an upturned measuring cylinder in a trough of water">
+        <svg viewBox="0 0 540 340" id="rig" role="img">
+          <title>Catalase apparatus</title>
+          <!-- bath -->
+          <rect x="20" y="130" width="175" height="185" rx="10" class="glass"/>
+          <rect x="22" y="150" width="171" height="163" rx="8" id="bathWater" fill="#a7d6e6"/>
+          <!-- thermometer -->
+          <rect x="168" y="60" width="10" height="230" rx="5" fill="#ffffff" stroke="#8aa1ad" stroke-width="1.5"/>
+          <circle cx="173" cy="292" r="9" fill="#d64545"/>
+          <rect x="170.5" y="200" width="5" height="90" fill="#d64545" id="mercury"/>
+          <text x="188" y="100" class="svgtext" font-size="20" font-weight="700" id="bathLabel">40 °C</text>
+          <text x="188" y="118" class="svgmuted" font-size="12">water bath</text>
+          <!-- boiling tube -->
+          <path d="M84 50 V270 a19 19 0 0 0 38 0 V50" class="glass"/>
+          <path d="M86.5 195 V270 a16.5 16.5 0 0 0 33 0 V195 Z" fill="#e3f1f7" id="tubeLiquid"/>
+          <g id="cubes"></g>
+          <rect x="79" y="40" width="48" height="16" rx="3" fill="#5b4636"/>
+          <text x="20" y="336" class="svgmuted" font-size="11" id="tubeLabel">5 cm³ 3% H₂O₂ + pH 7 buffer</text>
+          <!-- trough -->
+          <rect x="330" y="225" width="185" height="100" rx="6" class="glass"/>
+          <rect x="332" y="238" width="181" height="85" rx="4" fill="#a7d6e6" opacity=".75"/>
+          <!-- cylinder -->
+          <rect x="402" y="30" width="54" height="272" rx="4" class="glass"/>
+          <rect x="405" y="33" width="48" height="268" fill="#a7d6e6" opacity=".75"/>
+          <rect x="405" y="33" width="48" height="0" style="fill:var(--glass)" id="gas"/>
+          <g id="scale"></g>
+          <!-- delivery tube -->
+          <path d="M103 44 V18 H360 V316 H428 V303" fill="none" stroke="#8aa1ad" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M103 44 V18 H360 V316 H428 V303" fill="none" style="stroke:var(--glass)" stroke-width="3.5" stroke-linejoin="round"/>
+          <g id="bubbles"></g>
+          <text x="515" y="336" class="svgmuted" font-size="11" text-anchor="end">Upturned measuring cylinder / cm³</text>
+        </svg>
+      </div>
+      <div class="controls">
+        <div><p class="label" style="margin-bottom:6px">What do you want to change?</p>
+          <div class="seg" id="modeSeg">
+            <button type="button" data-mode="temp" aria-pressed="true">Temperature</button>
+            <button type="button" data-mode="ph" aria-pressed="false">pH</button>
+            <button type="button" data-mode="conc" aria-pressed="false">H₂O₂ %</button>
+          </div></div>
+        <div class="ctl">
+          <div class="row"><label for="ivRange" id="ivLabel">Water bath temperature</label><output id="ivOut" class="num">40 °C</output></div>
+          <input type="range" id="ivRange" min="5" max="70" step="5" value="40">
+          <p class="fixed" id="fixedText">Kept the same: pH 7 buffer · 3% H₂O₂ · five 1 cm³ potato cubes · 60 s</p>
+        </div>
+        <div class="ctl">
+          <div class="row"><span>Timer speed</span>
+            <div class="seg" id="speedSeg" style="min-width:12rem"><button type="button" data-speed="10" aria-pressed="true">Quick ×10</button><button type="button" data-speed="1" aria-pressed="false">Real time</button></div></div>
+        </div>
+        <div class="readouts">
+          <div class="readout"><small>Stopwatch</small><b id="clock">0 s</b></div>
+          <div class="readout"><small>Oxygen</small><b id="vol">0.0 cm³</b></div>
+        </div>
+        <div class="btns"><button class="btn" id="runBtn" type="button">Run trial</button><button class="btn ghost" id="stopBtn" type="button" disabled>Stop</button></div>
+        <p class="status" id="status" aria-live="polite">Set the temperature, then press Run trial.</p>
+        <div class="mini"><p class="label" style="color:var(--muted)">Last trial: oxygen against time</p><svg id="mini" viewBox="0 0 560 250"></svg></div>
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="toolbar" style="justify-content:space-between">
+        <h3 id="tableTitle">Results: effect of temperature</h3>
+        <div class="btns"><button class="btn ghost" type="button" id="sampleBtn">Use sample data</button><button class="btn ghost" type="button" id="manualBtn">Type in my real results</button><button class="btn warn" type="button" id="clearBtn">Clear table</button></div>
+      </div>
+      <div id="manualBox" class="card" hidden>
+        <p>Enter one reading from your real practical. It goes into the next empty trial at that value.</p>
+        <div class="toolbar"><label>Value <input type="number" id="manX" step="any" style="width:6rem"></label><label>O₂ in 60 s / cm³ <input type="number" id="manY" step="0.5" min="0" style="width:6rem"></label><button class="btn" type="button" id="manAdd">Add reading</button></div>
+      </div>
+      <div class="tbl"><table id="resTable"></table></div>
+      <p class="note">Results are recorded automatically after each trial. A shaded cell is a possible anomaly (more than 20% from the other repeats). Click any reading to leave it out of the mean, and click again to put it back.</p>
+      <div class="graphcard">
+        <div class="toolbar"><b>Your graph</b>
+          <label><input type="radio" name="yq" value="vol" checked id="yqVol"> Mean volume</label>
+          <label><input type="radio" name="yq" value="rate" id="yqRate"> Rate (cm³ s⁻¹)</label>
+          <label><input type="checkbox" id="showModel"> Show model sketch</label>
+          <label><input type="checkbox" id="showRange" checked> Show range bars</label>
+        </div>
+        <svg id="graph" viewBox="0 0 560 340" role="img" aria-label="Graph of your results"></svg>
+      </div>
+    </div>
+    <a class="video" href="https://www.youtube.com/watch?v=hoqC1w6bUx8" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Potato Catalase Enzyme Experiment</b><span class="muted">See the real practical before you use the simulator.</span></span></a>
+    <div class="q" data-q="2.1"></div>
+    <div class="q" data-q="2.2"></div>
+    <div class="q" data-q="2.3"></div>
+    <div class="q challenge" data-q="c2"></div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" id="explain">
+    <div class="stephead"><p class="label">Step 4 · Explain · 15 min</p><h2>Task 3 – Calculating rates of reaction</h2></div>
+    <div class="card">
+      <h3>C1.1.9 Measuring rates of enzyme-catalysed reactions</h3>
+      <ul class="notes">
+        <li>Rate = amount of product formed (or substrate used) ÷ time. Units, e.g. cm³ s⁻¹ or mg min⁻¹.</li>
+        <li>If you only measure the time to reach an end-point, rate = 1 ÷ time (units s⁻¹).</li>
+        <li>Catalase: measure the volume of oxygen (gas syringe or upturned measuring cylinder). Amylase: iodine test at intervals until blue-black no longer appears.</li>
+        <li><b>Initial rate:</b> draw a tangent to the curve at t = 0 and find its gradient (Δy ÷ Δx). This is the fastest rate, before substrate is used up.</li>
+        <li>The curve flattens because the substrate is used up, not the enzyme.</li>
+      </ul>
+      <p class="hook"><span>Memory hook</span>Rate = change ÷ time · Initial rate = tangent at zero</p>
+    </div>
+    <div class="two">
+      <figure><img loading="lazy" decoding="async" src="/assets/img/a020d08a7e2b934c84d8.jpg" alt="Graph of concentration against time with tangents drawn at the start and at 12 hours"><figcaption>The rate at any moment is the gradient of a tangent to the curve. Source: OpenStax Chemistry 2e (openstax.org), CC BY 4.0.</figcaption></figure>
+      <div class="card" style="align-content:start">
+        <p>A student measured the volume of oxygen released by catalase every 10–20 seconds.</p>
+        <div class="tbl"><table><thead><tr><th>Time / s</th><th>Volume of O₂ / cm³</th></tr></thead>
+        <tbody class="num"><tr><td>0</td><td>0</td></tr><tr><td>10</td><td>30</td></tr><tr><td>20</td><td>51</td></tr><tr><td>30</td><td>66</td></tr><tr><td>40</td><td>76</td></tr><tr><td>60</td><td>88</td></tr><tr><td>80</td><td>94</td></tr><tr><td>100</td><td>97</td></tr><tr><td>120</td><td>99</td></tr></tbody></table></div>
+      </div>
+    </div>
+    <div class="graphcard"><b>Catalase: oxygen released from hydrogen peroxide (red line = tangent at t = 0)</b><svg id="t3graph" viewBox="0 0 560 340" role="img" aria-label="Oxygen volume against time with a tangent at time zero passing through about 71 cubic centimetres at 20 seconds"></svg></div>
+    <div class="q" data-q="3.1"></div>
+    <div class="q" data-q="3.2a"></div>
+    <div class="q" data-q="3.2b"></div>
+    <div class="q" data-q="3.3"></div>
+    <div class="q" data-q="3.4"></div>
+    <div class="q challenge" data-q="c3a"></div>
+    <div class="q challenge" data-q="c3b"></div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" id="challenge">
+    <div class="stephead"><p class="label">Step 5 · Challenge · 10 min</p><h2>Exam-style questions</h2><p class="muted">Answer without looking back at the notes. Then mark each one.</p></div>
+    <div class="q" data-q="E1"></div>
+    <div class="q" data-q="E2"></div>
+    <div class="q" data-q="E3"></div>
+    <div class="q" data-q="E4"></div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" id="reflect">
+    <div class="stephead"><p class="label">Step 6 · Reflect · 5 min</p><h2>Exit ticket</h2></div>
+    <div class="card"><p class="label" style="color:var(--accent)">Your Step 1 prediction</p><p id="lookback" class="muted">You have not written a prediction yet.</p></div>
+    <div class="q" data-q="r1"></div>
+    <div class="q" data-q="r2"></div>
+    <div class="card">
+      <p><b>Rate yourself on each objective</b> <span class="muted">(1 = not yet · 2 = with help · 3 = on my own · 4 = I could teach it)</span></p>
+      <div class="rating" id="rating"></div>
+    </div>
+    <div class="summary" id="summary"></div>
+  </section>
+
+  <footer>
+    <p>Lesson 3 of C1.1 Enzymes &amp; Metabolism · Author: BioScienceVista</p>
+    <p>Auto-marking looks for the key ideas in the IB markscheme. It can miss a correct answer written in unusual words, so your teacher has the final say. Simulator data are modelled on a typical potato catalase practical and include random variation.</p>
+    <p>Images: OpenStax Microbiology and Chemistry 2e (openstax.org), CC BY 4.0.</p>
+  </footer>
+</div>
+
+<script>
+(() => {
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const KEY = "c11-l3-catalase-lab-v1";
+const FORM = {"url": "https://docs.google.com/forms/d/e/1FAIpQLSdahyIFQvZcX7PbPoRwMbYdu33sHu__MjxLlMjrolvArqnIdQ/formResponse", "lesson": "entry.278587299", "name": "entry.1904342126", "cls": "entry.386386694", "step": "entry.221444120", "answers": "entry.1787489026"}; // Google Form link-up (Netlify version only)
+const blank = () => ({ answers: {}, marks: {}, tables: { temp: {}, ph: {}, conc: {} }, mode: "temp", ratings: {}, name: "", cls: "", sentAt: "" });
+let S;
+try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { S = blank(); }
+let saveT;
+const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 250); };
+
+/* ---------------- simulator model ---------------- */
+const MODES = {
+  temp: { name: "temperature", label: "Water bath temperature", unit: "°C", min: 5, max: 70, step: 5, def: 40, axis: "Temperature / °C", head: "Temperature / °C", fixed: { ph: 7, conc: 3, temp: 40 }, fixedText: "Kept the same: pH 7 buffer · 3% H₂O₂ · five 1 cm³ potato cubes · 60 s", xr: [0, 70, 10] },
+  ph: { name: "pH", label: "pH of buffer", unit: "", min: 3, max: 11, step: 1, def: 7, axis: "pH of buffer", head: "pH", fixed: { ph: 7, conc: 3, temp: 30 }, fixedText: "Kept the same: 30 °C water bath · 3% H₂O₂ · five 1 cm³ potato cubes · 60 s", xr: [2, 12, 1] },
+  conc: { name: "H₂O₂ concentration", label: "H₂O₂ concentration", unit: "%", min: 0.5, max: 5, step: 0.5, def: 3, axis: "Concentration of H₂O₂ / %", head: "H₂O₂ / %", fixed: { ph: 7, conc: 3, temp: 30 }, fixedText: "Kept the same: 30 °C water bath · pH 7 buffer · five 1 cm³ potato cubes · 60 s", xr: [0, 5.5, 0.5] },
+};
+const fT = (T) => (T <= 40 ? Math.pow(1.6, (T - 40) / 10) : Math.exp(-Math.pow((T - 40) / 12.7, 2)));
+const gP = (p) => Math.exp(-Math.pow((p - 7) / 2.3, 2));
+const hS = (c) => c / (c + 2) / 0.6;
+const vMaxOf = (c) => 17.6 * c; // total O2 available from 5 cm3 of c% H2O2
+const expected = (T, p, c) => Math.min(24 * fT(T) * gP(p) * hS(c), 0.95 * vMaxOf(c));
+const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+function conditions(mode, x) { const f = Object.assign({}, MODES[mode].fixed); f[mode] = x; return f; }
+
+/* ---------------- apparatus drawing ---------------- */
+const SC = { top: 34, per: 5 }; // y of 0 cm3 and px per cm3
+(function drawScale() {
+  let s = "";
+  for (let v = 0; v <= 50; v += 5) {
+    const y = SC.top + v * SC.per;
+    s += `<line x1="453" x2="${v % 10 ? 446 : 442}" y1="${y}" y2="${y}" stroke="#6f8794" stroke-width="1"/>`;
+    if (v % 10 === 0) s += `<text x="460" y="${y + 4}" class="svgmuted" font-size="11">${v}</text>`;
+  }
+  $("#scale").innerHTML = s;
+})();
+function bathColour(T) {
+  const cold = [150, 200, 235], mid = [167, 214, 230], hot = [240, 168, 128];
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const c = T <= 25 ? mix(cold, mid, (T - 5) / 20) : mix(mid, hot, Math.min(1, (T - 25) / 45));
+  return `rgb(${c.join(",")})`;
+}
+function phColour(p) { // universal-indicator-style tint of the liquid
+  const stops = [[3, [246, 178, 160]], [5, [247, 214, 160]], [7, [214, 236, 196]], [9, [176, 210, 236]], [11, [196, 180, 232]]];
+  for (let i = 0; i < stops.length - 1; i++) {
+    const [a, ca] = stops[i], [b, cb] = stops[i + 1];
+    if (p <= b) { const t = Math.max(0, (p - a) / (b - a)); return `rgb(${ca.map((v, j) => Math.round(v + (cb[j] - v) * t)).join(",")})`; }
+  }
+  return "rgb(196,180,232)";
+}
+function setRig(cond, cubesIn) {
+  $("#bathWater").setAttribute("fill", bathColour(cond.temp));
+  $("#bathLabel").textContent = `${cond.temp} °C`;
+  const h = Math.max(4, Math.min(225, (cond.temp / 80) * 225));
+  const m = $("#mercury"); m.setAttribute("y", 290 - h); m.setAttribute("height", h);
+  $("#tubeLiquid").setAttribute("fill", phColour(cond.ph));
+  $("#tubeLabel").textContent = `5 cm³ ${cond.conc}% H₂O₂ + pH ${cond.ph} buffer`;
+  $("#cubes").innerHTML = cubesIn ? [[90, 268], [104, 271], [96, 256], [108, 258], [100, 282]].map(([x, y], i) => `<rect x="${x}" y="${y}" width="9" height="9" rx="1.5" fill="#efe1b5" stroke="#b79c55" stroke-width="1" transform="rotate(${i * 17 - 20} ${x + 4} ${y + 4})"/>`).join("") : "";
+}
+function setGas(v) { $("#gas").setAttribute("height", Math.max(0, SC.top - 33 + v * SC.per)); $("#gas").setAttribute("y", 33); }
+
+/* ---------------- simulator controls ---------------- */
+const range = $("#ivRange");
+function modeCfg() { return MODES[S.mode]; }
+function fmtX(x, mode = S.mode) { return mode === "conc" ? Number(x).toFixed(1) : String(+x); }
+function syncControls(resetValue) {
+  const m = modeCfg();
+  $$("#modeSeg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === S.mode)));
+  range.min = m.min; range.max = m.max; range.step = m.step;
+  if (resetValue) range.value = m.def;
+  $("#ivLabel").textContent = m.label;
+  $("#fixedText").textContent = m.fixedText;
+  $("#tableTitle").textContent = "Results: effect of " + m.name;
+  updateOut();
+}
+function updateOut() {
+  const m = modeCfg();
+  $("#ivOut").textContent = fmtX(range.value) + (m.unit ? " " + m.unit : "");
+  if (!running) { setRig(conditions(S.mode, +range.value), false); setGas(0); }
+}
+$("#modeSeg").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b || running) return;
+  S.mode = b.dataset.mode; save(); syncControls(true); renderTable(); renderGraph();
+  setStatus(`Now investigating the effect of ${modeCfg().name}. Each variable has its own table.`);
+});
+range.addEventListener("input", updateOut);
+let speed = 10;
+$("#speedSeg").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  speed = +b.dataset.speed; $$("#speedSeg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+});
+function setStatus(t, flag) { const s = $("#status"); s.textContent = t; s.classList.toggle("flag", !!flag); }
+
+/* ---------------- running a trial ---------------- */
+let running = false, raf = 0, stopRequested = false;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lastSeries = [];
+function rowFor(x) { const t = S.tables[S.mode]; const k = fmtX(x); return (t[k] = t[k] || { x: +x, trials: [] }); }
+$("#runBtn").addEventListener("click", () => {
+  if (running) return;
+  const x = +range.value, k = fmtX(x);
+  const existing = S.tables[S.mode][k];
+  if (existing && existing.trials.length >= 3) { setStatus(`You already have three repeats at ${k}${modeCfg().unit ? " " + modeCfg().unit : ""}. Choose another value.`, true); return; }
+  const cond = conditions(S.mode, x);
+  const target0 = expected(cond.temp, cond.ph, cond.conc);
+  const anomaly = Math.random() < 0.08;
+  let target = target0 * (1 + gauss() * 0.06) * (anomaly ? 0.62 : 1);
+  const Vm = vMaxOf(cond.conc);
+  target = Math.max(0.2, Math.min(target, 0.95 * Vm));
+  const k60 = -Math.log(1 - target / Vm) / 60;
+  const V = (t) => Vm * (1 - Math.exp(-k60 * t));
+  running = true; stopRequested = false;
+  $("#runBtn").disabled = true; $("#stopBtn").disabled = false;
+  $$("#modeSeg button").forEach((b) => (b.disabled = true)); range.disabled = true;
+  setRig(cond, false); setGas(0); $("#clock").textContent = "0 s"; $("#vol").textContent = "0.0 cm³";
+  lastSeries = [[0, 0]]; drawMini();
+  const bubbles = [];
+  setStatus(`Tube and potato cubes are reaching ${cond.temp} °C (5 minutes)…`);
+  const eqMs = speed === 1 ? 2500 : 1200;
+  const t0 = performance.now();
+  let started = 0, simT = 0, last = 0, nextLog = 10;
+  const frame = (now) => {
+    if (stopRequested) return finish(true);
+    if (!started) {
+      if (now - t0 < eqMs) { raf = requestAnimationFrame(frame); return; }
+      started = now; last = now; setRig(cond, true);
+      setStatus("Potato cubes added and bung sealed. Timing 60 s…");
+    }
+    const dt = Math.min(0.1, (now - last) / 1000) * speed; last = now;
+    const prev = simT; simT = Math.min(60, simT + dt);
+    const v = V(simT);
+    setGas(v);
+    $("#clock").textContent = Math.floor(simT) + " s";
+    $("#vol").textContent = v.toFixed(1) + " cm³";
+    while (simT >= nextLog && nextLog <= 60) { lastSeries.push([nextLog, V(nextLog)]); nextLog += 10; drawMini(); }
+    if (!reduce) {
+      const n = (V(simT) - V(prev)) * 8 / Math.max(1, speed / 4);
+      const cnt = Math.floor(n) + (Math.random() < n % 1 ? 1 : 0);
+      for (let i = 0; i < cnt; i++) {
+        bubbles.push({ x: 89 + Math.random() * 28, y: 262 + Math.random() * 18, vy: 45 + Math.random() * 40, r: 1.5 + Math.random() * 2, top: 197 });
+        bubbles.push({ x: 422 + Math.random() * 14, y: 300, vy: 70 + Math.random() * 50, r: 2 + Math.random() * 2.5, top: SC.top + v * SC.per });
+      }
+      const realDt = dt / speed;
+      for (const b of bubbles) b.y -= b.vy * realDt;
+      for (let i = bubbles.length - 1; i >= 0; i--) if (bubbles[i].y < bubbles[i].top || bubbles.length > 140) bubbles.splice(i, 1);
+      $("#bubbles").innerHTML = bubbles.map((b) => `<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${b.r.toFixed(1)}" fill="#ffffff" stroke="#7c99a8" stroke-width=".8" opacity=".9"/>`).join("");
+    }
+    if (simT >= 60) return finish(false);
+    raf = requestAnimationFrame(frame);
+  };
+  function finish(stopped) {
+    cancelAnimationFrame(raf); running = false;
+    $("#bubbles").innerHTML = "";
+    $("#runBtn").disabled = false; $("#stopBtn").disabled = true;
+    $$("#modeSeg button").forEach((b) => (b.disabled = false)); range.disabled = false;
+    if (stopped) { setStatus("Trial stopped. Nothing was recorded."); setRig(cond, false); setGas(0); return; }
+    const reading = Math.round(V(60) * 2) / 2;
+    const row = rowFor(x);
+    row.trials.push({ v: reading, ex: false });
+    save(); renderTable(); renderGraph(); refreshDynamicQs();
+    const u = modeCfg().unit ? " " + modeCfg().unit : "";
+    setStatus(`Recorded ${reading.toFixed(1)} cm³ at ${fmtX(x)}${u} (trial ${row.trials.length} of 3).`);
+  }
+  raf = requestAnimationFrame(frame);
+});
+$("#stopBtn").addEventListener("click", () => { stopRequested = true; });
+
+/* ---------------- results table ---------------- */
+const median = (a) => { const s = [...a].sort((p, q) => p - q); const n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+function rowStats(r) {
+  const vals = r.trials.filter((t) => !t.ex).map((t) => t.v);
+  const mean = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+  const all = r.trials.map((t) => t.v);
+  const med = all.length >= 2 ? median(all) : null;
+  const anom = r.trials.map((t) => all.length >= 2 && med > 1 && Math.abs(t.v - med) / med > 0.2);
+  return { mean, min: vals.length ? Math.min(...vals) : null, max: vals.length ? Math.max(...vals) : null, anom };
+}
+function sortedRows(mode = S.mode) { return Object.values(S.tables[mode]).filter((r) => r.trials.length).sort((a, b) => a.x - b.x); }
+function renderTable() {
+  const m = modeCfg(); const rows = sortedRows();
+  let h = `<thead><tr><th>${m.head}</th><th>Trial 1 / cm³</th><th>Trial 2 / cm³</th><th>Trial 3 / cm³</th><th>Mean / cm³</th><th>Rate / cm³ s⁻¹</th><th><span class="muted" style="color:inherit">Delete</span></th></tr></thead><tbody class="num">`;
+  if (!rows.length) h += `<tr><td colspan="7" class="muted" style="font-family:var(--body)">No results yet. Run a trial, type in your real results or use the sample data.</td></tr>`;
+  for (const r of rows) {
+    const st = rowStats(r);
+    h += `<tr><th>${fmtX(r.x)}</th>`;
+    for (let i = 0; i < 3; i++) {
+      const t = r.trials[i];
+      if (!t) { h += `<td class="muted">–</td>`; continue; }
+      const cls = ["trial", t.ex ? "excluded" : "", st.anom[i] ? "anom" : "", t.sample ? "sample" : ""].join(" ");
+      h += `<td class="${cls}" data-x="${fmtX(r.x)}" data-i="${i}" tabindex="0" role="button" aria-label="Reading ${t.v} ${t.ex ? "left out of mean" : "included in mean"}${st.anom[i] ? ", possible anomaly" : ""}" title="${st.anom[i] ? "Possible anomaly. " : ""}Click to ${t.ex ? "include in" : "leave out of"} the mean">${t.v.toFixed(1)}</td>`;
+    }
+    h += `<td><b>${st.mean == null ? "–" : st.mean.toFixed(1)}</b></td><td>${st.mean == null ? "–" : (st.mean / 60).toFixed(2)}</td><td><button class="btn ghost" type="button" data-del="${fmtX(r.x)}" style="padding:2px 9px" aria-label="Delete row ${fmtX(r.x)}">×</button></td></tr>`;
+  }
+  h += "</tbody>";
+  $("#resTable").innerHTML = h;
+  $("#clearBtn").textContent = "Clear table"; clearArmed = false;
+  updateSteps();
+}
+function toggleCell(td) {
+  const r = S.tables[S.mode][td.dataset.x]; const t = r.trials[+td.dataset.i];
+  t.ex = !t.ex; save(); renderTable(); renderGraph(); refreshDynamicQs();
+}
+$("#resTable").addEventListener("click", (e) => {
+  const td = e.target.closest("td.trial"); if (td) return toggleCell(td);
+  const del = e.target.closest("[data-del]"); if (del) { delete S.tables[S.mode][del.dataset.del]; save(); renderTable(); renderGraph(); refreshDynamicQs(); }
+});
+$("#resTable").addEventListener("keydown", (e) => { const td = e.target.closest("td.trial"); if (td && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleCell(td); } });
+let clearArmed = false;
+$("#clearBtn").addEventListener("click", () => {
+  if (!clearArmed) { clearArmed = true; $("#clearBtn").textContent = "Press again to clear"; setTimeout(() => { if (clearArmed) { clearArmed = false; $("#clearBtn").textContent = "Clear table"; } }, 4000); return; }
+  S.tables[S.mode] = {}; save(); renderTable(); renderGraph(); refreshDynamicQs(); setStatus("Table cleared.");
+});
+$("#sampleBtn").addEventListener("click", () => {
+  S.mode = "temp"; syncControls(false);
+  const sample = [[10, 6], [20, 11], [30, 19], [40, 24], [50, 13], [60, 3]];
+  S.tables.temp = {};
+  for (const [x, v] of sample) S.tables.temp[fmtX(x, "temp")] = { x, trials: [{ v, ex: false, sample: true }] };
+  save(); renderTable(); renderGraph(); refreshDynamicQs();
+  setStatus("Sample data loaded (one reading per temperature, shown in italics). Run trials to add your own repeats.");
+});
+$("#manualBtn").addEventListener("click", () => { const b = $("#manualBox"); b.hidden = !b.hidden; if (!b.hidden) $("#manX").focus(); });
+$("#manAdd").addEventListener("click", () => {
+  const m = modeCfg(); const x = parseFloat($("#manX").value), y = parseFloat($("#manY").value);
+  if (!(x >= m.min - 5 && x <= m.max + 10) || !(y >= 0 && y <= 100)) { setStatus(`Enter a ${m.name} value and an oxygen volume between 0 and 100 cm³.`, true); return; }
+  const row = rowFor(x);
+  if (row.trials.length >= 3) { setStatus("That value already has three readings.", true); return; }
+  row.trials.push({ v: Math.round(y * 10) / 10, ex: false }); save(); renderTable(); renderGraph(); refreshDynamicQs();
+  setStatus(`Added ${y} cm³ at ${fmtX(x)}${m.unit ? " " + m.unit : ""}.`); $("#manY").value = ""; $("#manY").focus();
+});
+
+/* ---------------- charts ---------------- */
+function chart(svg, o) {
+  const W = 560, H = svg.viewBox.baseVal.height || 340, L = 64, R = 18, T = 18, B = 52;
+  const sx = (x) => L + ((x - o.x[0]) / (o.x[1] - o.x[0])) * (W - L - R);
+  const sy = (y) => H - B - ((y - o.y[0]) / (o.y[1] - o.y[0])) * (H - T - B);
+  let s = "";
+  const dec = (st) => Math.min(3, (String(+st.toFixed(6)).split(".")[1] || "").length);
+  const ny = Math.round((o.y[1] - o.y[0]) / o.y[2]), nx = Math.round((o.x[1] - o.x[0]) / o.x[2]);
+  for (let i = 0; i <= ny; i++) { const y = o.y[0] + i * o.y[2]; s += `<line class="gridl" x1="${L}" x2="${W - R}" y1="${sy(y)}" y2="${sy(y)}"/>` + (o.hideY ? "" : `<text class="tick" x="${L - 8}" y="${sy(y) + 4}" text-anchor="end">${y.toFixed(dec(o.y[2]))}</text>`); }
+  for (let i = 0; i <= nx; i++) { const x = o.x[0] + i * o.x[2]; s += `<line class="ax" x1="${sx(x)}" x2="${sx(x)}" y1="${H - B}" y2="${H - B + 5}"/><text class="tick" x="${sx(x)}" y="${H - B + 19}" text-anchor="middle">${x.toFixed(dec(o.x[2]))}</text>`; }
+  s += `<line class="ax" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/><line class="ax" x1="${L}" x2="${L}" y1="${T}" y2="${H - B}"/>`;
+  s += `<text class="axlab" x="${(L + W - R) / 2}" y="${H - 10}" text-anchor="middle">${o.xl}</text><text class="axlab" transform="translate(16 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">${o.yl}</text>`;
+  s += (o.draw || (() => ""))(sx, sy, { L, R, T, B, W, H });
+  svg.innerHTML = s;
+}
+const niceStep = (max) => { const raw = max / 5; const p = Math.pow(10, Math.floor(Math.log10(raw))); const n = raw / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; };
+const pathOf = (pts, sx, sy) => pts.map(([x, y], i) => (i ? "L" : "M") + sx(x).toFixed(1) + " " + sy(y).toFixed(1)).join(" ");
+
+function drawMini() {
+  const ymax = Math.max(10, ...lastSeries.map((p) => p[1]));
+  const st = niceStep(ymax); const top = Math.ceil(ymax / st) * st;
+  chart($("#mini"), { x: [0, 60, 10], y: [0, top, st], xl: "Time / s", yl: "O₂ / cm³", draw: (sx, sy) => lastSeries.length > 1 ? `<path class="ser" d="${pathOf(lastSeries, sx, sy)}"/>` + lastSeries.map(([x, y]) => `<circle class="pt" cx="${sx(x)}" cy="${sy(y)}" r="4"/>`).join("") : `<text class="empty" x="300" y="120" text-anchor="middle">Run a trial to see the curve</text>` });
+}
+
+function renderGraph() {
+  const m = modeCfg(); const rate = $("#yqRate").checked; const k = rate ? 1 / 60 : 1;
+  const rows = sortedRows().map((r) => ({ x: r.x, ...rowStats(r) })).filter((r) => r.mean != null);
+  const model = $("#showModel").checked; const showR = $("#showRange").checked;
+  const modelPts = [];
+  for (let x = m.xr[0]; x <= m.xr[1] + 1e-9; x += (m.xr[1] - m.xr[0]) / 120) { const c = conditions(S.mode, x); if (x > 0) modelPts.push([x, expected(c.temp, c.ph, c.conc) * k]); }
+  const ymaxData = Math.max(...rows.map((r) => (showR ? r.max : r.mean) * k), model ? Math.max(...modelPts.map((p) => p[1])) : 0, rate ? 0.2 : 10);
+  const st = niceStep(ymaxData * 1.08); const top = +(Math.ceil((ymaxData * 1.08) / st - 1e-9) * st).toFixed(6);
+  chart($("#graph"), {
+    x: m.xr, y: [0, top, st], xl: m.axis, yl: rate ? "Rate of O₂ production / cm³ s⁻¹" : "Mean volume of O₂ in 60 s / cm³",
+    draw: (sx, sy) => {
+      let s = "";
+      if (model) s += `<path class="mdl" d="${pathOf(modelPts, sx, sy)}"/><text class="ann" x="${sx(m.xr[1]) - 4}" y="34" text-anchor="end" style="fill:var(--model)">– – model sketch</text>`;
+      if (!rows.length) return s + `<text class="empty" x="310" y="150" text-anchor="middle">Your results will be plotted here automatically</text>`;
+      if (rows.length > 1) s += `<path class="ser" d="${pathOf(rows.map((r) => [r.x, r.mean * k]), sx, sy)}"/>`;
+      for (const r of rows) {
+        if (showR && r.max > r.min) s += `<line class="bar" x1="${sx(r.x)}" x2="${sx(r.x)}" y1="${sy(r.min * k)}" y2="${sy(r.max * k)}"/><line class="bar" x1="${sx(r.x) - 5}" x2="${sx(r.x) + 5}" y1="${sy(r.min * k)}" y2="${sy(r.min * k)}"/><line class="bar" x1="${sx(r.x) - 5}" x2="${sx(r.x) + 5}" y1="${sy(r.max * k)}" y2="${sy(r.max * k)}"/>`;
+        s += `<circle class="pt" cx="${sx(r.x)}" cy="${sy(r.mean * k)}" r="5"/>`;
+      }
+      if (S.mode !== "conc" && rows.length >= 3) {
+        const best = rows.reduce((a, b) => (b.mean > a.mean ? b : a));
+        const ax = sx(best.x), ay = sy(best.mean * k) - 14;
+        s += `<text class="ann" x="${Math.min(Math.max(ax, 130), 470)}" y="${Math.max(30, ay)}" text-anchor="middle">Highest mean rate at ${fmtX(best.x)}${m.unit ? " " + m.unit : ""}</text>`;
+      }
+      return s;
+    },
+  });
+}
+["yqVol", "yqRate", "showModel", "showRange"].forEach((id) => $("#" + id).addEventListener("change", renderGraph));
+
+function sketch(title, pts, xl, xr, ann) {
+  const fig = document.createElement("figure");
+  fig.innerHTML = `<svg viewBox="0 0 560 300"></svg><figcaption>${title}</figcaption>`;
+  $("#sketches").appendChild(fig);
+  chart($("svg", fig), { x: xr, y: [0, 1.2, 0.2], hideY: true, xl, yl: "Rate of reaction", draw: (sx, sy) => `<path class="ser" d="${pathOf(pts, sx, sy)}"/>` + (ann ? ann(sx, sy) : "") });
+}
+(function sketches() {
+  const T = [], P = [], C = [];
+  for (let x = 0; x <= 70; x += 0.5) T.push([x, fT(x)]);
+  for (let x = 2; x <= 12; x += 0.05) P.push([x, gP(x)]);
+  for (let x = 0; x <= 10; x += 0.05) C.push([x, x / (x + 1.2)]);
+  sketch("Model: temperature. Rises with collisions, falls steeply with denaturation.", T, "Temperature / °C", [0, 70, 10], (sx, sy) => `<line x1="${sx(40)}" x2="${sx(40)}" y1="${sy(0)}" y2="${sy(1)}" class="gridl" stroke-dasharray="4 4"/><text class="ann" x="${sx(40) + 6}" y="${sy(1.05)}">optimum</text>`);
+  sketch("Model: pH. Bell-shaped around the optimum (pH 7 for this enzyme).", P, "pH", [2, 12, 1], (sx, sy) => `<text class="ann" x="${sx(7)}" y="${sy(1.06)}" text-anchor="middle">optimum pH</text>`);
+  sketch("Model: substrate concentration. Plateau when active sites are saturated.", C, "Substrate concentration", [0, 10, 2], (sx, sy) => `<text class="ann" x="${sx(5.5)}" y="${sy(0.95)}">saturated: enzyme limiting</text>`);
+})();
+
+(function task3Graph() {
+  const data = [[0, 0], [10, 30], [20, 51], [30, 66], [40, 76], [60, 88], [80, 94], [100, 97], [120, 99]];
+  const curve = []; for (let t = 0; t <= 120; t += 1) curve.push([t, 100 * (1 - Math.exp(-t / 28))]);
+  chart($("#t3graph"), { x: [0, 120, 20], y: [0, 110, 10], xl: "Time / s", yl: "Volume of oxygen / cm³", draw: (sx, sy) =>
+    `<path class="ser" d="${pathOf(curve, sx, sy)}"/>` + data.map(([x, y]) => `<circle class="pt" cx="${sx(x)}" cy="${sy(y)}" r="4.5"/>`).join("") +
+    `<line class="tan" x1="${sx(0)}" y1="${sy(0)}" x2="${sx(27)}" y2="${sy(96.4)}"/><line class="mdl" x1="${sx(20)}" x2="${sx(20)}" y1="${sy(0)}" y2="${sy(71.4)}"/><line class="mdl" x1="${sx(0)}" x2="${sx(20)}" y1="${sy(71.4)}" y2="${sy(71.4)}"/><text class="ann" x="${sx(21)}" y="${sy(71.4) + 16}">tangent at t = 0</text>` });
+})();
+
+/* ---------------- questions ---------------- */
+const P = (t, ...all) => ({ t, all });
+const QS = {
+  h1: { type: "open", step: "question", prompt: "Predict what would happen to the enzymes in the washing powder at 90 °C." },
+  h2: { type: "open", step: "question", prompt: "What else (apart from temperature) might change how fast the enzymes work?" },
+  "1.1": { type: "text", step: "explore", marks: 3, prompt: "Describe and explain the shape of the temperature graph below the optimum.", hint: "Kinetic energy → collisions.",
+    model: "Rate increases as temperature rises because molecules have more kinetic energy, so substrate and active site collide more frequently and more enzyme–substrate complexes form per second.",
+    points: [P("Rate increases as temperature rises", "increas|rise|goes up|higher|faster", "rate|activity|reaction|enzyme"), P("More kinetic energy / molecules move faster", "kinetic|move faster|moving faster|more energy|faster movement"), P("More frequent (successful) collisions / more ES complexes", "collision|collide|e-?s complex|enzyme.?substrate complex")] },
+  "1.2": { type: "text", step: "explore", marks: 3, prompt: "Explain why the rate falls so steeply above the optimum temperature.", hint: "Which bonds break?",
+    model: "Vibrations break hydrogen/ionic bonds in the tertiary structure, the active site changes shape and the enzyme is denatured, so the substrate can no longer bind.",
+    points: [P("Hydrogen/ionic bonds (in tertiary structure) break", "bond", "break|broken|disrupt"), P("Active site changes shape", "active site", "shape|chang|alter|deform"), P("Enzyme is denatured", "denatur"), P("Substrate can no longer bind / fewer ES complexes", "substrate|e-?s complex", "no longer|cannot|can't|can not|unable|won't|not (fit|bind)|fewer|less")] },
+  "1.3": { type: "text", step: "explore", marks: 3, prompt: "Pepsin works in the stomach and trypsin in the small intestine. Use the pH graph to explain why they have different optimum pH values.", hint: "Where does each enzyme work?",
+    model: "Each enzyme is adapted to the pH where it works: pepsin optimum ≈ pH 2 (acidic stomach), trypsin ≈ pH 8 (alkaline small intestine). At its optimum the R-group charges give the active site the right shape/charge for binding.",
+    points: [P("Pepsin optimum ≈ pH 2 / acidic stomach", "pepsin|stomach", "\\b2\\b|acid|low ph"), P("Trypsin optimum ≈ pH 8 / alkaline small intestine", "trypsin|intestine", "\\b8\\b|alkal|basic|high ph|neutral"), P("Adapted to where it works / R-group charges set active-site shape", "adapt|where (it|they) work|environment|charge|r.?group|active site|suited")] },
+  "1.4": { type: "text", step: "explore", marks: 2, prompt: "Explain why the substrate-concentration graph levels off.", hint: "What happens to the active sites?",
+    model: "At high substrate concentration all active sites are occupied (saturated), so extra substrate cannot increase the rate; enzyme concentration becomes the limiting factor.",
+    points: [P("All active sites occupied / saturated", "saturat|all (the )?active sites|occupied|active sites (are )?(full|busy|in use)"), P("Enzyme concentration is now the limiting factor / extra substrate has no effect", "limit|no (more )?free active|no effect|cannot increase|can't increase|doesn't increase|does not increase|no more enzyme")] },
+  c1: { type: "text", step: "explore", marks: 2, prompt: "Challenge: describe how the substrate-concentration curve would change if the enzyme concentration were doubled. Explain your answer.", hint: "How many active sites are there now?",
+    model: "Same initial shape but steeper, and it plateaus at about double the maximum rate, because twice as many active sites are available.",
+    points: [P("Steeper / plateau at a higher (about double) maximum rate", "steeper|higher|double|twice|2 ?x|greater max"), P("Because there are twice as many active sites", "active site", "more|twice|double")] },
+  "2.1": { type: "vars", step: "test", marks: 3, prompt: "Identify the independent, dependent and two control variables in the temperature practical.", hint: "IV = what you change; DV = what you measure.",
+    model: "IV: temperature. DV: volume of oxygen collected in 60 s. CVs (any two): volume/concentration of H₂O₂, number/size of potato cubes, pH (buffer), time (60 s)." },
+  "2.2": { type: "num", step: "test", marks: 1, prompt: "Calculate the rate of oxygen production at 40 °C in cm³ s⁻¹. Use your own mean at 40 °C, or the sample data (24 cm³ in 60 s).", hint: "Rate = volume ÷ time.", unit: "cm³ s⁻¹", model: "Sample data: 24 ÷ 60 = 0.40 cm³ s⁻¹ (your own data: your mean at 40 °C ÷ 60)." },
+  "2.3": { type: "text", step: "test", marks: 3, prompt: "Look at your graph. Describe the trend and compare it with the model sketch graph.", hint: "Where is the peak? Does the shape match the model?",
+    model: "The rate rises from 10 °C to a maximum at about 40 °C, then falls sharply to 60 °C. This is the same shape as the model sketch; the optimum is about 40 °C (the true optimum could lie between 30 and 50 °C).",
+    points: [P("Rate rises then falls", "increas|rise|goes up", "decreas|fall|drop|goes down|declin"), { t: "Peak/optimum stated at the temperature shown by the data", test: (a) => /optim|peak|maxim|highest/.test(a) && peakMentioned(a) }, P("Compares with the model (same/similar shape)", "same|similar|match|agree|consistent|support|fit|like", "model|sketch|predict|theory|expect")] },
+  c2: { type: "text", step: "test", marks: 2, prompt: "Challenge: suggest two improvements to make the estimate of the optimum temperature more precise and reliable.", hint: "Think about the intervals and repeats.",
+    model: "Smaller temperature intervals around 30–50 °C (e.g. every 2–5 °C); more repeats with means; a gas syringe instead of a measuring cylinder; pre-incubate both solutions; use a thermostatically controlled water bath.",
+    points: [P("Smaller temperature intervals around the peak", "interval|smaller (temperature )?(steps|gaps|range|increments)|more temperatures|every [1-5] ?°?c?|between 30|closer"), P("More repeats / calculate means", "repeat|more trials|mean|average"), P("Gas syringe (more precise measurement)", "syringe|more precise (measur|equip)"), P("Pre-incubate solutions / thermostatic water bath", "pre-?(incubat|warm|heat)|equilibrat|thermostat|electric water bath|digital|constant temperature")] },
+  "3.1": { type: "num", step: "explain", marks: 1, prompt: "Calculate the mean rate of reaction over the first 20 s.", hint: "Change in volume ÷ change in time.", unit: "cm³ s⁻¹", ans: 2.55, tol: 0.06, model: "51 ÷ 20 = 2.55 cm³ s⁻¹ (≈ 2.6)." },
+  "3.2a": { type: "num", step: "explain", marks: 1, prompt: "Calculate the mean rate between 60 s and 120 s.", hint: "(99 − 88) ÷ (120 − 60).", unit: "cm³ s⁻¹", ans: 0.183, tol: 0.012, model: "(99 − 88) ÷ 60 = 0.18 cm³ s⁻¹." },
+  "3.2b": { type: "text", step: "explain", marks: 2, prompt: "Explain why the rate between 60 s and 120 s is lower than over the first 20 s.", hint: "What is running out?",
+    model: "Hydrogen peroxide (the substrate) is being used up, so its concentration falls and there are fewer collisions with active sites per second.",
+    points: [P("Substrate (H₂O₂) used up / concentration falls", "substrate|peroxide|h2o2", "used|run(s|ning)? out|less|lower|decreas|fall|reduc"), P("Fewer collisions with active sites / fewer ES complexes", "fewer|less frequent|less", "collision|collide|e-?s complex|bind")] },
+  "3.3": { type: "num", step: "explain", marks: 1, prompt: "Use the tangent on the graph to determine the initial rate.", hint: "The red tangent passes through (0, 0) and about (20 s, 71 cm³).", unit: "cm³ s⁻¹", ans: 3.57, tol: 0.25, model: "71 ÷ 20 ≈ 3.6 cm³ s⁻¹ (accept 3.4–3.8)." },
+  "3.4": { type: "text", step: "explain", marks: 2, prompt: "Explain why the initial rate is greater than the mean rate over the first 20 s.", hint: "Is the curve a straight line?",
+    model: "The rate is highest at t = 0 when the substrate concentration is greatest; it starts falling immediately, so an average over 20 s includes slower rates.",
+    points: [P("Rate (or substrate concentration) is highest at the start / t = 0", "highest|greatest|maxim|fastest|most|high", "start|t ?= ?0|beginning|initial|first|zero"), P("Rate falls during the 20 s, so the mean includes slower rates", "average|mean|includ|slow|decreas|fall|drop|curve|not (a )?straight")] },
+  c3a: { type: "num2", step: "explain", marks: 2, prompt: "Challenge: in an amylase investigation the iodine test stopped turning blue-black after 150 s at 25 °C and 50 s at 35 °C. Calculate both rates as 1/t.", hint: "Rate = 1 ÷ time.", unit: "s⁻¹", parts: [{ label: "25 °C", ans: 0.00667, tol: 0.0004 }, { label: "35 °C", ans: 0.02, tol: 0.0012 }], model: "1/150 = 0.0067 s⁻¹; 1/50 = 0.020 s⁻¹." },
+  c3b: { type: "text", step: "explain", marks: 1, prompt: "Challenge: comment on the two rates.", hint: "How many times faster?",
+    model: "The rate is three times faster at 35 °C, because molecules have more kinetic energy and there are more successful collisions.",
+    points: [P("About three times faster at 35 °C, with a reason (kinetic energy / collisions)", "three|3 ?(x|times)|faster|higher|greater|triple", "kinetic|collision|collide|energy|optimum|closer")] },
+  E1: { type: "mcq", step: "challenge", marks: 1, prompt: "Why does the rate of an enzyme-catalysed reaction level off at high substrate concentrations?", options: ["The enzyme is denatured", "All the active sites are occupied", "The substrate is used up", "The products inhibit the enzyme"], ans: 1, model: "B. At high substrate concentrations every active site is occupied, so enzyme concentration limits the rate." },
+  E2: { type: "mcq", step: "challenge", marks: 1, prompt: "A tangent to a product–time curve at t = 0 passes through (0, 0) and (25 s, 50 cm³). What is the initial rate?", options: ["0.5 cm³ s⁻¹", "2.0 cm³ s⁻¹", "25 cm³ s⁻¹", "1250 cm³ s⁻¹"], ans: 1, model: "B. Gradient = 50 ÷ 25 = 2.0 cm³ s⁻¹." },
+  E3: { type: "text", step: "challenge", marks: 5, prompt: "Explain the effect of temperature on the rate of an enzyme-catalysed reaction.", hint: "Two halves: below and above the optimum.",
+    model: "Award one mark per point, max 5.",
+    points: [P("Rate increases with temperature up to the optimum", "increas|rise", "optim"), P("More kinetic energy / faster movement", "kinetic|move faster|moving faster|more energy|faster movement"), P("More frequent (successful) collisions / more ES complexes", "collision|collide|e-?s complex|enzyme.?substrate complex"), P("Maximum rate at the optimum temperature", "maxim|highest|peak|fastest|greatest", "optim"), P("Above the optimum, hydrogen/ionic bonds in the tertiary structure break", "bond", "break|broken|disrupt"), P("Active site changes shape / enzyme denatured, so rate falls", "denatur|active site.{0,40}(shape|chang)|(shape|chang).{0,40}active site")] },
+  E4: { type: "text", step: "challenge", marks: 3, prompt: "Outline how the rate of an enzyme-catalysed reaction can be determined experimentally.", hint: "What would you measure, and how do you turn it into a rate?",
+    model: "Award one mark per point, max 3.",
+    points: [P("Measure the amount of product formed / substrate used over a measured time", "volume|amount|mass|concentration|product|gas|oxygen|substrate", "time|second|minute|timer|stopwatch|interval"), P("A named method, e.g. gas syringe for O₂ / iodine test for starch / colorimeter", "syringe|measuring cylinder|iodine|colorimet|bubble|disc|upturned"), P("Rate = amount ÷ time, or 1/time to an end-point", "÷|divid|\\/ ?t|per (unit )?(time|second|minute)|1 ?\\/|over time|rate ?="), P("Initial rate from the gradient of a tangent at t = 0", "tangent|gradient|initial rate"), P("Control temperature/pH/concentrations; repeat", "control|repeat|water bath|buffer|same|constant")] },
+  r1: { type: "open", step: "reflect", prompt: "Did your data fit the model sketch graph? What would make the test fairer?" },
+  r2: { type: "open", step: "reflect", prompt: "Go back to your Step 1 prediction. What can you now explain that you could not before?" },
+};
+const norm = (s) => String(s || "").toLowerCase().replace(/₂/g, "2").replace(/[‐‑–—]/g, "-").replace(/\s+/g, " ").trim();
+function parseNum(s) { const m = String(s || "").replace(/,/g, ".").match(/-?\d*\.?\d+(e-?\d+)?/i); return m ? parseFloat(m[0]) : NaN; }
+function tempPeak() {
+  const rows = sortedRows("temp").map((r) => ({ x: r.x, ...rowStats(r) })).filter((r) => r.mean != null);
+  if (rows.length < 3) return 40;
+  return rows.reduce((a, b) => (b.mean > a.mean ? b : a)).x;
+}
+function peakMentioned(a) {
+  const pk = tempPeak();
+  return (a.match(/\d+(\.\d+)?/g) || []).map(Number).some((n) => n >= 15 && n <= 70 && Math.abs(n - pk) <= 10);
+}
+function own40() { const r = S.tables.temp["40"]; if (!r) return null; const st = rowStats(r); return st.mean == null ? null : st.mean / 60; }
+
+function markText(q, ans) {
+  const a = norm(ans);
+  const hits = q.points.map((p) => (p.test ? p.test(a) : p.all.every((r) => new RegExp(r, "i").test(a))));
+  return { score: Math.min(q.marks, hits.filter(Boolean).length), hits };
+}
+function markVars(ans) {
+  const iv = norm(ans.iv), dv = norm(ans.dv), cv = norm(ans.cv);
+  const ivOk = /temp/.test(iv);
+  const dvOk = /oxygen|o2|gas|volume|bubble/.test(dv);
+  const cvList = [/concentration|volume of h|h2o2|peroxide|amount of h/, /potato|cube|mass|surface|size|yeast|enzyme|catalase/, /ph|buffer/, /time|60 ?s|duration/];
+  const cvN = cvList.filter((r) => r.test(cv)).length;
+  return { score: (ivOk ? 1 : 0) + (dvOk ? 1 : 0) + (cvN >= 2 ? 1 : 0), hits: [ivOk, dvOk, cvN >= 2], labels: ["IV: temperature", "DV: volume of oxygen (in 60 s)", "Two valid control variables (" + cvN + " found)"] };
+}
+
+/* rendering each question */
+let sampleFn = null;
+const fid = (id) => String(id).replace(/[^a-zA-Z0-9_-]/g, "_");
+function qHead(id, q) {
+  const n = /^[0-9]/.test(id) ? id.replace(/[ab]$/, (m) => m) : id.startsWith("c") ? "★" : id.startsWith("E") ? id : "";
+  return `<div class="qhead"><span class="qn">${esc(n)}</span><span class="qtext">${esc(q.prompt)}</span>${q.marks ? `<span class="marks">[${q.marks}]</span>` : ""}</div>${q.hint ? `<p class="hint">Support: ${esc(q.hint)}</p>` : ""}`;
+}
+function renderQ(el) {
+  const id = el.dataset.q, q = QS[id]; const a = S.answers[id];
+  let body = "";
+  if (q.type === "open") body = `<textarea id="ans-${fid(id)}" placeholder="Type your ideas…">${esc(a || "")}</textarea><p class="note">Not marked. Saved automatically.</p>`;
+  if (q.type === "text") body = `<textarea id="ans-${fid(id)}" placeholder="Type your answer…">${esc(a || "")}</textarea>`;
+  if (q.type === "num") body = `<div class="numrow"><input type="text" inputmode="decimal" id="ans-${fid(id)}" value="${esc(a || "")}" aria-label="Answer"><span>${q.unit}</span></div>`;
+  if (q.type === "num2") body = q.parts.map((p, i) => `<div class="numrow"><label for="ans-${fid(id)}-${i}" style="min-width:4rem">${p.label}</label><input type="text" inputmode="decimal" id="ans-${fid(id)}-${i}" value="${esc((a || [])[i] || "")}"><span>${q.unit}</span></div>`).join("");
+  if (q.type === "vars") { const v = a || {}; body = `<div class="varsgrid"><label for="ans-${fid(id)}-iv">Independent</label><input type="text" id="ans-${fid(id)}-iv" value="${esc(v.iv || "")}"><label for="ans-${fid(id)}-dv">Dependent</label><input type="text" id="ans-${fid(id)}-dv" value="${esc(v.dv || "")}"><label for="ans-${fid(id)}-cv">Two controls</label><input type="text" id="ans-${fid(id)}-cv" value="${esc(v.cv || "")}"></div>`; }
+  if (q.type === "mcq") body = `<div class="opts" role="radiogroup">${q.options.map((o, i) => `<label><input type="radio" name="ans-${fid(id)}" value="${i}" ${a === i ? "checked" : ""}><span><b>${"ABCD"[i]}.</b> ${esc(o)}</span></label>`).join("")}</div>`;
+  const btns = q.type === "open" ? "" : `<div class="btns"><button class="btn" type="button" data-act="mark">Mark my answer</button><button class="btn ghost" type="button" data-act="model"${S.marks[id] || window.BV_TEACHER ? "" : " disabled title=\"Mark your answer first\""}>Show model answer</button>${q.type === "text" ? `<button class="btn ghost" type="button" data-act="ai" hidden>Detailed feedback from Claude</button>` : ""}</div><div class="fbzone" aria-live="polite"></div><div class="modelzone"></div><div class="aizone"></div>`;
+  el.innerHTML = qHead(id, q) + body + btns;
+  if (S.marks[id] && S.marks[id].shown) showFeedback(el, id, S.marks[id].res, true);
+}
+function readAnswer(el, id, q) {
+  if (q.type === "num") return $("#ans-" + fid(id), el).value;
+  if (q.type === "num2") return q.parts.map((_, i) => $(`#ans-${fid(id)}-${i}`, el).value);
+  if (q.type === "vars") return { iv: $(`#ans-${fid(id)}-iv`, el).value, dv: $(`#ans-${fid(id)}-dv`, el).value, cv: $(`#ans-${fid(id)}-cv`, el).value };
+  if (q.type === "mcq") { const c = $("input:checked", el); return c ? +c.value : null; }
+  return $("#ans-" + fid(id), el).value;
+}
+function grade(id, q, ans) {
+  if (q.type === "text") {
+    if (norm(ans).split(" ").filter(Boolean).length < 4) return { score: 0, short: true, hits: q.points.map(() => false) };
+    return markText(q, ans);
+  }
+  if (q.type === "vars") return markVars(ans);
+  if (q.type === "mcq") return { score: ans === q.ans ? 1 : 0, pick: ans };
+  if (q.type === "num") {
+    const v = parseNum(ans); let ok;
+    if (id === "2.2") { const own = own40(); ok = Math.abs(v - 0.4) <= 0.02 || (own != null && Math.abs(v - own) <= 0.02); }
+    else ok = Math.abs(v - q.ans) <= q.tol;
+    return { score: ok ? q.marks : 0, nan: isNaN(v), value: v };
+  }
+  if (q.type === "num2") { const hits = q.parts.map((p, i) => Math.abs(parseNum(ans[i]) - p.ans) <= p.tol); return { score: hits.filter(Boolean).length, hits }; }
+}
+function showFeedback(el, id, res, quiet) {
+  const q = QS[id]; const z = $(".fbzone", el);
+  const cls = res.score >= q.marks ? "good" : res.score > 0 ? "part" : "bad";
+  let h = `<div class="fb ${cls}"><p><b class="s">${res.score} / ${q.marks} mark${q.marks > 1 ? "s" : ""}</b>`;
+  if (q.type === "mcq") {
+    h += res.score ? " Correct." : res.pick == null ? " Choose an answer first." : ` Not quite. You chose ${"ABCD"[res.pick]}.`;
+    $$(".opts label", el).forEach((l, i) => { l.classList.toggle("right", res.pick != null && i === q.ans && !!res.score); l.classList.toggle("wrong", res.pick === i && !res.score); });
+  } else if (q.type === "num") h += res.nan ? " Type a number." : res.score ? " Correct." : " Not quite. Check the support hint, then try again.";
+  else if (q.type === "num2") h += " " + q.parts.map((p, i) => `${p.label}: ${res.hits[i] ? "✓" : "✗"}`).join(" · ");
+  else if (res.short) h += " Write a fuller answer (at least a sentence).";
+  else {
+    const labels = q.type === "vars" ? res.labels : q.points.map((p) => p.t);
+    h += res.score >= q.marks ? " Full marks." : " Ideas found so far:";
+    h += `</p><ul>${labels.map((t, i) => (res.hits[i] ? `<li class="hit">${esc(t)}</li>` : "")).join("")}</ul>`;
+    const missing = labels.length - res.hits.filter(Boolean).length;
+    if (res.score < q.marks && missing) h += `<p class="note">${q.marks - res.score} more mark${q.marks - res.score > 1 ? "s" : ""} available. Re-read the notes and add another key idea, or open the model answer.</p>`;
+    h += "</div>"; z.innerHTML = h; return;
+  }
+  h += "</p></div>"; z.innerHTML = h;
+}
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const el = b.closest(".q"); const id = el.dataset.q; const q = QS[id];
+  if (b.dataset.act === "mark") {
+    const ans = readAnswer(el, id, q);
+    const res = grade(id, q, ans);
+    if (S.marks[id] && !res.short && !res.nan) {   // already marked: this is a repeat; the first mark still counts
+      S.reps = S.reps || {}; const list = S.reps[id] = S.reps[id] || []; const k = list.length + 1;
+      list.push({ n: k, score: res.score, answer: ans, at: new Date().toISOString() }); save();
+      showFeedback(el, id, res);
+      const z = $(".fbzone", el), first = S.marks[id];
+      z.insertAdjacentHTML("afterbegin", `<div class="fb rep" style="border-left:5px solid #c2410c;background:#fff7ed"><p><b>↻ Repeat ${k}: ${res.score} / ${q.marks}</b> · practice only. Your first mark (<b>${first.score} / ${q.marks}</b>) is the one that counts. Repeats are sent to your teacher labelled "Repeat".</p></div>`);
+      updateScore(); return;
+    }
+    S.answers[id] = ans;
+    S.marks[id] = { score: res.score, res, shown: true }; save();
+    showFeedback(el, id, res); updateScore();
+    const mb = $('[data-act="model"]', el); if (mb && !res.short && !res.nan) { mb.disabled = false; mb.title = ""; }
+  }
+  if (b.dataset.act === "model") {
+    if (!S.marks[id] && !window.BV_TEACHER) return;
+    const z = $(".modelzone", el);
+    if (z.innerHTML) { z.innerHTML = ""; b.textContent = "Show model answer"; return; }
+    let m = `<div class="model"><b>Model answer:</b> ${esc(q.model)}`;
+    if (q.points) m += `<ul style="margin:6px 0 0;padding-left:18px">${q.points.map((p) => `<li>${esc(p.t)}</li>`).join("")}</ul>`;
+    if (q.type === "mcq") m = `<div class="model"><b>Answer:</b> ${esc(q.model)}`;
+    z.innerHTML = m + "</div>"; b.textContent = "Hide model answer";
+  }
+  if (b.dataset.act === "ai") aiFeedback(el, id, q, b);
+});
+document.addEventListener("input", (e) => {
+  const el = e.target.closest(".q"); if (!el) return;
+  const id = el.dataset.q; if (S.marks[id] && QS[id].marks) return;   // first marked answer is kept; changes after that are repeats
+  S.answers[id] = readAnswer(el, id, QS[id]); save();
+  if (id === "h1") renderLookback();
+});
+document.addEventListener("change", (e) => {
+  const el = e.target.closest(".q"); if (!el || e.target.type !== "radio") return;
+  const id = el.dataset.q; S.answers[id] = readAnswer(el, id, QS[id]); save();
+});
+function refreshDynamicQs() { /* 2.2 and 2.3 depend on the student's own data; re-mark silently if already marked */
+  for (const id of ["2.2", "2.3"]) {
+    if (!S.marks[id]) continue; const el = $(`.q[data-q="${id}"]`); const res = grade(id, QS[id], S.answers[id]);
+    S.marks[id] = { score: res.score, res, shown: true }; showFeedback(el, id, res, true);
+  }
+  save(); updateScore();
+}
+
+/* Claude feedback (optional, where the viewer allows it) */
+async function aiFeedback(el, id, q, btn) {
+  const z = $(".aizone", el); const ans = readAnswer(el, id, q);
+  if (!sampleFn || !String(ans).trim()) { z.innerHTML = `<p class="note">Type an answer first.</p>`; return; }
+  btn.disabled = true; z.innerHTML = `<div class="ai">Thinking…</div>`;
+  const prompt = `You are an experienced IB Diploma Biology teacher marking a student's written answer for topic C1.1 (enzymes).
+Question (${q.marks} marks): ${q.prompt}
+Markscheme (award one mark per valid point, maximum ${q.marks}):
+${q.points.map((p) => "- " + p.t).join("\n")}
+Model answer: ${q.model}
+Student answer: """${String(ans).slice(0, 2500)}"""
+Mark fairly against the markscheme, accepting equivalent wording. Reply with only JSON: {"score": <integer 0-${q.marks}>, "awarded": ["markscheme points the student earned"], "feedback": "2-3 short sentences to the student: what they did well and exactly what to add or fix for full marks. Do not just restate the model answer."}`;
+  try {
+    const r = await sampleFn.json(prompt, { modelTier: "quick" });
+    const sc = Math.max(0, Math.min(q.marks, parseInt(r.score, 10) || 0));
+    z.innerHTML = `<div class="ai"><b>Claude's mark: ${sc} / ${q.marks}</b>\n${esc(r.feedback || "")}${(r.awarded || []).length ? "\nAwarded: " + esc(r.awarded.join("; ")) : ""}</div><p class="note">Your score above uses the automatic marker. Ask your teacher if the two marks disagree.</p>`;
+  } catch (err) {
+    if (["not_granted", "sampling_disabled", "not_declared", "capability_disabled", "capability_removed"].includes(err.code)) { z.innerHTML = `<p class="note">Feedback from Claude is not available here.</p>`; $$('[data-act="ai"]').forEach((x) => (x.hidden = true)); }
+    else if (err.code === "rate_limited") z.innerHTML = `<p class="note">Too many requests just now. Try again in a minute.</p>`;
+    else z.innerHTML = `<p class="note">Feedback could not be fetched. Try again.</p>`;
+  } finally { btn.disabled = false; }
+}
+(async () => {
+  try { sampleFn = window.claude && window.claude.use ? await window.claude.use("sample") : null; } catch (e) { sampleFn = null; }
+  if (sampleFn) $$('[data-act="ai"]').forEach((x) => (x.hidden = false));
+})();
+
+/* score + steps */
+const STEP_IDS = ["question", "explore", "test", "explain", "challenge", "reflect"];
+function updateScore() {
+  let got = 0, tot = 0;
+  for (const [id, q] of Object.entries(QS)) if (q.marks) { tot += q.marks; if (S.marks[id]) got += S.marks[id].score; }
+  $("#scorebar").textContent = `Score ${got} / ${tot}`;
+  updateSteps(); renderSummary();
+}
+function stepDone(step) {
+  const ids = Object.keys(QS).filter((k) => QS[k].step === step);
+  if (step === "question" || step === "reflect") return ids.every((k) => String(S.answers[k] || "").trim().length > 3);
+  const ok = ids.filter((k) => QS[k].marks).every((k) => S.marks[k]);
+  return step === "test" ? ok && sortedRows("temp").length >= 4 : ok;
+}
+function updateSteps() { $$("#steps a").forEach((a) => a.classList.toggle("done", stepDone(a.dataset.step))); }
+
+/* reflect */
+const OBJ = ["Explain the effects of temperature, pH and substrate concentration using collision theory and denaturation.", "Interpret and sketch graphs of enzyme activity; recognise sketch graphs as models (NOS).", "Determine reaction rates from experiments and secondary data, including initial rate from a tangent."];
+$("#rating").innerHTML = OBJ.map((o, i) => `<div class="r"><span>${esc(o)}</span><div class="dots" role="radiogroup" aria-label="Rating for objective ${i + 1}">${[1, 2, 3, 4].map((n) => `<label><input type="radio" name="rate${i}" value="${n}" ${S.ratings[i] === n ? "checked" : ""}>${n}</label>`).join("")}</div></div>`).join("");
+$("#rating").addEventListener("change", (e) => { const m = e.target.name.match(/rate(\d)/); if (m) { S.ratings[m[1]] = +e.target.value; save(); renderSummary(); } });
+function renderLookback() { const t = String(S.answers.h1 || "").trim(); $("#lookback").textContent = t || "You have not written a prediction yet."; }
+function renderSummary() {
+  const per = STEP_IDS.slice(1, 5).map((st) => { let g = 0, t = 0, n = 0, d = 0; for (const [id, q] of Object.entries(QS)) if (q.step === st && q.marks) { t += q.marks; n++; if (S.marks[id]) { g += S.marks[id].score; d++; } } return { st, g, t, n, d }; });
+  const G = per.reduce((a, b) => a + b.g, 0), T = per.reduce((a, b) => a + b.t, 0);
+  const pct = T ? Math.round((100 * G) / T) : 0;
+  const names = { explore: "Explore (Task 1)", test: "Test (Task 2)", explain: "Explain (Task 3)", challenge: "Exam-style questions" };
+  $("#summary").innerHTML = `<p class="label" style="color:inherit;opacity:.85">Your lesson summary</p>
+    <div style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><span class="big num">${G} / ${T}</span><span>${pct}% of marks · ${sortedRows("temp").reduce((a, r) => a + r.trials.length, 0)} temperature readings recorded</span></div>
+    <div class="tbl"><table><thead><tr><th style="text-align:left">Section</th><th>Marked</th><th>Score</th></tr></thead><tbody class="num">${per.map((p) => `<tr><th style="font-family:var(--body)">${names[p.st]}</th><td>${p.d} / ${p.n}</td><td>${p.g} / ${p.t}</td></tr>`).join("")}</tbody></table></div>
+    <div class="toolbar"><label for="stuName">Your name</label><input id="stuName" type="text" value="${esc(S.name || "")}" style="flex:1;min-width:10rem"><label for="stuClass">Class</label><input id="stuClass" type="text" value="${esc(S.cls || "")}" style="width:8rem" placeholder="e.g. DP1 HL"></div>
+    <div class="btns">${FORM ? `<button class="btn" type="button" id="sendBtn">Submit to my teacher</button><button class="btn ghost" type="button" id="copyBtn">Copy my results</button>` : `<button class="btn" type="button" id="copyBtn">Copy my results</button>`}<button class="btn ghost" type="button" id="resetBtn">Start again</button></div>
+    <p id="copyMsg" class="note" style="color:inherit;opacity:.85" aria-live="polite">${FORM ? (S.sentAt ? "Last submitted " + esc(S.sentAt) + ". You can submit again after improving your answers." : "When you have finished, add your name and class, then press Submit to my teacher.") : "Copy your results and paste them where your teacher asks (e.g. Google Classroom)."}</p>`;
+}
+document.addEventListener("input", (e) => { if (e.target.id === "stuName") { S.name = e.target.value; save(); } if (e.target.id === "stuClass") { S.cls = e.target.value; save(); } });
+let resetArmed = false;
+document.addEventListener("click", async (e) => {
+  if (e.target.id === "sendBtn") return submitToForm(e.target);
+  if (e.target.id === "copyBtn") {
+    const text = resultsText();
+    try { await navigator.clipboard.writeText(text); $("#copyMsg").textContent = "Copied. Paste it where your teacher asks."; }
+    catch (err) {
+      const ta = document.createElement("textarea"); ta.value = text; ta.style.width = "100%"; ta.rows = 8; ta.readOnly = true;
+      $("#copyMsg").textContent = "Copying is blocked here. Select the text below and copy it."; $("#copyMsg").after(ta); ta.select();
+    }
+  }
+  if (e.target.id === "resetBtn") {
+    if (!resetArmed) { resetArmed = true; e.target.textContent = "Press again to erase everything"; setTimeout(() => { resetArmed = false; const b = $("#resetBtn"); if (b) b.textContent = "Start again"; }, 4000); return; }
+    S = blank(); save(); location.hash = ""; init();
+  }
+});
+function totals() { let g = 0, t = 0; for (const [id, q] of Object.entries(QS)) if (q.marks) { t += q.marks; if (S.marks[id]) g += S.marks[id].score; } return { g, t, pct: t ? Math.round((100 * g) / t) : 0 }; }
+function resultsText() {
+    const lines = [`C1.1 Lesson 3 – Factors affecting enzyme activity`, `Name: ${S.name || "(not given)"}`, `Class: ${S.cls || "(not given)"}`, `Score: ${$("#scorebar").textContent.replace("Score ", "")}`, ""];
+    for (const [id, q] of Object.entries(QS)) {
+      if (q.type === "open") { lines.push(`${q.prompt}\n  ${String(S.answers[id] || "").trim() || "-"}`); continue; }
+      const a = S.answers[id]; const shown = q.type === "mcq" ? (a == null ? "-" : "ABCD"[a]) : q.type === "vars" ? (a ? `IV ${a.iv}; DV ${a.dv}; CVs ${a.cv}` : "-") : Array.isArray(a) ? a.join(", ") : String(a || "-");
+      lines.push(`${id} [${S.marks[id] ? S.marks[id].score : "not marked"}/${q.marks}] ${shown}`);
+    }
+    lines.push("", "Temperature results (cm³ O₂ in 60 s):");
+    for (const r of sortedRows("temp")) lines.push(`  ${r.x} °C: ${r.trials.map((t) => t.v + (t.ex ? " (excluded)" : "")).join(", ")} → mean ${rowStats(r).mean?.toFixed(1) ?? "-"}`);
+    lines.push("", "Self-rating: " + OBJ.map((_, i) => S.ratings[i] || "-").join(" / "));
+    return lines.join("\n");
+}
+function sectionLine() {
+  const names = { explore: "Explore", test: "Test", explain: "Explain", challenge: "Exam" };
+  return Object.keys(names).map((st) => { let g = 0, t = 0; for (const [id, q] of Object.entries(QS)) if (q.step === st && q.marks) { t += q.marks; if (S.marks[id]) g += S.marks[id].score; } return `${names[st]} ${g}/${t}`; }).join(" · ");
+}
+const LESSON_ID = "DP1-C1.1-L3";
+function teacherView() {   // signed-in teacher: every model answer shown, all the time
+  if (window.__bvT) return; window.__bvT = true;
+  $$(".q[data-q]").forEach((el) => { const q = QS[el.dataset.q]; if (!q || !q.model) return;
+    const z = $(".modelzone", el); if (!z) return;
+    let m = `<div class="model" style="border:2px solid #7c3aed;background:#f5f3ff"><b>👩‍🏫 Teacher view · model answer:</b> ${esc(q.model)}`;
+    if (q.points) m += `<ul style="margin:6px 0 0;padding-left:18px">${q.points.map((p) => `<li>${esc(p.t)}</li>`).join("")}</ul>`;
+    z.innerHTML = m + "</div>"; const mb = $('[data-act="model"]', el); if (mb) { mb.disabled = false; mb.textContent = "Hide model answer"; } });
+}
+document.addEventListener("bv-teacher", teacherView); if (window.BV_TEACHER) setTimeout(teacherView, 0);
+const STEP_NO = { question: 1, explore: 2, test: 3, explain: 4, challenge: 5, reflect: 6 };
+function stepRows() {
+  const { g, t } = totals(); const rows = [];
+  for (const [st, n] of Object.entries(STEP_NO)) {
+    const ids = Object.keys(QS).filter((k) => QS[k].step === st);
+    const has = (k) => { const a = S.answers[k]; if (a == null) return false; if (typeof a === "object") return Object.values(a).some((v) => String(v || "").trim()); return String(a).trim().length > 0; };
+    const dataRows = st === "test" ? sortedRows("temp") : [];
+    if (!ids.some(has) && !dataRows.length) continue;
+    let sg = 0, sm = 0; const parts = [], fb = [];
+    for (const k of ids) {
+      const q = QS[k], a = S.answers[k];
+      const shown = (q.type === "mcq" ? (a == null ? "-" : "ABCD"[a]) : q.type === "vars" ? (a ? `IV ${a.iv || "-"}; DV ${a.dv || "-"}; CVs ${a.cv || "-"}` : "-") : Array.isArray(a) ? a.join(", ") : String(a || "-")).replace(/\s*\n\s*/g, " / ");
+      if (!q.marks) { parts.push(`${q.prompt} ${shown}`); continue; }
+      const mk = S.marks[k], sc = mk ? mk.score : 0; sm += q.marks; sg += sc;
+      parts.push(`${k} [${mk ? sc : "not marked"}/${q.marks}] ${shown}`);
+      if (sc < q.marks) {
+        if (q.points) { const hits = (mk && mk.res && mk.res.hits) || []; const miss = q.points.filter((p, i) => !hits[i]).map((p) => p.t); fb.push(`${k}: add ${miss.join("; ")}`); }
+        else fb.push(`${k}: check the model answer`);
+      }
+    }
+    const reps = ids.filter((k) => S.reps && S.reps[k] && S.reps[k].length).map((k) => S.reps[k].map((r) => `${k} Repeat ${r.n} ${r.score}/${QS[k].marks}`).join(", "));
+    if (reps.length) parts.push("REPEATS (practice, not counted): " + reps.join("; "));
+    if (dataRows.length) parts.push("Results (cm³ O₂ in 60 s): " + dataRows.map((r) => `${r.x}°C ${r.trials.map((x) => x.v).join("/")}`).join("; "));
+    const line = `[AUTO A=${g} TOTAL=${g}/${t}${sm ? ` THIS=${sg}/${sm}` : ""}] ` + parts.join("  ‖  ") + "  ‖  Feedback: " + (sm ? (fb.length ? fb.join(" | ") : "All marks gained in this step.") : "not marked");
+    rows.push([n, line]);
+  }
+  return rows;
+}
+async function submitToForm(btn) {
+  const msg = $("#copyMsg");
+  const name = String(S.name || "").trim(), cls = String(S.cls || "").trim();
+  if (!name || !cls) { msg.textContent = "Type your name and class first."; (name ? $("#stuClass") : $("#stuName")).focus(); return; }
+  const rows = stepRows();
+  if (!rows.length) { msg.textContent = "Answer some questions first, then submit."; return; }
+  btn.disabled = true; msg.textContent = "Sending…";
+  const { g, t } = totals();
+  try {
+    for (const [n, line] of rows) {
+      const body = new URLSearchParams();
+      body.append(FORM.lesson, LESSON_ID); body.append(FORM.name, name); body.append(FORM.cls, cls); body.append(FORM.step, String(n)); body.append(FORM.answers, line);
+      await fetch(FORM.url, { method: "POST", mode: "no-cors", body });
+    }
+    S.sentAt = new Date().toLocaleString(); save();
+    msg.textContent = `Submitted ${S.sentAt}: ${rows.length} step${rows.length > 1 ? "s" : ""}, ${g} / ${t} marks. You can submit again after improving your answers.`;
+  } catch (e) {
+    msg.textContent = "Not sent. Check your internet connection and press Submit again, or use Copy my results.";
+  } finally { btn.disabled = false; }
+}
+
+/* ---------------- init ---------------- */
+function init() {
+  $$(".q").forEach(renderQ);
+  syncControls(false); range.value = range.value || modeCfg().def; updateOut();
+  renderTable(); renderGraph(); drawMini(); renderLookback(); updateScore();
+  $$("#rating input").forEach((i) => (i.checked = S.ratings[i.name.slice(4)] === +i.value));
+  if (sampleFn) $$('[data-act="ai"]').forEach((x) => (x.hidden = false));
+}
+init();
+})();
+</script>
+
+<script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script><script src="/assets/sb-lesson.js?v=91ade111"></script><script src="/assets/tasktimer.js?v=91ade111" data-auto="lesson"></script>
+<script src="/kit/autosave.js"></script>
+<script src="/kit/download.js"></script>
+<script src="/assets/i18n.js?v=91ade111"></script>
+<script src="/assets/readopts.js?v=91ade111"></script>
+<script src="/assets/listen.js?v=91ade111" defer></script>
+<script src="/assets/toolsdock.js?v=91ade111" defer></script>
+<script src="/assets/helpdock.js?help=1&v=91ade111" defer></script>
+<script src="/assets/support-chat.js?v=91ade111" defer></script>
+<script>window.BV_LESSON = {"path": "catalase-lab", "title": "C1.1.8–C1.1.9 Factors Affecting Enzyme Activity: Catalase Lab", "course": "dp1", "courseName": "DP1", "subject": "Biology", "curriculum": "IB Diploma", "unit": "Lesson 3", "topic": ""};</script><script src="/assets/notebook.js?v=91ade111" defer></script>
+<script>window.BV_SCALE = "DP";</script>
+<script src="/assets/qtools.js?v=91ade111" defer></script>
+<script src="/assets/lvideo.js?v=91ade111" defer></script>
+<div class="card lv-media"><h3>🎬 Watch: C1.1 video lessons</h3><div class="lv-vids"><div class="lv-v"><div class="lv-frame"><button type="button" class="lv-play" data-play="1IPCCCUOGKT-gPg25KMz4Mohbe-RtLPwG" data-title="Enzymes &amp; Metabolism">▶ Enzymes &amp; Metabolism</button></div><p class="small"><b>Enzymes &amp; Metabolism</b></p></div></div><p class="small muted">Videos by <b>Teach Me Biology</b>, used with permission.</p></div><style>.lv-vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}.lv-v{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 8px rgba(15,23,42,.06)}.lv-v>p{margin:0;padding:10px 12px 12px}.lv-v.on{grid-column:1/-1}.lv-frame{position:relative;padding-top:56.25%;background:#0f172a;overflow:hidden}.lv-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:radial-gradient(circle,#1e3a8a,#0f172a);color:#fff;font:700 1rem system-ui;cursor:pointer;padding:12px}.lv-slides{max-height:80vh;overflow:auto;margin-top:10px;padding:8px;background:#f8fafc;border-radius:10px}.lv-qr{display:inline-block;vertical-align:middle;margin-left:8px}</style><script src="/assets/media.js?v=91ade111" defer></script></body>
+</html>

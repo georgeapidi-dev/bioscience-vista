@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><style id="bv-mobile">img,video,iframe,canvas,svg{max-width:100%}img,video{height:auto}select,input,textarea{max-width:100%}h1,h2,h3,h4{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap;overflow-x:auto}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}html,body{overflow-x:clip}}html body .notes>.say,html body button.say{position:static!important;float:right;margin:0 0 6px 10px!important;padding:2px 7px!important;font-size:.85rem!important;line-height:1.3!important;box-shadow:none!important}.totalbar{padding:3px 12px!important;font-size:.8rem!important}body{padding-bottom:64px}html body #dlkit-btn,html body #dlkit-pdf,html body #bvdock-btn{font-size:0!important;max-width:38px!important;width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;left:auto!important;right:calc(10px + env(safe-area-inset-right,0px))!important;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)!important}#dlkit-btn:hover,#dlkit-pdf:hover,#bvdock-btn:hover,#dlkit-btn:focus-visible,#dlkit-pdf:focus-visible,#bvdock-btn:focus-visible{opacity:1}html body #dlkit-btn{bottom:calc(44px + env(safe-area-inset-bottom,0px))!important}html body #dlkit-pdf{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}html body #bvdock-btn{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}#dlkit-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-pdf::before{content:"PDF";font:700 11px/1 system-ui,Arial,sans-serif}#bvdock-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-toast{bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}html body nav.a11y{display:grid!important;grid-template-columns:max-content repeat(3,max-content);gap:8px;align-items:stretch;justify-content:start;margin:0 0 14px!important}html body nav.a11y>span{align-self:center}html body nav.a11y>span{margin:0 4px 0 0!important;font-size:.95rem}html body nav.a11y button{position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:0!important;padding:6px 14px!important;font-size:.9rem!important;line-height:1.2;text-align:center;white-space:nowrap;border-radius:10px!important;border:2px solid #1f2937!important}html body nav.a11y button::before{font:700 .85rem/1 system-ui,Arial,sans-serif;display:inline-block;min-width:1.4em}nav.a11y button[data-a11y=big]::before{content:"A+"}nav.a11y button[data-a11y=dys]::before{content:"Aa"}nav.a11y button[data-a11y=hc]::before{content:"";width:14px;height:14px;min-width:0!important;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}body.a11y-hc nav.a11y button,html.a11y-hc nav.a11y button{border-color:#fff!important}nav.a11y button[aria-pressed=true]{padding-right:24px!important}nav.a11y button[aria-pressed=true]::after{content:"✓";font-weight:700;position:absolute;top:3px;right:7px;font-size:.8rem}@media (max-width:640px){html body nav.a11y{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;width:100%}html body nav.a11y>span{grid-column:1/-1}html body nav.a11y button{width:100%}html body nav.a11y button{flex-direction:column;gap:2px;white-space:normal;padding:6px 4px!important;font-size:.8rem!important;min-height:56px}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C1.1.14–C1.1.17 Controlling Enzymes · BSV Science</title>
+<style>
+
+:root{--bg:#f6f8f6;--card:#ffffff;--ink:#1f2a24;--muted:#5d6b62;--green:#1b6b3a;--green2:#2e8b57;--tint:#e8f3ec;--amber:#fff4d6;--amberline:#c98a00;--line:#d5e0d8;--red:#b03a2e;--focus:#2e86ab}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}}
+:root[data-theme="dark"]{--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header.hero{background:var(--green);color:#fff;border-radius:14px;padding:22px 22px 18px}
+:root[data-theme="dark"] header.hero{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) header.hero{color:#0d1510}}
+.hero h1{margin:0 0 4px;font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.2}
+.hero .meta{opacity:.9;font-size:.9rem}
+.hero .big{margin-top:12px;font-size:1.1rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.signin{display:grid;grid-template-columns:1fr 140px;gap:10px}
+@media(max-width:520px){.signin{grid-template-columns:1fr}}
+label.f{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+.dots{display:flex;gap:6px}
+.dot{flex:1;text-align:center;font-size:.72rem;color:var(--muted);text-decoration:none}
+.dot span{display:block;height:8px;border-radius:5px;background:var(--line);margin-bottom:4px}
+.dot.done span{background:var(--green2)}
+.dot.done{color:var(--green);font-weight:600}
+.step{scroll-margin-top:70px}
+.stephead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.8rem;letter-spacing:.04em}
+:root[data-theme="dark"] .chip{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .chip{color:#0d1510}}
+.stephead h2{margin:0;font-size:1.3rem}
+.mins{color:var(--muted);font-size:.85rem}
+.notes{background:var(--tint);border-color:transparent}
+.notes h3,.task h3{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:3px 0}
+.withqr{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.qr{text-align:center;font-size:.75rem;color:var(--muted);max-width:120px}
+.qr img{width:96px;height:96px;background:#fff;padding:4px;border-radius:6px}
+figure{margin:14px 0 0;text-align:center}
+figure img{max-width:100%;border-radius:8px}
+figcaption{font-size:.85rem;color:var(--muted);font-style:italic}
+.credit{font-size:.72rem;color:var(--muted)}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.choices label{border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--card)}
+.choices input{accent-color:var(--green)}
+ol.method{padding-left:22px;margin:6px 0}
+.safety{border-left:0;background:color-mix(in srgb,var(--red) 10%,var(--card));border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.safety b{color:var(--red)}
+.task{border:2px solid var(--green)}
+.q{margin:12px 0}
+.q .ql{font-weight:600;margin-bottom:4px}
+.q .ql em{font-style:normal;color:var(--muted);font-weight:400;font-size:.8rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:var(--tint)}
+td input{min-width:52px;text-align:center;padding:6px 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;background:var(--green);color:#fff;font-weight:600}
+:root[data-theme="dark"] button{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) button{color:#0d1510}}
+button.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+button[disabled]{opacity:.6;cursor:wait}
+.status{font-size:.88rem;color:var(--muted)}
+.status.ok{color:var(--green);font-weight:600}
+.status.err{color:var(--red);font-weight:600}
+canvas{width:100%;max-width:640px;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:10px}
+footer{color:var(--muted);font-size:.78rem;margin:30px 0 40px}
+footer a{color:var(--green)}
+.banner{background:var(--amber);border:1px solid var(--amberline);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+.hidden{display:none}
+.simcard h3{margin:0 0 2px;font-size:1.05rem;color:var(--green)}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:10px}
+@media(max-width:700px){.simgrid{grid-template-columns:1fr}}
+.ctrl{margin:8px 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--green)}
+.ctrl select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.readout div{background:var(--tint);border-radius:8px;padding:8px;text-align:center}
+.readout b{display:block;font-size:1.35rem;color:var(--green);font-variant-numeric:tabular-nums}
+.readout span{font-size:.75rem;color:var(--muted)}
+#simcanvas{width:100%;margin-top:0;aspect-ratio:4/3}
+#simgraph{width:100%;max-width:none}
+.simtable td,.simtable th{font-variant-numeric:tabular-nums}
+.simtable td.mean{font-weight:700;color:var(--green)}
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .tip{color:var(--ink)}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.x{background:none;color:var(--muted);padding:2px 8px;border:1px solid var(--line);font-weight:400}
+
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.cards{display:grid;gap:8px;margin-top:8px}
+.cardrow{display:grid;grid-template-columns:44px 1fr 110px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.cardrow b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;align-items:center;justify-content:center}
+:root[data-theme="dark"] .cardrow b{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .cardrow b{color:#0d1510}}
+.cardrow select,.sel{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.9rem}
+.chain span.link{background:var(--tint);border-radius:8px;padding:4px 8px}
+.quiz{display:grid;gap:12px}
+.qq{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qq .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+@media(max-width:560px){.qq .opts{grid-template-columns:1fr}}
+.qq label{border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;background:var(--card)}
+.qq input{accent-color:var(--green)}
+.tl{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.tl .btns{display:flex;gap:4px}
+.tl label{padding:4px 10px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.85rem}
+.tl input{display:none}
+.tl input:checked+span{font-weight:700}
+.tl .g input:checked+span{color:#2e7d32}.tl .a input:checked+span{color:#b7791f}.tl .r input:checked+span{color:#c0392b}
+.figs2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.figs2{grid-template-columns:1fr}}
+.totalbar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px;font-size:.9rem;text-align:center;z-index:5}
+
+.small{font-size:.82rem}figure img{height:auto}.muted{color:var(--muted)}
+details.card summary{cursor:pointer}
+table.left td,table.left th{text-align:left}
+.udl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.udl>div{background:var(--tint);border-radius:10px;padding:10px 12px}
+.udl b{color:var(--green)}.udl ul{margin:4px 0 0;padding-left:18px;font-size:.9rem}
+@media(max-width:640px){.udl{grid-template-columns:1fr}}
+.notes{position:relative}
+.say{position:absolute;top:8px;right:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:4px 9px;font-size:1rem}
+:root[data-theme="dark"] .say{color:var(--ink)}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .say{color:var(--ink)}}
+.notes ul,.notes ol{padding-right:40px}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:14px}
+.vid{display:grid;gap:2px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);text-decoration:none;color:var(--ink)}
+.vid b{color:var(--green)}.vid span{font-size:.8rem;color:var(--muted)}
+.vid:hover{border-color:var(--green)}
+.matchlist{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:1fr minmax(0,220px);gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+@media(max-width:560px){.mrow{grid-template-columns:1fr}}
+.order{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.order{grid-template-columns:1fr 1fr}}
+.order label{display:grid;gap:4px}.order label span{font-weight:700;color:var(--green)}
+.tick{display:inline-flex;gap:8px;align-items:center}
+.hint{font-weight:400;font-size:.8rem;color:var(--muted)}
+#sim{width:100%;max-width:none;margin-top:0;aspect-ratio:4/3;background:#f4f7f5}
+.ctrl select{width:100%}
+
+.withlink{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btnlink{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:600;border-radius:9px;padding:9px 16px}
+:root[data-theme="dark"] .btnlink{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .btnlink{color:#0d1510}}
+.notes h3{padding-right:40px}
+details.hint{margin-top:4px;font-size:.88rem;color:var(--muted)}
+details.hint summary{cursor:pointer;color:var(--green)}
+.chal{border-top:1px dashed var(--line);padding-top:10px}
+table.sort td.lbl{text-align:left}
+table.sort select{min-width:136px}
+.model{margin-top:10px}
+.model summary{cursor:pointer}
+.model ul{margin:6px 0 0;padding-left:20px}
+.model li{margin:4px 0}
+details.card>.model{background:var(--tint);border-radius:8px;padding:8px 12px}
+.tl .btns label{min-width:34px;text-align:center}
+</style>
+<script src="/assets/icons.js?v=91ade111" defer></script><script src="/assets/search.js?v=91ade111" defer></script><script src="/assets/guard.js?v=91ade111" defer></script></head>
+<body><div id="ev-subj" data-s="s" hidden></div><div style="font:600 14px/1.4 system-ui,Arial,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;max-width:100%;overflow-wrap:anywhere"><a href="/bio/" style="color:#2d6a4f;text-decoration:none">← IB Biology lessons</a> · <a href="/lessons/" style="color:#2d6a4f;text-decoration:none">All classes</a> · <a href="/dashboard/" style="color:#be185d;text-decoration:none">My dashboard</a> · <a href="/" style="color:#2d6a4f;text-decoration:none">BioScienceVista home</a><span style="display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle"><a href="/international-baccalaureate/" style="padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">IB</a><a href="/cambridge-international/" style="padding:2px 10px;border-radius:999px;background:#0369a1;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Cambridge</a><a href="/cbe/" style="padding:2px 10px;border-radius:999px;background:#15803d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Kenya CBE</a><a href="/edexcel/" style="padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Edexcel</a></span></div>
+<div class="wrap">
+<header class="hero">
+  <h1>C1.1.14–C1.1.17 Controlling Enzymes</h1>
+  <div class="meta">IB DP Biology · C1.1 Enzymes &amp; Metabolism · Lesson 5 of 5 · C1.1.14 – C1.1.17 · HL only (AHL) · 75 minutes · Prepared by BioScienceVista</div>
+  <div class="big">Guiding question: How can cells and medicines switch enzymes off – temporarily or permanently?</div>
+</header>
+
+<div class="card">
+  <div class="signin">
+    <div><label class="f" for="sname">Your full name</label><input id="sname" type="text" autocomplete="name" placeholder="e.g. Amina Otieno"></div>
+    <div><label class="f" for="scls">Class</label><input id="scls" type="text" placeholder="DP1"></div>
+  </div>
+  <div class="status" style="margin-top:8px">Type your name and class first. Answer every question in a step, then press <b>Save step</b>: it marks your work, shows the model answers and sends your mark to your teacher. <b>Your first save of each step is the mark that counts</b>, so check your answers before you save.</div>
+</div>
+
+<link rel="stylesheet" href="/assets/slides.css?v=91ade111"><div id="lv-deck" class="card"><p class="small muted">Loading the lesson slides…</p></div><script src="/assets/slides.js?v=91ade111" defer></script><div class="progress"><div class="dots" id="dots"></div></div>
+
+<div class="card notes"><h3>By the end of this lesson I can</h3><ul><li>Explain non-competitive inhibition via allosteric sites.</li><li>Explain competitive inhibition using statins and distinguish the two types by the effect of substrate concentration.</li><li>Explain feedback inhibition using the isoleucine pathway.</li><li>Explain mechanism-based inhibition using penicillin, including resistance.</li></ul></div>
+
+
+
+<details class="card"><summary><b>Today's inquiry</b> (tap to open)</summary>
+  <div class="tbl" style="margin-top:8px"><table class="left"><tr><th>Step</th><th>Time</th><th>What you do</th></tr><tr><td><b>1. Question</b></td><td>5 min</td><td>Hook: penicillin poster – how can a mould chemical kill bacteria but not us?</td></tr><tr><td><b>2. Explore</b></td><td>15 min</td><td>Task 1 – competitive and non-competitive inhibition; statins.</td></tr><tr><td><b>3. Test</b></td><td>15 min</td><td>Task 2 – identify inhibitors X and Y from experimental data.</td></tr><tr><td><b>4. Explain</b></td><td>20 min</td><td>Task 3 – feedback inhibition (isoleucine) and penicillin.</td></tr><tr><td><b>5. Challenge</b></td><td>15 min</td><td>Exam-style questions.</td></tr><tr><td><b>6. Reflect</b></td><td>5 min</td><td>Sort the four types of inhibition by: reversible? site? example?</td></tr></table></div></details>
+
+<div class="card"><h3 style="margin:0 0 6px;font-size:1rem">Choose how you learn and show it</h3>
+  <div class="udl">
+    <div><b>Engage</b><ul><li>Start from a real puzzle</li><li>Pair talk, then write</li><li>Optional Challenge boxes for stretch</li></ul></div>
+    <div><b>Learn</b><ul><li>Notes, real diagrams and videos</li><li>Press 🔊 to hear notes read aloud</li><li>Open a Worked example when you need one</li></ul></div>
+    <div><b>Show</b><ul><li>Type answers here; sketches go in your book</li><li>Support hints under every question</li><li>Model answers appear after you save</li></ul></div>
+  </div>
+  <div class="small muted" style="margin-top:8px"><b>Key terms:</b> inhibitor, allosteric site, non-competitive, competitive, statin, HMG-CoA reductase, feedback inhibition, end product, threonine deaminase, isoleucine, mechanism-based inhibition, transpeptidase, penicillin, resistance</div></div>
+
+<div class="card lv-media"><h3>🎬 Watch: C1.1 video lessons</h3><div class="lv-vids"><div class="lv-v"><div class="lv-frame"><button type="button" class="lv-play" data-play="1IPCCCUOGKT-gPg25KMz4Mohbe-RtLPwG" data-title="Enzymes &amp; Metabolism">▶ Enzymes &amp; Metabolism</button></div><p class="small"><b>Enzymes &amp; Metabolism</b></p></div></div><p class="small muted">Videos by <b>Teach Me Biology</b>, used with permission.</p></div><style>.lv-vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}.lv-v{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 8px rgba(15,23,42,.06)}.lv-v>p{margin:0;padding:10px 12px 12px}.lv-v.on{grid-column:1/-1}.lv-frame{position:relative;padding-top:56.25%;background:#0f172a;overflow:hidden}.lv-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:radial-gradient(circle,#1e3a8a,#0f172a);color:#fff;font:700 1rem system-ui;cursor:pointer;padding:12px}.lv-slides{max-height:80vh;overflow:auto;margin-top:10px;padding:8px;background:#f8fafc;border-radius:10px}.lv-qr{display:inline-block;vertical-align:middle;margin-left:8px}</style><script src="/assets/media.js?v=91ade111" defer></script><main><section class="step" id="step1"><div class="stephead"><span class="chip">STEP 1 · QUESTION</span><h2>Start with a puzzle</h2><span class="mins">5 min</span></div><div class="card notes"><p style="margin:0">In the 1940s penicillin was called a &#x27;wonder drug&#x27;. It kills many bacteria but leaves your own cells unharmed. Today some bacteria shrug it off completely.</p></div><figure><img alt="Penicillin – first mass-produced in the 1940s – saved millions of lives; antibiotics are still vital in hospitals today." src="/assets/img/a8b550a206c16839035f.jpg" width="900" height="416" loading="lazy"><figcaption>Penicillin – first mass-produced in the 1940s – saved millions of lives; antibiotics are still vital in hospitals today.</figcaption><div class="credit">Source: OpenStax Microbiology (openstax.org)</div></figure><div class="card task"><h3>Your ideas (not marked)</h3><div class="q"><div class="ql">Q1 What might penicillin target in bacteria that human cells do not have?</div><textarea data-save="s1q0" data-label="Q1"></textarea></div><div class="q"><div class="ql">Q2 How could bacteria become resistant?</div><textarea data-save="s1q1" data-label="Q2"></textarea></div><p class="small muted">Talk with a partner for 2 minutes, then write. You will come back to these in Step 6.</p><div class="row"><button type="button" data-step="1">Save step 1</button><span class="status" id="st1"></span></div><div class="feedback hidden" id="fb1"></div></div></section><section class="card" id="cbe-labs" style="border-left:8px solid #0f766e;background:#f0fdfa;color:#1f2937"><h2 style="margin-top:0">🔬 Virtual lab for this lesson</h2><p>Do the practical online: plan it, collect results, draw the graph and write it up. Nothing to install: it runs in the browser, so it works on a shared school computer.</p><p style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn" href="/simulations/enzyme/" style="display:inline-block;padding:8px 14px;border-radius:10px;background:#0f766e;color:#fff;text-decoration:none;font-weight:600">Enzyme activity laboratory</a></p><p class="small" style="margin:4px 0 0"><b>Quick simulators:</b> <a href="/simulations/play/?s=lockkey" style="color:#0f766e;font-weight:600">Enzyme and substrate: lock and key</a></p></section><div class="card sim" data-sim="lockkey"></div><section class="step" id="step2"><div class="stephead"><span class="chip">STEP 2 · EXPLORE</span><h2>Competitive and non-competitive inhibition</h2><span class="mins">15 min</span></div>
+<div class="card sim" data-sim="enzyme" data-caption="Compare a competitive and a non-competitive inhibitor. Which one can be overcome with more substrate?"></div>
+<div class="figs2"><figure class="wide" data-vd data-vd-src="/assets/figs/dpbio/interactive/enzyme-inhibition.svg" data-vd-orig="/assets/img/15c1954fa4e418763f11.jpg" data-vd-orig-alt="Competitive inhibitors bind to the active site; non-competitive inhibitors bind to an allosteric site elsewhere on the enzyme." data-vd-orig-credit="Original image: Source: OpenStax Microbiology (openstax.org)"><img class="vd-ph" src="/assets/figs/dpbio/interactive/enzyme-inhibition.svg" alt="Competitive and non-competitive inhibition" loading="lazy" width="1200" height="660" style="width:100%;height:auto;background:#fff;border-radius:10px"><figcaption>Competitive inhibitors bind to the active site; non-competitive inhibitors bind to an allosteric site elsewhere on the enzyme. <span class="vd-tip">Click any structure to read about it; use Test yourself to practise the labels.</span></figcaption><div class="credit">Diagram drawn for BSV Science</div></figure><figure><img alt="Allosteric regulation: an inhibitor binding at an allosteric (regulatory) site changes the shape of the active site." src="/assets/img/bf15a9b8513b53854506.jpg" width="900" height="675" loading="lazy"><figcaption>Allosteric regulation: an inhibitor binding at an allosteric (regulatory) site changes the shape of the active site.</figcaption><div class="credit">Source: OpenStax Biology 2e (openstax.org)</div></figure></div><div class="banner"><b>Memory hook:</b> ALLO-steric = &#x27;other&#x27; site → changes the shape elsewhere</div><div class="tbl card" style="padding:10px"><table class="left"><tr><th></th><th>Competitive</th><th>Non-competitive</th></tr><tr><th>Binds to</th><td>Active site</td><td>Allosteric site</td></tr><tr><th>Shape</th><td>Similar to substrate</td><td>Not similar to substrate</td></tr><tr><th>How it inhibits</th><td>Blocks substrate from active site</td><td>Changes shape of active site</td></tr><tr><th>Effect of more substrate</th><td>Overcomes inhibition – max rate reached</td><td>Cannot overcome – max rate lowered</td></tr><tr><th>Example</th><td>Statins (HMG-CoA reductase)</td><td>Isoleucine on threonine deaminase; ATP on PFK</td></tr></table></div><figure><img alt="Competitive inhibitors lower the rate at low substrate concentrations but the maximum rate is still reached; non-competitive inhibitors lower the maximum rate." src="/assets/img/5807cfcd778849d4187c.jpg" width="900" height="646" loading="lazy"><figcaption>Competitive inhibitors lower the rate at low substrate concentrations but the maximum rate is still reached; non-competitive inhibitors lower the maximum rate.</figcaption><div class="credit">Source: OpenStax Biology 2e (openstax.org)</div></figure><div class="banner"><b>Memory hook:</b> Competitive = Copycat in the Centre · Non-competitive = Not there, Nudges shape</div><details class="card"><summary><b>Worked example</b> Explain why the effect of a competitive inhibitor, but not a non-competitive inhibitor, can be reduced by increasing substrate concentration. [3]</summary><div class="model"><b>Model answer</b><ul><li>Competitive inhibitor binds to the active site/competes with substrate ✓</li><li>more substrate molecules → substrate more likely to collide with/occupy active sites than inhibitor ✓</li><li>non-competitive inhibitor binds to an allosteric site changing the active site, so substrate cannot bind however much is added ✓</li></ul></div></details><style>.vhead{margin:18px 0 8px;font-size:1.05rem}.videos{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr))!important;gap:14px!important;margin-top:6px!important}.vwrap{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 8px rgba(15,23,42,.06);transition:transform .15s,box-shadow .15s}.vwrap:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.12)}.vwrap .vid{display:block!important;position:relative;border:0!important;border-radius:0!important;padding:0!important;background:none!important;flex:1}.vwrap .vid img{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:cover;border-radius:0!important;background:#0f172a}.vwrap .vid:has(img)::after{content:"\25B6";position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;display:grid;place-items:center;color:#fff;font-size:2rem;text-shadow:0 2px 10px rgba(0,0,0,.6);background:linear-gradient(transparent 55%,rgba(0,0,0,.25))}.vwrap .vid>div{padding:10px 12px 4px}.vwrap .vid:not(:has(img)){padding:14px 12px 4px!important}.vwrap .vid b{color:var(--ink)!important;font-size:.95rem;line-height:1.3}.vwrap .vid span{display:block;margin-top:4px;font-size:.78rem;color:var(--green)}.vwrap .lv-qr{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:6px 12px 12px;font-size:.74rem;color:var(--muted)}.vwrap .lv-qr svg{width:44px!important;height:44px!important;border:1px solid var(--line)}.vwrap .lv-qr i{font-style:normal}@media print{.vwrap .lv-qr svg{width:72px!important;height:72px!important}}</style><h3 class="vhead">🎬 Videos for this lesson</h3><div class="videos"><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=GJPUoEl2Qs8"><b>▶ Enzyme Inhibition – Animation</b><span>Watch before or while you answer. Captions on if you need them.</span></a></div><div class="videos"><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=xDEMRKwtWVM"><b>▶ How do Statins Work?</b><span>Watch before or while you answer. Captions on if you need them.</span></a></div><div class="card task"><h3>Task 1 – Competitive and non-competitive inhibition · 11 marks</h3><div class="q"><div class="ql">1.1 State what is meant by an allosteric site. <em>1 marks</em></div><textarea data-save="q2_0" data-label="1.1"></textarea><details class="hint"><summary>Support hint</summary>Allo = other.</details></div><div class="q"><div class="ql">1.2 Explain how a non-competitive inhibitor reduces enzyme activity. <em>3 marks</em></div><textarea data-save="q2_1" data-label="1.2"></textarea><details class="hint"><summary>Support hint</summary>Binding → conformational change → ?</details></div><div class="q"><div class="ql">1.3 Explain how statins lower blood cholesterol. <em>3 marks</em></div><textarea data-save="q2_2" data-label="1.3"></textarea><details class="hint"><summary>Support hint</summary>Name the enzyme.</details></div><div class="q"><div class="ql">1.4 Copy and complete a comparison table of competitive and non-competitive inhibition (binding site, shape, effect of adding more substrate, example). <em>4 marks</em></div><textarea data-save="q2_3" data-label="1.4"></textarea><details class="hint"><summary>Support hint</summary>Use the table in the notes as a check.</details></div><div class="q chal"><div class="ql">Challenge (optional, not marked) Suggest why statin doses are usually taken daily rather than once.</div><textarea data-save="c2" data-label="Challenge"></textarea></div><div class="row"><button type="button" data-step="2">Save step 2</button><span class="status" id="st2"></span></div><div class="feedback hidden" id="fb2"></div></div></section><section class="step" id="step3"><div class="stephead"><span class="chip">STEP 3 · TEST</span><h2>Identify the inhibitor from data</h2><span class="mins">15 min</span></div><div class="videos"><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=GJPUoEl2Qs8"><b>▶ Enzyme Inhibition – Animation</b><span>Watch before or while you answer. Captions on if you need them.</span></a></div><div class="card notes"><b>What to do:</b> A biochemist measured the rate of an enzyme reaction at different substrate concentrations with no inhibitor, with inhibitor X and with inhibitor Y. Use the graph to test your understanding.</div><figure><img alt="Rate of an enzyme-catalysed reaction with no inhibitor, with inhibitor X and with inhibitor Y." src="/assets/img/27cca442709af77660b7.jpg" width="900" height="563" loading="lazy"><figcaption>Rate of an enzyme-catalysed reaction with no inhibitor, with inhibitor X and with inhibitor Y.</figcaption><div class="credit">Source: Graph plotted for this lesson</div></figure><div class="card task"><h3>Task 2 – Identify the inhibitor from data · 6 marks</h3><div class="q"><div class="ql">2.1 Compare the curves for X and Y at high substrate concentration (20 mmol dm⁻³). <em>2 marks</em></div><textarea data-save="q3_0" data-label="2.1"></textarea><details class="hint"><summary>Support hint</summary>Read the rates.</details></div><div class="q"><div class="ql">2.2 Identify which inhibitor is competitive and which is non-competitive. Justify using the data. <em>2 marks</em></div><textarea data-save="q3_1" data-label="2.2"></textarea><details class="hint"><summary>Support hint</summary>Which one is overcome by more substrate?</details></div><div class="q"><div class="ql">2.3 Explain, in terms of binding, why inhibitor Y lowers the maximum rate. <em>2 marks</em></div><textarea data-save="q3_2" data-label="2.3"></textarea><details class="hint"><summary>Support hint</summary>Allosteric site.</details></div><div class="q chal"><div class="ql">Challenge (optional, not marked) Predict the curve for inhibitor X if its concentration were doubled.</div><textarea data-save="c3" data-label="Challenge"></textarea></div><div class="row"><button type="button" data-step="3">Save step 3</button><span class="status" id="st3"></span></div><div class="feedback hidden" id="fb3"></div></div></section><section class="step" id="step4"><div class="stephead"><span class="chip">STEP 4 · EXPLAIN</span><h2>Feedback inhibition and penicillin</h2><span class="mins">20 min</span></div><figure class="wide" data-vd data-vd-src="/assets/figs/dpbio/interactive/end-product-inhibition.svg" data-vd-orig="/assets/img/3da5fcac48633e7e62e2.jpg" data-vd-orig-alt="Feedback inhibition in bacteria: the end product isoleucine binds to an allosteric site of threonine deaminase (enzyme 1) and switches off its own production." data-vd-orig-credit="Original image: Source: OpenStax Biology 2e (openstax.org)"><img class="vd-ph" src="/assets/figs/dpbio/interactive/end-product-inhibition.svg" alt="End-product inhibition" loading="lazy" width="1100" height="520" style="width:100%;height:auto;background:#fff;border-radius:10px"><figcaption>Feedback inhibition in bacteria: the end product isoleucine binds to an allosteric site of threonine deaminase (enzyme 1) and switches off its own production. <span class="vd-tip">Click any structure to read about it; use Test yourself to practise the labels.</span></figcaption><div class="credit">Diagram drawn for BSV Science</div></figure><div class="banner"><b>Memory hook:</b> The end product puts the brakes on the first enzyme.</div><details class="card"><summary><b>Worked example</b> Explain how isoleucine regulates its own synthesis. [3]</summary><div class="model"><b>Model answer</b><ul><li>Isoleucine (end product) binds to the allosteric site of threonine deaminase, the first enzyme of the pathway ✓</li><li>this changes the shape of the active site so threonine cannot bind / pathway stops ✓</li><li>when isoleucine levels fall it detaches (reversible) and the pathway resumes – negative feedback ✓</li></ul></div></details><div class="figs2"><figure class="wide" data-vd data-vd-src="/assets/figs/dpbio/interactive/penicillin-action.svg" data-vd-orig="/assets/img/afe6a96f3cd5200c886c.jpg" data-vd-orig-alt="Peptidoglycan: sugar chains (NAG and NAM) held together by peptide cross-links. Transpeptidases make these cross-links." data-vd-orig-credit="Original image: Source: OpenStax Microbiology (openstax.org)"><img class="vd-ph" src="/assets/figs/dpbio/interactive/penicillin-action.svg" alt="How penicillin works" loading="lazy" width="1100" height="600" style="width:100%;height:auto;background:#fff;border-radius:10px"><figcaption>Peptidoglycan: sugar chains (NAG and NAM) held together by peptide cross-links. Transpeptidases make these cross-links. <span class="vd-tip">Click any structure to read about it; use Test yourself to practise the labels.</span></figcaption><div class="credit">Diagram drawn for BSV Science</div></figure><figure><img alt="Penicillins and related antibiotics all contain a β-lactam ring – the reactive part that binds irreversibly to the transpeptidase active site." src="/assets/img/3f017969dee80ae0071d.jpg" width="900" height="629" loading="lazy"><figcaption>Penicillins and related antibiotics all contain a β-lactam ring – the reactive part that binds irreversibly to the transpeptidase active site.</figcaption><div class="credit">Source: OpenStax Microbiology (openstax.org)</div></figure></div><div class="banner"><b>Memory hook:</b> Penicillin = Permanent: it Plugs the transPeptidase for good.</div><details class="card"><summary><b>Worked example</b> Explain how a mutation in a bacterium can make it resistant to penicillin. [2]</summary><div class="model"><b>Model answer</b><ul><li>Mutation changes the amino acid sequence/shape of the transpeptidase active site ✓</li><li>penicillin can no longer bind, but the enzyme can still form cross-links, so the cell wall is still made ✓</li></ul></div></details><div class="videos"><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6EDBlowVST0"><b>▶ Amoeba Sisters – Enzyme Examples, Cofactors, Inhibitors &amp; Feedback Inhibition</b><span>Watch before or while you answer. Captions on if you need them.</span></a></div><div class="videos"><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=a81nHSqQuvI"><b>▶ Penicillin Mechanism of Action – Animation</b><span>Watch before or while you answer. Captions on if you need them.</span></a></div><div class="card task"><h3>Task 3 – Feedback inhibition and penicillin · 11 marks</h3><div class="q"><div class="ql">3.1 Using the figure, explain how the isoleucine pathway is regulated by feedback inhibition. <em>3 marks</em></div><textarea data-save="q4_0" data-label="3.1"></textarea><details class="hint"><summary>Support hint</summary>End product → first enzyme.</details></div><div class="q"><div class="ql">3.2 Suggest why it is the first enzyme of the pathway that is inhibited. <em>1 marks</em></div><textarea data-save="q4_1" data-label="3.2"></textarea><details class="hint"><summary>Support hint</summary>Intermediates and resources.</details></div><div class="q"><div class="ql">3.3 Explain why penicillin is described as a mechanism-based inhibitor. <em>2 marks</em></div><textarea data-save="q4_2" data-label="3.3"></textarea><details class="hint"><summary>Support hint</summary>Reversible?</details></div><div class="q"><div class="ql">3.4 Explain why penicillin kills growing bacteria but does not harm human cells. <em>3 marks</em></div><textarea data-save="q4_3" data-label="3.4"></textarea><details class="hint"><summary>Support hint</summary>Cell walls and osmosis.</details></div><div class="q"><div class="ql">3.5 Explain how bacteria become resistant to penicillin. <em>2 marks</em></div><textarea data-save="q4_4" data-label="3.5"></textarea><details class="hint"><summary>Support hint</summary>Change to the enzyme.</details></div><div class="q chal"><div class="ql">Challenge (optional, not marked) Compare feedback inhibition with mechanism-based inhibition (at least three differences).</div><textarea data-save="c4" data-label="Challenge"></textarea></div><div class="row"><button type="button" data-step="4">Save step 4</button><span class="status" id="st4"></span></div><div class="feedback hidden" id="fb4"></div></div></section><section class="step" id="step5"><div class="stephead"><span class="chip">STEP 5 · CHALLENGE</span><h2>Exam-style questions</h2><span class="mins">15 min</span></div><div class="card notes"><p style="margin:0">Answer under exam conditions: no notes. Total: 11 marks.</p></div><div class="card task"><h3>Paper 1A and Paper 2 style · 11 marks</h3><div class="quiz"><div class="qq"><b>E1 Which describes a non-competitive inhibitor?</b> <em class="muted small">[1]</em><div class="opts"><label><input type="radio" name="e0" value="A" data-save="e0"> A. It binds to the active site and is similar in shape to the substrate</label><label><input type="radio" name="e0" value="B" data-save="e0"> B. It binds to an allosteric site and its effect is not reversed by adding more substrate</label><label><input type="radio" name="e0" value="C" data-save="e0"> C. It binds permanently by covalent bonds to the active site</label><label><input type="radio" name="e0" value="D" data-save="e0"> D. It increases the maximum rate of reaction</label></div></div><div class="qq"><b>E2 In the pathway from threonine to isoleucine, which enzyme is inhibited by isoleucine?</b> <em class="muted small">[1]</em><div class="opts"><label><input type="radio" name="e1" value="A" data-save="e1"> A. Threonine deaminase</label><label><input type="radio" name="e1" value="B" data-save="e1"> B. Transpeptidase</label><label><input type="radio" name="e1" value="C" data-save="e1"> C. HMG-CoA reductase</label><label><input type="radio" name="e1" value="D" data-save="e1"> D. RuBisCO</label></div></div><div class="q"><div class="ql">E3 Explain how penicillin acts as a mechanism-based inhibitor and how bacteria can become resistant. <em>[5]</em></div><textarea data-save="e2" data-label="E3" style="min-height:120px"></textarea></div><div class="q"><div class="ql">E4 Distinguish between competitive and non-competitive inhibition, including the effect of substrate concentration. <em>[4]</em></div><textarea data-save="e3" data-label="E4" style="min-height:120px"></textarea></div></div><div class="row"><button type="button" data-step="5">Save step 5</button><span class="status" id="st5"></span></div><div class="feedback hidden" id="fb5"></div></div></section><section class="step" id="step6"><div class="stephead"><span class="chip">STEP 6 · REFLECT</span><h2>Exit ticket</h2><span class="mins">5 min</span></div><div class="card task"><h3>Exit ticket (not marked)</h3><div class="q"><div class="ql">Sort: competitive, non-competitive, feedback, mechanism-based – reversible or not? Which site? One example each.</div><textarea data-save="s6q0" data-label="Sort: competitive, non-competitive, feed"></textarea></div><div class="q"><div class="ql">Why do doctors worry about antibiotic resistance?</div><textarea data-save="s6q1" data-label="Why do doctors worry about antibiotic re"></textarea></div><div class="q"><div class="ql">Go back to your Step 1 questions. Which can you now answer?</div><textarea data-save="s6back" data-label="Step 1 questions"></textarea></div><div class="q"><div class="ql">Rate yourself on each objective</div><div class="muted small">1 = not yet · 2 = with help · 3 = on my own · 4 = I could teach it</div><div class="tl"><span><b class="tl-code">C1.1.14</b> Explain non-competitive inhibition via allosteric sites.</span><span class="btns"><label><input type="radio" name="ob0" value="1" data-save="ob0"><span>1</span></label><label><input type="radio" name="ob0" value="2" data-save="ob0"><span>2</span></label><label><input type="radio" name="ob0" value="3" data-save="ob0"><span>3</span></label><label><input type="radio" name="ob0" value="4" data-save="ob0"><span>4</span></label></span></div><div class="tl"><span><b class="tl-code">C1.1.15</b> Explain competitive inhibition using statins and distinguish the two types by the effect of substrate concentration.</span><span class="btns"><label><input type="radio" name="ob1" value="1" data-save="ob1"><span>1</span></label><label><input type="radio" name="ob1" value="2" data-save="ob1"><span>2</span></label><label><input type="radio" name="ob1" value="3" data-save="ob1"><span>3</span></label><label><input type="radio" name="ob1" value="4" data-save="ob1"><span>4</span></label></span></div><div class="tl"><span><b class="tl-code">C1.1.16</b> Explain feedback inhibition using the isoleucine pathway.</span><span class="btns"><label><input type="radio" name="ob2" value="1" data-save="ob2"><span>1</span></label><label><input type="radio" name="ob2" value="2" data-save="ob2"><span>2</span></label><label><input type="radio" name="ob2" value="3" data-save="ob2"><span>3</span></label><label><input type="radio" name="ob2" value="4" data-save="ob2"><span>4</span></label></span></div><div class="tl"><span><b class="tl-code">C1.1.17</b> Explain mechanism-based inhibition using penicillin, including resistance.</span><span class="btns"><label><input type="radio" name="ob3" value="1" data-save="ob3"><span>1</span></label><label><input type="radio" name="ob3" value="2" data-save="ob3"><span>2</span></label><label><input type="radio" name="ob3" value="3" data-save="ob3"><span>3</span></label><label><input type="radio" name="ob3" value="4" data-save="ob3"><span>4</span></label></span></div></div><div class="row"><button type="button" data-step="6">Save step 6</button><span class="status" id="st6"></span></div><div class="feedback hidden" id="fb6"></div></div></section><section class="card" id="lv-dpexam" data-marks="35" style="border-left:8px solid #7c3aed;background:#f5f3ff;color:#1f2937"><h3 style="margin:0 0 6px">📝 Exam-style questions · Paper 1A, 1B, 2A and 2B</h3><p style="margin:0 0 10px">17 questions, 35 marks, about 50 minutes, in the style of the IB Biology papers: multiple choice (1A), a data-based question (1B), data analysis and short answers (2A) and an extended response (2B). Answer them after the six steps. You get detailed feedback when you submit, and your result as an IB grade 1–7.</p><a class="btnlink" style="background:#7c3aed;color:#fff" href="/quizzes/#08f4062b-93bb-58aa-82e5-be3511b6c91a">Open the exam-style questions</a></section></main>
+<footer>Images: OpenStax Biology 2e, Microbiology, Anatomy &amp; Physiology 2e and Chemistry 2e (openstax.org), used under Creative Commons licences. Videos open on YouTube.<br>Prepared by BioScienceVista • IB DP Biology</footer>
+</div>
+<div class="totalbar" id="totalbar">Marked so far: 0 / 39</div>
+
+<script>
+var SPEC = {"id": "DP1-C1.1-L5", "total": 39, "marks": {"2": [{"kind": "text", "id": "q2_0", "q": "1.1", "max": 1, "pts": [["not the active site", "other than the active site", "away from the active site", "different from the active site", "elsewhere", "another site", "separate", "different site", "other site"]], "tips": ["Say where an allosteric site is compared with the active site."]}, {"kind": "text", "id": "q2_1", "q": "1.2", "max": 3, "pts": [["allosteric"], ["shape", "conformation"], ["cannot bind", "can t bind", "not bind", "no longer", "cannot fit", "unable", "does not fit", "doesn t fit"]], "tips": ["Name where it binds.", "Say what happens to the enzyme's shape.", "Say the effect on the substrate binding."]}, {"kind": "text", "id": "q2_2", "q": "1.3", "max": 3, "pts": [["competitive"], ["hmg", "reductase", "active site"], ["less cholesterol", "lower cholesterol", "reduce", "decrease", "ldl", "less is made", "less is synthes"]], "tips": ["Name the type of inhibition.", "Name the enzyme or where the statin binds.", "Say the effect on cholesterol made in the liver."]}, {"kind": "text", "id": "q2_3", "q": "1.4", "max": 4, "pts": [["active site"], ["allosteric"], ["more substrate", "substrate concentration", "overcome", "high substrate", "maximum rate", "max rate"], ["statin", "isoleucine", "atp", "threonine"]], "tips": ["Binding site for competitive inhibitors.", "Binding site for non-competitive inhibitors.", "Effect of adding more substrate.", "Give an example of each."]}], "3": [{"kind": "text", "id": "q3_0", "q": "2.1", "max": 2, "pts": [["x+approach", "x+close", "x+near", "x+similar", "x+still", "x+rising", "x+increas", "7 4", "7"], ["y+level", "y+half", "y+lower", "y+plateau", "y+5", "y+flat"]], "tips": ["Describe X at high substrate concentration, with a value.", "Describe Y at high substrate concentration, with a value."]}, {"kind": "text", "id": "q3_1", "q": "2.2", "max": 2, "pts": [["x is competitive", "x competitive", "x is a competitive", "x was competitive", "competitive inhibitor is x", "competitive is x"], ["y is non", "y non", "y is a non", "y was non", "y noncompetitive", "y is noncompetitive", "non competitive is y", "non competitive inhibitor is y"]], "tips": ["Say clearly which inhibitor (X or Y) is competitive and why.", "Say which is non-competitive and why."]}, {"kind": "text", "id": "q3_2", "q": "2.3", "max": 2, "pts": [["allosteric"], ["shape", "fewer", "cannot", "not available", "any substrate"]], "tips": ["Name where Y binds.", "Explain why extra substrate cannot overcome it."]}], "4": [{"kind": "text", "id": "q4_0", "q": "3.1", "max": 3, "pts": [["end product", "accumulat", "builds up", "build up", "high concentration", "too much"], ["allosteric"], ["threonine deaminase", "first enzyme", "enzyme 1", "stops", "switch"]], "tips": ["When does isoleucine start to inhibit?", "Name where it binds.", "Name the enzyme and the effect on the pathway."]}, {"kind": "text", "id": "q4_1", "q": "3.2", "max": 1, "pts": [["waste", "intermediate", "whole pathway", "energy", "build up", "raw material"]], "tips": ["Think about what would build up if a later enzyme were inhibited."]}, {"kind": "text", "id": "q4_2", "q": "3.3", "max": 2, "pts": [["covalent", "irreversib", "permanent"], ["active site", "chemically", "transpeptidase", "lactam"]], "tips": ["Say what kind of bond forms and whether it can be undone.", "Say where it binds and what happens to the inhibitor."]}, {"kind": "text", "id": "q4_3", "q": "3.4", "max": 3, "pts": [["cross link", "crosslink", "peptidoglycan", "cell wall", " wall"], ["osmosis", "lysis", "burst", "water enters", "water moves"], ["no cell wall", "human cells", "don t have", "do not have", "lack", "no peptidoglycan"]], "tips": ["Link penicillin to building the cell wall.", "Explain what happens to the weakened cell.", "Explain why human cells are not affected."]}, {"kind": "text", "id": "q4_4", "q": "3.5", "max": 2, "pts": [["mutation", "mutate"], ["plasmid", "conjugation", "active site", "cannot bind", "can t bind", "gene"]], "tips": ["What change in DNA causes resistance?", "What is changed in the enzyme, or how does resistance spread?"]}], "5": [{"kind": "mcq", "id": "e0", "q": "E1", "ans": "B"}, {"kind": "mcq", "id": "e1", "q": "E2", "ans": "A"}, {"kind": "text", "id": "e2", "q": "E3", "max": 5, "pts": [["transpeptidase", "active site"], ["covalent", "irreversib", "permanent"], ["cross link", "crosslink", "peptidoglycan"], ["osmo", "lysis", "burst"], ["mutation", "mutate"], ["plasmid", "still function", "conjugation", "still works"]], "tips": ["penicillin binds to the active site of transpeptidase", "forms covalent/irreversible bond, chemically changing the active site", "transpeptidase cannot cross-link peptidoglycan", "cell wall weakened in growing bacteria → osmotic lysis", "mutation changes transpeptidase active site so penicillin does not bind", "enzyme still functions / resistance genes spread via plasmids"], "ms": true}, {"kind": "text", "id": "e3", "q": "E4", "max": 4, "pts": [["allosteric"], ["similar shape", "similar to the substrate", "same shape", "resembl", "similar structure"], ["changes the shape", "change the shape", "conformation", "block"], ["substrate concentration", "more substrate", "overcome", "maximum rate", "max rate"], ["statin", "isoleucine", "atp"]], "tips": ["competitive binds to active site; non-competitive to allosteric site", "competitive similar shape to substrate; non-competitive not", "competitive blocks substrate; non-competitive changes shape of active site", "competitive overcome by high substrate concentration / max rate same; non-competitive not overcome / max rate lowered", "e.g. statins (competitive); isoleucine/ATP (non-competitive)"], "ms": true}]}, "models": {"2": [["1.1", "A binding site on an enzyme other than the active site, where only specific substances (e.g. inhibitors/activators) can bind."], ["1.2", "It binds reversibly to the allosteric site, causing a conformational change in the enzyme that alters the active site so the substrate cannot bind/catalysis cannot occur."], ["1.3", "Statins are competitive inhibitors of HMG-CoA reductase; they bind reversibly to its active site (similar shape to substrate), so less cholesterol is synthesised in the liver and blood LDL cholesterol falls."], ["1.4", "Competitive: active site; similar to substrate; overcome by more substrate (max rate reached); statins. Non-competitive: allosteric site; not similar; not overcome (max rate lowered); isoleucine on threonine deaminase / ATP on PFK."], ["Challenge", "Binding is reversible and statins are broken down/excreted, so inhibition is temporary; regular doses keep enough inhibitor present to compete with the substrate."]], "3": [["2.1", "With X the rate (≈7.4 µmol min⁻¹) approaches the uninhibited rate (≈9.1) and is still rising; with Y the rate levels off at only about 5 µmol min⁻¹ (about half)."], ["2.2", "X is competitive – its effect decreases as substrate concentration increases, so the rate approaches the maximum; Y is non-competitive – the maximum rate is lowered and adding substrate does not overcome it."], ["2.3", "Y binds to an allosteric site and changes the shape of the active site of a proportion of enzyme molecules; these cannot catalyse at any substrate concentration, so there are fewer functional active sites."], ["Challenge", "Lower rates at low and medium substrate concentrations (curve shifted further right) but the same maximum rate eventually reached at very high substrate concentration."]], "4": [["3.1", "When isoleucine (end product) accumulates it binds to the allosteric site of threonine deaminase (enzyme 1), changing the active site so threonine cannot bind and the pathway stops; when isoleucine is used and its concentration falls, it detaches and the pathway restarts."], ["3.2", "Stops the whole pathway at the start, so no intermediates accumulate and no energy/raw materials are wasted."], ["3.3", "It binds to the transpeptidase active site and is chemically changed (β-lactam ring opens) forming a covalent bond that irreversibly modifies the active site, permanently inactivating the enzyme."], ["3.4", "Growing bacteria need transpeptidases to cross-link peptidoglycan; without cross-links the wall is weak, water enters by osmosis and the cell bursts (lysis). Human cells have no cell walls/peptidoglycan/transpeptidases."], ["3.5", "A mutation changes the transpeptidase active site so penicillin cannot bind but the enzyme still forms cross-links; resistance genes on plasmids can spread by conjugation."], ["Challenge", "Feedback: reversible, allosteric site, natural end product, regulates a pathway. Mechanism-based: irreversible covalent bond, active site, drug (penicillin), permanently inactivates the enzyme."]], "5": [["E1", "Answer: B"], ["E2", "Answer: A"], ["E3", "Mark scheme (1 mark each, max 5): penicillin binds to the active site of transpeptidase · forms covalent/irreversible bond, chemically changing the active site · transpeptidase cannot cross-link peptidoglycan · cell wall weakened in growing bacteria → osmotic lysis · mutation changes transpeptidase active site so penicillin does not bind · enzyme still functions / resistance genes spread via plasmids"], ["E4", "Mark scheme (1 mark each, max 4): competitive binds to active site; non-competitive to allosteric site · competitive similar shape to substrate; non-competitive not · competitive blocks substrate; non-competitive changes shape of active site · competitive overcome by high substrate concentration / max rate same; non-competitive not overcome / max rate lowered · e.g. statins (competitive); isoleucine/ATP (non-competitive)"]]}};
+var LESSON_ID = SPEC.id, TOTAL_MAX = SPEC.total;
+var FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSdahyIFQvZcX7PbPoRwMbYdu33sHu__MjxLlMjrolvArqnIdQ/formResponse',
+  lesson: 'entry.278587299', name: 'entry.1904342126', cls: 'entry.386386694', step: 'entry.221444120', answers: 'entry.1787489026' };
+var KEY = LESSON_ID + ':';
+var store = { get: function (k) { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} } };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function norm(s) { return ' ' + String(s || '').toLowerCase().replace(/α/g, ' alpha ').replace(/β/g, ' beta ').replace(/δ\s*[−–-]/g, ' partial negative ').replace(/δ\s*\+/g, ' partial positive ').replace(/₂/g, '2').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+function hit(t, alt) { return alt.split('+').every(function (p) { var core = norm(p).trim(); return t.indexOf(' ' + core + (/\s$/.test(p) ? ' ' : '')) >= 0; }); }
+
+/* read-aloud for notes (UDL) */
+document.querySelectorAll('button.say').forEach(function (b) {
+  if (!('speechSynthesis' in window)) { b.remove(); return; }
+  b.addEventListener('click', function () {
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+    var t = b.parentNode.cloneNode(true); t.querySelectorAll('button').forEach(function (x) { x.remove(); });
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/\s+/g, ' ')); u.rate = 0.95; speechSynthesis.speak(u);
+  });
+});
+
+/* drafts */
+var draft = store.get('draft') || {};
+document.querySelectorAll('[data-save]').forEach(function (inp) {
+  var k = inp.getAttribute('data-save');
+  if (inp.type === 'radio') { if (draft[k] === inp.value) inp.checked = true; } else if (draft[k] != null) inp.value = draft[k];
+  function keep() { if (inp.type !== 'radio' || inp.checked) { draft[k] = inp.value; store.set('draft', draft); } }
+  inp.addEventListener('change', keep); inp.addEventListener('input', keep);
+});
+var who = store.get('who') || {}, nameEl = document.getElementById('sname'), clsEl = document.getElementById('scls');
+nameEl.value = who.name || ''; clsEl.value = who.cls || 'DP1';
+[nameEl, clsEl].forEach(function (x) { x.addEventListener('input', function () { store.set('who', { name: nameEl.value, cls: clsEl.value }); }); });
+function val(k) { var e = document.querySelector('[data-save="' + k + '"]:not([type=radio])') || document.querySelector('[data-save="' + k + '"]:checked'); return e ? e.value : ''; }
+
+/* marking */
+function mark(n) {
+  var items = SPEC.marks[n]; if (!items) return null;
+  var out = [], missing = 0;
+  items.forEach(function (it) {
+    if (it.kind === 'text') {
+      var raw = val(it.id); if (raw.trim().length < 3) missing++;
+      var t = norm(raw), got = 0, tips = [];
+      it.pts.forEach(function (alts, i) {
+        if (alts.some(function (a) { return hit(t, a); })) got++; else if (it.tips[i] && !it.ms) tips.push(it.tips[i]);
+      });
+      got = Math.min(got, it.max); if (got >= it.max) tips = [];
+      if (it.ms && got < it.max) tips.push('Compare your answer with the mark scheme below.');
+      out.push({ q: it.q, got: got, max: it.max, tip: tips.join(' ') });
+    } else if (it.kind === 'mcq') {
+      var v = val(it.id); if (!v) missing++;
+      out.push({ q: it.q, got: v === it.ans ? 1 : 0, max: 1, tip: v === it.ans ? '' : 'Check the model answer below and why the other options are wrong.' });
+    } else if (it.kind === 'choice') {
+      var right = 0;
+      for (var ci = 0; ci < it.n; ci++) { var cv = val(it.id + '_' + ci); if (!cv) missing++; if (cv === it.ans[ci]) right++; }
+      var g = right === it.n ? it.max : Math.min(it.max - 1, Math.floor(right * it.max / it.n));
+      out.push({ q: it.q, got: g, max: it.max, tip: g < it.max ? it.tip + ' (' + right + ' of ' + it.n + ' right)' : '' });
+    } else if (it.kind === 'rows') {
+      var okr = 0, bad = [];
+      it.rows.forEach(function (row, ri) {
+        var good = true;
+        (row.sel || []).forEach(function (ans, si) { var x = val(it.id + '_r' + ri + '_s' + si); if (!x) missing++; if (x !== ans) good = false; });
+        if (row.pts && row.pts.length) { var raw = val(it.id + '_r' + ri + '_t'); if (raw.trim().length < 3) missing++;
+          var tt = norm(raw); row.pts.forEach(function (alts) { if (!alts.some(function (a) { return hit(tt, a); })) good = false; }); }
+        if (good) okr++; else bad.push(row.label);
+      });
+      out.push({ q: it.q, got: okr, max: it.rows.length, tip: bad.length ? it.tip + ' Check: ' + bad.join(', ') + '.' : '' });
+    } else if (it.kind === 'sort') {
+      var ok = 0, wrong = [];
+      for (var r = 0; r < it.rows; r++) {
+        var all = true;
+        for (var c = 0; c < it.cols; c++) { var x = val('sort' + r + '_' + c); if (!x) missing++; if (it.ans[r][c].indexOf(x) < 0) all = false; }
+        if (all) ok++; else wrong.push(r + 1);
+      }
+      out.push({ q: 'Table', got: ok, max: it.rows, tip: wrong.length ? 'Check row' + (wrong.length > 1 ? 's ' : ' ') + wrong.join(', ') + ' against the notes, then correct it in your book.' : '' });
+    }
+  });
+  var m = { score: 0, max: 0, items: out, missing: missing };
+  out.forEach(function (i) { m.score += i.got; m.max += i.max; });
+  return m;
+}
+var marks = store.get('marks') || {};
+function total() { var s = 0; Object.keys(marks).forEach(function (k) { s += marks[k].score; }); return s; }
+function lead(m) { var p = m.max ? m.score / m.max : 0; return p === 1 ? 'Excellent: full marks.' : p >= 0.6 ? 'Good work. To reach full marks:' : p > 0 ? 'A start. To improve:' : 'Not there yet. Use these to improve:'; }
+function tipsOf(m) { var t = []; m.items.forEach(function (it) { if (it.tip) t.push(it.q + ': ' + it.tip); }); return t; }
+function modelsHtml(n) {
+  var md = SPEC.models[n]; if (!md || !md.length) return '';
+  return '<details class="model" open><summary><b>Model answers: check your work and correct it in your book</b></summary><ul>' +
+    md.map(function (x) { return '<li><b>' + esc(x[0]) + '</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ul></details>';
+}
+function show(n, m) {
+  var box = document.getElementById('fb' + n);
+  if (!m) { box.innerHTML = '<h4>Saved</h4><div>This step is not marked. Well done for completing it.</div>' + modelsHtml(n); box.classList.remove('hidden'); return; }
+  var tips = tipsOf(m);
+  box.innerHTML = '<h4>Marked: ' + m.score + ' / ' + m.max + '</h4><div>' + esc(lead(m)) + '</div>' +
+    (tips.length ? '<ul>' + tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    '<div class="small">' + m.items.map(function (it) { return it.q + ': ' + it.got + '/' + it.max; }).join(' · ') + '</div>' +
+    modelsHtml(n) + '<div class="small">This mark is locked. Your teacher checks every mark and may adjust it.</div>';
+  box.classList.remove('hidden');
+}
+function bar() { document.getElementById('totalbar').textContent = 'Marked so far: ' + total() + ' / ' + TOTAL_MAX; }
+Object.keys(marks).forEach(function (n) { show(Number(n), marks[n]); }); bar();
+
+/* progress dots */
+var saved = store.get('saved') || {};
+['Question', 'Explore', 'Test', 'Explain', 'Challenge', 'Reflect'].forEach(function (s, i) {
+  document.getElementById('dots').insertAdjacentHTML('beforeend', '<a class="dot" id="dot' + (i + 1) + '" href="#step' + (i + 1) + '"><span></span>' + (i + 1) + ' ' + s + '</a>'); });
+function paint() { for (var i = 1; i <= 6; i++) document.getElementById('dot' + i).classList.toggle('done', !!saved[i]); }
+paint();
+
+/* save and send */
+document.querySelectorAll('button[data-step]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var n = Number(btn.getAttribute('data-step')), st = document.getElementById('st' + n);
+    var name = nameEl.value.trim(), cls = clsEl.value.trim();
+    if (!name || !cls) { st.className = 'status err'; st.textContent = 'Type your name and class at the top first.'; nameEl.focus(); return; }
+    var m = mark(n);
+    if (m && !marks[n] && m.missing) { st.className = 'status err'; st.textContent = 'Answer every question in this step first (' + m.missing + ' still empty). Your first save is the mark that counts.'; return; }
+    if (m && !marks[n]) { delete m.missing; marks[n] = m; store.set('marks', marks); }
+    show(n, m ? marks[n] : null); bar();
+    var parts = [], sec = document.getElementById('step' + n);
+    sec.querySelectorAll('select[data-save]').length && parts.push('Table: ' + Array.prototype.map.call(sec.querySelectorAll('tr'), function (tr) {
+      var s = tr.querySelectorAll('select'); return s.length ? Array.prototype.map.call(s, function (x) { return x.value || '-'; }).join('/') : null; }).filter(Boolean).join('; '));
+    sec.querySelectorAll('.opts').forEach(function (o, i) { var c = o.querySelector('input:checked'); parts.push(o.parentNode.querySelector('b').textContent.split(' ')[0] + ': ' + (c ? c.value : '-')); });
+    var fmt = sec.querySelector('[name^=fmt]:checked'); if (fmt) parts.push('Format: ' + fmt.value);
+    if (n === 6) parts.push('Confidence: ' + Array.prototype.map.call(sec.querySelectorAll('.tl'), function (r, i) { return 'O' + (i + 1) + '=' + (val('ob' + i) || '-'); }).join(', '));
+    sec.querySelectorAll('textarea').forEach(function (t) { parts.push(t.getAttribute('data-label') + ': ' + (t.value.trim() || '-').replace(/\s*\n\s*/g, ' / ')); });
+    var fb = Object.keys(marks).sort().map(function (s) { var t = tipsOf(marks[s]); return 'Step ' + s + ' (' + marks[s].score + '/' + marks[s].max + '): ' + lead(marks[s]) + (t.length ? ' ' + t.join(' ') : ''); });
+    var line = '[AUTO A=' + total() + ' TOTAL=' + total() + '/' + TOTAL_MAX + (marks[n] ? ' THIS=' + marks[n].score + '/' + marks[n].max : '') + '] ' + parts.join('  ‖  ') + '  ‖  Feedback: ' + (fb.length ? fb.join(' | ') : 'no marked steps yet.');
+    var body = new URLSearchParams();
+    body.append(FORM.lesson, LESSON_ID); body.append(FORM.name, name); body.append(FORM.cls, cls); body.append(FORM.step, String(n)); body.append(FORM.answers, line);
+    btn.disabled = true; st.className = 'status'; st.textContent = 'Saving...';
+    var time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    fetch(FORM.url, { method: 'POST', mode: 'no-cors', body: body })
+      .then(function () { btn.disabled = false; st.className = 'status ok'; st.textContent = (marks[n] ? 'Marked and sent' : 'Sent') + ' to your teacher at ' + time; saved[n] = 1; store.set('saved', saved); paint(); })
+      .catch(function () { btn.disabled = false; st.className = 'status err'; st.textContent = 'Not sent. Check your internet and press Save again.'; });
+  });
+});
+</script>
+<script type="application/json" id="sx-data">{"dqm": {"hint": "A molecule could block the active site, or bind elsewhere and change its shape. Could the end product of a pathway switch off its own first enzyme?", "model": "Competitive inhibitors bind the active site (more substrate overcomes them); non-competitive inhibitors bind elsewhere and change the active site’s shape. In end-product (feedback) inhibition, the final product inhibits an early enzyme (e.g. isoleucine inhibits threonine deaminase). Irreversible inhibitors, such as penicillin, bind permanently."}}</script><script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script><script src="/assets/sb-lesson.js?v=91ade111"></script><script src="/assets/tasktimer.js?v=91ade111" data-auto="lesson"></script>
+<script src="/kit/autosave.js"></script>
+<script src="/kit/download.js"></script>
+<script src="/assets/i18n.js?v=91ade111"></script>
+<script src="/assets/readopts.js?v=91ade111"></script>
+<script src="/assets/listen.js?v=91ade111" defer></script>
+<script src="/assets/toolsdock.js?v=91ade111" defer></script>
+<script src="/assets/helpdock.js?help=1&v=91ade111" defer></script>
+<script src="/assets/support-chat.js?v=91ade111" defer></script>
+<script>window.BV_LESSON = {"path": "c11-lesson5", "title": "C1.1.14–C1.1.17 Controlling Enzymes", "course": "dp1", "courseName": "DP1", "subject": "Biology", "curriculum": "IB Diploma", "unit": "Lesson 5", "topic": "C1.1 Enzymes and metabolism"};</script><script src="/assets/notebook.js?v=91ade111" defer></script>
+<script src="/assets/lesson-feedback.js?v=91ade111" defer></script>
+<script src="/assets/stuck.js?v=91ade111" defer></script>
+<link rel="stylesheet" href="/assets/sixstep.css?v=91ade111"><script src="/assets/sixstep.js?v=91ade111" defer></script>
+<script src="/assets/sim.js?v=91ade111" defer></script>
+<script src="/assets/diagram.js?v=91ade111" defer></script>
+<script src="/assets/shade.js?v=91ade111" defer></script>
+<script>window.BV_SCALE = "DP";</script>
+<script>window.BV_IBL = {"code": "C1.1", "topic": "Enzymes and metabolism", "n": 5, "of": 5, "minutes": 70, "level": "HL", "hour": "Hours 4–5", "range": "C1.1.14 – C1.1.17", "sl_h": 3, "hl_h": 5, "hl_only": false, "subj": "IB Biology", "plan": "/ib-biology-plan/"};</script><script src="/assets/ibbadge.js?v=91ade111" defer></script>
+<script src="/assets/qtools.js?v=91ade111" defer></script>
+<script src="/assets/lessonplus.js?v=91ade111" defer></script>
+<script src="/assets/lvideo.js?v=91ade111" defer></script>
+<script src="/assets/lesson-tools.js?v=91ade111"></script>
+</body>
+</html>

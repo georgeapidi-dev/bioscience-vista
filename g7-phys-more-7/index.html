@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en"><head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><style id="bv-mobile">img,video,iframe,canvas,svg{max-width:100%}img,video{height:auto}select,input,textarea{max-width:100%}h1,h2,h3,h4{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap;overflow-x:auto}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}html,body{overflow-x:clip}}html body .notes>.say,html body button.say{position:static!important;float:right;margin:0 0 6px 10px!important;padding:2px 7px!important;font-size:.85rem!important;line-height:1.3!important;box-shadow:none!important}.totalbar{padding:3px 12px!important;font-size:.8rem!important}body{padding-bottom:64px}html body #dlkit-btn,html body #dlkit-pdf,html body #bvdock-btn{font-size:0!important;max-width:38px!important;width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;left:auto!important;right:calc(10px + env(safe-area-inset-right,0px))!important;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)!important}#dlkit-btn:hover,#dlkit-pdf:hover,#bvdock-btn:hover,#dlkit-btn:focus-visible,#dlkit-pdf:focus-visible,#bvdock-btn:focus-visible{opacity:1}html body #dlkit-btn{bottom:calc(44px + env(safe-area-inset-bottom,0px))!important}html body #dlkit-pdf{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}html body #bvdock-btn{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}#dlkit-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-pdf::before{content:"PDF";font:700 11px/1 system-ui,Arial,sans-serif}#bvdock-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-toast{bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}html body nav.a11y{display:grid!important;grid-template-columns:max-content repeat(3,max-content);gap:8px;align-items:stretch;justify-content:start;margin:0 0 14px!important}html body nav.a11y>span{align-self:center}html body nav.a11y>span{margin:0 4px 0 0!important;font-size:.95rem}html body nav.a11y button{position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:0!important;padding:6px 14px!important;font-size:.9rem!important;line-height:1.2;text-align:center;white-space:nowrap;border-radius:10px!important;border:2px solid #1f2937!important}html body nav.a11y button::before{font:700 .85rem/1 system-ui,Arial,sans-serif;display:inline-block;min-width:1.4em}nav.a11y button[data-a11y=big]::before{content:"A+"}nav.a11y button[data-a11y=dys]::before{content:"Aa"}nav.a11y button[data-a11y=hc]::before{content:"";width:14px;height:14px;min-width:0!important;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}body.a11y-hc nav.a11y button,html.a11y-hc nav.a11y button{border-color:#fff!important}nav.a11y button[aria-pressed=true]{padding-right:24px!important}nav.a11y button[aria-pressed=true]::after{content:"✓";font-weight:700;position:absolute;top:3px;right:7px;font-size:.8rem}@media (max-width:640px){html body nav.a11y{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;width:100%}html body nav.a11y>span{grid-column:1/-1}html body nav.a11y button{width:100%}html body nav.a11y button{flex-direction:column;gap:2px;white-space:normal;padding:6px 4px!important;font-size:.8rem!important;min-height:56px}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat transfer: conduction, convection and radiation · BSV Science</title><script>/* low-data mode (28 Nov 2026): smaller pictures on this device */
+(function(){try{if(localStorage.getItem('bv-lowdata')!=='1')return;}catch(e){return;}document.documentElement.classList.add('bv-lowdata');
+function small(i){var s=i.getAttribute('src')||'';if(/[?&]width=\d+/.test(s)){var n=s.replace(/([?&]width=)\d+/,'$1420');if(n!==s)i.setAttribute('src',n);}i.setAttribute('loading','lazy');i.setAttribute('decoding','async');}
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==='IMG')small(n);else if(n.querySelectorAll)n.querySelectorAll('img').forEach(small);});});}).observe(document.documentElement,{childList:true,subtree:true});})();</script><style>
+
+:root{--bg:#f6f8f6;--card:#ffffff;--ink:#1f2a24;--muted:#5d6b62;--green:#1b6b3a;--green2:#2e8b57;--tint:#e8f3ec;--amber:#fff4d6;--amberline:#c98a00;--line:#d5e0d8;--red:#b03a2e;--focus:#2e86ab}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}}
+:root[data-theme="dark"]{--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header.hero{background:var(--green);color:#fff;border-radius:14px;padding:22px 22px 18px}
+:root[data-theme="dark"] header.hero{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) header.hero{color:#0d1510}}
+.hero h1{margin:0 0 4px;font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.2}
+.hero .meta{opacity:.9;font-size:.9rem}
+.hero .big{margin-top:12px;font-size:1.1rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.signin{display:grid;grid-template-columns:1fr 140px;gap:10px}
+@media(max-width:520px){.signin{grid-template-columns:1fr}}
+label.f{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+.dots{display:flex;gap:6px}
+.dot{flex:1;text-align:center;font-size:.72rem;color:var(--muted);text-decoration:none}
+.dot span{display:block;height:8px;border-radius:5px;background:var(--line);margin-bottom:4px}
+.dot.done span{background:var(--green2)}
+.dot.done{color:var(--green);font-weight:600}
+.step{scroll-margin-top:70px}
+.stephead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.8rem;letter-spacing:.04em}
+:root[data-theme="dark"] .chip{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .chip{color:#0d1510}}
+.stephead h2{margin:0;font-size:1.3rem}
+.mins{color:var(--muted);font-size:.85rem}
+.notes{background:var(--tint);border-color:transparent}
+.notes h3,.task h3{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:3px 0}
+.withqr{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.qr{text-align:center;font-size:.75rem;color:var(--muted);max-width:120px}
+.qr img{width:96px;height:96px;background:#fff;padding:4px;border-radius:6px}
+figure{margin:14px 0 0;text-align:center}
+figure img{max-width:100%;border-radius:8px}
+figcaption{font-size:.85rem;color:var(--muted);font-style:italic}
+.credit{font-size:.72rem;color:var(--muted)}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.choices label{border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--card)}
+.choices input{accent-color:var(--green)}
+ol.method{padding-left:22px;margin:6px 0}
+.safety{border-left:0;background:color-mix(in srgb,var(--red) 10%,var(--card));border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.safety b{color:var(--red)}
+.task{border:2px solid var(--green)}
+.q{margin:12px 0}
+.q .ql{font-weight:600;margin-bottom:4px}
+.q .ql em{font-style:normal;color:var(--muted);font-weight:400;font-size:.8rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:var(--tint)}
+td input{min-width:52px;text-align:center;padding:6px 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;background:var(--green);color:#fff;font-weight:600}
+:root[data-theme="dark"] button{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) button{color:#0d1510}}
+button.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+button[disabled]{opacity:.6;cursor:wait}
+.status{font-size:.88rem;color:var(--muted)}
+.status.ok{color:var(--green);font-weight:600}
+.status.err{color:var(--red);font-weight:600}
+canvas{width:100%;max-width:640px;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:10px}
+footer{color:var(--muted);font-size:.78rem;margin:30px 0 40px}
+footer a{color:var(--green)}
+.banner{background:var(--amber);border:1px solid var(--amberline);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+.hidden{display:none}
+.simcard h3{margin:0 0 2px;font-size:1.05rem;color:var(--green)}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:10px}
+@media(max-width:700px){.simgrid{grid-template-columns:1fr}}
+.ctrl{margin:8px 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--green)}
+.ctrl select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.readout div{background:var(--tint);border-radius:8px;padding:8px;text-align:center}
+.readout b{display:block;font-size:1.35rem;color:var(--green);font-variant-numeric:tabular-nums}
+.readout span{font-size:.75rem;color:var(--muted)}
+#simcanvas{width:100%;margin-top:0;aspect-ratio:4/3}
+#simgraph{width:100%;max-width:none}
+.simtable td,.simtable th{font-variant-numeric:tabular-nums}
+.simtable td.mean{font-weight:700;color:var(--green)}
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .tip{color:var(--ink)}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.x{background:none;color:var(--muted);padding:2px 8px;border:1px solid var(--line);font-weight:400}
+
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.cards{display:grid;gap:8px;margin-top:8px}
+.cardrow{display:grid;grid-template-columns:44px 1fr 110px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.cardrow b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;align-items:center;justify-content:center}
+:root[data-theme="dark"] .cardrow b{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .cardrow b{color:#0d1510}}
+.cardrow select,.sel{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.9rem}
+.chain span.link{background:var(--tint);border-radius:8px;padding:4px 8px}
+.quiz{display:grid;gap:12px}
+.qq{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qq .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+@media(max-width:560px){.qq .opts{grid-template-columns:1fr}}
+.qq label{border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;background:var(--card)}
+.qq input{accent-color:var(--green)}
+.tl{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.tl .btns{display:flex;gap:4px}
+.tl label{padding:4px 10px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.85rem}
+.tl input{display:none}
+.tl input:checked+span{font-weight:700}
+.tl .g input:checked+span{color:#2e7d32}.tl .a input:checked+span{color:#b7791f}.tl .r input:checked+span{color:#c0392b}
+.figs2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.figs2{grid-template-columns:1fr}}
+.totalbar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px;font-size:.9rem;text-align:center;z-index:5}
+
+.small{font-size:.82rem}figure img{height:auto}.muted{color:var(--muted)}
+details.card summary{cursor:pointer}
+table.left td,table.left th{text-align:left}
+.udl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.udl>div{background:var(--tint);border-radius:10px;padding:10px 12px}
+.udl b{color:var(--green)}.udl ul{margin:4px 0 0;padding-left:18px;font-size:.9rem}
+@media(max-width:640px){.udl{grid-template-columns:1fr}}
+.notes{position:relative}
+.say{position:absolute;top:8px;right:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:4px 9px;font-size:1rem}
+:root[data-theme="dark"] .say{color:var(--ink)}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .say{color:var(--ink)}}
+.notes ul,.notes ol{padding-right:40px}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:14px}
+.vid{display:grid;gap:2px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);text-decoration:none;color:var(--ink)}
+.vid b{color:var(--green)}.vid span{font-size:.8rem;color:var(--muted)}
+.vid:hover{border-color:var(--green)}
+.matchlist{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:1fr minmax(0,220px);gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+@media(max-width:560px){.mrow{grid-template-columns:1fr}}
+.order{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.order{grid-template-columns:1fr 1fr}}
+.order label{display:grid;gap:4px}.order label span{font-weight:700;color:var(--green)}
+.tick{display:inline-flex;gap:8px;align-items:center}
+.hint{font-weight:400;font-size:.8rem;color:var(--muted)}
+#sim{width:100%;max-width:none;margin-top:0;aspect-ratio:4/3;background:#f4f7f5}
+.ctrl select{width:100%}
+
+.withlink{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btnlink{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:600;border-radius:9px;padding:9px 16px}
+:root[data-theme="dark"] .btnlink{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .btnlink{color:#0d1510}}
+.notes h3{padding-right:40px}
+details.hint{margin-top:4px;font-size:.88rem;color:var(--muted)}
+details.hint summary{cursor:pointer;color:var(--green)}
+.chal{border-top:1px dashed var(--line);padding-top:10px}
+table.sort td.lbl{text-align:left}
+table.sort select{min-width:136px}
+.model{margin-top:10px}
+.model summary{cursor:pointer}
+.model ul{margin:6px 0 0;padding-left:20px}
+.model li{margin:4px 0}
+details.card>.model{background:var(--tint);border-radius:8px;padding:8px 12px}
+.tl .btns label{min-width:34px;text-align:center}
+
+h3.nh{margin:18px 0 0;font-size:1.02rem;color:var(--green)}
+figure.wide img{background:#fff;padding:6px}
+textarea.cell{min-height:60px;min-width:200px}
+.savecard{border-style:dashed}
+.where{display:grid;gap:6px;margin:0}.where div{display:grid;grid-template-columns:150px 1fr;gap:10px}
+@media(max-width:560px){.where div{grid-template-columns:1fr;gap:0}}
+.linkrow{display:flex;flex-wrap:wrap;gap:8px}
+.tl .btns label{min-width:38px;text-align:center}
+.skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:12px;top:12px;background:#fff;color:#111;padding:8px 12px;border-radius:8px;z-index:50}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.a11y{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.a11y span{font-weight:700;margin-right:4px}
+.a11y button{border:2px solid currentColor;background:#fff;color:#1f2937;border-radius:9px;padding:8px 12px;font-weight:600;font-size:.95rem;cursor:pointer}
+.a11y button[aria-pressed="true"]{background:#1f2937;color:#fff}
+body.a11y-big{font-size:118%}
+body.a11y-dys{font-family:Verdana,Arial,sans-serif;letter-spacing:.04em;word-spacing:.12em;line-height:1.8}
+body.a11y-hc{background:#000!important;color:#fff!important}
+body.a11y-hc .card,body.a11y-hc .hero{background:#111!important;color:#fff!important;border:2px solid #fff!important}
+body.a11y-hc a,body.a11y-hc .btnlink{color:#ffe600!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header.hero{background:linear-gradient(135deg,#1e3a8a 0%,#6d28d9 55%,#be185d 100%)!important;color:#fff;border-radius:16px;padding:22px 24px;border:0}
+header.hero h1{color:#fff}header.hero .meta{color:#e0e7ff}header.hero .big{color:#fff;font-weight:700}
+header.hero a{color:#fff}header.hero .linkrow a{background:#fff;color:#1e3a8a;border-radius:999px;padding:4px 12px;text-decoration:none;font-weight:700}
+.hook{background:#fef08a;color:#1f2937;border-radius:14px;padding:16px 18px;border-left:8px solid #f59e0b;margin:12px 0}
+.hook b{display:block;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;color:#78350f}
+.hook p{margin:6px 0 0;font-size:1.1rem}
+#step1 .chip{background:#fcd34d;color:#111827}#step2 .chip{background:#6ee7b7;color:#111827}#step3 .chip{background:#93c5fd;color:#111827}
+#step4 .chip{background:#c4b5fd;color:#111827}#step5 .chip{background:#f9a8d4;color:#111827}#step6 .chip{background:#5eead4;color:#111827}
+#step1,#step2,#step3,#step4,#step5,#step6{border-top:6px solid #cbd5e1}
+#step1{border-top-color:#f59e0b}#step2{border-top-color:#10b981}#step3{border-top-color:#3b82f6}#step4{border-top-color:#8b5cf6}#step5{border-top-color:#ec4899}#step6{border-top-color:#14b8a6}
+body.a11y-hc header.hero{background:#000!important;color:#fff;border:3px solid #fff}body.a11y-hc header.hero .linkrow a{background:#fff;color:#000}
+body.a11y-hc .hook{background:#fff;color:#000;border:3px solid #000;border-left-width:12px}body.a11y-hc .hook b{color:#000}
+body.a11y-hc .step .chip{background:#fff;color:#000;border:2px solid #000}
+body.a11y-hc .step{border-top-color:#000}
+.card.notes{background:#ede9fe;border-color:#c4b5fd}
+body.a11y-hc .card.notes{background:#fff;border:2px solid #000}
+</style><script src="/assets/wordbank.js?v=91ade111" defer></script><script src="/assets/icons.js?v=91ade111" defer></script><script src="/assets/search.js?v=91ade111" defer></script><script src="/assets/guard.js?v=91ade111" defer></script></head>
+<body><div id="ev-subj" data-s="p" hidden></div><div style="font:600 14px/1.4 system-ui,Arial,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;max-width:100%;overflow-wrap:anywhere"><a href="/grade-7/#physics" style="color:#1d4ed8;text-decoration:none">← Grade 7 Physics lessons</a> · <a href="/lessons/" style="color:#2d6a4f;text-decoration:none">All classes</a> · <a href="/dashboard/" style="color:#be185d;text-decoration:none">My dashboard</a> · <a href="/" style="color:#2d6a4f;text-decoration:none">BioScienceVista home</a><span style="display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle"><a href="/international-baccalaureate/" style="padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">IB</a><a href="/cambridge-international/" style="padding:2px 10px;border-radius:999px;background:#0369a1;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Cambridge</a><a href="/cbe/" style="padding:2px 10px;border-radius:999px;background:#15803d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Kenya CBE</a><a href="/edexcel/" style="padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Edexcel</a></span></div><a class="skip" href="#lessonmain">Skip to the lesson</a><div class="wrap" id="lessonmain">
+<header class="hero"><h1>Heat transfer: conduction, convection and radiation</h1><div class="meta">MYP 2 Sciences · Grade 7 · Physics · MYP 2 Motion, energy, waves, electricity and magnetism · Lesson 7 · Physics unit · lesson 7 of 11 · Grade 7 · Physics · 60 minutes · Prepared by BioScienceVista</div><div class="big">Guiding question: How does a flask keep chai hot all morning?</div><div class="linkrow"><a class="btnlink" href="/simulations/" target="_blank" rel="noopener">Virtual labs</a><a class="btnlink" href="/tools/" target="_blank" rel="noopener">Graph and drawing tools</a></div></header><section class="hook" aria-labelledby="hookh"><b id="hookh">🎯 Start here</b><p>A metal spoon left in hot chai soon feels hot; warm air rises above a jiko; you feel the Sun&#x27;s warmth across 150 million km of space. Heat moves in three ways, and a good flask blocks all three.</p><button type="button" class="say" aria-label="Read the hook aloud">🔊 Read aloud</button></section><nav class="a11y" aria-label="Reading options"><span>Make it easier to read:</span>
+<button type="button" data-a11y="big">Bigger text</button><button type="button" data-a11y="dys">Easy-read font</button><button type="button" data-a11y="hc">High contrast</button></nav><div class="card"><div class="signin">
+<div><label class="f" for="sname">Your full name</label><input id="sname" type="text" autocomplete="name" placeholder="e.g. Amina Otieno"></div>
+<div><label class="f" for="scls">Class</label><input id="scls" type="text" placeholder="Grade 7"></div></div>
+<div class="status" style="margin-top:8px">Type your answers here: your exercise book is for notes, a summary and a simple diagram (see 📓 In your book). Answer every question in a step and press <b>Save step</b>: it marks your work, shows the model answers and sends your mark to your teacher. <b>Your first save of each step is the mark that counts.</b></div></div><section class="card" id="bv-book" style="border-left:8px solid #0d9488;background:#f0fdfa;color:#1f2937"><h3 style="margin:0 0 6px">📓 In your book</h3><p class="small" style="margin:0 0 8px">Your book is for notes, not answers. Type your answers in the lesson: they are saved and marked here. Write only this, neatly, on a new page:</p><ol style="margin:0;padding-left:1.3em"><li><b>Date and title:</b> Heat transfer: conduction, convection and radiation</li><li><b>Lesson objectives:</b> copy the 3 objectives under “By the end of this lesson” below.</li><li><b>Key terms:</b> conduction, convection, radiation, infrared, conductor, insulator, convection current, vacuum, each with a one-line meaning.</li><li><b>Short notes:</b> 3–5 bullet points in your own words from the notes in steps 1–5.</li><li><b>Summary:</b> two or three sentences that explain the big idea: “Heat moves by conduction (through solids), convection (currents in fluids) and radiation (infrared waves); insulators such as trapped air and vacuums slow it down.”</li><li><b>Diagram:</b> A flow chart of “Choosing a house design for a hot place”: one box for each step (4 boxes), joined by arrows.</li></ol></section><link rel="stylesheet" href="/assets/slides.css?v=91ade111"><div id="lv-deck" class="card"><p class="small muted">Loading the lesson slides…</p></div><script src="/assets/slides.js?v=91ade111" defer></script><div class="progress"><div class="dots" id="dots"></div></div><div class="card notes"><h3>By the end of this lesson I will be able to</h3><ul><li>Describe conduction, especially in solids and metals.</li><li>Describe convection in liquids and gases, and radiation as infrared waves that need no medium.</li><li>Explain how insulation reduces heat transfer, using a vacuum flask and houses as examples.</li></ul></div><div id="lv-slidenotes" hidden><section data-h="Conduction"><ul><li>Heat passes particle to particle through a solid.</li><li>Metals are good <b>conductors</b>; plastic, wood and air are <b>insulators</b>.</li></ul></section><section data-h="Convection and radiation"><ul><li><b>Convection</b>: warm fluid rises, cool fluid sinks, forming a current.</li><li><b>Radiation</b>: infrared waves; can travel through a vacuum.</li><li>Dark, dull surfaces absorb and emit radiation best; shiny surfaces reflect it.</li></ul></section><section data-h="Insulation"><ul><li>Vacuum flask: vacuum stops conduction and convection; silvered walls reduce radiation; stopper stops convection.</li><li>Houses: ceiling boards, trapped air, shiny roofs.</li></ul></section><section data-h="Conduction, convection and radiation"><ul><li><b>Conduction</b>: heat passes through solids as vibrating particles pass energy to their neighbours; in metals free electrons carry energy quickly, so metals are good conductors. Non-metals, liquids and especially gases are poor conductors (insulators).</li><li><b>Convection</b>: in liquids and gases, heated fluid expands, becomes less dense and rises; cooler, denser fluid sinks to take its place, forming a <b>convection current</b>. That is why heaters are put low in a room and fridge freezer compartments at the top.</li><li><b>Radiation</b>: energy transferred by <b>infrared waves</b>; it needs no particles and can cross a vacuum (heat from the Sun). Dark, matt surfaces are the best <b>absorbers</b> and <b>emitters</b>; light, shiny surfaces are the worst and are good <b>reflectors</b>.</li></ul></section><section data-h="The vacuum flask"><ul><li>A vacuum flask reduces all three methods. The <b>vacuum</b> between the double glass walls stops conduction and convection (no particles). The <b>silvered</b> surfaces reflect infrared radiation back. The <b>stopper</b> (plastic or cork, an insulator) stops convection and evaporation out of the top.</li></ul></section></div><div class="card"><div class="where"><div><b>The big idea</b><span>Heat moves by conduction (through solids), convection (currents in fluids) and radiation (infrared waves); insulators such as trapped air and vacuums slow it down.</span></div><div><b>How to answer</b><span>Answer using the command term (state, outline, describe, explain, suggest, evaluate).</span></div><div><b>Assessment</b><span>25 marks, marked as you save each step. Written answers are marked against mark-scheme points; your teacher checks every mark.</span></div></div></div><div class="card"><h3 style="margin:0 0 6px;font-size:1rem">Choose how you learn and show it</h3><div class="udl"><div><b>Engage</b><ul><li>Start from a real question</li><li>Videos chosen by your teacher</li><li>Exam-style challenge at the end</li></ul></div><div><b>Learn</b><ul><li>Notes plus labelled diagrams</li><li>Press 🔊 to hear the notes read aloud</li><li>Support hint under written questions</li></ul></div><div><b>Show</b><ul><li>Type your answers here</li><li>Notes, summary and a simple diagram go in your book</li><li>Model answers appear after you save</li></ul></div></div><div class="small muted" style="margin-top:8px"><b>Word bank</b> <span class="bv-wbhint">click a word to see what it means</span><br><span class="bv-wb"><button type="button" class="bv-term" aria-expanded="false">conduction</button> <button type="button" class="bv-term" aria-expanded="false">convection</button> <button type="button" class="bv-term" aria-expanded="false">radiation</button> <button type="button" class="bv-term" aria-expanded="false">infrared</button> <button type="button" class="bv-term" aria-expanded="false">conductor</button> <button type="button" class="bv-term" aria-expanded="false">insulator</button> <button type="button" class="bv-term" aria-expanded="false">convection current</button> <button type="button" class="bv-term" aria-expanded="false">vacuum</button> <button type="button" class="bv-term" aria-expanded="false">thermal energy</button></span></div><style>.vhead{margin:18px 0 8px;font-size:1.05rem}.videos{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr))!important;gap:14px!important;margin-top:6px!important}.vwrap{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 8px rgba(15,23,42,.06);transition:transform .15s,box-shadow .15s}.vwrap:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.12)}.vwrap .vid{display:block!important;position:relative;border:0!important;border-radius:0!important;padding:0!important;background:none!important;flex:1}.vwrap .vid img{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:cover;border-radius:0!important;background:#0f172a}.vwrap .vid:has(img)::after{content:"\25B6";position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;display:grid;place-items:center;color:#fff;font-size:2rem;text-shadow:0 2px 10px rgba(0,0,0,.6);background:linear-gradient(transparent 55%,rgba(0,0,0,.25))}.vwrap .vid>div{padding:10px 12px 4px}.vwrap .vid:not(:has(img)){padding:14px 12px 4px!important}.vwrap .vid b{color:var(--ink)!important;font-size:.95rem;line-height:1.3}.vwrap .vid span{display:block;margin-top:4px;font-size:.78rem;color:var(--green)}.vwrap .lv-qr{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:6px 12px 12px;font-size:.74rem;color:var(--muted)}.vwrap .lv-qr svg{width:44px!important;height:44px!important;border:1px solid var(--line)}.vwrap .lv-qr i{font-style:normal}@media print{.vwrap .lv-qr svg{width:72px!important;height:72px!important}}</style><h3 class="vhead">🎬 Videos for this lesson</h3><div class="videos"><div class="vwrap"><a class="vid" href="https://www.youtube.com/results?search_query=conduction+convection+radiation+insulation+KS3" target="_blank" rel="noopener"><b>▶ Heat transfer</b><span>Opens YouTube search results chosen by your teacher</span></a></div></div></div><script type="application/json" id="sx-data">{"myp": {"gc": "Globalization and sustainability", "key": "Change", "related": ["Energy", "Transfer"], "soi": "Heat moves by conduction, convection and radiation; blocking these keeps things hot or cool.", "atl": ["Thinking: explain using models and evidence", "Communication: use scientific terms accurately"], "iq": {"f": "What is convection?", "c": "Why does a flask keep chai hot?", "d": "Should new houses in hot areas be built with insulation?"}}, "misc": [["Cold flows into things.", false, "Heat flows out of warmer things."], ["Metals are good conductors.", true, "Free electrons."], ["Radiation needs a medium.", false, "It crosses a vacuum."], ["Trapped air is a good insulator.", true, "Used in clothes and walls."]], "ext": {"2": "Compare cooling of insulated and uninsulated cups.", "4": "Show convection with coloured water.", "5": "Design a box to keep food hot for an hour."}, "dp": "Traditional homes with thick mud walls and grass roofs stay cool in hot weather.", "recall": {"title": "Energy conservation and efficiency", "qs": [["State the law of conservation of energy.", "Energy cannot be created or destroyed, only transferred."], ["Explain why it does not return to 2 m and where the energy went.", "Some energy was transferred away during the bounce, as heat and sound to the surroundings."], ["State the main form of wasted energy in most devices.", "Heat (thermal energy)."]]}, "dqm": {"hint": "Think about conduction, convection and radiation, and how the flask reduces each.", "model": "A vacuum flask has a double wall with a vacuum between, which stops heat transfer by conduction and convection. The walls are silvered to reflect infrared radiation back in. The stopper reduces heat loss by convection and evaporation from the top, so chai stays hot for hours."}}</script><main><section class="step" id="step1"><div class="stephead"><span class="chip">STEP 1 · QUESTION</span><h2>Which method?</h2><span class="mins">0 – 10 min · Criterion A</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Heat moves in three ways.</li></ul></div><figure class="wide"><img alt="Figure 1 · Convection currents in a heated fluid." src="https://commons.wikimedia.org/wiki/Special:FilePath/Convection.gif?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 1 · Convection currents in a heated fluid.</figcaption><div class="credit">Image: Convection currents in a heated fluid · Oni Lukos, CC BY-SA 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Convection.gif" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: Going deeper</h3><p>Heat transfers by conduction, convection and radiation.</p></div><div class="card task"><h3>Your answers</h3><div class="q" data-lv="D"><div class="ql">Q1. Which method of heat transfer? <em>[4]</em></div><div class="matchlist"><div class="mrow"><span>A sufuria handle getting hot</span><select class="sel" data-save="q1_0_0" aria-label="A sufuria handle getting hot"><option value="">choose…</option><option>Convection</option><option>Conduction</option><option>Radiation</option></select></div><div class="mrow"><span>Warm air rising above a jiko</span><select class="sel" data-save="q1_0_1" aria-label="Warm air rising above a jiko"><option value="">choose…</option><option>Convection</option><option>Conduction</option><option>Radiation</option></select></div><div class="mrow"><span>Feeling the Sun on your face</span><select class="sel" data-save="q1_0_2" aria-label="Feeling the Sun on your face"><option value="">choose…</option><option>Convection</option><option>Conduction</option><option>Radiation</option></select></div><div class="mrow"><span>Water circulating in a heated pot</span><select class="sel" data-save="q1_0_3" aria-label="Water circulating in a heated pot"><option value="">choose…</option><option>Convection</option><option>Conduction</option><option>Radiation</option></select></div></div></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="1">Save step 1</button><span class="status" id="st1"></span><span class="muted small">This step: 4 marks</span></div><div class="feedback hidden" id="fb1"></div></div></section><section class="card" id="cbe-labs" style="border-left:8px solid #0f766e;background:#f0fdfa;color:#1f2937"><h2 style="margin-top:0">🔬 Virtual labs for this lesson</h2><p>Do the practical online: plan it, collect results, draw the graph and write it up. Nothing to install: it runs in the browser, so it works on a shared school computer.</p><p style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn" href="/simulations/leslie/" style="display:inline-block;padding:8px 14px;border-radius:10px;background:#0f766e;color:#fff;text-decoration:none;font-weight:600">Infrared laboratory</a><a class="btn" href="/simulations/halflife/" style="display:inline-block;padding:8px 14px;border-radius:10px;background:#0f766e;color:#fff;text-decoration:none;font-weight:600">Radioactive decay laboratory</a></p></section><section class="step" id="step2"><div class="stephead"><span class="chip">STEP 2 · EXPLORE</span><h2>Explore: conductors</h2><span class="mins">10 – 25 min · Criterion A</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Rods of copper, iron, glass and wood are heated at one end with wax at the other.</li></ul></div><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: Going deeper</h3><p>Metals are good thermal conductors; air, wood and plastic are insulators.</p></div><div class="card task"><h3>Your answers</h3><div class="q" data-lv="D"><div class="ql">Q2. Predict which wax melts first and explain. <em>[2]</em></div><textarea data-save="q2_0" data-label="Q2"></textarea><details class="hint"><summary>Support hint</summary>Which is the best conductor?</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="2">Save step 2</button><span class="status" id="st2"></span><span class="muted small">This step: 2 marks</span></div><div class="feedback hidden" id="fb2"></div></div></section><section class="step" id="step3"><div class="stephead"><span class="chip">STEP 3 · TEST</span><h2>Test: convection and radiation</h2><span class="mins">25 – 40 min · Criteria A and C</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Two facts about heat transfer.</li></ul></div><figure class="wide" data-vd><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" class="vd-svg" role="img" aria-labelledby="tr2-title tr2-desc" font-family="system-ui,Segoe UI,Arial,sans-serif" data-interactive="1" data-vd-start="end" data-vd-play="tr2-play" data-vd-play-label="Play: measure the radiation" data-vd-steps="[[0, &quot;Which surface emits the most infrared?&quot;], [1, &quot;Hot water in a Leslie cube.&quot;], [3, &quot;The matt black face emits the most.&quot;], [6, &quot;The shiny silver face emits the least.&quot;], [8.5, &quot;Good emitters are also good absorbers.&quot;]]" data-vd-dur="12">
+<title id="tr2-title">Thermal radiation from surfaces</title><desc id="tr2-desc">A Leslie cube of hot water with matt black, dull white and shiny silver faces: an infrared detector gives the highest reading for matt black and the lowest for shiny silver; good emitters are good absorbers.</desc>
+<style>
+.vd-svg .part{cursor:pointer;transition:filter .15s}
+.vd-svg .part:hover,.vd-svg .part:focus{filter:brightness(1.06) drop-shadow(0 0 3px #2563eb)}
+.vd-svg .part.on{filter:drop-shadow(0 0 5px #2563eb) brightness(1.04)}
+.vd-svg .lbl text{font-size:17px;fill:#1f2937}
+.vd-svg .lbl line,.vd-svg .lbl polyline{stroke:#334155;stroke-width:1.3;fill:none}
+.vd-svg .lbl circle{fill:#334155}
+.vd-svg.hide-labels .lbl{opacity:0}
+.vd-svg.hide-labels .lbl.shown{opacity:1}
+.vd-svg .lbl.on text{fill:#1d4ed8;font-weight:600}
+.vd-svg .note{font-size:14px;fill:#475569;font-style:italic}
+.vd-svg .head{font-size:18px;font-weight:700;fill:#111827}
+@media (prefers-reduced-motion: reduce){.vd-svg .anim{display:none}}
+</style>
+<rect width="1100" height="560" fill="#ffffff"/>
+<g aria-hidden="true"><animate id="tr2-play" attributeName="opacity" from="1" to="1" dur="0.01s" begin="indefinite"/></g>
+<text class="head" x="30" y="34">Thermal (infrared) radiation and surfaces</text><text class="note" x="30" y="56">All objects emit infrared; hotter objects emit more.</text>
+<g class="part" data-part="black" data-name="Matt black surface" data-info="The best emitter and the best absorber of infrared radiation." tabindex="0" role="button" aria-label="Matt black surface"><rect x="120" y="200" width="160" height="160" fill="#111827" stroke="#334155" stroke-width="3"/><text x="200" y="390" text-anchor="middle" font-size="15" font-weight="800" fill="#111827">matt black</text><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0833;0.1000;0.2333;0.2500;1.0000" values="0;0;1;1;0;0" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.0833;0.2083;1.0000" values="200 220;200 220;200 80;200 80" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><path d="M 0 0 q 6 -8 0 -16 q -6 -8 0 -16" stroke="#ef4444" stroke-width="3" fill="none"/></g></g><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.1083;0.1250;0.2583;0.2750;1.0000" values="0;0;1;1;0;0" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.1083;0.2333;1.0000" values="200 248;200 248;200 98;200 98" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><path d="M 0 0 q 6 -8 0 -16 q -6 -8 0 -16" stroke="#ef4444" stroke-width="3" fill="none"/></g></g><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.1333;0.1500;0.2833;0.3000;1.0000" values="0;0;1;1;0;0" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.1333;0.2583;1.0000" values="200 276;200 276;200 116;200 116" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><path d="M 0 0 q 6 -8 0 -16 q -6 -8 0 -16" stroke="#ef4444" stroke-width="3" fill="none"/></g></g><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.1583;0.1750;0.3083;0.3250;1.0000" values="0;0;1;1;0;0" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.1583;0.2833;1.0000" values="200 304;200 304;200 164;200 164" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><path d="M 0 0 q 6 -8 0 -16 q -6 -8 0 -16" stroke="#ef4444" stroke-width="3" fill="none"/></g></g><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.1833;0.2000;0.3333;0.3500;1.0000" values="0;0;1;1;0;0" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.1833;0.3083;1.0000" values="200 332;200 332;200 182;200 182" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><path d="M 0 0 q 6 -8 0 -16 q -6 -8 0 -16" stroke="#ef4444" stroke-width="3" fill="none"/></g></g><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.2083;0.2250;0.3583;0.3750;1.0000" values="0;0;1;1;0;0" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.2083;0.3333;1.0000" values="200 220;200 220;200 60;200 60" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><path d="M 0 0 q 6 -8 0 -16 q -6 -8 0 -16" stroke="#ef4444" stroke-width="3" fill="none"/></g></g><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.2333;0.2500;0.3833;0.4000;1.0000" values="0;0;1;1;0;0" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.2333;0.3583;1.0000" values="200 248;200 248;200 108;200 108" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><path d="M 0 0 q 6 -8 0 -16 q -6 -8 0 -16" stroke="#ef4444" stroke-width="3" fill="none"/></g></g><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.2583;0.2750;0.4083;0.4250;1.0000" values="0;0;1;1;0;0" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.2583;0.3833;1.0000" values="200 276;200 276;200 126;200 126" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><path d="M 0 0 q 6 -8 0 -16 q -6 -8 0 -16" stroke="#ef4444" stroke-width="3" fill="none"/></g></g><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.2833;0.3000;0.4333;0.4500;1.0000" values="0;0;1;1;0;0" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.2833;0.4083;1.0000" values="200 304;200 304;200 144;200 144" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><path d="M 0 0 q 6 -8 0 -16 q -6 -8 0 -16" stroke="#ef4444" stroke-width="3" fill="none"/></g></g><g><animate attributeName="opacity" keyTimes="0.0000;0.3056;0.3306;1.0000" values="0;0;1;1" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><rect x="140" y="420" width="120" height="40" rx="8" fill="#0f172a"/><text x="200" y="446" text-anchor="middle" font-size="15" font-weight="800" fill="#4ade80">high</text></g></g>
+<rect x="470" y="200" width="160" height="160" fill="#f8fafc" stroke="#334155" stroke-width="3"/><text x="550" y="390" text-anchor="middle" font-size="15" font-weight="800" fill="#111827">dull white</text><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0833;0.1000;0.2333;0.2500;1.0000" values="0;0;1;1;0;0" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.0833;0.2083;1.0000" values="550 220;550 220;550 80;550 80" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><path d="M 0 0 q 6 -8 0 -16 q -6 -8 0 -16" stroke="#ef4444" stroke-width="3" fill="none"/></g></g><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.1083;0.1250;0.2583;0.2750;1.0000" values="0;0;1;1;0;0" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.1083;0.2333;1.0000" values="550 248;550 248;550 98;550 98" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><path d="M 0 0 q 6 -8 0 -16 q -6 -8 0 -16" stroke="#ef4444" stroke-width="3" fill="none"/></g></g><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.1333;0.1500;0.2833;0.3000;1.0000" values="0;0;1;1;0;0" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.1333;0.2583;1.0000" values="550 276;550 276;550 116;550 116" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><path d="M 0 0 q 6 -8 0 -16 q -6 -8 0 -16" stroke="#ef4444" stroke-width="3" fill="none"/></g></g><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.1583;0.1750;0.3083;0.3250;1.0000" values="0;0;1;1;0;0" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.1583;0.2833;1.0000" values="550 304;550 304;550 164;550 164" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><path d="M 0 0 q 6 -8 0 -16 q -6 -8 0 -16" stroke="#ef4444" stroke-width="3" fill="none"/></g></g><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.1833;0.2000;0.3333;0.3500;1.0000" values="0;0;1;1;0;0" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.1833;0.3083;1.0000" values="550 332;550 332;550 182;550 182" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><path d="M 0 0 q 6 -8 0 -16 q -6 -8 0 -16" stroke="#ef4444" stroke-width="3" fill="none"/></g></g><g><animate attributeName="opacity" keyTimes="0.0000;0.4028;0.4278;1.0000" values="0;0;1;1" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><rect x="490" y="420" width="120" height="40" rx="8" fill="#0f172a"/><text x="550" y="446" text-anchor="middle" font-size="15" font-weight="800" fill="#4ade80">medium</text></g>
+<g class="part" data-part="silver" data-name="Shiny silver surface" data-info="The poorest emitter and absorber; it reflects infrared. Used for kettles, survival blankets and flask walls." tabindex="0" role="button" aria-label="Shiny silver surface"><rect x="820" y="200" width="160" height="160" fill="#cbd5e1" stroke="#334155" stroke-width="3"/><path d="M 830 210 L 880 260" stroke="#fff" stroke-width="6" opacity=".7"/><text x="900" y="390" text-anchor="middle" font-size="15" font-weight="800" fill="#111827">shiny silver</text><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0833;0.1000;0.2333;0.2500;1.0000" values="0;0;1;1;0;0" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.0833;0.2083;1.0000" values="900 220;900 220;900 80;900 80" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><path d="M 0 0 q 6 -8 0 -16 q -6 -8 0 -16" stroke="#ef4444" stroke-width="3" fill="none"/></g></g><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.1083;0.1250;0.2583;0.2750;1.0000" values="0;0;1;1;0;0" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.1083;0.2333;1.0000" values="900 248;900 248;900 98;900 98" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><path d="M 0 0 q 6 -8 0 -16 q -6 -8 0 -16" stroke="#ef4444" stroke-width="3" fill="none"/></g></g><g><animate attributeName="opacity" keyTimes="0.0000;0.5000;0.5250;1.0000" values="0;0;1;1" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><rect x="840" y="420" width="120" height="40" rx="8" fill="#0f172a"/><text x="900" y="446" text-anchor="middle" font-size="15" font-weight="800" fill="#4ade80">low</text></g></g>
+<g class="part" data-part="leslie" data-name="Leslie cube" data-info="A hollow cube of hot water with differently finished faces; an infrared detector shows which face emits most." tabindex="0" role="button" aria-label="Leslie cube"><text x="550" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">Leslie cube faces, hot water inside; infrared detector readings below</text></g>
+<g><animate attributeName="opacity" keyTimes="0.0000;0.7083;0.7333;1.0000" values="0;0;1;1" dur="12s" begin="tr2-play.begin+0s" fill="freeze"/><rect x="150" y="480" width="800" height="50" rx="12" fill="#fef3c7" stroke="#b45309"/><text x="550" y="510" text-anchor="middle" font-size="14" font-weight="800" fill="#78350f">matt black: best emitter and absorber · shiny silver: poorest, best reflector</text></g>
+</svg><figcaption>Figure 2 · Thermal radiation from surfaces.</figcaption><div class="credit">Diagram drawn for BSV Science</div></figure><figure class="wide" data-vd data-vd-src="/assets/figs/phys/interactive/convection.svg" data-vd-orig="https://commons.wikimedia.org/wiki/Special:FilePath/Convection cells.svg?width=900" data-vd-orig-alt="Figure 3 · Convection cells." data-vd-orig-credit="Original image: Image: Convection cells · Theresa Knott; Joanjoc, CC BY-SA 3.0, via Wikimedia Commons"><img class="vd-ph" src="/assets/figs/phys/interactive/convection.svg" alt="Convection currents" loading="lazy" width="1200" height="600" style="width:100%;height:auto;background:#fff;border-radius:10px"><figcaption>Figure 3 · Convection cells. <span class="vd-tip">Click any structure to read about it; use Test yourself to practise the labels.</span></figcaption><div class="credit">Diagram drawn for BSV Science</div></figure><figure class="wide"><img alt="Figure 4 · Microwaves also transfer energy by radiation." src="https://commons.wikimedia.org/wiki/Special:FilePath/Microwave Oven.jpg?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 4 · Microwaves also transfer energy by radiation.</figcaption><div class="credit">Image: Microwaves also transfer energy by radiation · Srini297, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:Microwave Oven.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: Going deeper</h3><p>Convection moves heat through fluids as warm fluid rises; radiation transfers heat by infrared waves.</p></div><div class="card task"><h3>Your answers</h3><div class="q" data-lv="S"><div class="ql">Q3. Explain why the heating element in a kettle is at the bottom, and why the Sun&#x27;s heat reaches Earth by radiation only. <em>[2]</em></div><textarea data-save="q3_0" data-label="Q3"></textarea><details class="hint"><summary>Support hint</summary>Fluids and space.</details></div><div class="q"><div class="ql">Q4. ✍️ Draw a circuit diagram with a cell, a switch, two lamps in parallel, an ammeter measuring the total current and a voltmeter across one lamp. Use standard symbols. Type the components you used. <em>[4]</em></div><textarea data-save="q3_1" data-label="Q4" data-draw="draw"></textarea><details class="hint"><summary>Support hint</summary>The ammeter goes in series in the main part of the circuit. The voltmeter goes in parallel across the lamp.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="3">Save step 3</button><span class="status" id="st3"></span><span class="muted small">This step: 6 marks</span></div><div class="feedback hidden" id="fb3"></div></div></section><section class="step" id="step4"><div class="stephead"><span class="chip">STEP 4 · EXPLAIN</span><h2>Explain: the vacuum flask</h2><span class="mins">40 – 52 min · Criterion A</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>A flask has double glass walls with a vacuum between, silvered surfaces and a stopper.</li></ul></div><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: Conduction, convection and radiation</h3><p><b>Conduction</b>: heat passes through solids as vibrating particles pass energy to their neighbours; in metals free electrons carry energy quickly, so metals are good conductors. Non-metals, liquids and especially gases are poor conductors (insulators).</p><p><b>Convection</b>: in liquids and gases, heated fluid expands, becomes less dense and rises; cooler, denser fluid sinks to take its place, forming a <b>convection current</b>. That is why heaters are put low in a room and fridge freezer compartments at the top.</p><p><b>Radiation</b>: energy transferred by <b>infrared waves</b>; it needs no particles and can cross a vacuum (heat from the Sun). Dark, matt surfaces are the best <b>absorbers</b> and <b>emitters</b>; light, shiny surfaces are the worst and are good <b>reflectors</b>.</p></div><figure class="wide"><img alt="Figure 5 · A convection current." src="https://commons.wikimedia.org/wiki/Special:FilePath/Convection.gif?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 5 · A convection current.</figcaption><div class="credit">Image: A convection current · Oni Lukos, CC BY-SA 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Convection.gif" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><figure class="wide"><img alt="Figure 6 · Convection cells." src="https://commons.wikimedia.org/wiki/Special:FilePath/Convection cells.svg?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 6 · Convection cells.</figcaption><div class="credit">Image: Convection cells · Theresa Knott; Joanjoc, CC BY-SA 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Convection cells.svg" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: The vacuum flask</h3><p>A vacuum flask reduces all three methods. The <b>vacuum</b> between the double glass walls stops conduction and convection (no particles). The <b>silvered</b> surfaces reflect infrared radiation back. The <b>stopper</b> (plastic or cork, an insulator) stops convection and evaporation out of the top.</p></div><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: Going deeper</h3><p>A vacuum flask reduces all three methods of heat transfer.</p></div><details class="worked" open><summary>✏️ Worked example: Choosing a house design for a hot place</summary><ol><li>White walls and roof: reflect radiation from the Sun.</li><li>Thick walls of stone or mud: slow conduction during the day.</li><li>High windows and vents: hot air rises and escapes by convection.</li><li>Overhanging roof and trees: shade from direct radiation.</li></ol></details><div class="card task"><h3>Your answers</h3><div class="q" data-lv="S"><div class="ql">Q5. Explain how the flask reduces heat loss by each method. <em>[3]</em></div><textarea data-save="q4_0" data-label="Q5"></textarea><details class="hint"><summary>Support hint</summary>One feature for each method.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="4">Save step 4</button><span class="status" id="st4"></span><span class="muted small">This step: 3 marks</span></div><div class="feedback hidden" id="fb4"></div></div></section><section class="step" id="step5"><div class="stephead"><span class="chip">STEP 5 · CHALLENGE</span><h2>Challenge: cool houses</h2><span class="mins">52 – 60 min · Criteria A, C and D</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Criterion D: in hot areas such as Garissa, metal roofs make houses very hot.</li></ul></div><figure class="wide"><img alt="Figure 7 · Convection also drives winds around the Earth." src="https://commons.wikimedia.org/wiki/Special:FilePath/Earth Global Circulation - en.svg?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 7 · Convection also drives winds around the Earth.</figcaption><div class="credit">Image: Convection also drives winds around the Earth · Kaidor, CC BY-SA 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Earth Global Circulation - en.svg" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: How to tackle it</h3><p>Design and improve: state what your design must do (success criteria), sketch and label it, explain the science that makes it work, describe how you would test it fairly, and suggest one improvement based on the test.</p></div><details class="worked" open><summary>✏️ Worked example: Vacuum flask</summary><ol><li>Vacuum: no conduction or convection.</li><li>Silvered walls: reflect radiation.</li><li>Stopper: stops convection.</li><li>Heat stays in.</li></ol></details><div class="card task"><h3>Your answers</h3><div class="q" data-lv="A"><div class="ql">Q6. Suggest two ways to keep a house cool and explain one using heat transfer. <em>[2]</em></div><textarea data-save="q5_0" data-label="Q6"></textarea><details class="hint"><summary>Support hint</summary>Roof and air.</details></div><div class="q" data-lv="S"><div class="ql">Q7. Which method of heat transfer? <em>[4]</em></div><div class="matchlist"><div class="mrow"><span>Heat from the Sun reaching Earth</span><select class="sel" data-save="q5_1_0" aria-label="Heat from the Sun reaching Earth"><option value="">choose…</option><option>Radiation</option><option>Convection</option><option>Conduction</option></select></div><div class="mrow"><span>A metal spoon getting hot in tea</span><select class="sel" data-save="q5_1_1" aria-label="A metal spoon getting hot in tea"><option value="">choose…</option><option>Radiation</option><option>Convection</option><option>Conduction</option></select></div><div class="mrow"><span>Warm air rising above a jiko</span><select class="sel" data-save="q5_1_2" aria-label="Warm air rising above a jiko"><option value="">choose…</option><option>Radiation</option><option>Convection</option><option>Conduction</option></select></div><div class="mrow"><span>Feeling the heat of a fire from across the room</span><select class="sel" data-save="q5_1_3" aria-label="Feeling the heat of a fire from across the room"><option value="">choose…</option><option>Radiation</option><option>Convection</option><option>Conduction</option></select></div></div></div><div class="q" data-lv="S"><div class="ql">Q8. Explain how the vacuum in a flask keeps drinks hot. <em>[2]</em></div><textarea data-save="q5_2" data-label="Q8"></textarea><details class="hint"><summary>Support hint</summary>What do conduction and convection need?</details></div><div class="q" data-lv="S"><div class="ql">Q9. Explain why water tanks on roofs in hot countries are often painted white. <em>[2]</em></div><textarea data-save="q5_3" data-label="Q9"></textarea><details class="hint"><summary>Support hint</summary>Colour and radiation.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="5">Save step 5</button><span class="status" id="st5"></span><span class="muted small">This step: 10 marks</span></div><div class="feedback hidden" id="fb5"></div></div></section><section class="step" id="step6"><div class="stephead"><span class="chip">STEP 6 · REFLECT</span><h2>Content check</h2><span class="mins">5 min</span></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Exit ticket. Which method of heat transfer can travel through a vacuum? <em>not marked</em></div><textarea data-save="q6_0" data-label="Exit ticket"></textarea></div><h3>Traffic-light checklist: rate each statement (not marked)</h3><div class="tl"><span>I can describe conduction.</span><span class="btns"><label class="g"><input type="radio" name="cc0" value="tick" data-save="cc0"><span>✓</span></label><label class="a"><input type="radio" name="cc0" value="half" data-save="cc0"><span>½</span></label><label class="r"><input type="radio" name="cc0" value="cross" data-save="cc0"><span>✗</span></label></span></div><div class="tl"><span>I can describe convection and radiation.</span><span class="btns"><label class="g"><input type="radio" name="cc1" value="tick" data-save="cc1"><span>✓</span></label><label class="a"><input type="radio" name="cc1" value="half" data-save="cc1"><span>½</span></label><label class="r"><input type="radio" name="cc1" value="cross" data-save="cc1"><span>✗</span></label></span></div><div class="tl"><span>I can explain insulation.</span><span class="btns"><label class="g"><input type="radio" name="cc2" value="tick" data-save="cc2"><span>✓</span></label><label class="a"><input type="radio" name="cc2" value="half" data-save="cc2"><span>½</span></label><label class="r"><input type="radio" name="cc2" value="cross" data-save="cc2"><span>✗</span></label></span></div><div class="q"><div class="ql">Anything amber or red is your revision list. Which will you revise first, and how?</div><textarea data-save="s6rev" data-label="Revision plan"></textarea></div><div class="q"><div class="ql">One question you still have</div><textarea data-save="s6q" data-label="Question"></textarea></div><div class="row"><button type="button" data-step="6">Save step 6</button><span class="status" id="st6"></span><span class="muted small"></span></div><div class="feedback hidden" id="fb6"></div></div></section><section class="card" id="lv-exam" style="border-left:8px solid #7c3aed;background:#f5f3ff;color:#1f2937"><h3 style="margin:0 0 6px">📝 Exam-style questions · Criteria A and D</h3><p style="margin:0 0 10px">3 questions, 4 marks, written in the style of the MYP assessment for this lesson. Answer them after the six steps. You get detailed feedback on every answer when you submit.</p><a class="btnlink" style="background:#7c3aed;color:#fff" href="/quizzes/#01149645-d948-5b29-9c1d-a0a5a3c317fd">Open the exam-style questions</a></section></main><footer>Lesson by BioScienceVista. Set out as an interactive lesson for the IB MYP Sciences guide. Images from Wikimedia Commons (credited under each image). Videos open on YouTube.<br>Prepared by BioScienceVista • MYP 2 Sciences · Grade 7 · Physics</footer></div>
+<div class="totalbar" id="totalbar">Marked so far: 0 / 25</div>
+<script>var SB_URL = 'https://syfwkraeylsvkavfmiha.supabase.co', SB_KEY = 'sb_publishable_Tm8gdqIuBo1DvcGcpZ8P1Q_L6jyh8y9';
+(function(){
+  var K='bv-reading';
+  function load(){try{return JSON.parse(localStorage.getItem(K))||{};}catch(e){return {};}}
+  function save(o){try{localStorage.setItem(K,JSON.stringify(o));}catch(e){}}
+  var st=load();
+  function apply(){
+    var b=document.body;
+    b.classList.toggle('a11y-big',!!st.big); b.classList.toggle('a11y-dys',!!st.dys); b.classList.toggle('a11y-hc',!!st.hc);
+    document.querySelectorAll('[data-a11y]').forEach(function(x){x.setAttribute('aria-pressed',String(!!st[x.getAttribute('data-a11y')]));});
+  }
+  document.querySelectorAll('[data-a11y]').forEach(function(x){
+    x.addEventListener('click',function(){var k=x.getAttribute('data-a11y'); st[k]=!st[k]; save(st); apply();});
+  });
+  document.querySelectorAll('textarea[data-label]').forEach(function(t){ if(!t.getAttribute('aria-label')) t.setAttribute('aria-label', t.getAttribute('data-label')); });
+  document.querySelectorAll('.stepnotes').forEach(function(c){
+    var b=document.createElement('button'); b.type='button'; b.className='say'; b.setAttribute('aria-label','Read these notes aloud'); b.textContent='🔊';
+    c.insertBefore(b, c.firstChild);
+  });
+  apply();
+})();
+
+var SPEC = {"id": "G7-PHYS-MORE-L7", "total": 25, "marks": {"1": [{"kind": "choice", "id": "q1_0", "q": "Q1", "max": 4, "n": 4, "ans": ["Conduction", "Convection", "Radiation", "Convection"], "tip": "Solid, fluid current, or waves?"}], "2": [{"kind": "text", "id": "q2_0", "q": "Q2", "max": 2, "pts": [["copper"], ["best conductor", "good conductor", "conducts best", "metal"]], "tips": ["Which is the best conductor?"]}], "3": [{"kind": "text", "id": "q3_0", "q": "Q3", "max": 2, "pts": [["rises", "convection current", "hot water rises"], ["vacuum", "space", "no particles", "empty"]], "tips": ["Fluids and space."]}, {"kind": "text", "id": "q3_1", "q": "Q4", "max": 4, "pts": [["parallel"], ["ammeter"], ["voltmeter"], ["switch", "cell", "battery"]], "tips": ["The ammeter goes in series in the main part of the circuit. The voltmeter goes in parallel across the lamp."]}], "4": [{"kind": "text", "id": "q4_0", "q": "Q5", "max": 3, "pts": [["vacuum", "no particles"], ["silver", "shiny", "reflect"], ["stopper", "lid", "cap"]], "tips": ["One feature for each method."]}], "5": [{"kind": "text", "id": "q5_0", "q": "Q6", "max": 2, "pts": [["ceiling", "insulat", "white", "shiny", "paint", "trees", "thatch", "vent"], ["reflect", "radiation", "trapped air", "convection", "conduction", "shade"]], "tips": ["Roof and air."]}, {"kind": "choice", "id": "q5_1", "q": "Q7", "max": 4, "n": 4, "ans": ["Radiation", "Conduction", "Convection", "Radiation"], "tip": ""}, {"kind": "text", "id": "q5_2", "q": "Q8", "max": 2, "pts": [["particles", "no air", "nothing"], ["conduction", "convection"]], "tips": ["What do conduction and convection need?"]}, {"kind": "text", "id": "q5_3", "q": "Q9", "max": 2, "pts": [["white", "light", "reflect"], ["radiation", "absorb less", "infrared", "cool"]], "tips": ["Colour and radiation."]}]}, "models": {"1": [["Q1", "Handle: conduction. Rising air and circulating water: convection. Sunshine: radiation."]], "2": [["Q2", "The wax on copper melts first [1], because copper is the best conductor of heat [1]."]], "3": [["Q3", "Water heated at the bottom rises and cool water sinks, setting up a convection current that heats all the water [1]; space is a vacuum with no particles, so only radiation can cross it [1]."], ["Q4", "Two lamps in parallel [1]; ammeter in series in the main circuit [1]; voltmeter in parallel across one lamp [1]; cell and switch with standard symbols [1]."]], "4": [["Q5", "The vacuum has no particles, so there is no conduction or convection across it [1]; silvered surfaces reflect infrared radiation back [1]; the stopper stops hot air leaving by convection [1]."]], "5": [["Q6", "Paint the roof white or fit a ceiling with insulation (or plant trees, add vents) [1]; a white roof reflects radiation from the Sun, and a ceiling traps air, an insulator, slowing conduction [1]."], ["Q7", "Sun and fire across room: radiation. Spoon: conduction. Rising air: convection."], ["Q8", "A vacuum has no particles [1], so heat cannot be transferred by conduction or convection across it [1]."], ["Q9", "White (light) surfaces reflect [1] most of the Sun's infrared radiation, absorbing less, so the water stays cooler [1]."]], "6": [["Exit ticket", "Radiation."]]}};
+var LESSON_ID = SPEC.id, TOTAL_MAX = SPEC.total;
+var FORM = { url: '',
+  lesson: 'entry.278587299', name: 'entry.1904342126', cls: 'entry.386386694', step: 'entry.221444120', answers: 'entry.1787489026' };
+var KEY = LESSON_ID + ':';
+var store = { get: function (k) { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} } };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function norm(s) { return ' ' + String(s || '').toLowerCase().replace(/α/g, ' alpha ').replace(/β/g, ' beta ').replace(/δ\s*[−–-]/g, ' partial negative ').replace(/δ\s*\+/g, ' partial positive ').replace(/₂/g, '2').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+function hit(t, alt) { return alt.split('+').every(function (p) { var core = norm(p).trim(); return t.indexOf(' ' + core + (/\s$/.test(p) ? ' ' : '')) >= 0; }); }
+
+/* read-aloud for notes (UDL) */
+document.querySelectorAll('button.say').forEach(function (b) {
+  if (!('speechSynthesis' in window)) { b.remove(); return; }
+  b.addEventListener('click', function () {
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+    var t = b.parentNode.cloneNode(true); t.querySelectorAll('button').forEach(function (x) { x.remove(); });
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/\s+/g, ' ')); u.rate = 0.95; speechSynthesis.speak(u);
+  });
+});
+
+/* drafts */
+var draft = store.get('draft') || {};
+document.querySelectorAll('[data-save]').forEach(function (inp) {
+  var k = inp.getAttribute('data-save');
+  if (inp.type === 'radio') { if (draft[k] === inp.value) inp.checked = true; } else if (draft[k] != null) inp.value = draft[k];
+  function keep() { if (inp.type !== 'radio' || inp.checked) { draft[k] = inp.value; store.set('draft', draft); } }
+  inp.addEventListener('change', keep); inp.addEventListener('input', keep);
+});
+var who = store.get('who') || {}, nameEl = document.getElementById('sname'), clsEl = document.getElementById('scls');
+nameEl.value = who.name || ''; clsEl.value = who.cls || "Grade 7";
+[nameEl, clsEl].forEach(function (x) { x.addEventListener('input', function () { store.set('who', { name: nameEl.value, cls: clsEl.value }); }); });
+function val(k) { var e = document.querySelector('[data-save="' + k + '"]:not([type=radio])') || document.querySelector('[data-save="' + k + '"]:checked'); return e ? e.value : ''; }
+
+/* marking */
+function mark(n) {
+  var items = SPEC.marks[n]; if (!items) return null;
+  var out = [], missing = 0;
+  items.forEach(function (it) {
+    if (it.kind === 'text') {
+      var raw = val(it.id); if (raw.trim().length < 3) missing++;
+      var t = norm(raw), got = 0, tips = [];
+      it.pts.forEach(function (alts, i) {
+        if (alts.some(function (a) { return hit(t, a); })) got++; else if (it.tips[i] && !it.ms) tips.push(it.tips[i]);
+      });
+      got = Math.min(got, it.max); if (got >= it.max) tips = [];
+      if (it.ms && got < it.max) tips.push('Compare your answer with the mark scheme below.');
+      out.push({ q: it.q, got: got, max: it.max, tip: tips.join(' ') });
+    } else if (it.kind === 'mcq') {
+      var v = val(it.id); if (!v) missing++;
+      out.push({ q: it.q, got: v === it.ans ? 1 : 0, max: 1, tip: v === it.ans ? '' : 'Check the model answer below and why the other options are wrong.' });
+    } else if (it.kind === 'choice') {
+      var right = 0;
+      for (var ci = 0; ci < it.n; ci++) { var cv = val(it.id + '_' + ci); if (!cv) missing++; if (cv === it.ans[ci]) right++; }
+      var g = right === it.n ? it.max : Math.min(it.max - 1, Math.floor(right * it.max / it.n));
+      out.push({ q: it.q, got: g, max: it.max, tip: g < it.max ? it.tip + ' (' + right + ' of ' + it.n + ' right)' : '' });
+    } else if (it.kind === 'rows') {
+      var okr = 0, bad = [];
+      it.rows.forEach(function (row, ri) {
+        var good = true;
+        (row.sel || []).forEach(function (ans, si) { var x = val(it.id + '_r' + ri + '_s' + si); if (!x) missing++; if (x !== ans) good = false; });
+        if (row.pts && row.pts.length) { var raw = val(it.id + '_r' + ri + '_t'); if (raw.trim().length < 3) missing++;
+          var tt = norm(raw); row.pts.forEach(function (alts) { if (!alts.some(function (a) { return hit(tt, a); })) good = false; }); }
+        if (good) okr++; else bad.push(row.label);
+      });
+      out.push({ q: it.q, got: okr, max: it.rows.length, tip: bad.length ? it.tip + ' Check: ' + bad.join(', ') + '.' : '' });
+    } else if (it.kind === 'sort') {
+      var ok = 0, wrong = [];
+      for (var r = 0; r < it.rows; r++) {
+        var all = true;
+        for (var c = 0; c < it.cols; c++) { var x = val('sort' + r + '_' + c); if (!x) missing++; if (it.ans[r][c].indexOf(x) < 0) all = false; }
+        if (all) ok++; else wrong.push(r + 1);
+      }
+      out.push({ q: 'Table', got: ok, max: it.rows, tip: wrong.length ? 'Check row' + (wrong.length > 1 ? 's ' : ' ') + wrong.join(', ') + ' against the notes, then correct it in your book.' : '' });
+    }
+  });
+  var m = { score: 0, max: 0, items: out, missing: missing };
+  out.forEach(function (i) { m.score += i.got; m.max += i.max; });
+  return m;
+}
+var marks = store.get('marks') || {};
+function total() { var s = 0; Object.keys(marks).forEach(function (k) { s += marks[k].score; }); return s; }
+function lead(m) { var p = m.max ? m.score / m.max : 0; return p === 1 ? 'Excellent: full marks.' : p >= 0.6 ? 'Good work. To reach full marks:' : p > 0 ? 'A start. To improve:' : 'Not there yet. Use these to improve:'; }
+function tipsOf(m) { var t = []; m.items.forEach(function (it) { if (it.tip) t.push(it.q + ': ' + it.tip); }); return t; }
+function modelsHtml(n) {
+  var md = SPEC.models[n]; if (!md || !md.length) return '';
+  return '<details class="model" open><summary><b>Model answers: check your work and correct it in your book</b></summary><ul>' +
+    md.map(function (x) { return '<li><b>' + esc(x[0]) + '</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ul></details>';
+}
+function show(n, m) {
+  var box = document.getElementById('fb' + n);
+  if (!m) { box.innerHTML = '<h4>Saved</h4><div>This step is not marked. Well done for completing it.</div>' + modelsHtml(n); box.classList.remove('hidden'); return; }
+  var tips = tipsOf(m);
+  box.innerHTML = '<h4>Marked: ' + m.score + ' / ' + m.max + '</h4><div>' + esc(lead(m)) + '</div>' +
+    (tips.length ? '<ul>' + tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    '<div class="small">' + m.items.map(function (it) { return it.q + ': ' + it.got + '/' + it.max; }).join(' · ') + '</div>' +
+    modelsHtml(n) + '<div class="small">This mark is locked. Your teacher checks every mark and may adjust it.</div>';
+  box.classList.remove('hidden');
+}
+function bar() { document.getElementById('totalbar').textContent = 'Marked so far: ' + total() + ' / ' + TOTAL_MAX; }
+Object.keys(marks).forEach(function (n) { show(Number(n), marks[n]); }); bar();
+
+/* progress dots */
+var saved = store.get('saved') || {};
+['Question', 'Explore', 'Test', 'Explain', 'Challenge', 'Reflect'].forEach(function (s, i) {
+  document.getElementById('dots').insertAdjacentHTML('beforeend', '<a class="dot" id="dot' + (i + 1) + '" href="#step' + (i + 1) + '"><span></span>' + (i + 1) + ' ' + s + '</a>'); });
+function paint() { for (var i = 1; i <= 6; i++) document.getElementById('dot' + i).classList.toggle('done', !!saved[i]); }
+paint();
+
+/* save and send */
+document.querySelectorAll('button[data-step]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var n = Number(btn.getAttribute('data-step')), st = document.getElementById('st' + n);
+    var name = nameEl.value.trim(), cls = clsEl.value.trim();
+    if (!name || !cls) { st.className = 'status err'; st.textContent = 'Type your name and class at the top first.'; nameEl.focus(); return; }
+    var m = mark(n);
+    if (m && !marks[n] && m.missing) { st.className = 'status err'; st.textContent = 'Answer every question in this step first (' + m.missing + ' still empty). Your first save is the mark that counts.'; return; }
+    if (m && !marks[n]) { delete m.missing; marks[n] = m; store.set('marks', marks); }
+    show(n, m ? marks[n] : null); bar();
+    var parts = [], sec = document.getElementById('step' + n);
+    sec.querySelectorAll('select[data-save]').length && parts.push('Table: ' + Array.prototype.map.call(sec.querySelectorAll('tr'), function (tr) {
+      var s = tr.querySelectorAll('select'); return s.length ? Array.prototype.map.call(s, function (x) { return x.value || '-'; }).join('/') : null; }).filter(Boolean).join('; '));
+    sec.querySelectorAll('.opts').forEach(function (o, i) { var c = o.querySelector('input:checked'); parts.push(o.parentNode.querySelector('b').textContent.split(' ')[0] + ': ' + (c ? c.value : '-')); });
+    var fmt = sec.querySelector('[name^=fmt]:checked'); if (fmt) parts.push('Format: ' + fmt.value);
+    if (n === 6) parts.push('Confidence: ' + Array.prototype.map.call(sec.querySelectorAll('.tl'), function (r, i) { return 'O' + (i + 1) + '=' + (val('ob' + i) || '-'); }).join(', '));
+    sec.querySelectorAll('textarea').forEach(function (t) { parts.push(t.getAttribute('data-label') + ': ' + (t.value.trim() || '-').replace(/\s*\n\s*/g, ' / ')); });
+    var fb = Object.keys(marks).sort().map(function (s) { var t = tipsOf(marks[s]); return 'Step ' + s + ' (' + marks[s].score + '/' + marks[s].max + '): ' + lead(marks[s]) + (t.length ? ' ' + t.join(' ') : ''); });
+    var line = '[AUTO A=' + total() + ' TOTAL=' + total() + '/' + TOTAL_MAX + (marks[n] ? ' THIS=' + marks[n].score + '/' + marks[n].max : '') + '] ' + parts.join('  ‖  ') + '  ‖  Feedback: ' + (fb.length ? fb.join(' | ') : 'no marked steps yet.');
+    var body = new URLSearchParams();
+    body.append(FORM.lesson, LESSON_ID); body.append(FORM.name, name); body.append(FORM.cls, cls); body.append(FORM.step, String(n)); body.append(FORM.answers, line);
+    btn.disabled = true; st.className = 'status'; st.textContent = 'Saving...';
+    var time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    fetch(SB_URL + '/rest/v1/lesson_work', { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify({ lesson: LESSON_ID, student_name: name, class_name: cls, step: n, answers: line }) }).then(function (r) { if (!r.ok) throw new Error('save failed'); })
+      .then(function () { btn.disabled = false; st.className = 'status ok'; st.textContent = (marks[n] ? 'Marked and sent' : 'Sent') + ' to your teacher at ' + time; saved[n] = 1; store.set('saved', saved); paint(); })
+      .catch(function () { btn.disabled = false; st.className = 'status err'; st.textContent = 'Not sent. Check your internet and press Save again.'; });
+  });
+});
+</script>
+<script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script><script src="/assets/sb-lesson.js?v=91ade111"></script><script src="/assets/tasktimer.js?v=91ade111" data-auto="lesson"></script>
+<script src="/kit/autosave.js"></script>
+<script src="/kit/download.js"></script>
+<script src="/assets/i18n.js?v=91ade111"></script>
+<script src="/assets/readopts.js?v=91ade111"></script>
+<script src="/assets/listen.js?v=91ade111" defer></script>
+<script src="/assets/toolsdock.js?v=91ade111" defer></script>
+<script src="/assets/helpdock.js?help=1&v=91ade111" defer></script>
+<script src="/assets/support-chat.js?v=91ade111" defer></script>
+<script>window.BV_LESSON = {"path": "g7-phys-more-7", "title": "Heat transfer: conduction, convection and radiation", "course": "grade-7", "courseName": "Grade 7", "subject": "Physics", "curriculum": "IB MYP", "unit": "Unit 4: Heat transfer", "topic": "Unit 4 Heat transfer"};</script><script src="/assets/notebook.js?v=91ade111" defer></script>
+<script src="/assets/lesson-feedback.js?v=91ade111" defer></script>
+<script src="/assets/stuck.js?v=91ade111" defer></script>
+<link rel="stylesheet" href="/assets/sixstep.css?v=91ade111"><script src="/assets/sixstep.js?v=91ade111" defer></script>
+<script src="/assets/diagram.js?v=91ade111" defer></script>
+<script src="/assets/shade.js?v=91ade111" defer></script>
+<script>window.BV_MYP = 1; window.BV_SCALE = "MYP";</script>
+<script>window.BV_IBL = {"kind": "myp", "subj": "MYP 2 Physics", "plan": "/grade-7/", "planlabel": "Grade 7 Physics", "code": "Unit 4", "topic": "Heat transfer", "n": 1, "of": 2, "minutes": 60, "range": "Unit 4: Heat transfer · Topic 13: Heat transfer: conduction, convection and radiation", "crit": "Criteria A, C, D"};</script><script src="/assets/ibbadge.js?v=91ade111" defer></script>
+<script src="/assets/qtools.js?v=91ade111" defer></script>
+<script src="/assets/lessonplus.js?v=91ade111" defer></script>
+<script src="/assets/imgsim.js?v=91ade111" defer></script>
+<script src="/assets/lvideo.js?v=91ade111" defer></script>
+<script src="/assets/lesson-tools.js?v=91ade111"></script>
+<script type="application/json" id="bv-defs">{"conduction": {"d": "Transfer of heat or electricity through a material; in heat, by vibrating particles."}, "convection": {"d": "Heat transfer in liquids and gases as warmer, less dense fluid rises and cooler fluid sinks."}, "radiation": {"d": "Radiation: infrared waves; can travel through a vacuum.", "l": 1}, "infrared": {"d": "Radiation: infrared waves; can travel through a vacuum.", "l": 1}, "conductor": {"d": "A material that lets heat or electricity pass through easily, such as metals."}, "insulator": {"d": "A material that does not let heat or electricity pass through easily."}, "convection current": {"d": "A circulation of fluid caused by heating and cooling."}, "vacuum": {"d": "A space with no particles in it at all."}, "thermal energy": {"d": "Energy in an object because of its temperature."}}</script></body></html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en"><head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><style id="bv-mobile">img,video,iframe,canvas,svg{max-width:100%}img,video{height:auto}select,input,textarea{max-width:100%}h1,h2,h3,h4{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap;overflow-x:auto}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}html,body{overflow-x:clip}}html body .notes>.say,html body button.say{position:static!important;float:right;margin:0 0 6px 10px!important;padding:2px 7px!important;font-size:.85rem!important;line-height:1.3!important;box-shadow:none!important}.totalbar{padding:3px 12px!important;font-size:.8rem!important}body{padding-bottom:64px}html body #dlkit-btn,html body #dlkit-pdf,html body #bvdock-btn{font-size:0!important;max-width:38px!important;width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;left:auto!important;right:calc(10px + env(safe-area-inset-right,0px))!important;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)!important}#dlkit-btn:hover,#dlkit-pdf:hover,#bvdock-btn:hover,#dlkit-btn:focus-visible,#dlkit-pdf:focus-visible,#bvdock-btn:focus-visible{opacity:1}html body #dlkit-btn{bottom:calc(44px + env(safe-area-inset-bottom,0px))!important}html body #dlkit-pdf{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}html body #bvdock-btn{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}#dlkit-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-pdf::before{content:"PDF";font:700 11px/1 system-ui,Arial,sans-serif}#bvdock-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-toast{bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}html body nav.a11y{display:grid!important;grid-template-columns:max-content repeat(3,max-content);gap:8px;align-items:stretch;justify-content:start;margin:0 0 14px!important}html body nav.a11y>span{align-self:center}html body nav.a11y>span{margin:0 4px 0 0!important;font-size:.95rem}html body nav.a11y button{position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:0!important;padding:6px 14px!important;font-size:.9rem!important;line-height:1.2;text-align:center;white-space:nowrap;border-radius:10px!important;border:2px solid #1f2937!important}html body nav.a11y button::before{font:700 .85rem/1 system-ui,Arial,sans-serif;display:inline-block;min-width:1.4em}nav.a11y button[data-a11y=big]::before{content:"A+"}nav.a11y button[data-a11y=dys]::before{content:"Aa"}nav.a11y button[data-a11y=hc]::before{content:"";width:14px;height:14px;min-width:0!important;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}body.a11y-hc nav.a11y button,html.a11y-hc nav.a11y button{border-color:#fff!important}nav.a11y button[aria-pressed=true]{padding-right:24px!important}nav.a11y button[aria-pressed=true]::after{content:"✓";font-weight:700;position:absolute;top:3px;right:7px;font-size:.8rem}@media (max-width:640px){html body nav.a11y{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;width:100%}html body nav.a11y>span{grid-column:1/-1}html body nav.a11y button{width:100%}html body nav.a11y button{flex-direction:column;gap:2px;white-space:normal;padding:6px 4px!important;font-size:.8rem!important;min-height:56px}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SL 5.2 Increasing and decreasing functions (IB Maths AI) · BioScienceVista</title><script>/* low-data mode (28 Nov 2026): smaller pictures on this device */
+(function(){try{if(localStorage.getItem('bv-lowdata')!=='1')return;}catch(e){return;}document.documentElement.classList.add('bv-lowdata');
+function small(i){var s=i.getAttribute('src')||'';if(/[?&]width=\d+/.test(s)){var n=s.replace(/([?&]width=)\d+/,'$1420');if(n!==s)i.setAttribute('src',n);}i.setAttribute('loading','lazy');i.setAttribute('decoding','async');}
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==='IMG')small(n);else if(n.querySelectorAll)n.querySelectorAll('img').forEach(small);});});}).observe(document.documentElement,{childList:true,subtree:true});})();</script><style>
+
+:root{--bg:#f6f8f6;--card:#ffffff;--ink:#1f2a24;--muted:#5d6b62;--green:#1b6b3a;--green2:#2e8b57;--tint:#e8f3ec;--amber:#fff4d6;--amberline:#c98a00;--line:#d5e0d8;--red:#b03a2e;--focus:#2e86ab}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}}
+:root[data-theme="dark"]{--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header.hero{background:var(--green);color:#fff;border-radius:14px;padding:22px 22px 18px}
+:root[data-theme="dark"] header.hero{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) header.hero{color:#0d1510}}
+.hero h1{margin:0 0 4px;font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.2}
+.hero .meta{opacity:.9;font-size:.9rem}
+.hero .big{margin-top:12px;font-size:1.1rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.signin{display:grid;grid-template-columns:1fr 140px;gap:10px}
+@media(max-width:520px){.signin{grid-template-columns:1fr}}
+label.f{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+.dots{display:flex;gap:6px}
+.dot{flex:1;text-align:center;font-size:.72rem;color:var(--muted);text-decoration:none}
+.dot span{display:block;height:8px;border-radius:5px;background:var(--line);margin-bottom:4px}
+.dot.done span{background:var(--green2)}
+.dot.done{color:var(--green);font-weight:600}
+.step{scroll-margin-top:70px}
+.stephead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.8rem;letter-spacing:.04em}
+:root[data-theme="dark"] .chip{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .chip{color:#0d1510}}
+.stephead h2{margin:0;font-size:1.3rem}
+.mins{color:var(--muted);font-size:.85rem}
+.notes{background:var(--tint);border-color:transparent}
+.notes h3,.task h3{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:3px 0}
+.withqr{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.qr{text-align:center;font-size:.75rem;color:var(--muted);max-width:120px}
+.qr img{width:96px;height:96px;background:#fff;padding:4px;border-radius:6px}
+figure{margin:14px 0 0;text-align:center}
+figure img{max-width:100%;border-radius:8px}
+figcaption{font-size:.85rem;color:var(--muted);font-style:italic}
+.credit{font-size:.72rem;color:var(--muted)}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.choices label{border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--card)}
+.choices input{accent-color:var(--green)}
+ol.method{padding-left:22px;margin:6px 0}
+.safety{border-left:0;background:color-mix(in srgb,var(--red) 10%,var(--card));border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.safety b{color:var(--red)}
+.task{border:2px solid var(--green)}
+.q{margin:12px 0}
+.q .ql{font-weight:600;margin-bottom:4px}
+.q .ql em{font-style:normal;color:var(--muted);font-weight:400;font-size:.8rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:var(--tint)}
+td input{min-width:52px;text-align:center;padding:6px 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;background:var(--green);color:#fff;font-weight:600}
+:root[data-theme="dark"] button{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) button{color:#0d1510}}
+button.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+button[disabled]{opacity:.6;cursor:wait}
+.status{font-size:.88rem;color:var(--muted)}
+.status.ok{color:var(--green);font-weight:600}
+.status.err{color:var(--red);font-weight:600}
+canvas{width:100%;max-width:640px;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:10px}
+footer{color:var(--muted);font-size:.78rem;margin:30px 0 40px}
+footer a{color:var(--green)}
+.banner{background:var(--amber);border:1px solid var(--amberline);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+.hidden{display:none}
+.simcard h3{margin:0 0 2px;font-size:1.05rem;color:var(--green)}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:10px}
+@media(max-width:700px){.simgrid{grid-template-columns:1fr}}
+.ctrl{margin:8px 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--green)}
+.ctrl select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.readout div{background:var(--tint);border-radius:8px;padding:8px;text-align:center}
+.readout b{display:block;font-size:1.35rem;color:var(--green);font-variant-numeric:tabular-nums}
+.readout span{font-size:.75rem;color:var(--muted)}
+#simcanvas{width:100%;margin-top:0;aspect-ratio:4/3}
+#simgraph{width:100%;max-width:none}
+.simtable td,.simtable th{font-variant-numeric:tabular-nums}
+.simtable td.mean{font-weight:700;color:var(--green)}
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .tip{color:var(--ink)}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.x{background:none;color:var(--muted);padding:2px 8px;border:1px solid var(--line);font-weight:400}
+
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.cards{display:grid;gap:8px;margin-top:8px}
+.cardrow{display:grid;grid-template-columns:44px 1fr 110px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.cardrow b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;align-items:center;justify-content:center}
+:root[data-theme="dark"] .cardrow b{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .cardrow b{color:#0d1510}}
+.cardrow select,.sel{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.9rem}
+.chain span.link{background:var(--tint);border-radius:8px;padding:4px 8px}
+.quiz{display:grid;gap:12px}
+.qq{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qq .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+@media(max-width:560px){.qq .opts{grid-template-columns:1fr}}
+.qq label{border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;background:var(--card)}
+.qq input{accent-color:var(--green)}
+.tl{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.tl .btns{display:flex;gap:4px}
+.tl label{padding:4px 10px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.85rem}
+.tl input{display:none}
+.tl input:checked+span{font-weight:700}
+.tl .g input:checked+span{color:#2e7d32}.tl .a input:checked+span{color:#b7791f}.tl .r input:checked+span{color:#c0392b}
+.figs2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.figs2{grid-template-columns:1fr}}
+.totalbar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px;font-size:.9rem;text-align:center;z-index:5}
+
+.small{font-size:.82rem}figure img{height:auto}.muted{color:var(--muted)}
+details.card summary{cursor:pointer}
+table.left td,table.left th{text-align:left}
+.udl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.udl>div{background:var(--tint);border-radius:10px;padding:10px 12px}
+.udl b{color:var(--green)}.udl ul{margin:4px 0 0;padding-left:18px;font-size:.9rem}
+@media(max-width:640px){.udl{grid-template-columns:1fr}}
+.notes{position:relative}
+.say{position:absolute;top:8px;right:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:4px 9px;font-size:1rem}
+:root[data-theme="dark"] .say{color:var(--ink)}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .say{color:var(--ink)}}
+.notes ul,.notes ol{padding-right:40px}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:14px}
+.vid{display:grid;gap:2px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);text-decoration:none;color:var(--ink)}
+.vid b{color:var(--green)}.vid span{font-size:.8rem;color:var(--muted)}
+.vid:hover{border-color:var(--green)}
+.matchlist{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:1fr minmax(0,220px);gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+@media(max-width:560px){.mrow{grid-template-columns:1fr}}
+.order{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.order{grid-template-columns:1fr 1fr}}
+.order label{display:grid;gap:4px}.order label span{font-weight:700;color:var(--green)}
+.tick{display:inline-flex;gap:8px;align-items:center}
+.hint{font-weight:400;font-size:.8rem;color:var(--muted)}
+#sim{width:100%;max-width:none;margin-top:0;aspect-ratio:4/3;background:#f4f7f5}
+.ctrl select{width:100%}
+
+.withlink{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btnlink{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:600;border-radius:9px;padding:9px 16px}
+:root[data-theme="dark"] .btnlink{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .btnlink{color:#0d1510}}
+.notes h3{padding-right:40px}
+details.hint{margin-top:4px;font-size:.88rem;color:var(--muted)}
+details.hint summary{cursor:pointer;color:var(--green)}
+.chal{border-top:1px dashed var(--line);padding-top:10px}
+table.sort td.lbl{text-align:left}
+table.sort select{min-width:136px}
+.model{margin-top:10px}
+.model summary{cursor:pointer}
+.model ul{margin:6px 0 0;padding-left:20px}
+.model li{margin:4px 0}
+details.card>.model{background:var(--tint);border-radius:8px;padding:8px 12px}
+.tl .btns label{min-width:34px;text-align:center}
+
+h3.nh{margin:18px 0 0;font-size:1.02rem;color:var(--green)}
+figure.wide img{background:#fff;padding:6px}
+textarea.cell{min-height:60px;min-width:200px}
+.savecard{border-style:dashed}
+.where{display:grid;gap:6px;margin:0}.where div{display:grid;grid-template-columns:150px 1fr;gap:10px}
+@media(max-width:560px){.where div{grid-template-columns:1fr;gap:0}}
+.linkrow{display:flex;flex-wrap:wrap;gap:8px}
+.tl .btns label{min-width:38px;text-align:center}
+.skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:12px;top:12px;background:#fff;color:#111;padding:8px 12px;border-radius:8px;z-index:50}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.a11y{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.a11y span{font-weight:700;margin-right:4px}
+.a11y button{border:2px solid currentColor;background:#fff;color:#1f2937;border-radius:9px;padding:8px 12px;font-weight:600;font-size:.95rem;cursor:pointer}
+.a11y button[aria-pressed="true"]{background:#1f2937;color:#fff}
+body.a11y-big{font-size:118%}
+body.a11y-dys{font-family:Verdana,Arial,sans-serif;letter-spacing:.04em;word-spacing:.12em;line-height:1.8}
+body.a11y-hc{background:#000!important;color:#fff!important}
+body.a11y-hc .card,body.a11y-hc .hero{background:#111!important;color:#fff!important;border:2px solid #fff!important}
+body.a11y-hc a,body.a11y-hc .btnlink{color:#ffe600!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header.hero{background:linear-gradient(135deg,#1e3a8a 0%,#6d28d9 55%,#be185d 100%)!important;color:#fff;border-radius:16px;padding:22px 24px;border:0}
+header.hero h1{color:#fff}header.hero .meta{color:#e0e7ff}header.hero .big{color:#fff;font-weight:700}
+header.hero a{color:#fff}header.hero .linkrow a{background:#fff;color:#1e3a8a;border-radius:999px;padding:4px 12px;text-decoration:none;font-weight:700}
+.hook{background:#fef08a;color:#1f2937;border-radius:14px;padding:16px 18px;border-left:8px solid #f59e0b;margin:12px 0}
+.hook b{display:block;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;color:#78350f}
+.hook p{margin:6px 0 0;font-size:1.1rem}
+#step1 .chip{background:#fcd34d;color:#111827}#step2 .chip{background:#6ee7b7;color:#111827}#step3 .chip{background:#93c5fd;color:#111827}
+#step4 .chip{background:#c4b5fd;color:#111827}#step5 .chip{background:#f9a8d4;color:#111827}#step6 .chip{background:#5eead4;color:#111827}
+#step1,#step2,#step3,#step4,#step5,#step6{border-top:6px solid #cbd5e1}
+#step1{border-top-color:#f59e0b}#step2{border-top-color:#10b981}#step3{border-top-color:#3b82f6}#step4{border-top-color:#8b5cf6}#step5{border-top-color:#ec4899}#step6{border-top-color:#14b8a6}
+body.a11y-hc header.hero{background:#000!important;color:#fff;border:3px solid #fff}body.a11y-hc header.hero .linkrow a{background:#fff;color:#000}
+body.a11y-hc .hook{background:#fff;color:#000;border:3px solid #000;border-left-width:12px}body.a11y-hc .hook b{color:#000}
+body.a11y-hc .step .chip{background:#fff;color:#000;border:2px solid #000}
+body.a11y-hc .step{border-top-color:#000}
+.card.notes{background:#ede9fe;border-color:#c4b5fd}
+body.a11y-hc .card.notes{background:#fff;border:2px solid #000}
+</style><script src="/assets/wordbank.js?v=91ade111" defer></script><script src="/assets/icons.js?v=91ade111" defer></script><script src="/assets/search.js?v=91ade111" defer></script><script src="/assets/guard.js?v=91ade111" defer></script></head>
+<body><div id="ev-subj" data-s="m" hidden></div><div style="font:600 14px/1.4 system-ui,Arial,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;max-width:100%;overflow-wrap:anywhere"><a href="/maths-ai/" style="color:#2d6a4f;text-decoration:none">← IB Maths AI lessons</a> · <a href="/lessons/" style="color:#2d6a4f;text-decoration:none">All classes</a> · <a href="/dashboard/" style="color:#be185d;text-decoration:none">My dashboard</a> · <a href="/" style="color:#2d6a4f;text-decoration:none">BioScienceVista home</a><span style="display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle"><a href="/international-baccalaureate/" style="padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">IB</a><a href="/cambridge-international/" style="padding:2px 10px;border-radius:999px;background:#0369a1;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Cambridge</a><a href="/cbe/" style="padding:2px 10px;border-radius:999px;background:#15803d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Kenya CBE</a><a href="/edexcel/" style="padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Edexcel</a></span></div><a class="skip" href="#lessonmain">Skip to the lesson</a><div class="wrap" id="lessonmain">
+<header class="hero"><h1>SL 5.2 Increasing and decreasing functions</h1><div class="meta">IB Mathematics: Applications and Interpretation · 5.2 Increasing and decreasing functions · Lesson 1 · 5.2.1 · SL and HL · 75 minutes · Prepared by BioScienceVista</div><div class="big">Guiding question: When is a company&#x27;s profit going up?</div><div class="linkrow"><a class="btnlink" href="/simulations/" target="_blank" rel="noopener">Virtual labs</a><a class="btnlink" href="/tools/" target="_blank" rel="noopener">Graph and drawing tools</a></div></header><section class="hook" aria-labelledby="hookh"><b id="hookh">🎯 Start here</b><p>Managers need to know when profit is rising and when it is falling. The sign of the derivative answers that directly, without plotting every value.</p><button type="button" class="say" aria-label="Read the hook aloud">🔊 Read aloud</button></section><nav class="a11y" aria-label="Reading options"><span>Make it easier to read:</span>
+<button type="button" data-a11y="big">Bigger text</button><button type="button" data-a11y="dys">Easy-read font</button><button type="button" data-a11y="hc">High contrast</button></nav><div class="card"><div class="signin">
+<div><label class="f" for="sname">Your full name</label><input id="sname" type="text" autocomplete="name" placeholder="e.g. Amina Otieno"></div>
+<div><label class="f" for="scls">Class</label><input id="scls" type="text" placeholder="DP1"></div></div>
+<div class="status" style="margin-top:8px">Type your answers here: your exercise book is for notes, a summary and a simple diagram (see 📓 In your book). Answer every question in a step and press <b>Save step</b>: it marks your work, shows the model answers and sends your mark to your teacher. <b>Your first save of each step is the mark that counts.</b></div></div><section class="card" id="bv-book" style="border-left:8px solid #0d9488;background:#f0fdfa;color:#1f2937"><h3 style="margin:0 0 6px">📓 In your book</h3><p class="small" style="margin:0 0 8px">Your book is for notes, not answers. Type your answers in the lesson: they are saved and marked here. Write only this, neatly, on a new page:</p><ol style="margin:0;padding-left:1.3em"><li><b>Date and title:</b> SL 5.2 Increasing and decreasing functions</li><li><b>Lesson objectives:</b> copy the 3 objectives under “By the end of this lesson” below.</li><li><b>Key terms:</b> increasing, decreasing, interval, f′(x) &gt; 0, f′(x) &lt; 0, turning point, each with a one-line meaning.</li><li><b>Short notes:</b> 3–5 bullet points in your own words from the notes in steps 1–5.</li><li><b>Summary:</b> two or three sentences that explain the big idea: “A function is increasing where f′(x) &gt; 0 and decreasing where f′(x) &lt; 0. Where f′(x) = 0 the tangent is horizontal. Intervals are written with inequalities such as x &lt; 3 or −2 &lt; x &lt; 2.”</li><li><b>Diagram:</b> A flow chart of “A cubic”: one box for each step (4 boxes), joined by arrows.</li></ol></section><link rel="stylesheet" href="/assets/slides.css?v=91ade111"><div id="lv-deck" class="card"><p class="small muted">Loading the lesson slides…</p></div><script src="/assets/slides.js?v=91ade111" defer></script><div class="progress"><div class="dots" id="dots"></div></div><div class="card notes"><h3>By the end of this lesson I will be able to</h3><ul><li>identify intervals where a function is increasing or decreasing from its graph</li><li>use the sign of f′(x) to determine increasing and decreasing intervals</li><li>write intervals using inequalities</li></ul></div><div class="card"><div class="where"><div><b>The big idea</b><span>A function is increasing where f′(x) &gt; 0 and decreasing where f′(x) &lt; 0. Where f′(x) = 0 the tangent is horizontal. Intervals are written with inequalities such as x &lt; 3 or −2 &lt; x &lt; 2.</span></div><div><b>How to answer</b><span>Answer Cambridge-style: read the command word (state, describe, explain, calculate, show your working) and give as many points as the marks ask for.</span></div><div><b>Assessment</b><span>10 marks, marked as you save each step. Written answers are marked against mark-scheme points; your teacher checks every mark.</span></div></div></div><div class="card"><h3 style="margin:0 0 6px;font-size:1rem">Choose how you learn and show it</h3><div class="udl"><div><b>Engage</b><ul><li>Start from a real question</li><li>Videos chosen by your teacher</li><li>Exam-style challenge at the end</li></ul></div><div><b>Learn</b><ul><li>Notes plus labelled diagrams</li><li>Press 🔊 to hear the notes read aloud</li><li>Support hint under written questions</li></ul></div><div><b>Show</b><ul><li>Type your answers here</li><li>Notes, summary and a simple diagram go in your book</li><li>Model answers appear after you save</li></ul></div></div><div class="small muted" style="margin-top:8px"><b>Word bank</b> <span class="bv-wbhint">click a word to see what it means</span><br><span class="bv-wb"><button type="button" class="bv-term" aria-expanded="false">increasing</button> <button type="button" class="bv-term" aria-expanded="false">decreasing</button> <button type="button" class="bv-term" aria-expanded="false">interval</button> <button type="button" class="bv-term" aria-expanded="false">f′(x) &gt; 0</button> <button type="button" class="bv-term" aria-expanded="false">f′(x) &lt; 0</button> <button type="button" class="bv-term" aria-expanded="false">turning point</button></span></div><style>.vhead{margin:18px 0 8px;font-size:1.05rem}.videos{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr))!important;gap:14px!important;margin-top:6px!important}.vwrap{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 8px rgba(15,23,42,.06);transition:transform .15s,box-shadow .15s}.vwrap:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.12)}.vwrap .vid{display:block!important;position:relative;border:0!important;border-radius:0!important;padding:0!important;background:none!important;flex:1}.vwrap .vid img{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:cover;border-radius:0!important;background:#0f172a}.vwrap .vid:has(img)::after{content:"\25B6";position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;display:grid;place-items:center;color:#fff;font-size:2rem;text-shadow:0 2px 10px rgba(0,0,0,.6);background:linear-gradient(transparent 55%,rgba(0,0,0,.25))}.vwrap .vid>div{padding:10px 12px 4px}.vwrap .vid:not(:has(img)){padding:14px 12px 4px!important}.vwrap .vid b{color:var(--ink)!important;font-size:.95rem;line-height:1.3}.vwrap .vid span{display:block;margin-top:4px;font-size:.78rem;color:var(--green)}.vwrap .lv-qr{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:6px 12px 12px;font-size:.74rem;color:var(--muted)}.vwrap .lv-qr svg{width:44px!important;height:44px!important;border:1px solid var(--line)}.vwrap .lv-qr i{font-style:normal}@media print{.vwrap .lv-qr svg{width:72px!important;height:72px!important}}</style><h3 class="vhead">🎬 Videos for this lesson</h3><div class="videos"><div class="vwrap"><a class="vid" href="https://www.youtube.com/results?search_query=IB+maths+5.2+Increasing+and+decreasing+functions" target="_blank" rel="noopener"><b>▶ Increasing and decreasing functions</b><span>Opens YouTube search results chosen by your teacher</span></a></div></div></div><script type="application/json" id="sx-data">{"misc": [["f′(x) > 0 means f(x) is positive.", false, "It means f is increasing."], ["A parabola opening up decreases then increases.", true, "Shape."], ["f′(x) = 0 always means a maximum.", false, "Could be minimum or inflection."]], "ext": {"2": "Sketch functions and shade increasing intervals.", "4": "Analyse a real profit graph.", "5": "Investigate y = x³ at x = 0."}, "recall": {"title": "The derivative as a rate of change and dy/dx notation", "qs": [["What are the units of dy/dx if y is in metres and x in seconds?", "Metres per second."], ["s = t² (m). Find the average velocity from t = 1 to t = 3.", "(9 − 1)/(3 − 1) = 4 m s⁻¹."], ["s = t² + 1. Find the average velocity from t = 0 to t = 2.", "(5 − 1)/2 = 2 m s⁻¹."]]}, "dqm": {"hint": "Think about increasing functions where f′(x) > 0.", "model": "Profit is increasing when its rate of change is positive: P′(x) > 0. Differentiate the profit function and solve P′(x) > 0. For example, if P(x) = −2x² + 80x − 300 (in thousands, x units sold), P′(x) = −4x + 80 > 0 when x < 20. So profit increases until 20 units and then decreases; the maximum is at x = 20."}}</script><main><section class="step" id="step1"><div class="stephead"><span class="chip">STEP 1 · QUESTION</span><h2>From the graph</h2><span class="mins">0 – 10 min · 5.2.1</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Increasing: graph goes up from left to right. Decreasing: goes down.</li></ul></div><figure class="wide" data-vd><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 660" class="vd-svg" role="img" aria-labelledby="gsg-title gsg-desc" font-family="system-ui,Segoe UI,Arial,sans-serif" data-interactive="1" data-vd-play="gsg-play" data-vd-play-label="Play: slide the tangent" data-vd-steps="[[0, &quot;y = x\u00b3 \u2212 3x.&quot;], [3, &quot;Slide the tangent along the curve.&quot;], [12, &quot;Horizontal tangents: stationary points.&quot;], [17, &quot;The sign of f\u2032(x) decides.&quot;]]" data-vd-dur="24">
+<title id="gsg-title">Increasing, decreasing and stationary points</title><desc id="gsg-desc">A tangent slides along the cubic y equals x cubed minus 3x. It is green where the curve rises and red where it falls, and horizontal at the local maximum (−1, 2) and the local minimum (1, −2). A sign line for the derivative reads plus, zero, minus, zero, plus.</desc>
+<style>
+.vd-svg .part{cursor:pointer;transition:filter .15s}
+.vd-svg .part:hover,.vd-svg .part:focus{filter:brightness(1.06) drop-shadow(0 0 3px #2563eb)}
+.vd-svg .part.on{filter:drop-shadow(0 0 5px #2563eb) brightness(1.04)}
+.vd-svg .lbl text{font-size:17px;fill:#1f2937}
+.vd-svg .lbl line,.vd-svg .lbl polyline{stroke:#334155;stroke-width:1.3;fill:none}
+.vd-svg .lbl circle{fill:#334155}
+.vd-svg.hide-labels .lbl{opacity:0}
+.vd-svg.hide-labels .lbl.shown{opacity:1}
+.vd-svg .lbl.on text{fill:#1d4ed8;font-weight:600}
+.vd-svg .note{font-size:14px;fill:#475569;font-style:italic}
+.vd-svg .head{font-size:18px;font-weight:700;fill:#111827}
+@media (prefers-reduced-motion: reduce){.vd-svg .anim{display:none}}
+</style>
+<rect width="1220" height="660" fill="#ffffff"/>
+<g aria-hidden="true"><animate id="gsg-play" attributeName="opacity" from="1" to="1" dur="0.01s" begin="indefinite"/></g>
+<defs><radialGradient id="gsg-env" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff7ed"/><stop offset=".55" stop-color="#fed7aa"/><stop offset="1" stop-color="#c2410c"/></radialGradient><radialGradient id="gsg-in" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fffbeb"/><stop offset="1" stop-color="#fde68a"/></radialGradient><radialGradient id="gsg-sp" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ccfbf1"/><stop offset=".6" stop-color="#14b8a6"/><stop offset="1" stop-color="#115e59"/></radialGradient><radialGradient id="gsg-cap" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#dbeafe"/><stop offset=".6" stop-color="#60a5fa"/><stop offset="1" stop-color="#1e3a8a"/></radialGradient><radialGradient id="gsg-ec" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f0fdf4"/><stop offset=".7" stop-color="#bbf7d0"/><stop offset="1" stop-color="#4ade80"/></radialGradient><linearGradient id="gsg-mem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset=".5" stop-color="#fff7ed"/><stop offset="1" stop-color="#fdba74"/></linearGradient><linearGradient id="gsg-tail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b21b6"/><stop offset=".45" stop-color="#c4b5fd"/><stop offset="1" stop-color="#4c1d95"/></linearGradient><filter id="gsg-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="5" stdDeviation="5" flood-color="#0f172a" flood-opacity=".25"/></filter></defs><defs><marker id="gsg-475569" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="6.3" refY="7.0" orient="auto"><path d="M0,0 L14,7.0 L0,14 z" fill="#475569"/></marker><marker id="gsg-dc2626" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="6.3" refY="7.0" orient="auto"><path d="M0,0 L14,7.0 L0,14 z" fill="#dc2626"/></marker><marker id="gsg-16a34a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="6.3" refY="7.0" orient="auto"><path d="M0,0 L14,7.0 L0,14 z" fill="#16a34a"/></marker><marker id="gsg-7c3aed" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="6.3" refY="7.0" orient="auto"><path d="M0,0 L14,7.0 L0,14 z" fill="#7c3aed"/></marker><marker id="gsg-ea580c" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="6.3" refY="7.0" orient="auto"><path d="M0,0 L14,7.0 L0,14 z" fill="#ea580c"/></marker></defs>
+<text class="head" x="30" y="34">Using f′(x): increasing, decreasing, stationary</text><text class="note" x="30" y="56">f(x) = x³ − 3x,  f′(x) = 3x² − 3</text>
+<g class="part" data-part="curve" data-name="The curve" data-info="y = x³ − 3x. Where the graph rises from left to right the function is increasing; where it falls it is decreasing." tabindex="0" role="button" aria-label="The curve"><rect x="100" y="80" width="640" height="420" fill="#f8fafc" stroke="#e2e8f0"/><line x1="100" y1="290.0" x2="740" y2="290.0" stroke="#0f172a" stroke-width="2"/><line x1="420.0" y1="500" x2="420.0" y2="80" stroke="#0f172a" stroke-width="2"/><line x1="141.7" y1="286.0" x2="141.7" y2="294.0" stroke="#0f172a"/><text x="141.7391304347826" y="308.0" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">-2</text><line x1="280.9" y1="286.0" x2="280.9" y2="294.0" stroke="#0f172a"/><text x="280.86956521739125" y="308.0" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">-1</text><line x1="559.1" y1="286.0" x2="559.1" y2="294.0" stroke="#0f172a"/><text x="559.1304347826087" y="308.0" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">1</text><line x1="698.3" y1="286.0" x2="698.3" y2="294.0" stroke="#0f172a"/><text x="698.2608695652174" y="308.0" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">2</text><line x1="416.0" y1="395.0" x2="424.0" y2="395.0" stroke="#0f172a"/><text x="412.0" y="399.0" text-anchor="end" font-size="11" font-weight="800" fill="#475569">-2</text><line x1="416.0" y1="185.0" x2="424.0" y2="185.0" stroke="#0f172a"/><text x="412.0" y="189.0" text-anchor="end" font-size="11" font-weight="800" fill="#475569">2</text><text x="734" y="282.0" text-anchor="end" font-size="13" font-weight="900" fill="#334155">x</text><text x="428.0" y="96" text-anchor="start" font-size="13" font-weight="900" fill="#334155">y</text><path d="M 120.9 473.1 L 123.6 462.1 L 126.3 451.4 L 129.0 440.8 L 131.7 430.6 L 134.5 420.6 L 137.2 410.8 L 139.9 401.3 L 142.6 392.0 L 145.3 383.0 L 148.1 374.2 L 150.8 365.6 L 153.5 357.3 L 156.2 349.2 L 158.9 341.3 L 161.7 333.7 L 164.4 326.2 L 167.1 319.0 L 169.8 312.0 L 172.5 305.3 L 175.3 298.7 L 178.0 292.4 L 180.7 286.2 L 183.4 280.3 L 186.1 274.6 L 188.9 269.1 L 191.6 263.8 L 194.3 258.6 L 197.0 253.7 L 199.7 249.0 L 202.5 244.4 L 205.2 240.1 L 207.9 235.9 L 210.6 231.9 L 213.3 228.1 L 216.0 224.5 L 218.8 221.0 L 221.5 217.8 L 224.2 214.7 L 226.9 211.7 L 229.6 209.0 L 232.4 206.4 L 235.1 203.9 L 237.8 201.6 L 240.5 199.5 L 243.2 197.6 L 246.0 195.7 L 248.7 194.1 L 251.4 192.6 L 254.1 191.2 L 256.8 190.0 L 259.6 188.9 L 262.3 187.9 L 265.0 187.1 L 267.7 186.5 L 270.4 185.9 L 273.2 185.5 L 275.9 185.2 L 278.6 185.0 L 281.3 185.0 L 284.0 185.1 L 286.8 185.3 L 289.5 185.6 L 292.2 186.0 L 294.9 186.5 L 297.6 187.2 L 300.3 187.9 L 303.1 188.8 L 305.8 189.8 L 308.5 190.8 L 311.2 192.0 L 313.9 193.2 L 316.7 194.5 L 319.4 196.0 L 322.1 197.5 L 324.8 199.1 L 327.5 200.7 L 330.3 202.5 L 333.0 204.3 L 335.7 206.2 L 338.4 208.2 L 341.1 210.3 L 343.9 212.4 L 346.6 214.6 L 349.3 216.9 L 352.0 219.2 L 354.7 221.5 L 357.5 224.0 L 360.2 226.4 L 362.9 229.0 L 365.6 231.6 L 368.3 234.2 L 371.1 236.9 L 373.8 239.6 L 376.5 242.4 L 379.2 245.1 L 381.9 248.0 L 384.6 250.8 L 387.4 253.7 L 390.1 256.7 L 392.8 259.6 L 395.5 262.6 L 398.2 265.6 L 401.0 268.6 L 403.7 271.6 L 406.4 274.7 L 409.1 277.7 L 411.8 280.8 L 414.6 283.8 L 417.3 286.9 L 420.0 290.0 L 422.7 293.1 L 425.4 296.2 L 428.2 299.2 L 430.9 302.3 L 433.6 305.3 L 436.3 308.4 L 439.0 311.4 L 441.8 314.4 L 444.5 317.4 L 447.2 320.4 L 449.9 323.3 L 452.6 326.3 L 455.4 329.2 L 458.1 332.0 L 460.8 334.9 L 463.5 337.6 L 466.2 340.4 L 468.9 343.1 L 471.7 345.8 L 474.4 348.4 L 477.1 351.0 L 479.8 353.6 L 482.5 356.0 L 485.3 358.5 L 488.0 360.8 L 490.7 363.1 L 493.4 365.4 L 496.1 367.6 L 498.9 369.7 L 501.6 371.8 L 504.3 373.8 L 507.0 375.7 L 509.7 377.5 L 512.5 379.3 L 515.2 380.9 L 517.9 382.5 L 520.6 384.0 L 523.3 385.5 L 526.1 386.8 L 528.8 388.0 L 531.5 389.2 L 534.2 390.2 L 536.9 391.2 L 539.7 392.1 L 542.4 392.8 L 545.1 393.5 L 547.8 394.0 L 550.5 394.4 L 553.2 394.7 L 556.0 394.9 L 558.7 395.0 L 561.4 395.0 L 564.1 394.8 L 566.8 394.5 L 569.6 394.1 L 572.3 393.5 L 575.0 392.9 L 577.7 392.1 L 580.4 391.1 L 583.2 390.0 L 585.9 388.8 L 588.6 387.4 L 591.3 385.9 L 594.0 384.3 L 596.8 382.4 L 599.5 380.5 L 602.2 378.4 L 604.9 376.1 L 607.6 373.6 L 610.4 371.0 L 613.1 368.3 L 615.8 365.3 L 618.5 362.2 L 621.2 359.0 L 624.0 355.5 L 626.7 351.9 L 629.4 348.1 L 632.1 344.1 L 634.8 339.9 L 637.5 335.6 L 640.3 331.0 L 643.0 326.3 L 645.7 321.4 L 648.4 316.2 L 651.1 310.9 L 653.9 305.4 L 656.6 299.7 L 659.3 293.8 L 662.0 287.6 L 664.7 281.3 L 667.5 274.7 L 670.2 268.0 L 672.9 261.0 L 675.6 253.8 L 678.3 246.3 L 681.1 238.7 L 683.8 230.8 L 686.5 222.7 L 689.2 214.4 L 691.9 205.8 L 694.7 197.0 L 697.4 188.0 L 700.1 178.7 L 702.8 169.2 L 705.5 159.4 L 708.3 149.4 L 711.0 139.2 L 713.7 128.6 L 716.4 117.9 L 719.1 106.9" stroke="#2563eb" stroke-width="4" fill="none"/></g>
+<g class="part" data-part="tan" data-name="Slide the tangent" data-info="The tangent shows the gradient f′(x). Green: f′(x) &gt; 0, increasing. Red: f′(x) &lt; 0, decreasing." tabindex="0" role="button" aria-label="Slide the tangent"><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.1250;0.1333;1.0000" values="0;0;1;1" dur="24s" begin="gsg-play.begin+0s" fill="freeze"/><g><line x1="-75" y1="0" x2="75" y2="0" stroke="#16a34a" stroke-width="4" stroke-linecap="round"><animate attributeName="stroke" keyTimes="0;0.2861;0.2901;0.2961;0.4559;0.4599;0.4659;1" values="#16a34a;#16a34a;#d97706;#dc2626;#dc2626;#d97706;#16a34a;#16a34a" dur="24s" begin="gsg-play.begin+0s" fill="freeze"/></line><circle r="6" fill="#16a34a"><animate attributeName="fill" keyTimes="0;0.2861;0.2901;0.2961;0.4559;0.4599;0.4659;1" values="#16a34a;#16a34a;#d97706;#dc2626;#dc2626;#d97706;#16a34a;#16a34a" dur="24s" begin="gsg-play.begin+0s" fill="freeze"/></circle><animateMotion path="M 120.9 473.1 L 123.6 462.1 L 126.3 451.4 L 129.0 440.8 L 131.7 430.6 L 134.5 420.6 L 137.2 410.8 L 139.9 401.3 L 142.6 392.0 L 145.3 383.0 L 148.1 374.2 L 150.8 365.6 L 153.5 357.3 L 156.2 349.2 L 158.9 341.3 L 161.7 333.7 L 164.4 326.2 L 167.1 319.0 L 169.8 312.0 L 172.5 305.3 L 175.3 298.7 L 178.0 292.4 L 180.7 286.2 L 183.4 280.3 L 186.1 274.6 L 188.9 269.1 L 191.6 263.8 L 194.3 258.6 L 197.0 253.7 L 199.7 249.0 L 202.5 244.4 L 205.2 240.1 L 207.9 235.9 L 210.6 231.9 L 213.3 228.1 L 216.0 224.5 L 218.8 221.0 L 221.5 217.8 L 224.2 214.7 L 226.9 211.7 L 229.6 209.0 L 232.4 206.4 L 235.1 203.9 L 237.8 201.6 L 240.5 199.5 L 243.2 197.6 L 246.0 195.7 L 248.7 194.1 L 251.4 192.6 L 254.1 191.2 L 256.8 190.0 L 259.6 188.9 L 262.3 187.9 L 265.0 187.1 L 267.7 186.5 L 270.4 185.9 L 273.2 185.5 L 275.9 185.2 L 278.6 185.0 L 281.3 185.0 L 284.0 185.1 L 286.8 185.3 L 289.5 185.6 L 292.2 186.0 L 294.9 186.5 L 297.6 187.2 L 300.3 187.9 L 303.1 188.8 L 305.8 189.8 L 308.5 190.8 L 311.2 192.0 L 313.9 193.2 L 316.7 194.5 L 319.4 196.0 L 322.1 197.5 L 324.8 199.1 L 327.5 200.7 L 330.3 202.5 L 333.0 204.3 L 335.7 206.2 L 338.4 208.2 L 341.1 210.3 L 343.9 212.4 L 346.6 214.6 L 349.3 216.9 L 352.0 219.2 L 354.7 221.5 L 357.5 224.0 L 360.2 226.4 L 362.9 229.0 L 365.6 231.6 L 368.3 234.2 L 371.1 236.9 L 373.8 239.6 L 376.5 242.4 L 379.2 245.1 L 381.9 248.0 L 384.6 250.8 L 387.4 253.7 L 390.1 256.7 L 392.8 259.6 L 395.5 262.6 L 398.2 265.6 L 401.0 268.6 L 403.7 271.6 L 406.4 274.7 L 409.1 277.7 L 411.8 280.8 L 414.6 283.8 L 417.3 286.9 L 420.0 290.0 L 422.7 293.1 L 425.4 296.2 L 428.2 299.2 L 430.9 302.3 L 433.6 305.3 L 436.3 308.4 L 439.0 311.4 L 441.8 314.4 L 444.5 317.4 L 447.2 320.4 L 449.9 323.3 L 452.6 326.3 L 455.4 329.2 L 458.1 332.0 L 460.8 334.9 L 463.5 337.6 L 466.2 340.4 L 468.9 343.1 L 471.7 345.8 L 474.4 348.4 L 477.1 351.0 L 479.8 353.6 L 482.5 356.0 L 485.3 358.5 L 488.0 360.8 L 490.7 363.1 L 493.4 365.4 L 496.1 367.6 L 498.9 369.7 L 501.6 371.8 L 504.3 373.8 L 507.0 375.7 L 509.7 377.5 L 512.5 379.3 L 515.2 380.9 L 517.9 382.5 L 520.6 384.0 L 523.3 385.5 L 526.1 386.8 L 528.8 388.0 L 531.5 389.2 L 534.2 390.2 L 536.9 391.2 L 539.7 392.1 L 542.4 392.8 L 545.1 393.5 L 547.8 394.0 L 550.5 394.4 L 553.2 394.7 L 556.0 394.9 L 558.7 395.0 L 561.4 395.0 L 564.1 394.8 L 566.8 394.5 L 569.6 394.1 L 572.3 393.5 L 575.0 392.9 L 577.7 392.1 L 580.4 391.1 L 583.2 390.0 L 585.9 388.8 L 588.6 387.4 L 591.3 385.9 L 594.0 384.3 L 596.8 382.4 L 599.5 380.5 L 602.2 378.4 L 604.9 376.1 L 607.6 373.6 L 610.4 371.0 L 613.1 368.3 L 615.8 365.3 L 618.5 362.2 L 621.2 359.0 L 624.0 355.5 L 626.7 351.9 L 629.4 348.1 L 632.1 344.1 L 634.8 339.9 L 637.5 335.6 L 640.3 331.0 L 643.0 326.3 L 645.7 321.4 L 648.4 316.2 L 651.1 310.9 L 653.9 305.4 L 656.6 299.7 L 659.3 293.8 L 662.0 287.6 L 664.7 281.3 L 667.5 274.7 L 670.2 268.0 L 672.9 261.0 L 675.6 253.8 L 678.3 246.3 L 681.1 238.7 L 683.8 230.8 L 686.5 222.7 L 689.2 214.4 L 691.9 205.8 L 694.7 197.0 L 697.4 188.0 L 700.1 178.7 L 702.8 169.2 L 705.5 159.4 L 708.3 149.4 L 711.0 139.2 L 713.7 128.6 L 716.4 117.9 L 719.1 106.9" rotate="auto" keyPoints="0;0;1;1" keyTimes="0;0.1250;0.6250;1" calcMode="linear" dur="24s" begin="gsg-play.begin+0s" fill="freeze"/></g></g></g>
+<g class="part" data-part="stat" data-name="Stationary points" data-info="f′(x) = 3x² − 3 = 0 at x = ±1: the tangent is horizontal. (−1, 2) is a local maximum, (1, −2) a local minimum." tabindex="0" role="button" aria-label="Stationary points"><g><animate attributeName="opacity" keyTimes="0.0000;0.2901;0.3026;1.0000" values="0;0;1;1" dur="24s" begin="gsg-play.begin+0s" fill="freeze"/><circle cx="280.9" cy="185.0" r="8" fill="#d97706" stroke="#fff" stroke-width="2"/><g transform="translate(280.86956521739125 157.0)"><rect x="-75.0" y="-12" width="150" height="24" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#1f2937">local max (−1, 2)</text></g></g><g><animate attributeName="opacity" keyTimes="0.0000;0.4599;0.4724;1.0000" values="0;0;1;1" dur="24s" begin="gsg-play.begin+0s" fill="freeze"/><circle cx="559.1" cy="395.0" r="8" fill="#d97706" stroke="#fff" stroke-width="2"/><g transform="translate(559.1304347826087 425.0)"><rect x="-75.0" y="-12" width="150" height="24" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#1f2937">local min (1, −2)</text></g></g></g>
+<g class="part" data-part="sign" data-name="The sign test" data-info="f′ changes + to − at x = −1 (maximum) and − to + at x = 1 (minimum). Increasing for x &lt; −1 and x &gt; 1; decreasing for −1 &lt; x &lt; 1." tabindex="0" role="button" aria-label="The sign test"><line x1="113.91304347826082" y1="570" x2="726.0869565217392" y2="570" stroke="#0f172a" stroke-width="2"/><text x="90" y="575" text-anchor="end" font-size="14" font-weight="900" fill="#0f172a">f′(x)</text><line x1="280.86956521739125" y1="560" x2="280.86956521739125" y2="580" stroke="#0f172a" stroke-width="2"/><text x="280.86956521739125" y="598" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">x = −1</text><line x1="559.1304347826087" y1="560" x2="559.1304347826087" y2="580" stroke="#0f172a" stroke-width="2"/><text x="559.1304347826087" y="598" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">x = 1</text><g><animate attributeName="opacity" keyTimes="0.0000;0.7083;0.7208;1.0000" values="0;0;1;1" dur="24s" begin="gsg-play.begin+0s" fill="freeze"/><text x="197.39130434782604" y="558" text-anchor="middle" font-size="15" font-weight="900" fill="#16a34a">+  increasing ↗</text></g><g><animate attributeName="opacity" keyTimes="0.0000;0.7500;0.7625;1.0000" values="0;0;1;1" dur="24s" begin="gsg-play.begin+0s" fill="freeze"/><text x="280.86956521739125" y="556" text-anchor="middle" font-size="16" font-weight="900" fill="#d97706">0</text><text x="420.0" y="558" text-anchor="middle" font-size="15" font-weight="900" fill="#dc2626">−  decreasing ↘</text></g><g><animate attributeName="opacity" keyTimes="0.0000;0.7917;0.8042;1.0000" values="0;0;1;1" dur="24s" begin="gsg-play.begin+0s" fill="freeze"/><text x="559.1304347826087" y="556" text-anchor="middle" font-size="16" font-weight="900" fill="#d97706">0</text><text x="642.608695652174" y="558" text-anchor="middle" font-size="15" font-weight="900" fill="#16a34a">+  increasing ↗</text></g></g>
+<g><animate attributeName="opacity" keyTimes="0.0000;0.0000;0.0125;0.1125;0.1250;1.0000" values="0;0;1;1;0;0" dur="24s" begin="gsg-play.begin+0s" fill="freeze"/><rect x="800" y="150" width="400" height="106" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2.5"/><text x="816" y="176" text-anchor="start" font-size="16" font-weight="800" fill="#16a34a">The curve</text><text x="816" y="200" text-anchor="start" font-size="13" font-weight="700" fill="#334155">y = x³ − 3x. Where the graph rises from left to</text><text x="816" y="222" text-anchor="start" font-size="13" font-weight="700" fill="#334155">right the function is increasing; where it falls</text><text x="816" y="244" text-anchor="start" font-size="13" font-weight="700" fill="#334155">it is decreasing.</text></g>
+<g><animate attributeName="opacity" keyTimes="0.0000;0.1250;0.1375;0.4875;0.5000;1.0000" values="0;0;1;1;0;0" dur="24s" begin="gsg-play.begin+0s" fill="freeze"/><rect x="800" y="150" width="400" height="106" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2.5"/><text x="816" y="176" text-anchor="start" font-size="16" font-weight="800" fill="#16a34a">Slide the tangent</text><text x="816" y="200" text-anchor="start" font-size="13" font-weight="700" fill="#334155">The tangent shows the gradient f′(x). Green:</text><text x="816" y="222" text-anchor="start" font-size="13" font-weight="700" fill="#334155">f′(x) > 0, increasing. Red: f′(x) < 0,</text><text x="816" y="244" text-anchor="start" font-size="13" font-weight="700" fill="#334155">decreasing.</text></g>
+<g><animate attributeName="opacity" keyTimes="0.0000;0.5000;0.5125;0.6958;0.7083;1.0000" values="0;0;1;1;0;0" dur="24s" begin="gsg-play.begin+0s" fill="freeze"/><rect x="800" y="150" width="400" height="106" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2.5"/><text x="816" y="176" text-anchor="start" font-size="16" font-weight="800" fill="#16a34a">Stationary points</text><text x="816" y="200" text-anchor="start" font-size="13" font-weight="700" fill="#334155">f′(x) = 3x² − 3 = 0 at x = ±1: the tangent is</text><text x="816" y="222" text-anchor="start" font-size="13" font-weight="700" fill="#334155">horizontal. (−1, 2) is a local maximum, (1, −2) a</text><text x="816" y="244" text-anchor="start" font-size="13" font-weight="700" fill="#334155">local minimum.</text></g>
+<g><animate attributeName="opacity" keyTimes="0.0000;0.7083;0.7208;1.0000" values="0;0;1;1" dur="24s" begin="gsg-play.begin+0s" fill="freeze"/><rect x="800" y="150" width="400" height="106" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2.5"/><text x="816" y="176" text-anchor="start" font-size="16" font-weight="800" fill="#16a34a">The sign test</text><text x="816" y="200" text-anchor="start" font-size="13" font-weight="700" fill="#334155">f′ changes + to − at x = −1 (maximum) and − to +</text><text x="816" y="222" text-anchor="start" font-size="13" font-weight="700" fill="#334155">at x = 1 (minimum). Increasing for x < −1 and x ></text><text x="816" y="244" text-anchor="start" font-size="13" font-weight="700" fill="#334155">1; decreasing for −1 < x < 1.</text></g>
+<g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0000;0.0125;0.1667;0.1792;1.0000" values="0;0;1;1;0;0" dur="24s" begin="gsg-play.begin+0s" fill="freeze"/><rect x="739.8" y="28" width="320.4" height="24" rx="12" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/><text x="900" y="45" text-anchor="middle" font-size="12" font-weight="700">Predict: where is the tangent horizontal?</text></g><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.8750;0.8875;1.0000" values="0;0;1;1" dur="24s" begin="gsg-play.begin+0s" fill="freeze"/><rect x="660.6" y="28" width="478.8" height="24" rx="12" fill="#ede9fe" stroke="#1f2937" stroke-width="1"/><text x="900" y="45" text-anchor="middle" font-size="12" font-weight="700">Reflect: how does the sign of f′ tell a maximum from a minimum?</text></g>
+<text x="1206" y="650" text-anchor="end" font-size="11" fill="#64748b" font-style="italic">Diagram drawn for BSV Science.</text>
+</svg><figcaption>Figure 1 · The sign of f′(x): increasing, decreasing, stationary.</figcaption><div class="credit">Diagram drawn for BSV Science</div></figure><figure class="wide"><img alt="Figure 2 · Decreasing then increasing." src="https://commons.wikimedia.org/wiki/Special:FilePath/Parabola.svg?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 3 · Decreasing then increasing.</figcaption><div class="credit">Image: Decreasing then increasing · -xfi-, Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Parabola.svg" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><figure class="wide"><img alt="Figure 4 · Vertex of a parabola." src="https://commons.wikimedia.org/wiki/Special:FilePath/Quadratic function graph key values.svg?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 5 · Vertex of a parabola.</figcaption><div class="credit">Image: Vertex of a parabola · Cmglee, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:Quadratic function graph key values.svg" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q1. y = x² − 6x + 5 has its minimum at x = 3. State where it is decreasing. <em>[1]</em></div><textarea data-save="q1_0" data-label="Q1"></textarea><details class="hint"><summary>Support hint</summary>Left of the minimum.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="1">Save step 1</button><span class="status" id="st1"></span><span class="muted small">This step: 1 marks</span></div><div class="feedback hidden" id="fb1"></div></div></section><section class="step" id="step2"><div class="stephead"><span class="chip">STEP 2 · EXPLORE</span><h2>Using f′(x)</h2><span class="mins">10 – 25 min · 5.2.1</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Find f′(x); solve f′(x) > 0 for increasing, f′(x) < 0 for decreasing.</li></ul></div><figure class="wide"><img alt="Figure 6 · Positive gradient." src="https://commons.wikimedia.org/wiki/Special:FilePath/Wiki slope in 2d.svg?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 7 · Positive gradient.</figcaption><div class="credit">Image: Positive gradient · Maschen, CC BY-SA 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Wiki slope in 2d.svg" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><details class="worked" open><summary>✏️ Worked example: A cubic</summary><ol><li>f(x) = x³ − 12x, f′(x) = 3x² − 12.</li><li>f′(x) = 0 at x = ±2.</li><li>f′ > 0 for x < −2 or x > 2: increasing.</li><li>f′ < 0 for −2 < x < 2: decreasing.</li></ol></details><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q2. f(x) = x² − 6x + 5 has f′(x) = 2x − 6. Find where f is increasing. <em>[2]</em></div><textarea data-save="q2_0" data-label="Q2"></textarea><details class="hint"><summary>Support hint</summary>Solve the inequality.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="2">Save step 2</button><span class="status" id="st2"></span><span class="muted small">This step: 2 marks</span></div><div class="feedback hidden" id="fb2"></div></div></section><section class="step" id="step3"><div class="stephead"><span class="chip">STEP 3 · TEST</span><h2>Testing points</h2><span class="mins">25 – 40 min · 5.2.1</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Pick a test value in each interval to find the sign of f′.</li></ul></div><figure class="wide"><img alt="Figure 8 · Rising and falling." src="https://commons.wikimedia.org/wiki/Special:FilePath/Line graph.png?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 9 · Rising and falling.</figcaption><div class="credit">Image: Rising and falling · Infoserviz, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:Line graph.png" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q3. f′(x) = 3x² − 12. Find the sign of f′(0) and state what it shows. <em>[2]</em></div><textarea data-save="q3_0" data-label="Q3"></textarea><details class="hint"><summary>Support hint</summary>Substitute 0.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="3">Save step 3</button><span class="status" id="st3"></span><span class="muted small">This step: 2 marks</span></div><div class="feedback hidden" id="fb3"></div></div></section><section class="step" id="step4"><div class="stephead"><span class="chip">STEP 4 · EXPLAIN</span><h2>Context</h2><span class="mins">40 – 55 min · 5.2.1</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Profit, population and temperature models: f′ > 0 means growing.</li></ul></div><figure class="wide"><img alt="Figure 10 · Profits by year." src="https://commons.wikimedia.org/wiki/Special:FilePath/Bar chart.svg?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 11 · Profits by year.</figcaption><div class="credit">Image: Profits by year · Cuvwb, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:Bar chart.svg" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q4. Profit P(x) has P′(x) = 40 − 2x for x thousand items. For which x is profit increasing? <em>[2]</em></div><textarea data-save="q4_0" data-label="Q4"></textarea><details class="hint"><summary>Support hint</summary>Solve.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="4">Save step 4</button><span class="status" id="st4"></span><span class="muted small">This step: 2 marks</span></div><div class="feedback hidden" id="fb4"></div></div></section><section class="step" id="step5"><div class="stephead"><span class="chip">STEP 5 · CHALLENGE</span><h2>Exam-style challenge: increasing</h2><span class="mins">55 – 70 min · 5.2.1</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Paper 1 style.</li></ul></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q5. f(x) = 2x³ − 3x² has f′(x) = 6x² − 6x. Find the interval where f is decreasing. <em>[3]</em></div><textarea data-save="q5_0" data-label="Q5"></textarea><details class="hint"><summary>Support hint</summary>Factorise.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="5">Save step 5</button><span class="status" id="st5"></span><span class="muted small">This step: 3 marks</span></div><div class="feedback hidden" id="fb5"></div></div></section><section class="step" id="step6"><div class="stephead"><span class="chip">STEP 6 · REFLECT</span><h2>Content check</h2><span class="mins">5 min</span></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Exit ticket. What does f′(x) &lt; 0 tell you? <em>not marked</em></div><textarea data-save="q6_0" data-label="Exit ticket"></textarea></div><h3>Tick, half-tick or cross each statement (not marked)</h3><div class="tl"><span><b class="tl-code">5.2.1</b> I can identify intervals where a function is increasing or decreasing from its graph</span><span class="btns"><label class="g"><input type="radio" name="cc0" value="tick" data-save="cc0"><span>✓</span></label><label class="a"><input type="radio" name="cc0" value="half" data-save="cc0"><span>½</span></label><label class="r"><input type="radio" name="cc0" value="cross" data-save="cc0"><span>✗</span></label></span></div><div class="tl"><span><b class="tl-code">5.2.1</b> I can use the sign of f′(x) to determine increasing and decreasing intervals</span><span class="btns"><label class="g"><input type="radio" name="cc1" value="tick" data-save="cc1"><span>✓</span></label><label class="a"><input type="radio" name="cc1" value="half" data-save="cc1"><span>½</span></label><label class="r"><input type="radio" name="cc1" value="cross" data-save="cc1"><span>✗</span></label></span></div><div class="tl"><span><b class="tl-code">5.2.1</b> I can write intervals using inequalities</span><span class="btns"><label class="g"><input type="radio" name="cc2" value="tick" data-save="cc2"><span>✓</span></label><label class="a"><input type="radio" name="cc2" value="half" data-save="cc2"><span>½</span></label><label class="r"><input type="radio" name="cc2" value="cross" data-save="cc2"><span>✗</span></label></span></div><div class="q"><div class="ql">Anything not ticked is your revision list. Which will you revise first, and how?</div><textarea data-save="s6rev" data-label="Revision plan"></textarea></div><div class="q"><div class="ql">One question you still have</div><textarea data-save="s6q" data-label="Question"></textarea></div><div class="row"><button type="button" data-step="6">Save step 6</button><span class="status" id="st6"></span><span class="muted small"></span></div><div class="feedback hidden" id="fb6"></div></div></section><section class="card" id="lv-exam" style="border-left:8px solid #7c3aed;background:#f5f3ff;color:#1f2937"><h3 style="margin:0 0 6px">📝 Exam-style questions</h3><p style="margin:0 0 10px">5 questions, 7 marks, written in the style of the IB Diploma Mathematics: Applications and Interpretation papers and based on this lesson. Answer them after the six steps. You get detailed feedback on every answer when you submit.</p><a class="btnlink" style="background:#7c3aed;color:#fff" href="/quizzes/#0b4ce8a1-6ff5-519d-923e-4c7367e1f789">Open the exam-style questions</a></section></main><footer>Lesson by BioScienceVista. Set out as an interactive lesson for the IB Mathematics: applications and interpretation guide (first assessment 2021). Images from Wikimedia Commons (credited under each image). Videos open on YouTube.<br>Prepared by BioScienceVista • IB Mathematics: Applications and Interpretation</footer></div>
+<div class="totalbar" id="totalbar">Marked so far: 0 / 10</div>
+<script>var SB_URL = 'https://syfwkraeylsvkavfmiha.supabase.co', SB_KEY = 'sb_publishable_Tm8gdqIuBo1DvcGcpZ8P1Q_L6jyh8y9';
+(function(){
+  var K='bv-reading';
+  function load(){try{return JSON.parse(localStorage.getItem(K))||{};}catch(e){return {};}}
+  function save(o){try{localStorage.setItem(K,JSON.stringify(o));}catch(e){}}
+  var st=load();
+  function apply(){
+    var b=document.body;
+    b.classList.toggle('a11y-big',!!st.big); b.classList.toggle('a11y-dys',!!st.dys); b.classList.toggle('a11y-hc',!!st.hc);
+    document.querySelectorAll('[data-a11y]').forEach(function(x){x.setAttribute('aria-pressed',String(!!st[x.getAttribute('data-a11y')]));});
+  }
+  document.querySelectorAll('[data-a11y]').forEach(function(x){
+    x.addEventListener('click',function(){var k=x.getAttribute('data-a11y'); st[k]=!st[k]; save(st); apply();});
+  });
+  document.querySelectorAll('textarea[data-label]').forEach(function(t){ if(!t.getAttribute('aria-label')) t.setAttribute('aria-label', t.getAttribute('data-label')); });
+  document.querySelectorAll('.stepnotes').forEach(function(c){
+    var b=document.createElement('button'); b.type='button'; b.className='say'; b.setAttribute('aria-label','Read these notes aloud'); b.textContent='🔊';
+    c.insertBefore(b, c.firstChild);
+  });
+  apply();
+})();
+
+var SPEC = {"id": "MAI-52-L1", "total": 10, "marks": {"1": [{"kind": "text", "id": "q1_0", "q": "Q1", "max": 1, "pts": [["x < 3", "x<3"]], "tips": ["Left of the minimum."]}], "2": [{"kind": "text", "id": "q2_0", "q": "Q2", "max": 2, "pts": [["2x − 6 > 0", "2x-6>0"], ["x > 3", "x>3"]], "tips": ["Solve the inequality."]}], "3": [{"kind": "text", "id": "q3_0", "q": "Q3", "max": 2, "pts": [["−12", "-12", "negative"], ["decreasing"]], "tips": ["Substitute 0."]}], "4": [{"kind": "text", "id": "q4_0", "q": "Q4", "max": 2, "pts": [["40 − 2x > 0", "40-2x>0"], ["x < 20", "x<20", "0 ≤ x < 20"]], "tips": ["Solve."]}], "5": [{"kind": "text", "id": "q5_0", "q": "Q5", "max": 3, "pts": [["6x(x − 1)", "6x(x-1)"], ["0 and 1", "x = 0", "x = 1"], ["0 < x < 1"]], "tips": ["Factorise."]}]}, "models": {"1": [["Q1", "Decreasing for x < 3 [1]."]], "2": [["Q2", "2x − 6 > 0 [1], so x > 3 [1]."]], "3": [["Q3", "f′(0) = −12 < 0 [1], so f is decreasing at x = 0 [1]."]], "4": [["Q4", "40 − 2x > 0 [1], so for x < 20 thousand items [1]."]], "5": [["Q5", "f′(x) = 6x(x − 1) [1]; zero at x = 0 and x = 1 [1]; negative for 0 < x < 1 [1]."]], "6": [["Exit ticket", "The function is decreasing there."]]}};
+var LESSON_ID = SPEC.id, TOTAL_MAX = SPEC.total;
+var FORM = { url: '',
+  lesson: 'entry.278587299', name: 'entry.1904342126', cls: 'entry.386386694', step: 'entry.221444120', answers: 'entry.1787489026' };
+var KEY = LESSON_ID + ':';
+var store = { get: function (k) { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} } };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function norm(s) { return ' ' + String(s || '').toLowerCase().replace(/α/g, ' alpha ').replace(/β/g, ' beta ').replace(/δ\s*[−–-]/g, ' partial negative ').replace(/δ\s*\+/g, ' partial positive ').replace(/₂/g, '2').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+function hit(t, alt) { return alt.split('+').every(function (p) { var core = norm(p).trim(); return t.indexOf(' ' + core + (/\s$/.test(p) ? ' ' : '')) >= 0; }); }
+
+/* read-aloud for notes (UDL) */
+document.querySelectorAll('button.say').forEach(function (b) {
+  if (!('speechSynthesis' in window)) { b.remove(); return; }
+  b.addEventListener('click', function () {
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+    var t = b.parentNode.cloneNode(true); t.querySelectorAll('button').forEach(function (x) { x.remove(); });
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/\s+/g, ' ')); u.rate = 0.95; speechSynthesis.speak(u);
+  });
+});
+
+/* drafts */
+var draft = store.get('draft') || {};
+document.querySelectorAll('[data-save]').forEach(function (inp) {
+  var k = inp.getAttribute('data-save');
+  if (inp.type === 'radio') { if (draft[k] === inp.value) inp.checked = true; } else if (draft[k] != null) inp.value = draft[k];
+  function keep() { if (inp.type !== 'radio' || inp.checked) { draft[k] = inp.value; store.set('draft', draft); } }
+  inp.addEventListener('change', keep); inp.addEventListener('input', keep);
+});
+var who = store.get('who') || {}, nameEl = document.getElementById('sname'), clsEl = document.getElementById('scls');
+nameEl.value = who.name || ''; clsEl.value = who.cls || "maths-ai";
+[nameEl, clsEl].forEach(function (x) { x.addEventListener('input', function () { store.set('who', { name: nameEl.value, cls: clsEl.value }); }); });
+function val(k) { var e = document.querySelector('[data-save="' + k + '"]:not([type=radio])') || document.querySelector('[data-save="' + k + '"]:checked'); return e ? e.value : ''; }
+
+/* marking */
+function mark(n) {
+  var items = SPEC.marks[n]; if (!items) return null;
+  var out = [], missing = 0;
+  items.forEach(function (it) {
+    if (it.kind === 'text') {
+      var raw = val(it.id); if (raw.trim().length < 3) missing++;
+      var t = norm(raw), got = 0, tips = [];
+      it.pts.forEach(function (alts, i) {
+        if (alts.some(function (a) { return hit(t, a); })) got++; else if (it.tips[i] && !it.ms) tips.push(it.tips[i]);
+      });
+      got = Math.min(got, it.max); if (got >= it.max) tips = [];
+      if (it.ms && got < it.max) tips.push('Compare your answer with the mark scheme below.');
+      out.push({ q: it.q, got: got, max: it.max, tip: tips.join(' ') });
+    } else if (it.kind === 'mcq') {
+      var v = val(it.id); if (!v) missing++;
+      out.push({ q: it.q, got: v === it.ans ? 1 : 0, max: 1, tip: v === it.ans ? '' : 'Check the model answer below and why the other options are wrong.' });
+    } else if (it.kind === 'choice') {
+      var right = 0;
+      for (var ci = 0; ci < it.n; ci++) { var cv = val(it.id + '_' + ci); if (!cv) missing++; if (cv === it.ans[ci]) right++; }
+      var g = right === it.n ? it.max : Math.min(it.max - 1, Math.floor(right * it.max / it.n));
+      out.push({ q: it.q, got: g, max: it.max, tip: g < it.max ? it.tip + ' (' + right + ' of ' + it.n + ' right)' : '' });
+    } else if (it.kind === 'rows') {
+      var okr = 0, bad = [];
+      it.rows.forEach(function (row, ri) {
+        var good = true;
+        (row.sel || []).forEach(function (ans, si) { var x = val(it.id + '_r' + ri + '_s' + si); if (!x) missing++; if (x !== ans) good = false; });
+        if (row.pts && row.pts.length) { var raw = val(it.id + '_r' + ri + '_t'); if (raw.trim().length < 3) missing++;
+          var tt = norm(raw); row.pts.forEach(function (alts) { if (!alts.some(function (a) { return hit(tt, a); })) good = false; }); }
+        if (good) okr++; else bad.push(row.label);
+      });
+      out.push({ q: it.q, got: okr, max: it.rows.length, tip: bad.length ? it.tip + ' Check: ' + bad.join(', ') + '.' : '' });
+    } else if (it.kind === 'sort') {
+      var ok = 0, wrong = [];
+      for (var r = 0; r < it.rows; r++) {
+        var all = true;
+        for (var c = 0; c < it.cols; c++) { var x = val('sort' + r + '_' + c); if (!x) missing++; if (it.ans[r][c].indexOf(x) < 0) all = false; }
+        if (all) ok++; else wrong.push(r + 1);
+      }
+      out.push({ q: 'Table', got: ok, max: it.rows, tip: wrong.length ? 'Check row' + (wrong.length > 1 ? 's ' : ' ') + wrong.join(', ') + ' against the notes, then correct it in your book.' : '' });
+    }
+  });
+  var m = { score: 0, max: 0, items: out, missing: missing };
+  out.forEach(function (i) { m.score += i.got; m.max += i.max; });
+  return m;
+}
+var marks = store.get('marks') || {};
+function total() { var s = 0; Object.keys(marks).forEach(function (k) { s += marks[k].score; }); return s; }
+function lead(m) { var p = m.max ? m.score / m.max : 0; return p === 1 ? 'Excellent: full marks.' : p >= 0.6 ? 'Good work. To reach full marks:' : p > 0 ? 'A start. To improve:' : 'Not there yet. Use these to improve:'; }
+function tipsOf(m) { var t = []; m.items.forEach(function (it) { if (it.tip) t.push(it.q + ': ' + it.tip); }); return t; }
+function modelsHtml(n) {
+  var md = SPEC.models[n]; if (!md || !md.length) return '';
+  return '<details class="model" open><summary><b>Model answers: check your work and correct it in your book</b></summary><ul>' +
+    md.map(function (x) { return '<li><b>' + esc(x[0]) + '</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ul></details>';
+}
+function show(n, m) {
+  var box = document.getElementById('fb' + n);
+  if (!m) { box.innerHTML = '<h4>Saved</h4><div>This step is not marked. Well done for completing it.</div>' + modelsHtml(n); box.classList.remove('hidden'); return; }
+  var tips = tipsOf(m);
+  box.innerHTML = '<h4>Marked: ' + m.score + ' / ' + m.max + '</h4><div>' + esc(lead(m)) + '</div>' +
+    (tips.length ? '<ul>' + tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    '<div class="small">' + m.items.map(function (it) { return it.q + ': ' + it.got + '/' + it.max; }).join(' · ') + '</div>' +
+    modelsHtml(n) + '<div class="small">This mark is locked. Your teacher checks every mark and may adjust it.</div>';
+  box.classList.remove('hidden');
+}
+function bar() { document.getElementById('totalbar').textContent = 'Marked so far: ' + total() + ' / ' + TOTAL_MAX; }
+Object.keys(marks).forEach(function (n) { show(Number(n), marks[n]); }); bar();
+
+/* progress dots */
+var saved = store.get('saved') || {};
+['Question', 'Explore', 'Test', 'Explain', 'Challenge', 'Reflect'].forEach(function (s, i) {
+  document.getElementById('dots').insertAdjacentHTML('beforeend', '<a class="dot" id="dot' + (i + 1) + '" href="#step' + (i + 1) + '"><span></span>' + (i + 1) + ' ' + s + '</a>'); });
+function paint() { for (var i = 1; i <= 6; i++) document.getElementById('dot' + i).classList.toggle('done', !!saved[i]); }
+paint();
+
+/* save and send */
+document.querySelectorAll('button[data-step]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var n = Number(btn.getAttribute('data-step')), st = document.getElementById('st' + n);
+    var name = nameEl.value.trim(), cls = clsEl.value.trim();
+    if (!name || !cls) { st.className = 'status err'; st.textContent = 'Type your name and class at the top first.'; nameEl.focus(); return; }
+    var m = mark(n);
+    if (m && !marks[n] && m.missing) { st.className = 'status err'; st.textContent = 'Answer every question in this step first (' + m.missing + ' still empty). Your first save is the mark that counts.'; return; }
+    if (m && !marks[n]) { delete m.missing; marks[n] = m; store.set('marks', marks); }
+    show(n, m ? marks[n] : null); bar();
+    var parts = [], sec = document.getElementById('step' + n);
+    sec.querySelectorAll('select[data-save]').length && parts.push('Table: ' + Array.prototype.map.call(sec.querySelectorAll('tr'), function (tr) {
+      var s = tr.querySelectorAll('select'); return s.length ? Array.prototype.map.call(s, function (x) { return x.value || '-'; }).join('/') : null; }).filter(Boolean).join('; '));
+    sec.querySelectorAll('.opts').forEach(function (o, i) { var c = o.querySelector('input:checked'); parts.push(o.parentNode.querySelector('b').textContent.split(' ')[0] + ': ' + (c ? c.value : '-')); });
+    var fmt = sec.querySelector('[name^=fmt]:checked'); if (fmt) parts.push('Format: ' + fmt.value);
+    if (n === 6) parts.push('Confidence: ' + Array.prototype.map.call(sec.querySelectorAll('.tl'), function (r, i) { return 'O' + (i + 1) + '=' + (val('ob' + i) || '-'); }).join(', '));
+    sec.querySelectorAll('textarea').forEach(function (t) { parts.push(t.getAttribute('data-label') + ': ' + (t.value.trim() || '-').replace(/\s*\n\s*/g, ' / ')); });
+    var fb = Object.keys(marks).sort().map(function (s) { var t = tipsOf(marks[s]); return 'Step ' + s + ' (' + marks[s].score + '/' + marks[s].max + '): ' + lead(marks[s]) + (t.length ? ' ' + t.join(' ') : ''); });
+    var line = '[AUTO A=' + total() + ' TOTAL=' + total() + '/' + TOTAL_MAX + (marks[n] ? ' THIS=' + marks[n].score + '/' + marks[n].max : '') + '] ' + parts.join('  ‖  ') + '  ‖  Feedback: ' + (fb.length ? fb.join(' | ') : 'no marked steps yet.');
+    var body = new URLSearchParams();
+    body.append(FORM.lesson, LESSON_ID); body.append(FORM.name, name); body.append(FORM.cls, cls); body.append(FORM.step, String(n)); body.append(FORM.answers, line);
+    btn.disabled = true; st.className = 'status'; st.textContent = 'Saving...';
+    var time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    fetch(SB_URL + '/rest/v1/lesson_work', { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify({ lesson: LESSON_ID, student_name: name, class_name: cls, step: n, answers: line }) }).then(function (r) { if (!r.ok) throw new Error('save failed'); })
+      .then(function () { btn.disabled = false; st.className = 'status ok'; st.textContent = (marks[n] ? 'Marked and sent' : 'Sent') + ' to your teacher at ' + time; saved[n] = 1; store.set('saved', saved); paint(); })
+      .catch(function () { btn.disabled = false; st.className = 'status err'; st.textContent = 'Not sent. Check your internet and press Save again.'; });
+  });
+});
+</script>
+<script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script><script src="/assets/sb-lesson.js?v=91ade111"></script><script src="/assets/tasktimer.js?v=91ade111" data-auto="lesson"></script>
+<script src="/kit/autosave.js"></script>
+<script src="/kit/download.js"></script>
+<script src="/assets/i18n.js?v=91ade111"></script>
+<script src="/assets/readopts.js?v=91ade111"></script>
+<script src="/assets/listen.js?v=91ade111" defer></script>
+<script src="/assets/toolsdock.js?v=91ade111" defer></script>
+<script src="/assets/helpdock.js?help=1&v=91ade111" defer></script>
+<script src="/assets/support-chat.js?v=91ade111" defer></script>
+<script>window.BV_LESSON = {"path": "mai-52-lesson1", "title": "SL 5.2 Increasing and decreasing functions", "course": "maths-ai", "courseName": "IB Maths AI", "subject": "Mathematics", "curriculum": "IB Diploma", "unit": "5.2 Increasing and decreasing functions", "topic": "5.2 Increasing and decreasing functions"};</script><script src="/assets/notebook.js?v=91ade111" defer></script>
+<script src="/assets/lesson-feedback.js?v=91ade111" defer></script>
+<script src="/assets/stuck.js?v=91ade111" defer></script>
+<link rel="stylesheet" href="/assets/sixstep.css?v=91ade111"><script src="/assets/sixstep.js?v=91ade111" defer></script>
+<script src="/assets/diagram.js?v=91ade111" defer></script>
+<script src="/assets/shade.js?v=91ade111" defer></script>
+<script>window.BV_SCALE = "DP";</script>
+<script>window.BV_IBL = {"subj": "IB Maths AI", "plan": "/ib-maths-ai-plan/", "code": "5.2", "topic": "Increasing and decreasing functions", "n": 1, "of": 2, "minutes": 75, "level": "SL", "hour": "Hours 1–2", "range": "5.2.1", "sl_h": 2.5, "hl_h": 2.5, "hl_only": false};</script><script src="/assets/ibbadge.js?v=91ade111" defer></script>
+<script src="/assets/qtools.js?v=91ade111" defer></script>
+<script src="/assets/lessonplus.js?v=91ade111" defer></script>
+<script src="/assets/imgsim.js?v=91ade111" defer></script>
+<script src="/assets/lvideo.js?v=91ade111" defer></script>
+<script src="/assets/lesson-tools.js?v=91ade111"></script>
+<script type="application/json" id="bv-defs">{"increasing": {"d": "Increasing: graph goes up from left to right.", "l": 1}, "decreasing": {"d": "Decreasing: goes down.", "l": 1}, "interval": {"d": "A range of values between two numbers."}, "f′(x) > 0": {"d": "A function is increasing where f′(x) > 0 and decreasing where f′(x) < 0.", "l": 1}, "f′(x) < 0": {"d": "A function is increasing where f′(x) > 0 and decreasing where f′(x) < 0.", "l": 1}, "turning point": {"d": "A point on a curve where it changes from going up to going down, or the other way."}}</script></body></html>

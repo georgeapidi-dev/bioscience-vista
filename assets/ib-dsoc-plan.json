@@ -1,0 +1,1436 @@
+{
+"subject": "IB Diploma Digital Society",
+"name": "IB Digital Society",
+"key": "dsoc",
+"url": "/ib-digital-society-plan/",
+"classes": {
+"SL": "dsoc-sl",
+"HL": "dsoc-hl"
+},
+"class_names": {
+"SL": "IB Digital Society SL",
+"HL": "IB Digital Society HL"
+},
+"theme_prefix": "",
+"about": "IB Diploma Digital Society teaching-hour plan. Hours from the IB guide; lesson durations share each topic's hours. Built by lessongen/ib_plan.py.",
+"source": "IB Digital society guide: recommended teaching hours (introduction 10–15 h; concepts, content and contexts 105–110 h; inquiry project 30 h; HL extension 90 h; SL 150 h, HL 240 h). Topic hours here: introduction 12 h, each concept 4 h, each content topic 7 h, each context 4.5 h, each HL extension topic 30 h..",
+"themes": {
+"1": "Introduction",
+"2": "Concepts",
+"3": "Content",
+"4": "Contexts",
+"5": "HL extension: challenges and interventions"
+},
+"totals": {
+"SL": 120.5,
+"HL": 210.5
+},
+"differences": [],
+"topics": [
+{
+"code": "1.1",
+"name": "What is digital society?",
+"theme": "1",
+"hl_only": false,
+"sl_hours": 12.0,
+"ahl_hours": 0.0,
+"hl_hours": 12.0,
+"understandings": {
+"SL": 7,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-11-lesson1",
+"id": "DSOC-11-L1",
+"title": "Naming our age: information age, network society, fourth industrial revolution, and why \"digital society\" is a contested term",
+"level": "SL",
+"range": "1.1A",
+"minutes": 90,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-11-lesson2",
+"id": "DSOC-11-L2",
+"title": "Uneven access: the digital divides between and within countries",
+"level": "SL",
+"range": "1.1B",
+"minutes": 90,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-11-lesson3",
+"id": "DSOC-11-L3",
+"title": "Milestones I: from room-sized computers to the integrated circuit, the microprocessor and the personal computer",
+"level": "SL",
+"range": "1.1C",
+"minutes": 90,
+"hour": "Hours 4–5"
+},
+{
+"n": 4,
+"path": "dsoc-11-lesson4",
+"id": "DSOC-11-L4",
+"title": "Milestones II: the internet, online social networks, mobile and cloud computing",
+"level": "SL",
+"range": "1.1C",
+"minutes": 90,
+"hour": "Hours 5–6"
+},
+{
+"n": 5,
+"path": "dsoc-11-lesson5",
+"id": "DSOC-11-L5",
+"title": "Binary digits: how bits and bytes represent text, images and sound",
+"level": "SL",
+"range": "1.1D",
+"minutes": 90,
+"hour": "Hours 7–8"
+},
+{
+"n": 6,
+"path": "dsoc-11-lesson6",
+"id": "DSOC-11-L6",
+"title": "Analogue and digital: continuous signals, discrete values and what changes when we convert",
+"level": "SL",
+"range": "1.1E",
+"minutes": 90,
+"hour": "Hours 8–9"
+},
+{
+"n": 7,
+"path": "dsoc-11-lesson7",
+"id": "DSOC-11-L7",
+"title": "Digitization: turning analogue records into digital data, digital archives and digital preservation",
+"level": "SL",
+"range": "1.1F",
+"minutes": 90,
+"hour": "Hours 10–11"
+},
+{
+"n": 8,
+"path": "dsoc-11-lesson8",
+"id": "DSOC-11-L8",
+"title": "Digitalization: how digital systems change the structure and operation of organizations, and the disruption that follows",
+"level": "SL",
+"range": "1.1G",
+"minutes": 90,
+"hour": "Hours 11–12"
+}
+]
+},
+{
+"code": "2.1",
+"name": "Change",
+"theme": "2",
+"hl_only": false,
+"sl_hours": 4.0,
+"ahl_hours": 0.0,
+"hl_hours": 4.0,
+"understandings": {
+"SL": 4,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-21-lesson1",
+"id": "DSOC-21-L1",
+"title": "Change: evolution, transformation, adaptation and movement in digital society",
+"level": "SL",
+"range": "2.1A",
+"minutes": 80,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-21-lesson2",
+"id": "DSOC-21-L2",
+"title": "Who and what drives change? Evaluating people, ideas, objects and forces, and debating whether change matters",
+"level": "SL",
+"range": "2.1B, 2.1C",
+"minutes": 80,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-21-lesson3",
+"id": "DSOC-21-L3",
+"title": "Continuity and discontinuity: what stays the same when digital technologies arrive",
+"level": "SL",
+"range": "2.1D",
+"minutes": 80,
+"hour": "Hours 3–4"
+}
+]
+},
+{
+"code": "2.2",
+"name": "Expression",
+"theme": "2",
+"hl_only": false,
+"sl_hours": 4.0,
+"ahl_hours": 0.0,
+"hl_hours": 4.0,
+"understandings": {
+"SL": 3,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-22-lesson1",
+"id": "DSOC-22-L1",
+"title": "Expression: representing ideas, emotions and experiences through modes and media",
+"level": "SL",
+"range": "2.2A",
+"minutes": 80,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-22-lesson2",
+"id": "DSOC-22-L2",
+"title": "The functions of expression: storytelling, world-building, artistic innovation and political activism",
+"level": "SL",
+"range": "2.2B",
+"minutes": 80,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-22-lesson3",
+"id": "DSOC-22-L3",
+"title": "Expression connects and divides: community, free expression and its dilemmas",
+"level": "SL",
+"range": "2.2C",
+"minutes": 80,
+"hour": "Hours 3–4"
+}
+]
+},
+{
+"code": "2.3",
+"name": "Identity",
+"theme": "2",
+"hl_only": false,
+"sl_hours": 4.0,
+"ahl_hours": 0.0,
+"hl_hours": 4.0,
+"understandings": {
+"SL": 3,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-23-lesson1",
+"id": "DSOC-23-L1",
+"title": "Identity: who we are as people, groups and communities, online and offline",
+"level": "SL",
+"range": "2.3A",
+"minutes": 80,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-23-lesson2",
+"id": "DSOC-23-L2",
+"title": "Identity changes: over time, across contexts and through the eyes of others",
+"level": "SL",
+"range": "2.3B",
+"minutes": 80,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-23-lesson3",
+"id": "DSOC-23-L3",
+"title": "Intersectional identities: how age, nationality, culture, gender, race, ethnicity and class combine in digital society",
+"level": "SL",
+"range": "2.3C",
+"minutes": 80,
+"hour": "Hours 3–4"
+}
+]
+},
+{
+"code": "2.4",
+"name": "Power",
+"theme": "2",
+"hl_only": false,
+"sl_hours": 4.0,
+"ahl_hours": 0.0,
+"hl_hours": 4.0,
+"understandings": {
+"SL": 3,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-24-lesson1",
+"id": "DSOC-24-L1",
+"title": "Power: influence and control in social relations, online and offline",
+"level": "SL",
+"range": "2.4A",
+"minutes": 80,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-24-lesson2",
+"id": "DSOC-24-L2",
+"title": "Structural power: how power is built into institutions, organizations, governments and technologies",
+"level": "SL",
+"range": "2.4B",
+"minutes": 80,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-24-lesson3",
+"id": "DSOC-24-L3",
+"title": "Unequal power: who gains and who loses in digital society",
+"level": "SL",
+"range": "2.4C",
+"minutes": 80,
+"hour": "Hours 3–4"
+}
+]
+},
+{
+"code": "2.5",
+"name": "Space",
+"theme": "2",
+"hl_only": false,
+"sl_hours": 4.0,
+"ahl_hours": 0.0,
+"hl_hours": 4.0,
+"understandings": {
+"SL": 4,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-25-lesson1",
+"id": "DSOC-25-L1",
+"title": "Space: how people organise, construct and represent space, and the functions different spaces serve",
+"level": "SL",
+"range": "2.5A, 2.5B",
+"minutes": 80,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-25-lesson2",
+"id": "DSOC-25-L2",
+"title": "Access, movement and flows: who and what can move through digital and physical space",
+"level": "SL",
+"range": "2.5C",
+"minutes": 80,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-25-lesson3",
+"id": "DSOC-25-L3",
+"title": "Scales of space: local, regional, national, global and virtual",
+"level": "SL",
+"range": "2.5D",
+"minutes": 80,
+"hour": "Hours 3–4"
+}
+]
+},
+{
+"code": "2.6",
+"name": "Systems",
+"theme": "2",
+"hl_only": false,
+"sl_hours": 4.0,
+"ahl_hours": 0.0,
+"hl_hours": 4.0,
+"understandings": {
+"SL": 4,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-26-lesson1",
+"id": "DSOC-26-L1",
+"title": "Systems: structure, order and interacting elements in human, natural and built environments",
+"level": "SL",
+"range": "2.6A, 2.6B",
+"minutes": 80,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-26-lesson2",
+"id": "DSOC-26-L2",
+"title": "Change within systems: intended and unintended consequences",
+"level": "SL",
+"range": "2.6C",
+"minutes": 80,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-26-lesson3",
+"id": "DSOC-26-L3",
+"title": "Models, maps and visualizations: understanding connections within and between systems",
+"level": "SL",
+"range": "2.6D",
+"minutes": 80,
+"hour": "Hours 3–4"
+}
+]
+},
+{
+"code": "2.7",
+"name": "Values and ethics",
+"theme": "2",
+"hl_only": false,
+"sl_hours": 4.0,
+"ahl_hours": 0.0,
+"hl_hours": 4.0,
+"understandings": {
+"SL": 5,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-27-lesson1",
+"id": "DSOC-27-L1",
+"title": "Values and ethics: right and wrong, fair and unfair, just and unjust, legal and illegal in digital society",
+"level": "SL",
+"range": "2.7A, 2.7B",
+"minutes": 80,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-27-lesson2",
+"id": "DSOC-27-L2",
+"title": "Whose values? Personal, shared, collective and professional ethics, and how they become codes, rules, policies and laws",
+"level": "SL",
+"range": "2.7C, 2.7D",
+"minutes": 80,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-27-lesson3",
+"id": "DSOC-27-L3",
+"title": "Values shape technology: how values and ethics influence ideas, objects, practices, systems and spaces",
+"level": "SL",
+"range": "2.7E",
+"minutes": 80,
+"hour": "Hours 3–4"
+}
+]
+},
+{
+"code": "3.1",
+"name": "Data",
+"theme": "3",
+"hl_only": false,
+"sl_hours": 7.0,
+"ahl_hours": 0.0,
+"hl_hours": 7.0,
+"understandings": {
+"SL": 9,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-31-lesson1",
+"id": "DSOC-31-L1",
+"title": "Data, information, knowledge and wisdom; types of data and metadata",
+"level": "SL",
+"range": "3.1A, 3.1B",
+"minutes": 85,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-31-lesson2",
+"id": "DSOC-31-L2",
+"title": "Uses of data and the data life cycle",
+"level": "SL",
+"range": "3.1C, 3.1D",
+"minutes": 85,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-31-lesson3",
+"id": "DSOC-31-L3",
+"title": "Collecting, organising and representing data: primary and secondary data, databases, and visualizations",
+"level": "SL",
+"range": "3.1E, 3.1F",
+"minutes": 85,
+"hour": "Hours 3–5"
+},
+{
+"n": 4,
+"path": "dsoc-31-lesson4",
+"id": "DSOC-31-L4",
+"title": "Data security: encryption, data masking, data erasure and blockchain",
+"level": "SL",
+"range": "3.1G",
+"minutes": 85,
+"hour": "Hours 5–6"
+},
+{
+"n": 5,
+"path": "dsoc-31-lesson5",
+"id": "DSOC-31-L5",
+"title": "Big data, data analytics and data dilemmas: bias, ownership, privacy and surveillance",
+"level": "SL",
+"range": "3.1H, 3.1I",
+"minutes": 80,
+"hour": "Hours 6–7"
+}
+]
+},
+{
+"code": "3.2",
+"name": "Algorithms",
+"theme": "3",
+"hl_only": false,
+"sl_hours": 7.0,
+"ahl_hours": 0.0,
+"hl_hours": 7.0,
+"understandings": {
+"SL": 5,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-32-lesson1",
+"id": "DSOC-32-L1",
+"title": "What makes an algorithm: unambiguous, finite, well-defined inputs and outputs, feasible",
+"level": "SL",
+"range": "3.2A",
+"minutes": 85,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-32-lesson2",
+"id": "DSOC-32-L2",
+"title": "Inside an algorithm: instructions, variables, conditionals and loops",
+"level": "SL",
+"range": "3.2B",
+"minutes": 85,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-32-lesson3",
+"id": "DSOC-32-L3",
+"title": "Representing algorithms: natural language, flow charts, pseudocode and programming languages",
+"level": "SL",
+"range": "3.2C",
+"minutes": 85,
+"hour": "Hours 3–5"
+},
+{
+"n": 4,
+"path": "dsoc-32-lesson4",
+"id": "DSOC-32-L4",
+"title": "Uses of algorithms: sorting, searching, filtering, prioritizing, classifying, associating, counting, and creating software and AI",
+"level": "SL",
+"range": "3.2D",
+"minutes": 85,
+"hour": "Hours 5–6"
+},
+{
+"n": 5,
+"path": "dsoc-32-lesson5",
+"id": "DSOC-32-L5",
+"title": "Algorithmic dilemmas: bias and fairness, accountability and transparency, black boxes, and the loss of human judgement",
+"level": "SL",
+"range": "3.2E",
+"minutes": 80,
+"hour": "Hours 6–7"
+}
+]
+},
+{
+"code": "3.3",
+"name": "Computers",
+"theme": "3",
+"hl_only": false,
+"sl_hours": 7.0,
+"ahl_hours": 0.0,
+"hl_hours": 7.0,
+"understandings": {
+"SL": 4,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-33-lesson1",
+"id": "DSOC-33-L1",
+"title": "Types of computers: mainframes, servers, personal computers, tablets, smart and mobile devices, and wearables",
+"level": "SL",
+"range": "3.3A",
+"minutes": 85,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-33-lesson2",
+"id": "DSOC-33-L2",
+"title": "Inside the computer: motherboard, CPU, memory, storage, graphics and sound, power supply, input and output devices, and sensors",
+"level": "SL",
+"range": "3.3B",
+"minutes": 85,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-33-lesson3",
+"id": "DSOC-33-L3",
+"title": "Interfaces and software: graphical and haptic interfaces, operating systems, applications and malicious software",
+"level": "SL",
+"range": "3.3B",
+"minutes": 85,
+"hour": "Hours 3–5"
+},
+{
+"n": 4,
+"path": "dsoc-33-lesson4",
+"id": "DSOC-33-L4",
+"title": "Computer coding: languages, rules and uses",
+"level": "SL",
+"range": "3.3C",
+"minutes": 85,
+"hour": "Hours 5–6"
+},
+{
+"n": 5,
+"path": "dsoc-33-lesson5",
+"id": "DSOC-33-L5",
+"title": "The evolution of computing: generations, Moore's law and emerging computing such as quantum computing",
+"level": "SL",
+"range": "3.3D",
+"minutes": 80,
+"hour": "Hours 6–7"
+}
+]
+},
+{
+"code": "3.4",
+"name": "Networks and the internet",
+"theme": "3",
+"hl_only": false,
+"sl_hours": 7.0,
+"ahl_hours": 0.0,
+"hl_hours": 7.0,
+"understandings": {
+"SL": 7,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-34-lesson1",
+"id": "DSOC-34-L1",
+"title": "Types and components of networks: wired, wireless and cloud; PAN, LAN, MAN and WAN; client-server and peer-to-peer; routers, switches and modems",
+"level": "SL",
+"range": "3.4A, 3.4B",
+"minutes": 85,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-34-lesson2",
+"id": "DSOC-34-L2",
+"title": "How networks work: standards and protocols, addresses and domain names, capacity, the backbone, and security",
+"level": "SL",
+"range": "3.4C",
+"minutes": 85,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-34-lesson3",
+"id": "DSOC-34-L3",
+"title": "Network providers and services, and the world wide web: ISPs, messaging, VoIP, hosting, URLs, HTTP, browsers and the W3C",
+"level": "SL",
+"range": "3.4D, 3.4E",
+"minutes": 85,
+"hour": "Hours 3–5"
+},
+{
+"n": 4,
+"path": "dsoc-34-lesson4",
+"id": "DSOC-34-L4",
+"title": "Evolution of the internet and the web: early innovators, social media platforms, and the internet of things",
+"level": "SL",
+"range": "3.4F",
+"minutes": 85,
+"hour": "Hours 5–6"
+},
+{
+"n": 5,
+"path": "dsoc-34-lesson5",
+"id": "DSOC-34-L5",
+"title": "Internet dilemmas: privacy and surveillance, identity theft, cybercrime, hacking, social engineering, denial of service, the dark web and trolling",
+"level": "SL",
+"range": "3.4G",
+"minutes": 80,
+"hour": "Hours 6–7"
+}
+]
+},
+{
+"code": "3.5",
+"name": "Media",
+"theme": "3",
+"hl_only": false,
+"sl_hours": 7.0,
+"ahl_hours": 0.0,
+"hl_hours": 7.0,
+"understandings": {
+"SL": 4,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-35-lesson1",
+"id": "DSOC-35-L1",
+"title": "Types of digital media: text, images, audio, video and web pages; games and e-sports; blogs, podcasts, live streams, memes and wikis; user-generated and synthetic media",
+"level": "SL",
+"range": "3.5A",
+"minutes": 85,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-35-lesson2",
+"id": "DSOC-35-L2",
+"title": "Characteristics of digital media: rapid sharing, efficient storage, interactivity, linear and non-linear content, and convergence",
+"level": "SL",
+"range": "3.5B",
+"minutes": 85,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-35-lesson3",
+"id": "DSOC-35-L3",
+"title": "Immersive digital media: augmented reality (AR), virtual reality (VR), mixed reality (MR) and extended reality (XR)",
+"level": "SL",
+"range": "3.5C",
+"minutes": 85,
+"hour": "Hours 3–5"
+},
+{
+"n": 4,
+"path": "dsoc-35-lesson4",
+"id": "DSOC-35-L4",
+"title": "Media dilemmas I: addiction and wellbeing, the future of journalism, authenticity and deepfakes",
+"level": "SL",
+"range": "3.5D",
+"minutes": 85,
+"hour": "Hours 5–6"
+},
+{
+"n": 5,
+"path": "dsoc-35-lesson5",
+"id": "DSOC-35-L5",
+"title": "Media dilemmas II: ownership, copyright and copyleft, Creative Commons, open source and remix culture; obsolescence and preservation; censorship and decency",
+"level": "SL",
+"range": "3.5D",
+"minutes": 80,
+"hour": "Hours 6–7"
+}
+]
+},
+{
+"code": "3.6",
+"name": "Artificial intelligence",
+"theme": "3",
+"hl_only": false,
+"sl_hours": 7.0,
+"ahl_hours": 0.0,
+"hl_hours": 7.0,
+"understandings": {
+"SL": 5,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-36-lesson1",
+"id": "DSOC-36-L1",
+"title": "Types of AI: strong (general) and weak (narrow) AI, and the Turing test",
+"level": "SL",
+"range": "3.6A",
+"minutes": 85,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-36-lesson2",
+"id": "DSOC-36-L2",
+"title": "Machine learning: supervised, unsupervised and reinforcement learning, deep learning, and its uses",
+"level": "SL",
+"range": "3.6B",
+"minutes": 85,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-36-lesson3",
+"id": "DSOC-36-L3",
+"title": "Neural networks: how they learn complex, non-linear relationships and generalise to new data",
+"level": "SL",
+"range": "3.6C",
+"minutes": 85,
+"hour": "Hours 3–5"
+},
+{
+"n": 4,
+"path": "dsoc-36-lesson4",
+"id": "DSOC-36-L4",
+"title": "The evolution of AI: science fiction and philosophy, cybernetics, AI winters, the singularity and the multiplicity",
+"level": "SL",
+"range": "3.6D",
+"minutes": 85,
+"hour": "Hours 5–6"
+},
+{
+"n": 5,
+"path": "dsoc-36-lesson5",
+"id": "DSOC-36-L5",
+"title": "AI dilemmas: fairness and bias, accountability, transparency, uneven laws and governance, and automation",
+"level": "SL",
+"range": "3.6E",
+"minutes": 80,
+"hour": "Hours 6–7"
+}
+]
+},
+{
+"code": "3.7",
+"name": "Robots and autonomous technologies",
+"theme": "3",
+"hl_only": false,
+"sl_hours": 7.0,
+"ahl_hours": 0.0,
+"hl_hours": 7.0,
+"understandings": {
+"SL": 4,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-37-lesson1",
+"id": "DSOC-37-L1",
+"title": "Types of robots and autonomous technologies: industrial, service and social robots; the Internet of Things, autonomous vehicles, drones and virtual assistants",
+"level": "SL",
+"range": "3.7A",
+"minutes": 85,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-37-lesson2",
+"id": "DSOC-37-L2",
+"title": "Characteristics of robots and autonomous technologies: sensing, reasoning, moving and acting, and degrees of autonomy",
+"level": "SL",
+"range": "3.7B",
+"minutes": 85,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-37-lesson3",
+"id": "DSOC-37-L3",
+"title": "Evolution of robots and autonomous technologies: early automata, robots in science fiction and philosophy, industry, expanding human interaction, machine consciousness and robot rights",
+"level": "SL",
+"range": "3.7C",
+"minutes": 85,
+"hour": "Hours 3–5"
+},
+{
+"n": 4,
+"path": "dsoc-37-lesson4",
+"id": "DSOC-37-L4",
+"title": "Robot dilemmas I: anthropomorphism and the uncanny valley, and the complexity of human and environmental interactions",
+"level": "SL",
+"range": "3.7D",
+"minutes": 85,
+"hour": "Hours 5–6"
+},
+{
+"n": 5,
+"path": "dsoc-37-lesson5",
+"id": "DSOC-37-L5",
+"title": "Robot dilemmas II: uneven laws and governance, and the displacement of humans in multiple contexts and roles",
+"level": "SL",
+"range": "3.7D",
+"minutes": 80,
+"hour": "Hours 6–7"
+}
+]
+},
+{
+"code": "4.1",
+"name": "Cultural",
+"theme": "4",
+"hl_only": false,
+"sl_hours": 4.5,
+"ahl_hours": 0.0,
+"hl_hours": 4.5,
+"understandings": {
+"SL": 4,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-41-lesson1",
+"id": "DSOC-41-L1",
+"title": "Arts, entertainment and popular culture: new genres and forms, online galleries and streaming, memes, forums, internet celebrities and influencers",
+"level": "SL",
+"range": "4.1A",
+"minutes": 90,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-41-lesson2",
+"id": "DSOC-41-L2",
+"title": "Home, leisure and tourism: smart homes and services, sports, gaming and hobbies, travel, sharing platforms and tourism",
+"level": "SL",
+"range": "4.1B",
+"minutes": 90,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-41-lesson3",
+"id": "DSOC-41-L3",
+"title": "Heritage, customs and celebrations, and subcultures: rites of passage, preserving cultural heritage, youth cultures and online communities",
+"level": "SL",
+"range": "4.1C, 4.1D",
+"minutes": 90,
+"hour": "Hours 4–5"
+}
+]
+},
+{
+"code": "4.2",
+"name": "Economic",
+"theme": "4",
+"hl_only": false,
+"sl_hours": 4.5,
+"ahl_hours": 0.0,
+"hl_hours": 4.5,
+"understandings": {
+"SL": 4,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-42-lesson1",
+"id": "DSOC-42-L1",
+"title": "Business, employment and labour: how digital systems reshape businesses, diversity, working practices, remote work, the gig economy and automation",
+"level": "SL",
+"range": "4.2A, 4.2B",
+"minutes": 90,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-42-lesson2",
+"id": "DSOC-42-L2",
+"title": "Goods, services and currencies: e-commerce and online marketplaces, targeted marketing, cryptocurrency, NFTs, cashless societies, micro-transactions and additive manufacturing",
+"level": "SL",
+"range": "4.2C",
+"minutes": 90,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-42-lesson3",
+"id": "DSOC-42-L3",
+"title": "Globalisation: borderless selling, global sourcing, offshoring, outsourcing, reshoring, inshoring and insourcing",
+"level": "SL",
+"range": "4.2D",
+"minutes": 90,
+"hour": "Hours 4–5"
+}
+]
+},
+{
+"code": "4.3",
+"name": "Environmental",
+"theme": "4",
+"hl_only": false,
+"sl_hours": 4.5,
+"ahl_hours": 0.0,
+"hl_hours": 4.5,
+"understandings": {
+"SL": 4,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-43-lesson1",
+"id": "DSOC-43-L1",
+"title": "Natural resources and ecosystems: resources used by digital systems, monitoring and protecting ecosystems and biodiversity, and natural events and disasters",
+"level": "SL",
+"range": "4.3A",
+"minutes": 90,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-43-lesson2",
+"id": "DSOC-43-L2",
+"title": "Pollution and waste: recycling and waste management, types of pollution, green computing, e-waste and planned obsolescence",
+"level": "SL",
+"range": "4.3B",
+"minutes": 90,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-43-lesson3",
+"id": "DSOC-43-L3",
+"title": "Cities, infrastructure and agriculture: smart cities, local and regional infrastructure, transport and wayfinding with GPS and GIS, and digital agriculture",
+"level": "SL",
+"range": "4.3C, 4.3D",
+"minutes": 90,
+"hour": "Hours 4–5"
+}
+]
+},
+{
+"code": "4.4",
+"name": "Health",
+"theme": "4",
+"hl_only": false,
+"sl_hours": 4.5,
+"ahl_hours": 0.0,
+"hl_hours": 4.5,
+"understandings": {
+"SL": 3,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-44-lesson1",
+"id": "DSOC-44-L1",
+"title": "Medicine and health: digital diagnostics and care, telemedicine, medical research and development, and health records, monitoring and tracking",
+"level": "SL",
+"range": "4.4A",
+"minutes": 90,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-44-lesson2",
+"id": "DSOC-44-L2",
+"title": "The human body: human enhancement, bio-hacking, implanted technology, exoskeletons and organ printing; accessibility for differently abled people; ergonomic design",
+"level": "SL",
+"range": "4.4B",
+"minutes": 90,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-44-lesson3",
+"id": "DSOC-44-L3",
+"title": "Mental health: approaches to understanding and ensuring mental health, and the intersections of digital systems with attention, addiction and anxiety",
+"level": "SL",
+"range": "4.4C",
+"minutes": 90,
+"hour": "Hours 4–5"
+}
+]
+},
+{
+"code": "4.5",
+"name": "Human knowledge",
+"theme": "4",
+"hl_only": false,
+"sl_hours": 4.5,
+"ahl_hours": 0.0,
+"hl_hours": 4.5,
+"understandings": {
+"SL": 2,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-45-lesson1",
+"id": "DSOC-45-L1",
+"title": "Learning and education I: the design and delivery of formal education in schools and through remote learning",
+"level": "SL",
+"range": "4.5A",
+"minutes": 90,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-45-lesson2",
+"id": "DSOC-45-L2",
+"title": "Learning and education II: non-formal and post-formal education, skills training, competency development, self-directed learning and digital pedagogies",
+"level": "SL",
+"range": "4.5A",
+"minutes": 90,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-45-lesson3",
+"id": "DSOC-45-L3",
+"title": "Science and technology innovation: approaches to scientific and technology research and development",
+"level": "SL",
+"range": "4.5B",
+"minutes": 90,
+"hour": "Hours 4–5"
+}
+]
+},
+{
+"code": "4.6",
+"name": "Political",
+"theme": "4",
+"hl_only": false,
+"sl_hours": 4.5,
+"ahl_hours": 0.0,
+"hl_hours": 4.5,
+"understandings": {
+"SL": 4,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-46-lesson1",
+"id": "DSOC-46-L1",
+"title": "Political processes: voting and campaigning, formal and informal participation, lobbying, movements and activism, political advertising and propaganda",
+"level": "SL",
+"range": "4.6A",
+"minutes": 90,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-46-lesson2",
+"id": "DSOC-46-L2",
+"title": "Governing bodies, NGOs and non-state actors; conflicts, warfare and terrorism in a digital society",
+"level": "SL",
+"range": "4.6B, 4.6C",
+"minutes": 90,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-46-lesson3",
+"id": "DSOC-46-L3",
+"title": "Laws, regulations and policies: crime and lawbreaking, surveillance and monitoring, and public and private policy including professional codes",
+"level": "SL",
+"range": "4.6D",
+"minutes": 90,
+"hour": "Hours 4–5"
+}
+]
+},
+{
+"code": "4.7",
+"name": "Social",
+"theme": "4",
+"hl_only": false,
+"sl_hours": 4.5,
+"ahl_hours": 0.0,
+"hl_hours": 4.5,
+"understandings": {
+"SL": 3,
+"HL": 0
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-47-lesson1",
+"id": "DSOC-47-L1",
+"title": "Social components of identity: international-mindedness and common humanity; age, gender, race and ethnicity, ability and religion in digital society",
+"level": "SL",
+"range": "4.7A",
+"minutes": 90,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-47-lesson2",
+"id": "DSOC-47-L2",
+"title": "Social class: the organisation, role and impacts of social class, and its intersection with employment, education, health and housing in a digital society",
+"level": "SL",
+"range": "4.7B",
+"minutes": 90,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-47-lesson3",
+"id": "DSOC-47-L3",
+"title": "Families and relationships: forming and connecting families, friendship and companionship, online relationships and group memberships",
+"level": "SL",
+"range": "4.7C",
+"minutes": 90,
+"hour": "Hours 4–5"
+}
+]
+},
+{
+"code": "5.1",
+"name": "Global well-being",
+"theme": "5",
+"hl_only": true,
+"sl_hours": 0.0,
+"ahl_hours": 30.0,
+"hl_hours": 30.0,
+"understandings": {
+"SL": 0,
+"HL": 3
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-51-lesson1",
+"id": "DSOC-51-L1",
+"title": "Challenges and interventions: the HL extended inquiry framework, and local and global inequalities (economic inequality, food insecurity, access to health care)",
+"level": "HL",
+"range": "5.1A",
+"minutes": 90,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-51-lesson2",
+"id": "DSOC-51-L2",
+"title": "Changing populations: population growth, ageing and youth populations, and migration and the movement of people",
+"level": "HL",
+"range": "5.1B",
+"minutes": 90,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-51-lesson3",
+"id": "DSOC-51-L3",
+"title": "The future of work: automation and employment, meaningful and secure employment, and the collective needs of workers",
+"level": "HL",
+"range": "5.1C",
+"minutes": 90,
+"hour": "Hours 4–5"
+},
+{
+"n": 4,
+"path": "dsoc-51-lesson4",
+"id": "DSOC-51-L4",
+"title": "Global well-being extended inquiry workshop I: investigating a challenge, finding sources and mapping stakeholders",
+"level": "HL",
+"range": "5.1A, 5.1C",
+"minutes": 90,
+"hour": "Hours 5–6"
+},
+{
+"n": 5,
+"path": "dsoc-51-lesson5",
+"id": "DSOC-51-L5",
+"title": "Global well-being extended inquiry workshop II: evaluating unseen interventions and recommending steps for future action",
+"level": "HL",
+"range": "5.1A, 5.1C",
+"minutes": 90,
+"hour": "Hours 7–8"
+}
+]
+},
+{
+"code": "5.2",
+"name": "Governance and human rights",
+"theme": "5",
+"hl_only": true,
+"sl_hours": 0.0,
+"ahl_hours": 30.0,
+"hl_hours": 30.0,
+"understandings": {
+"SL": 0,
+"HL": 3
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-52-lesson1",
+"id": "DSOC-52-L1",
+"title": "Conflict, peace and security: wars and civil conflicts, and regional, national and global security in a digital society",
+"level": "HL",
+"range": "5.2A",
+"minutes": 90,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-52-lesson2",
+"id": "DSOC-52-L2",
+"title": "Participation and representation: political speech and activism, and access and representation in governing bodies and institutions",
+"level": "HL",
+"range": "5.2B",
+"minutes": 90,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-52-lesson3",
+"id": "DSOC-52-L3",
+"title": "Diversity and discrimination: gender equality, racial and ethnic discrimination, ability, access and inclusion, and tolerance for religions and cultural differences",
+"level": "HL",
+"range": "5.2C",
+"minutes": 90,
+"hour": "Hours 4–5"
+},
+{
+"n": 4,
+"path": "dsoc-52-lesson4",
+"id": "DSOC-52-L4",
+"title": "Governance and human rights extended inquiry workshop: evaluating the guide's sample interventions and unseen interventions",
+"level": "HL",
+"range": "5.2A, 5.2C",
+"minutes": 90,
+"hour": "Hours 5–6"
+}
+]
+},
+{
+"code": "5.3",
+"name": "Sustainable development",
+"theme": "5",
+"hl_only": true,
+"sl_hours": 0.0,
+"ahl_hours": 30.0,
+"hl_hours": 30.0,
+"understandings": {
+"SL": 0,
+"HL": 3
+},
+"skills": [],
+"practicals": [],
+"lessons": [
+{
+"n": 1,
+"path": "dsoc-53-lesson1",
+"id": "DSOC-53-L1",
+"title": "Climate change and action: global, national, regional and local efforts to address climate change, and the role of digital systems",
+"level": "HL",
+"range": "5.3A",
+"minutes": 90,
+"hour": "Hours 1–2"
+},
+{
+"n": 2,
+"path": "dsoc-53-lesson2",
+"id": "DSOC-53-L2",
+"title": "Responsible use of resources: responsible consumption, production and distribution, and designing for responsible use of shared infrastructures (energy, transport, built spaces)",
+"level": "HL",
+"range": "5.3B",
+"minutes": 90,
+"hour": "Hours 2–3"
+},
+{
+"n": 3,
+"path": "dsoc-53-lesson3",
+"id": "DSOC-53-L3",
+"title": "Managing pollution and waste: monitoring, prevention and reduction of pollution and waste using digital systems",
+"level": "HL",
+"range": "5.3C",
+"minutes": 90,
+"hour": "Hours 4–5"
+},
+{
+"n": 4,
+"path": "dsoc-53-lesson4",
+"id": "DSOC-53-L4",
+"title": "Sustainable development extended inquiry workshop: comparing interventions, the HL inquiry portfolio and recommending future action",
+"level": "HL",
+"range": "5.3A, 5.3C",
+"minutes": 90,
+"hour": "Hours 5–6"
+}
+]
+}
+]
+}

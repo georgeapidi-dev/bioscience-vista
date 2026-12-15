@@ -1,0 +1,108 @@
+/* Premium header and footer (15 Dec 2026, George: "Premium futuristic EdTech. Midnight navy and deep indigo. Electric violet
+   and blue accents. Cyan highlights. Subtle glassmorphism ... the header and footer are too basic").
+   Loaded on every page after tokens.css. Only restyles: every link, button and script hook in the header and footer is unchanged. */
+:root{--pv-night:#060a1f;--pv-navy:#0b1230;--pv-indigo:#1c1a52;--pv-violet:#8b5cf6;--pv-blue:#3b82f6;--pv-cyan:#22d3ee;
+  --pv-text:#e8ebff;--pv-mut:#a3abd1;--pv-line:rgba(148,163,255,.16);--pv-glass:rgba(11,16,46,.72)}
+
+/* ---------- Header: dark glass bar with a violet, blue and cyan hairline ---------- */
+header.top{background:linear-gradient(180deg,rgba(9,13,38,.92),rgba(12,16,48,.82))!important;color:var(--pv-text);
+  backdrop-filter:saturate(1.5) blur(16px);-webkit-backdrop-filter:saturate(1.5) blur(16px);border-bottom:0!important;
+  box-shadow:0 10px 30px rgba(3,6,22,.28)}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(139,92,246,.9) 20%,rgba(59,130,246,.9) 50%,rgba(34,211,238,.9) 80%,transparent)}
+header.top.scrolled{background:linear-gradient(180deg,rgba(7,10,32,.95),rgba(10,14,42,.9))!important;box-shadow:0 14px 40px rgba(3,6,22,.45)}
+header.top .brand,header.top .brand span.bvw{color:#fff}
+header.top .brand span.bvw b{background:linear-gradient(90deg,#a78bfa,#60a5fa 50%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.top .brand span.bvw small{color:#8f99c8!important}
+header.top .brand img{filter:drop-shadow(0 0 14px rgba(139,92,246,.55))}
+
+/* tool buttons: search, language, reading options, all pages */
+header.top .bvs-btn{background:rgba(255,255,255,.06)!important;border:1px solid var(--pv-line)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important;color:#dfe4ff!important;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif!important;font-weight:700!important;min-width:190px;justify-content:flex-start;transition:border-color .2s,background .2s,box-shadow .2s}
+header.top .bvs-btn svg{stroke:var(--pv-cyan)!important}
+header.top .bvs-btn kbd{margin-left:auto;background:rgba(255,255,255,.08)!important;border:1px solid var(--pv-line);color:#c7cdf0}
+header.top .bvs-btn:hover,header.top .bvs-btn:focus-visible{background:rgba(255,255,255,.1)!important;border-color:rgba(34,211,238,.55)!important;box-shadow:0 0 0 4px rgba(34,211,238,.12)!important}
+header.top .bvl-btn,header.top .ro-open{color:#dfe4ff!important;border:1px solid var(--pv-line)!important;background:rgba(255,255,255,.05)!important;border-radius:12px!important;transition:border-color .2s,background .2s}
+header.top .bvl-btn:hover,header.top .ro-open:hover{border-color:rgba(139,92,246,.6)!important;background:rgba(139,92,246,.14)!important}
+header.top .bvl-btn svg{stroke:var(--pv-cyan)}
+html.bvnav header.top .menu-btn.all-btn{background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(59,130,246,.18))!important;border:1px solid rgba(139,92,246,.45)!important;color:#fff!important;box-shadow:0 6px 20px rgba(139,92,246,.25)!important}
+html.bvnav header.top .menu-btn.all-btn:hover{border-color:rgba(34,211,238,.6)!important;box-shadow:0 8px 26px rgba(59,130,246,.35)!important}
+
+/* main navigation: quiet ghost links, icon tinted by section, a glowing pill for the current page */
+html.bvnav header.top .mainnav a,html.bvnav header.top .navdd>summary{color:#cfd5f7!important;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;transition:color .2s,background .2s,border-color .2s,transform .2s}
+html.bvnav header.top .mainnav .ni{color:color-mix(in srgb,var(--k) 55%,#c4b5fd)}
+html.bvnav header.top .mainnav .ni svg{stroke:currentColor}
+html.bvnav header.top .mainnav a:hover,html.bvnav header.top .navdd>summary:hover,html.bvnav header.top .navdd[open]>summary{color:#fff!important;background:rgba(255,255,255,.07)!important;border-color:var(--pv-line)!important;transform:translateY(-1px)}
+html.bvnav header.top .mainnav a[aria-current]{color:#fff!important;background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(59,130,246,.3))!important;border-color:rgba(139,92,246,.6)!important;box-shadow:0 0 0 1px rgba(34,211,238,.15),0 6px 22px rgba(139,92,246,.35)!important}
+html.bvnav header.top .mainnav a.nav-signin{color:#e8ebff!important;border-color:var(--pv-line)!important}
+html.bvnav header.top .mainnav a.cta-nav{color:#fff!important;border:0!important;background:linear-gradient(120deg,#7c3aed,#3b82f6 60%,#06b6d4)!important;background-size:160% 100%!important;background-position:0 0!important;box-shadow:0 8px 24px rgba(124,58,237,.45),inset 0 1px 0 rgba(255,255,255,.25)!important;transition:background-position .5s,box-shadow .25s,transform .2s}
+html.bvnav header.top .mainnav a.cta-nav:hover{background-position:100% 0!important;box-shadow:0 10px 30px rgba(34,211,238,.45),inset 0 1px 0 rgba(255,255,255,.25)!important}
+html.bvnav header.top .mainnav a:focus-visible,html.bvnav header.top .navdd>summary:focus-visible{outline:2px solid var(--pv-cyan)!important;outline-offset:2px}
+header.top .navdd-list{background:rgba(12,17,48,.96)!important;border:1px solid var(--pv-line)!important;box-shadow:0 24px 60px rgba(2,4,20,.55)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:18px!important}
+header.top .navdd-list a{color:#dfe4ff!important}
+header.top .navdd-list a:hover{background:rgba(139,92,246,.18)!important;color:#fff!important}
+header.top .navdd-list .dd-h{color:#8f99c8!important}
+header.top .navdd-list svg{stroke:var(--pv-cyan)}
+header.top .menu-btn:not(.all-btn){color:#fff}
+@media (max-width:760px){header.top .bvs-btn{min-width:0}
+  html.bvnav header.top .mainnav{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}}
+
+/* ---------- Footer: midnight panel with columns, social icons and a closing line ---------- */
+footer.site{position:relative;margin-top:48px;border-top:0;color:var(--pv-mut);overflow:hidden;
+  background:radial-gradient(700px 360px at 12% 0%,rgba(139,92,246,.22),transparent 65%),radial-gradient(600px 320px at 92% 20%,rgba(34,211,238,.13),transparent 65%),linear-gradient(180deg,#0a1030,#060a1f 70%)}
+footer.site::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(139,92,246,.9),rgba(59,130,246,.9),rgba(34,211,238,.9),transparent)}
+footer.site::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(148,163,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,255,.07) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+footer.site .pf{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:56px max(20px,env(safe-area-inset-left,0px)) 28px}
+footer.site .pf-top{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(4,minmax(0,1fr));gap:36px 28px}
+footer.site .pf-brand a.pf-logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font:800 1.45rem/1 Outfit,"Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em}
+footer.site .pf-brand a.pf-logo img{width:44px;height:44px;filter:drop-shadow(0 0 16px rgba(139,92,246,.6))}
+footer.site .pf-brand a.pf-logo b{background:linear-gradient(90deg,#a78bfa,#60a5fa 50%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+footer.site .pf-brand p{margin:14px 0 18px;max-width:34ch;line-height:1.6;font-size:.93rem;color:var(--pv-mut)}
+footer.site .pf-cta{display:flex;flex-wrap:wrap;gap:10px}
+footer.site .pf-cta a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none;color:#fff;border:1px solid var(--pv-line);background:rgba(255,255,255,.05);transition:border-color .2s,background .2s,transform .2s}
+footer.site .pf-cta a.pf-main{border:0;background:linear-gradient(120deg,#7c3aed,#3b82f6 60%,#06b6d4);box-shadow:0 8px 24px rgba(124,58,237,.4)}
+footer.site .pf-cta a:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.55)}
+footer.site .pf-cta svg,footer.site .pf-col svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+footer.site h3.pf-h{margin:4px 0 14px;font:700 .8rem/1.2 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:.08em;color:#fff}
+footer.site .pf-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer.site .pf-col a{display:inline-flex;align-items:center;gap:8px;color:var(--pv-mut);text-decoration:none;font-size:.93rem;transition:color .2s,transform .2s}
+footer.site .pf-col a svg{color:#7c86b8;transition:color .2s}
+footer.site .pf-col a:hover,footer.site .pf-col a:focus-visible{color:#fff;transform:translateX(3px)}
+footer.site .pf-col a:hover svg{color:var(--pv-cyan)}
+footer.site .pf-social{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 0;padding:22px 0 0;border-top:1px solid var(--pv-line);align-items:center}
+footer.site .pf-social>span{margin-right:6px;font-weight:700;color:#dfe4ff;font-size:.9rem}
+footer.site .pf-social a{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#cfd5f7;background:rgba(255,255,255,.05);border:1px solid var(--pv-line);transition:transform .2s,background .2s,border-color .2s,color .2s,box-shadow .2s}
+footer.site .pf-social a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+footer.site .pf-social a:hover,footer.site .pf-social a:focus-visible{color:#fff;transform:translateY(-3px);border-color:rgba(139,92,246,.7);background:rgba(139,92,246,.2);box-shadow:0 8px 22px rgba(139,92,246,.35)}
+footer.site .pf-base{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;margin:22px 0 0;font-size:.84rem;color:#7c86b8}
+footer.site .pf-base a{color:#a3abd1}footer.site .pf-base a:hover{color:#fff}
+footer.site .pf-base .pf-heart{color:#c4b5fd}
+footer.site a:focus-visible{outline:2px solid var(--pv-cyan);outline-offset:3px;border-radius:6px}
+@media (max-width:1000px){footer.site .pf-top{grid-template-columns:repeat(2,minmax(0,1fr))}footer.site .pf-brand{grid-column:1/-1}}
+@media (max-width:520px){footer.site .pf{padding-top:40px}footer.site .pf-top{gap:28px 18px}}
+@media (prefers-reduced-motion:reduce){header.top *,footer.site *{transition:none!important}footer.site .pf-col a:hover,footer.site .pf-cta a:hover,footer.site .pf-social a:hover{transform:none}}
+@media print{footer.site{display:none!important}}
+
+/* ---------- Readable colours (15 Dec 2026, George: "Just ensure all texts are visible", "If a page color is okay don't change").
+   Only elements that failed a contrast test (WCAG AA: 4.5:1 for text, 3:1 for large text) are changed: their own colour,
+   about 28% darker, so each still looks the same at a glance. Light mode only; dark mode keeps its own palette. ---------- */
+html:not([data-theme=dark]) body{--coral:#b23f1e;--sun:#8f5d10}
+html:not([data-theme=dark]) .pw-tag,html:not([data-theme=dark]) .pw-n,html:not([data-theme=dark]) .pw-go,
+html:not([data-theme=dark]) .lh-go,html:not([data-theme=dark]) .vl-free .tag{background-color:color-mix(in srgb,var(--k) 72%,#000)!important}
+html:not([data-theme=dark]) .pw-btn{color:color-mix(in srgb,var(--k) 72%,#000);border-color:color-mix(in srgb,var(--k) 72%,#000)}
+html:not([data-theme=dark]) .pw-btn:hover,html:not([data-theme=dark]) .pw-btn[aria-current="page"]{color:#fff;background:color-mix(in srgb,var(--k) 72%,#000)}
+html:not([data-theme=dark]) .lh-gk,html:not([data-theme=dark]) .vl-free .go,html:not([data-theme=dark]) .su-t h4{color:color-mix(in srgb,var(--k) 72%,#000)!important}
+html:not([data-theme=dark]) .vt-tabs button{color:color-mix(in srgb,var(--k) 72%,#000);border-color:color-mix(in srgb,var(--k) 72%,#000)}
+html:not([data-theme=dark]) .vt-tabs button[aria-selected=true],html:not([data-theme=dark]) .vt-tabs button.on{color:#fff;background:color-mix(in srgb,var(--k) 72%,#000)}
+html:not([data-theme=dark]) .vt-tabs button span{color:inherit;background:rgba(255,255,255,.22)}
+html:not([data-theme=dark]) .vl-sh span{color:#4b5568}
+html:not([data-theme=dark]) .pw-switch a,html:not([data-theme=dark]) .crumb a{color:color-mix(in srgb,var(--c) 80%,#000)}
+.pl-st i{color:#9aa6cf}
+
+/* header fits one line on laptop widths (15 Dec 2026): tighter menu spacing between 1100 and 1380 px */
+@media (min-width:1100px) and (max-width:1380px){
+  html.bvnav header.top .mainnav{gap:2px!important}
+  html.bvnav header.top .mainnav a,html.bvnav header.top .navdd>summary{padding:6px 9px!important;font-size:.84rem!important}
+  html.bvnav header.top .mainnav .ni{display:none}
+}

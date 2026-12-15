@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><style id="bv-mobile">img,video,iframe,canvas,svg{max-width:100%}img,video{height:auto}select,input,textarea{max-width:100%}h1,h2,h3,h4{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap;overflow-x:auto}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}html,body{overflow-x:clip}}html body .notes>.say,html body button.say{position:static!important;float:right;margin:0 0 6px 10px!important;padding:2px 7px!important;font-size:.85rem!important;line-height:1.3!important;box-shadow:none!important}.totalbar{padding:3px 12px!important;font-size:.8rem!important}body{padding-bottom:64px}html body #dlkit-btn,html body #dlkit-pdf,html body #bvdock-btn{font-size:0!important;max-width:38px!important;width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;left:auto!important;right:calc(10px + env(safe-area-inset-right,0px))!important;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)!important}#dlkit-btn:hover,#dlkit-pdf:hover,#bvdock-btn:hover,#dlkit-btn:focus-visible,#dlkit-pdf:focus-visible,#bvdock-btn:focus-visible{opacity:1}html body #dlkit-btn{bottom:calc(44px + env(safe-area-inset-bottom,0px))!important}html body #dlkit-pdf{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}html body #bvdock-btn{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}#dlkit-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-pdf::before{content:"PDF";font:700 11px/1 system-ui,Arial,sans-serif}#bvdock-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-toast{bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}html body nav.a11y{display:grid!important;grid-template-columns:max-content repeat(3,max-content);gap:8px;align-items:stretch;justify-content:start;margin:0 0 14px!important}html body nav.a11y>span{align-self:center}html body nav.a11y>span{margin:0 4px 0 0!important;font-size:.95rem}html body nav.a11y button{position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:0!important;padding:6px 14px!important;font-size:.9rem!important;line-height:1.2;text-align:center;white-space:nowrap;border-radius:10px!important;border:2px solid #1f2937!important}html body nav.a11y button::before{font:700 .85rem/1 system-ui,Arial,sans-serif;display:inline-block;min-width:1.4em}nav.a11y button[data-a11y=big]::before{content:"A+"}nav.a11y button[data-a11y=dys]::before{content:"Aa"}nav.a11y button[data-a11y=hc]::before{content:"";width:14px;height:14px;min-width:0!important;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}body.a11y-hc nav.a11y button,html.a11y-hc nav.a11y button{border-color:#fff!important}nav.a11y button[aria-pressed=true]{padding-right:24px!important}nav.a11y button[aria-pressed=true]::after{content:"✓";font-weight:700;position:absolute;top:3px;right:7px;font-size:.8rem}@media (max-width:640px){html body nav.a11y{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;width:100%}html body nav.a11y>span{grid-column:1/-1}html body nav.a11y button{width:100%}html body nav.a11y button{flex-direction:column;gap:2px;white-space:normal;padding:6px 4px!important;font-size:.8rem!important;min-height:56px}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunlight to Energy Review · BSV Science</title>
+<style>
+
+:root{--bg:#f6f8f6;--card:#ffffff;--ink:#1f2a24;--muted:#5d6b62;--green:#1b6b3a;--green2:#2e8b57;--tint:#e8f3ec;--amber:#fff4d6;--amberline:#c98a00;--line:#d5e0d8;--red:#b03a2e;--focus:#2e86ab}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}}
+:root[data-theme="dark"]{--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header.hero{background:var(--green);color:#fff;border-radius:14px;padding:22px 22px 18px}
+:root[data-theme="dark"] header.hero{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) header.hero{color:#0d1510}}
+.hero h1{margin:0 0 4px;font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.2}
+.hero .meta{opacity:.9;font-size:.9rem}
+.hero .big{margin-top:12px;font-size:1.1rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.signin{display:grid;grid-template-columns:1fr 140px;gap:10px}
+@media(max-width:520px){.signin{grid-template-columns:1fr}}
+label.f{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+.dots{display:flex;gap:6px}
+.dot{flex:1;text-align:center;font-size:.72rem;color:var(--muted);text-decoration:none}
+.dot span{display:block;height:8px;border-radius:5px;background:var(--line);margin-bottom:4px}
+.dot.done span{background:var(--green2)}
+.dot.done{color:var(--green);font-weight:600}
+.step{scroll-margin-top:70px}
+.stephead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.8rem;letter-spacing:.04em}
+:root[data-theme="dark"] .chip{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .chip{color:#0d1510}}
+.stephead h2{margin:0;font-size:1.3rem}
+.mins{color:var(--muted);font-size:.85rem}
+.notes{background:var(--tint);border-color:transparent}
+.notes h3,.task h3{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:3px 0}
+.withqr{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.qr{text-align:center;font-size:.75rem;color:var(--muted);max-width:120px}
+.qr img{width:96px;height:96px;background:#fff;padding:4px;border-radius:6px}
+figure{margin:14px 0 0;text-align:center}
+figure img{max-width:100%;border-radius:8px}
+figcaption{font-size:.85rem;color:var(--muted);font-style:italic}
+.credit{font-size:.72rem;color:var(--muted)}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.choices label{border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--card)}
+.choices input{accent-color:var(--green)}
+ol.method{padding-left:22px;margin:6px 0}
+.safety{border-left:0;background:color-mix(in srgb,var(--red) 10%,var(--card));border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.safety b{color:var(--red)}
+.task{border:2px solid var(--green)}
+.q{margin:12px 0}
+.q .ql{font-weight:600;margin-bottom:4px}
+.q .ql em{font-style:normal;color:var(--muted);font-weight:400;font-size:.8rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:var(--tint)}
+td input{min-width:52px;text-align:center;padding:6px 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;background:var(--green);color:#fff;font-weight:600}
+:root[data-theme="dark"] button{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) button{color:#0d1510}}
+button.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+button[disabled]{opacity:.6;cursor:wait}
+.status{font-size:.88rem;color:var(--muted)}
+.status.ok{color:var(--green);font-weight:600}
+.status.err{color:var(--red);font-weight:600}
+canvas{width:100%;max-width:640px;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:10px}
+footer{color:var(--muted);font-size:.78rem;margin:30px 0 40px}
+footer a{color:var(--green)}
+.banner{background:var(--amber);border:1px solid var(--amberline);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+.hidden{display:none}
+.simcard h3{margin:0 0 2px;font-size:1.05rem;color:var(--green)}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:10px}
+@media(max-width:700px){.simgrid{grid-template-columns:1fr}}
+.ctrl{margin:8px 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--green)}
+.ctrl select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.readout div{background:var(--tint);border-radius:8px;padding:8px;text-align:center}
+.readout b{display:block;font-size:1.35rem;color:var(--green);font-variant-numeric:tabular-nums}
+.readout span{font-size:.75rem;color:var(--muted)}
+#simcanvas{width:100%;margin-top:0;aspect-ratio:4/3}
+#simgraph{width:100%;max-width:none}
+.simtable td,.simtable th{font-variant-numeric:tabular-nums}
+.simtable td.mean{font-weight:700;color:var(--green)}
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .tip{color:var(--ink)}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.x{background:none;color:var(--muted);padding:2px 8px;border:1px solid var(--line);font-weight:400}
+
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.cards{display:grid;gap:8px;margin-top:8px}
+.cardrow{display:grid;grid-template-columns:44px 1fr 110px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.cardrow b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;align-items:center;justify-content:center}
+:root[data-theme="dark"] .cardrow b{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .cardrow b{color:#0d1510}}
+.cardrow select,.sel{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.9rem}
+.chain span.link{background:var(--tint);border-radius:8px;padding:4px 8px}
+.quiz{display:grid;gap:12px}
+.qq{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qq .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+@media(max-width:560px){.qq .opts{grid-template-columns:1fr}}
+.qq label{border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;background:var(--card)}
+.qq input{accent-color:var(--green)}
+.tl{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.tl .btns{display:flex;gap:4px}
+.tl label{padding:4px 10px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.85rem}
+.tl input{display:none}
+.tl input:checked+span{font-weight:700}
+.tl .g input:checked+span{color:#2e7d32}.tl .a input:checked+span{color:#b7791f}.tl .r input:checked+span{color:#c0392b}
+.figs2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.figs2{grid-template-columns:1fr}}
+.totalbar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px;font-size:.9rem;text-align:center;z-index:5}
+</style>
+<script src="/assets/icons.js?v=91ade111" defer></script><script src="/assets/search.js?v=91ade111" defer></script><script src="/assets/guard.js?v=91ade111" defer></script></head>
+<body><div id="ev-subj" data-s="b" hidden></div><div style="font:600 14px/1.4 system-ui,Arial,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;max-width:100%;overflow-wrap:anywhere"><a href="/grade-8/#biology" style="color:#15803d;text-decoration:none">← Grade 8 Biology lessons</a> · <a href="/lessons/" style="color:#2d6a4f;text-decoration:none">All classes</a> · <a href="/dashboard/" style="color:#be185d;text-decoration:none">My dashboard</a> · <a href="/" style="color:#2d6a4f;text-decoration:none">BioScienceVista home</a><span style="display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle"><a href="/international-baccalaureate/" style="padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">IB</a><a href="/cambridge-international/" style="padding:2px 10px;border-radius:999px;background:#0369a1;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Cambridge</a><a href="/cbe/" style="padding:2px 10px;border-radius:999px;background:#15803d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Kenya CBE</a><a href="/edexcel/" style="padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Edexcel</a></span></div>
+<div class="wrap">
+<header class="hero">
+  <h1>From Sunlight to Energy: Unit Review</h1>
+  <div class="meta">MYP 3 / Grade 8 Biology  •  Lesson 3 of 3  •  60 minutes  •  Prepared by BioScienceVista</div>
+  <div class="big">Big question: How does energy from the Sun end up moving YOUR muscles?</div>
+</header>
+
+<div class="card">
+  <div class="signin">
+    <div><label class="f" for="sname">Your full name</label><input id="sname" type="text" autocomplete="name" placeholder="e.g. Amina Otieno"></div>
+    <div><label class="f" for="scls">Class</label><input id="scls" type="text" placeholder="e.g. 8A"></div>
+  </div>
+  <div class="status" style="margin-top:8px">Type your name and class first. Press <b>Save step</b> after each step: it marks your work, gives you feedback and sends it to your teacher.</div>
+</div>
+
+<link rel="stylesheet" href="/assets/slides.css?v=91ade111"><div id="lv-deck" class="card"><p class="small muted">Loading the lesson slides…</p></div><script src="/assets/slides.js?v=91ade111" defer></script><div class="progress"><div class="dots" id="dots"></div></div>
+<div class="card notes"><h3>By the end you can</h3><ul>
+  <li>Link photosynthesis, food molecules, enzymes and respiration in one energy chain</li>
+  <li>Recall monomers, polymers, food tests and functions of nutrients</li>
+  <li>Explain the effects of malnutrition and plan a balanced meal</li></ul></div>
+
+<main><div class="card bv-videos"><h3>📺 Watch and learn</h3><p class="small">Watch before you answer, or afterwards to check your understanding. Plays here, inside the lesson.</p><div class="bvv-list"><a class="bvv" href="https://www.youtube.com/watch?v=BsVIPnIeYFs" rel="noopener"><img src="https://i.ytimg.com/vi/BsVIPnIeYFs/mqdefault.jpg" alt="" loading="lazy" width="160" height="90"><span><b>Photosynthesis and cellular respiration</b><small>plays here</small></span></a><a class="bvv" href="https://www.youtube.com/watch?v=CMiPYHNNg28" rel="noopener"><img src="https://i.ytimg.com/vi/CMiPYHNNg28/mqdefault.jpg" alt="" loading="lazy" width="160" height="90"><span><b>Photosynthesis</b><small>plays here</small></span></a></div></div><style>.bv-videos .bvv-list{display:grid;gap:8px}.bvv{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line,#e2e8f0);border-radius:10px;padding:6px;background:var(--card,#fff)}.bvv img{width:120px;height:68px;object-fit:cover;border-radius:6px;flex:none}.bvv b{display:block}.bvv small{color:#64748b}.bvv:hover{border-color:#2563eb}</style>
+<!-- STEP 1 -->
+<section class="step" id="step1">
+  <div class="stephead"><span class="chip">STEP 1 · QUESTION</span><h2>Sun to you</h2><span class="mins">about 5 min</span></div>
+  <div class="card notes"><ul><li>You eat <b>ugali and sukuma wiki</b> at lunch. In the afternoon you play football.</li><li>Every bit of that energy started in the <b>Sun</b>.</li></ul></div>
+  <div class="card task"><h3>Prediction (not marked)</h3>
+    <div class="q"><div class="ql">Write the chain: Sun → … → your muscles. Fill in as many steps as you can.</div><textarea data-save="s1q0" data-label="Prediction"></textarea></div>
+    <div class="row"><button type="button" data-step="1">Save step 1</button><span class="status" id="st1"></span></div><div class="feedback hidden" id="fb1"></div></div>
+</section>
+
+<!-- STEP 2 -->
+<section class="step" id="step2">
+  <div class="stephead"><span class="chip">STEP 2 · EXPLORE</span><h2>Build the energy chain</h2><span class="mins">about 15 min</span></div>
+  <div class="card notes withqr"><div><ul>
+    <li><b>Monomer</b>: one small unit. <b>Dimer</b>: two units joined. <b>Polymer</b>: many units joined in a chain.</li>
+    <li>glucose → <b>starch / cellulose / glycogen</b>; amino acids → <b>protein</b>; fatty acids + glycerol → <b>lipids</b></li>
+    <li>Digestive <b>enzymes</b> break polymers into monomers: <b>amylase</b> (starch), <b>protease</b> (protein), <b>lipase</b> (fats).</li></ul></div>
+    <div class="qr"><img loading="lazy" decoding="async" alt="QR code for the video" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAagAAAGoAQAAAAA7yUxtAAAEQElEQVR4Xu1cCW7jMAyUiv7/y1pwDkpBu4uFUZipQRVNYsdBbI2HHB7KXOPC+LjwmdGfehk9h+d46mx8jjF5nWvMscaYay69wG6+xtsrj3zqbLz/dX0CKeASDwKM24Yu0Jp430e+/3U99QzHWkCBj7HpbcLD97Bbx6yx1lNn43ddFyCB/QMoeAC3xgh6Hcrkd13X/4/3v66whx5pDemxAjo80XWdQvL9r+upZwi8DAUVBcBZAI9vAbfYziOfOhvvf11h96wPYQH/+acj23+VxQ6kjZW7LCB1PY2iZX7bw7+OO1lpfWhlSEmYnLM0PPau1fyq41fcG5NGcISTmtCF8RgYhSyEE7OsV6B25x3V3/UyFG8pBEv35RfEig9kW/z3HJ7jztmghqcEjEwUdCG9l1U8X1sp4kTvPMP+ri/8iiFqKVamOQSjDmuYUXTPYRW/4L8ifcHQS/pjBqeU3hXjmPGFh2t+1ekN+C/pCdFMMdl2XCTdkVtsfpXxS/mocE9wY0pE0Z0lUsxxwJHhoLaHVfYQJs6BsUQGpD32S4qwohL/3Nt4leH1wSjL5ZQZycOIwwIj/h2xMzKLwbrmVyG/TDBSSBmq5Jpo5cQVM/WNVyle0hNuBLAkZEmZgLHW7HRi41WFF/WGPJZj5DCDACnrl0hV6bi2h4V6nrkNnICtYXqpjaOzG66ANb+q+HXkDxWKsSKmbg7mC8/+DsRhjVcVXmEPpdLVAsUncotNUlLz3AMgG68qvF77o8ykfGbTDUll0d/1r0L/BabI6NH0MUyWGWQIZqGhekrzqy5edmehbKAKXaf/Mrt8SPuvSn6hH3tRvJNbuwXRTb6Zms8Tbf9V6r9c1zpaerOiLP8lT6Y8feNVhZeKx6QQs4MMk1lqdtc8I+fuP/x23Hz3AgdiBTKpPYDJercBqMF3orZ59xleGDfP4YVx7QxVNNnFE/PLqd/d1uFUyOx8b6k+fGk4JMXYErWdWBaYGUm3/yrzX1H/cvuT9AaSGmrqgNua7rvBqwDzGpf7Uz+iUrhWCCldtgCgK8AdpM4kUoi0//pm3Hkf2n+5YV5rYVX4clcU+zcIavdHVcbLloFq0XBITMC0JaHPeiXIeOcd1d91jlz/ZXRYlcSaStlGqA/2RjH/0f6rTm+onsI2NheWBY3r/8DO6SrYxL7nf0Q5XBh7GeX+NQdFyq6D7W221jdetfw6+jLIMbZoS2xkxkpLi7C/+VXJLw0nDLcMZI+Nu+bdR9p4FfLrWL/sZg0t89prvnYHR+fnq+Ov4/dttnxnMp55D4tCV5m7f740/oKeNzh7EZHWvbLDZhdV4OA6H1VoD8/fS/FPejk+PlFzQM1ESOuNQr1hVZEs0+JYR8lqy04b2XqjkF/qj1LHGpLxLl6mAzvWWopyza9KfvG7X5a/qkqZS1eUB/ZPqDRehXhdGI1XFV49879r5v8ATcizO1mR7qQAAAAASUVORK5CYII="><div><a href="https://www.thenational.academy/teachers/programmes/science-secondary-ks3/units/human-digestive-system/lessons/digestion-and-enzymes" target="_blank" rel="noopener">Watch the video</a></div></div></div>
+  <div class="figs2">
+    <figure><img loading="lazy" decoding="async" alt="Diagram of photosynthesis in a plant" src="/assets/img/7456df5379af4a02951d.jpg"><figcaption>Photosynthesis: the start of the chain.</figcaption><div class="credit">Image: At09kg, Wattcle, Nefronus, Wikimedia Commons, CC BY-SA 4.0</div></figure>
+    <figure class="wide" data-vd data-vd-src="/assets/figs/dpbio/interactive/mitochondrion.svg" data-vd-orig="/assets/img/4265a032149cd84d4250.jpg" data-vd-orig-alt="Diagram of a mitochondrion" data-vd-orig-credit="Original image: Image: Mariana Ruiz Villarreal (LadyofHats), Wikimedia Commons, public domain"><img class="vd-ph" src="/assets/figs/dpbio/interactive/mitochondrion.svg" alt="Mitochondrion and aerobic respiration" loading="lazy" width="1200" height="830" style="width:100%;height:auto;background:#fff;border-radius:10px"><figcaption>Mitochondrion: the end of the chain. <span class="vd-tip">Click any structure to read about it; use Test yourself to practise the labels.</span></figcaption><div class="credit">Diagram drawn for BSV Science</div></figure>
+  </div>
+  <div class="card task"><h3>Task 1 · 3 marks</h3>
+    <div class="q"><div class="ql">(a) Put the cards in order. Give each card its place, 1st to 6th. <em>1 mark</em></div><div class="cards" id="cards"></div>
+      <div class="chain" id="chainview"></div></div>
+    <div class="q"><div class="ql">(b) Write the chain as a flow chart with ONE key word on each arrow, e.g. Sun → (word) → … <em>2 marks</em></div><textarea data-save="s2q1" data-label="(b) Flow chart with key words"></textarea></div>
+    <div class="row"><button type="button" data-step="2">Save step 2</button><span class="status" id="st2"></span></div><div class="feedback hidden" id="fb2"></div></div>
+</section>
+
+<!-- STEP 3 -->
+<section class="step" id="step3">
+  <div class="stephead"><span class="chip">STEP 3 · TEST</span><h2>Quick-fire team quiz</h2><span class="mins">about 12 min</span></div>
+  <div class="card notes"><ul><li>10 quick questions. Talk as a team, then click your answers.</li></ul></div>
+  <div class="card task"><h3>Task 2 · 10 marks</h3><div class="quiz" id="quiz"></div>
+    <div class="row"><button type="button" data-step="3">Save step 3</button><span class="status" id="st3"></span></div><div class="feedback hidden" id="fb3"></div></div>
+</section>
+
+<!-- STEP 4 -->
+<section class="step" id="step4">
+  <div class="stephead"><span class="chip">STEP 4 · EXPLAIN</span><h2>Teach one link</h2><span class="mins">about 10 min</span></div>
+  <div class="card notes"><ul><li>Your teacher gives your group ONE card (A–F).</li><li>Explain it to the class in 30 seconds. Use at least <b>3 key words</b>.</li></ul></div>
+  <div class="card"><h3 style="margin:0 0 4px;font-size:1rem">Show it your way (expression)</h3><div class="choices">
+    <label><input type="radio" name="choice4" value="Say it" data-save="choice4"> SAY IT <span class="status">(30-second talk)</span></label>
+    <label><input type="radio" name="choice4" value="Draw it" data-save="choice4"> DRAW IT <span class="status">(sketch on the board)</span></label>
+    <label><input type="radio" name="choice4" value="Write it" data-save="choice4"> WRITE IT <span class="status">(3 sentences)</span></label></div></div>
+  <div class="card task"><h3>Task 3 · 3 marks</h3>
+    <div class="q"><div class="ql">Which card did your group get?</div><select class="sel" id="mycard" data-save="mycard" style="max-width:320px"><option value="">Choose a card</option></select></div>
+    <div class="q"><div class="ql">Explain your link of the chain using at least THREE key words. <em>3 marks</em></div><textarea data-save="s4q0" data-label="Explain your link"></textarea></div>
+    <div class="row"><button type="button" data-step="4">Save step 4</button><span class="status" id="st4"></span></div><div class="feedback hidden" id="fb4"></div></div>
+</section>
+
+<!-- STEP 5 -->
+<section class="step" id="step5">
+  <div class="stephead"><span class="chip">STEP 5 · CHALLENGE</span><h2>Lunch detective</h2><span class="mins">about 13 min</span></div>
+  <div class="card notes"><ul>
+    <li>Wanjiru (14) eats <b>chips and a soda</b> for lunch every school day.</li>
+    <li>A <b>balanced diet</b> has the right amounts of carbohydrate, protein, fat, vitamins, minerals, fibre and water.</li>
+    <li><b>Malnutrition</b> = too little OR too much of a nutrient.</li></ul></div>
+  <div class="card task"><h3>Task 4 · 7 marks</h3>
+    <div class="q"><div class="ql">(a) Name TWO food groups missing from her lunch. <em>1 mark</em></div><textarea data-save="s5q0" data-label="(a) Two missing food groups"></textarea></div>
+    <div class="q"><div class="ql">(b) Describe TWO effects this diet could have on her health. <em>2 marks</em></div><textarea data-save="s5q1" data-label="(b) Two health effects"></textarea></div>
+    <div class="q"><div class="ql">(c) Plan her a balanced Kenyan lunch. Name the main nutrient in each food. <em>2 marks</em></div><textarea data-save="s5q2" data-label="(c) Balanced lunch"></textarea></div>
+    <div class="q"><div class="ql">(d) Describe how you would test her chips for starch AND fat. <em>2 marks</em></div><textarea data-save="s5q3" data-label="(d) Food tests"></textarea></div>
+    <div class="row"><button type="button" data-step="5">Save step 5</button><span class="status" id="st5"></span></div><div class="feedback hidden" id="fb5"></div></div>
+</section>
+
+<!-- STEP 6 -->
+<section class="step" id="step6">
+  <div class="stephead"><span class="chip">STEP 6 · REFLECT</span><h2>Traffic lights</h2><span class="mins">about 5 min</span></div>
+  <div class="card task"><h3>How sure are you? (not marked)</h3><div id="lights"></div>
+    <div class="q"><div class="ql">Write your two RED or AMBER lines: that is your revision list.</div><textarea data-save="s6q0" data-label="Revision list"></textarea></div>
+    <div class="row"><button type="button" data-step="6">Save step 6</button><span class="status" id="st6"></span></div><div class="feedback hidden" id="fb6"></div></div>
+</section>
+</main>
+<footer>Images: At09kg, Wattcle, Nefronus (CC BY-SA 4.0); Mariana Ruiz Villarreal (public domain), Wikimedia Commons. Video: <a target="_blank" rel="noopener" href="https://www.thenational.academy/teachers/programmes/science-secondary-ks3/units/human-digestive-system/lessons/digestion-and-enzymes">Oak National Academy, "Digestion and enzymes"</a>.<br>Prepared by BioScienceVista • MYP Sciences</footer>
+</div>
+<div class="totalbar" id="totalbar">Marked so far: 0 / 23</div>
+
+<script>
+var LESSON_ID = 'G8-L3-REVIEW', TOTAL_MAX = 23;
+var FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSdahyIFQvZcX7PbPoRwMbYdu33sHu__MjxLlMjrolvArqnIdQ/formResponse',
+  lesson: 'entry.278587299', name: 'entry.1904342126', cls: 'entry.386386694', step: 'entry.221444120', answers: 'entry.1787489026' };
+var store = { get: function (k) { try { return JSON.parse(localStorage.getItem('l3:' + k)); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem('l3:' + k, JSON.stringify(v)); } catch (e) {} } };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function norm(s) { return ' ' + String(s || '').toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').replace(/\s+/g, ' ') + ' '; }
+function has(t, words) { return words.some(function (w) { return t.indexOf(w) >= 0; }); }
+function count(t, words) { return words.filter(function (w) { return t.indexOf(w) >= 0; }).length; }
+
+/* ---------- content ---------- */
+var CARDS = { A: 'Enzymes in your gut break polymers into monomers (starch → glucose).', B: 'Chlorophyll absorbs light energy from the Sun.',
+  C: 'Respiration in your mitochondria releases energy as ATP.', D: 'Photosynthesis makes glucose: light energy → chemical energy.',
+  E: 'The plant joins glucose into starch (a polymer) and makes proteins and lipids.', F: 'You eat the plant as part of a balanced diet.' };
+var ORDER = 'BDEFAC';
+var QUIZ = [
+  ['A polymer is…', ['one small unit', 'two units joined', 'many units joined', 'an enzyme'], 'C', 'what "poly" means'],
+  ['The monomer of starch is…', ['amino acid', 'glucose', 'glycerol', 'fatty acid'], 'B', 'the building block of carbohydrates'],
+  ['Proteins are made of…', ['amino acids', 'glucose', 'fatty acids', 'starch'], 'A', 'the monomers of proteins'],
+  ['The main job of carbohydrates is…', ['growth and repair', 'energy', 'insulation only', 'carrying oxygen'], 'B', 'functions of carbohydrates'],
+  ['Proteins are mainly for…', ['growth and repair', 'fibre', 'water balance', 'colour'], 'A', 'functions of proteins'],
+  ['Iodine turns blue-black with…', ['protein', 'fat', 'starch', 'glucose'], 'C', 'the iodine test'],
+  ['Biuret turns purple with…', ['starch', 'protein', 'fat', 'sugar'], 'B', 'the Biuret test'],
+  ["Benedict's (heated) turns brick-red with…", ['reducing sugar', 'protein', 'fat', 'starch'], 'A', "the Benedict's test"],
+  ['At 70 °C an enzyme stops working because it is…', ['killed', 'denatured', 'asleep', 'used up'], 'B', 'what heat does to an active site'],
+  ['Respiration happens in the…', ['chloroplast', 'nucleus', 'mitochondria', 'cell wall'], 'C', 'the organelle for respiration']];
+var CARD_WORDS = {
+  A: ['enzyme', 'amylase', 'protease', 'lipase', 'starch', 'glucose', 'monomer', 'polymer', 'digest', 'break down', 'small intestine', 'stomach', 'absorb', 'amino acid'],
+  B: ['chlorophyll', 'chloroplast', 'light energy', 'absorb', 'sun', 'leaf', 'leaves', 'pigment', 'red', 'blue', 'wavelength', 'palisade'],
+  C: ['respiration', 'mitochondri', 'atp', 'glucose', 'oxygen', 'carbon dioxide', 'water', 'energy', 'release', 'aerobic', 'muscle'],
+  D: ['photosynthesis', 'glucose', 'carbon dioxide', 'water', 'oxygen', 'light energy', 'chemical energy', 'chlorophyll', 'chloroplast'],
+  E: ['starch', 'polymer', 'glucose', 'monomer', 'protein', 'lipid', 'cellulose', 'store', 'amino acid', 'fatty acid', 'glycerol', 'join'],
+  F: ['balanced diet', 'carbohydrate', 'protein', 'fat', 'vitamin', 'mineral', 'fibre', 'water', 'food group', 'nutrient', 'eat', 'malnutrition']};
+var CHAIN_WORDS = ['light', 'chlorophyll', 'photosynthesis', 'glucose', 'starch', 'polymer', 'monomer', 'protein', 'lipid', 'eat', 'diet', 'digest', 'enzyme', 'amylase', 'absorb', 'blood', 'respiration', 'mitochondri', 'atp', 'energy', 'oxygen'];
+var LIGHTS = ['Define monomer, dimer and polymer', 'Name the monomers of carbohydrates, proteins and lipids', 'State what carbohydrates, proteins and lipids do',
+  'Describe the four food tests', 'Explain how enzymes work and what denatures them', 'Explain photosynthesis and respiration and how they link', 'Explain the effects of malnutrition'];
+
+/* ---------- build interactive parts ---------- */
+var cardsBox = document.getElementById('cards');
+'ABCDEF'.split('').forEach(function (k) {
+  var opts = '<option value="">place…</option>' + [1, 2, 3, 4, 5, 6].map(function (n) { return '<option value="' + n + '">' + n + (['st', 'nd', 'rd', 'th', 'th', 'th'][n - 1]) + '</option>'; }).join('');
+  cardsBox.insertAdjacentHTML('beforeend', '<div class="cardrow"><b>' + k + '</b><span>' + esc(CARDS[k]) + '</span><select data-save="pos' + k + '" aria-label="Position of card ' + k + '">' + opts + '</select></div>');
+});
+var quiz = document.getElementById('quiz');
+QUIZ.forEach(function (q, i) {
+  quiz.insertAdjacentHTML('beforeend', '<div class="qq"><b>' + (i + 1) + '. ' + esc(q[0]) + '</b><div class="opts">' + q[1].map(function (o, j) {
+    var L = 'ABCD'[j]; return '<label><input type="radio" name="q' + i + '" value="' + L + '" data-save="q' + i + '"> <b>' + L + '</b> ' + esc(o) + '</label>'; }).join('') + '</div></div>');
+});
+var mycard = document.getElementById('mycard');
+'ABCDEF'.split('').forEach(function (k) { mycard.insertAdjacentHTML('beforeend', '<option value="' + k + '">Card ' + k + ': ' + esc(CARDS[k].slice(0, 46)) + '…</option>'); });
+var lights = document.getElementById('lights');
+LIGHTS.forEach(function (t, i) {
+  lights.insertAdjacentHTML('beforeend', '<div class="tl"><span>I can ' + esc(t.charAt(0).toLowerCase() + t.slice(1)) + '</span><span class="btns">' +
+    [['g', 'Green'], ['a', 'Amber'], ['r', 'Red']].map(function (c) { return '<label class="' + c[0] + '"><input type="radio" name="tl' + i + '" value="' + c[1] + '" data-save="tl' + i + '"><span>' + c[1] + '</span></label>'; }).join('') + '</span></div>');
+});
+function chainView() {
+  var pos = {}; 'ABCDEF'.split('').forEach(function (k) { var v = document.querySelector('[data-save="pos' + k + '"]').value; if (v) pos[v] = k; });
+  var html = '<span>Sun →</span>'; for (var n = 1; n <= 6; n++) html += '<span class="link">' + (pos[n] ? pos[n] : '?') + '</span>' + (n < 6 ? '<span>→</span>' : '<span>→ muscles</span>');
+  document.getElementById('chainview').innerHTML = html;
+}
+cardsBox.addEventListener('change', chainView);
+
+/* ---------- drafts ---------- */
+var draft = store.get('draft') || {};
+document.querySelectorAll('[data-save]').forEach(function (inp) {
+  var k = inp.getAttribute('data-save');
+  if (inp.type === 'radio') { if (draft[k] === inp.value) inp.checked = true; } else if (draft[k] != null) inp.value = draft[k];
+  inp.addEventListener('change', function () { if (inp.type !== 'radio' || inp.checked) { draft[k] = inp.value; store.set('draft', draft); } });
+  inp.addEventListener('input', function () { if (inp.type !== 'radio') { draft[k] = inp.value; store.set('draft', draft); } });
+});
+chainView();
+var who = store.get('who') || {}, nameEl = document.getElementById('sname'), clsEl = document.getElementById('scls');
+nameEl.value = who.name || ''; clsEl.value = who.cls || '';
+[nameEl, clsEl].forEach(function (x) { x.addEventListener('input', function () { store.set('who', { name: nameEl.value, cls: clsEl.value }); }); });
+var val = function (k) { var e = document.querySelector('[data-save="' + k + '"]:not([type=radio])') || document.querySelector('[data-save="' + k + '"]:checked'); return e ? e.value : ''; };
+
+/* ---------- automatic marking (from the Lesson 3 mark scheme) ---------- */
+function mark(n) {
+  var items = [];
+  if (n === 2) {
+    var code = ''; var pos = {}; 'ABCDEF'.split('').forEach(function (k) { pos[val('pos' + k)] = k; });
+    for (var i = 1; i <= 6; i++) code += pos[i] || '?';
+    var a = code === ORDER ? 1 : 0;
+    var right = 0; for (i = 0; i < 6; i++) if (code[i] === ORDER[i]) right++;
+    items.push({ q: 'a', got: a, max: 1, ok: a ? 'all six cards in the right order (' + code + ')' : right + ' of 6 cards in the right place',
+      tip: a ? '' : 'Start with what happens to sunlight in the leaf, and end with where energy is released in your cells. Check each arrow makes sense.' });
+    var t = norm(val('s2q1')), kw = count(t, CHAIN_WORDS), arrows = (val('s2q1').match(/→|->|>/g) || []).length;
+    var b = (kw >= 3 && arrows >= 3 ? 1 : 0) + (kw >= 6 ? 1 : 0);
+    items.push({ q: 'b', got: b, max: 2, ok: kw + ' key words, ' + arrows + ' arrows',
+      tip: b === 2 ? '' : 'Use arrows (→) between the stages and put a scientific key word on each arrow: name molecules, processes and organelles.' });
+  }
+  if (n === 3) {
+    var wrong = [];
+    QUIZ.forEach(function (q, i) { if (val('q' + i) === q[2]) items.push({ q: String(i + 1), got: 1, max: 1, ok: 'correct', tip: '' });
+      else { items.push({ q: String(i + 1), got: 0, max: 1, ok: val('q' + i) ? 'not yet' : 'no answer', tip: 'Revise ' + q[3] + '.' }); } });
+  }
+  if (n === 4) {
+    var card = val('mycard'), t4 = norm(val('s4q0'));
+    var found = card ? CARD_WORDS[card].filter(function (w) { return t4.indexOf(w) >= 0; }) : [];
+    var g = Math.min(3, found.length);
+    items.push({ q: 'link', got: card ? g : 0, max: 3, ok: card ? (found.length ? 'key words used: ' + found.join(', ') : 'no key words for card ' + card + ' yet') : 'choose your card first',
+      tip: !card ? 'Choose the card your group was given, then save again.' : g < 3 ? 'Use more scientific key words for card ' + card + ': name the molecule, the process and the enzyme or organelle involved.' : '' });
+  }
+  if (n === 5) {
+    var a5 = norm(val('s5q0')), groups = [['protein'], ['vitamin'], ['mineral', 'iron', 'calcium'], ['fibre', 'fiber', 'roughage']];
+    var ng = groups.filter(function (g) { return has(a5, g); }).length;
+    items.push({ q: 'a', got: ng >= 2 ? 1 : 0, max: 1, ok: ng + ' missing group(s) named', tip: ng >= 2 ? '' : 'Compare her lunch with the seven parts of a balanced diet: which two are clearly missing?' });
+    var b5 = norm(val('s5q1')), eff = [['obes', 'overweight', 'weight gain', 'fat'], ['tooth', 'teeth', 'decay', 'cavit'], ['diabet'], ['growth', 'grow', 'repair', 'kwashiorkor', 'stunt'], ['scurvy', 'bleeding gum'], ['anaemi', 'anemi', 'tired'], ['constipat'], ['heart', 'blood pressure', 'cholesterol']];
+    var ne = eff.filter(function (g) { return has(b5, g); }).length;
+    items.push({ q: 'b', got: Math.min(2, ne), max: 2, ok: ne + ' health effect(s) described', tip: ne >= 2 ? '' : 'Describe effects from too MUCH of some nutrients and too LITTLE of others.' });
+    var c5 = norm(val('s5q2'));
+    var carbF = has(c5, ['ugali', 'rice', 'chapati', 'potato', 'bread', 'githeri', 'maize', 'sweet potato', 'matoke', 'arrow']), protF = has(c5, ['bean', 'fish', 'meat', 'chicken', 'egg', 'milk', 'ndengu', 'lentil', 'githeri', 'beef', 'omena', 'peas', 'groundnut']), vegF = has(c5, ['sukuma', 'kale', 'spinach', 'vegetable', 'cabbage', 'fruit', 'orange', 'banana', 'mango', 'avocado', 'tomato', 'carrot', 'managu', 'terere', 'apple', 'pawpaw']);
+    var nutr = count(c5, ['carbohydrate', 'protein', 'vitamin', 'mineral', 'fibre', 'fat', 'starch', 'water', 'iron', 'calcium']);
+    var c1 = carbF && protF && vegF ? 1 : 0, c2 = nutr >= 3 ? 1 : 0;
+    items.push({ q: 'c', got: c1 + c2, max: 2, ok: [c1 ? 'balanced meal' : '', c2 ? 'nutrients named' : ''].filter(String).join('; ') || 'not balanced yet',
+      tip: [c1 ? '' : 'Make sure the meal has a starchy food, a body-building food and a vegetable or fruit.', c2 ? '' : 'Name the main nutrient next to each food.'].filter(String).join(' ') });
+    var d5 = norm(val('s5q3'));
+    var dS = has(d5, ['iodine']) && has(d5, ['blue', 'black']) ? 1 : 0, dF = has(d5, ['ethanol', 'alcohol']) && has(d5, ['emulsion', 'cloudy', 'milky', 'white']) ? 1 : 0;
+    items.push({ q: 'd', got: dS + dF, max: 2, ok: [dS ? 'starch test' : '', dF ? 'fat test' : ''].filter(String).join('; ') || 'tests not described yet',
+      tip: [dS ? '' : 'Starch test: name the reagent and the colour change.', dF ? '' : 'Fat test: name the reagent and what a positive result looks like.'].filter(String).join(' ') });
+  }
+  if (!items.length) return null;
+  var m = { score: 0, max: 0, items: items };
+  items.forEach(function (it) { m.score += it.got; m.max += it.max; });
+  return m;
+}
+var marks = store.get('marks') || {};
+function total() { var s = 0; Object.keys(marks).forEach(function (k) { s += marks[k].score; }); return s; }
+function lead(m) { var p = m.max ? m.score / m.max : 0; return p === 1 ? 'Excellent: full marks.' : p >= 0.6 ? 'Good work. To reach full marks:' : p > 0 ? 'A start. To improve:' : 'Not there yet. Use these to improve:'; }
+function tipsOf(m) { var t = []; m.items.forEach(function (it) { if (it.tip) t.push((m.items.length > 1 ? '(' + it.q + ') ' : '') + it.tip); }); return t; }
+function show(n, m) {
+  var box = document.getElementById('fb' + n);
+  if (!m) { box.innerHTML = '<h4>Saved</h4><div>This step is not marked. Well done for completing it.</div>'; box.classList.remove('hidden'); return; }
+  var tips = tipsOf(m);
+  var list = n === 3 ? '<div>' + m.items.map(function (it) { return 'Q' + it.q + (it.got ? ' ✓' : ' ✗'); }).join(' · ') + '</div>'
+    : '<ul>' + m.items.map(function (it) { return '<li><span class="got">(' + it.q + ') ' + it.got + '/' + it.max + '</span> ' + esc(it.ok) + '</li>'; }).join('') + '</ul>';
+  box.innerHTML = '<h4>Marked: ' + m.score + ' / ' + m.max + '</h4><div>' + esc(lead(m)) + '</div>' +
+    (tips.length ? '<ul>' + tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + list +
+    '<div class="small">' + (n === 3 ? 'Quiz: your first attempt is the mark that counts. Use the hints to revise.' : 'Improve your answers and save again: your best mark counts.') + ' Your teacher checks every mark.</div>';
+  box.classList.remove('hidden');
+}
+function bar() { document.getElementById('totalbar').textContent = 'Marked so far: ' + total() + ' / ' + TOTAL_MAX; }
+Object.keys(marks).forEach(function (n) { show(Number(n), marks[n]); }); bar();
+
+/* ---------- progress dots ---------- */
+var saved = store.get('saved') || {};
+['Question', 'Explore', 'Test', 'Explain', 'Challenge', 'Reflect'].forEach(function (s, i) {
+  document.getElementById('dots').insertAdjacentHTML('beforeend', '<a class="dot" id="dot' + (i + 1) + '" href="#step' + (i + 1) + '"><span></span>' + (i + 1) + ' ' + s + '</a>'); });
+function paint() { for (var i = 1; i <= 6; i++) document.getElementById('dot' + i).classList.toggle('done', !!saved[i]); }
+paint();
+
+/* ---------- save ---------- */
+document.querySelectorAll('button[data-step]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var n = Number(btn.getAttribute('data-step')), st = document.getElementById('st' + n);
+    var name = nameEl.value.trim(), cls = clsEl.value.trim();
+    if (!name || !cls) { st.className = 'status err'; st.textContent = 'Type your name and class at the top first.'; nameEl.focus(); return; }
+    var m = mark(n);
+    if (m && (!marks[n] || (n !== 3 && m.score >= marks[n].score))) { marks[n] = m; store.set('marks', marks); }
+    show(n, m ? marks[n] : null); bar();
+    var parts = [];
+    var sec = document.getElementById('step' + n);
+    if (n === 2) { var code = ''; var pos = {}; 'ABCDEF'.split('').forEach(function (k) { pos[val('pos' + k)] = k; }); for (var i = 1; i <= 6; i++) code += pos[i] || '?'; parts.push('Card order: ' + code); }
+    if (n === 3) parts.push('Quiz: ' + QUIZ.map(function (q, i) { return (i + 1) + (val('q' + i) || '-'); }).join(' '));
+    if (n === 4) parts.push('Card: ' + (val('mycard') || '-') + '; Format: ' + (val('choice4') || '-'));
+    if (n === 6) parts.push('Traffic lights: ' + LIGHTS.map(function (t, i) { return (i + 1) + '=' + (val('tl' + i) || '-'); }).join(', '));
+    sec.querySelectorAll('textarea').forEach(function (t) { parts.push(t.getAttribute('data-label') + ': ' + (t.value.trim() || '-').replace(/\s*\n\s*/g, ' / ')); });
+    var fb = Object.keys(marks).sort().map(function (s) { var t = tipsOf(marks[s]); return 'Step ' + s + ' (' + marks[s].score + '/' + marks[s].max + '): ' + lead(marks[s]) + (t.length ? ' ' + t.join(' ') : ''); });
+    var line = '[AUTO A=' + total() + ' TOTAL=' + total() + '/' + TOTAL_MAX + (m ? ' THIS=' + marks[n].score + '/' + marks[n].max : '') + '] ' + parts.join('  ‖  ') + '  ‖  Feedback: ' + (fb.length ? fb.join(' | ') : 'no marked steps yet.');
+    var body = new URLSearchParams();
+    body.append(FORM.lesson, LESSON_ID); body.append(FORM.name, name); body.append(FORM.cls, cls); body.append(FORM.step, String(n)); body.append(FORM.answers, line);
+    btn.disabled = true; st.className = 'status'; st.textContent = 'Saving...';
+    var time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    fetch(FORM.url, { method: 'POST', mode: 'no-cors', body: body })
+      .then(function () { btn.disabled = false; st.className = 'status ok'; st.textContent = 'Marked and sent to your teacher at ' + time; saved[n] = 1; store.set('saved', saved); paint(); })
+      .catch(function () { btn.disabled = false; st.className = 'status err'; st.textContent = 'Not sent. Check your internet and press Save again.'; });
+  });
+});
+</script>
+<script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script><script src="/assets/sb-lesson.js?v=91ade111"></script><script src="/assets/tasktimer.js?v=91ade111" data-auto="lesson"></script>
+<script src="/kit/autosave.js"></script>
+<script src="/kit/download.js"></script>
+<script src="/assets/i18n.js?v=91ade111"></script>
+<script src="/assets/readopts.js?v=91ade111"></script>
+<script src="/assets/listen.js?v=91ade111" defer></script>
+<script src="/assets/toolsdock.js?v=91ade111" defer></script>
+<script src="/assets/helpdock.js?help=1&v=91ade111" defer></script>
+<script src="/assets/support-chat.js?v=91ade111" defer></script>
+<script>window.BV_LESSON = {"path": "review", "title": "From sunlight to energy: unit review", "course": "grade-8", "courseName": "Grade 8", "subject": "Biology", "curriculum": "IB MYP", "unit": "Unit 3: Photosynthesis and respiration", "topic": "Unit 3 Photosynthesis and respiration"};</script><script src="/assets/notebook.js?v=91ade111" defer></script>
+<script type="application/json" id="sx-data">{"myp": {"gc": "Scientific and technical innovation", "key": "Systems", "related": ["Energy", "Interaction"], "soi": "Energy from the Sun flows through photosynthesis and respiration to power every muscle.", "atl": ["Thinking: explain using models and evidence", "Communication: use scientific terms accurately"], "iq": {"f": "Where does the energy in food come from?", "c": "Why are photosynthesis and respiration linked?", "d": "Should we eat lower on the food chain to save energy?"}}, "misc": [["Plants get their food from the soil.", false, "Plants make glucose by photosynthesis; soil supplies water and minerals."], ["Respiration releases energy from glucose.", true, "In mitochondria."], ["Only animals respire.", false, "Plants respire too."], ["Photosynthesis stores light energy as chemical energy.", true, "In glucose."]], "ext": {"2": "Draw a flow chart from sunlight to muscle contraction.", "4": "Compare the equations for photosynthesis and respiration.", "5": "Explain why only about 10% of energy passes up a food chain."}, "worked": [["Sun to muscle", ["Sunlight → chlorophyll → glucose (photosynthesis).", "You eat maize → starch digested to glucose.", "Glucose + oxygen → carbon dioxide + water + energy (respiration).", "Energy (ATP) powers muscle contraction."]]], "figs": [["Simple photosynthesis overview.svg", "Photosynthesis.", "Daniel Mayer (mav), Yerpo, CC BY-SA 4.0"], ["Cellular respiration.gif", "Respiration.", "Darekk2, CC BY-SA 3.0"], ["Chloroplast II.svg", "A chloroplast.", "Kelvinsong, CC BY 3.0"]]}</script>
+<link rel="stylesheet" href="/assets/sixstep.css?v=91ade111"><script src="/assets/sixstep.js?v=91ade111" defer></script>
+<script src="/assets/diagram.js?v=91ade111" defer></script>
+<script src="/assets/shade.js?v=91ade111" defer></script>
+<script>window.BV_MYP = 1; window.BV_SCALE = "MYP";</script>
+<script>window.BV_IBL = {"kind": "myp", "subj": "MYP 3 Biology", "plan": "/grade-8/", "planlabel": "Grade 8 Biology", "code": "Unit 3", "topic": "Photosynthesis and respiration", "n": 6, "of": 6, "minutes": null, "range": "Unit 3: Photosynthesis and respiration · Topic 6: Cellular respiration", "crit": ""};</script><script src="/assets/ibbadge.js?v=91ade111" defer></script>
+<script src="/assets/qtools.js?v=91ade111" defer></script>
+<script src="/assets/lessonplus.js?v=91ade111" defer></script>
+<script src="/assets/lvideo.js?v=91ade111" defer></script>
+<script>window.BV_MODELS = {
+ "1": [
+  [
+   "Prediction (not marked)",
+   "Sun → light energy absorbed by chlorophyll → photosynthesis makes glucose → glucose stored as starch in the maize and sukuma wiki → you eat them → digestion breaks starch into glucose → glucose absorbed into the blood → respiration in the mitochondria of your muscles releases energy."
+  ]
+ ],
+ "2": [
+  [
+   "(a) Card order",
+   "B, D, E, F, A, C: chlorophyll absorbs light energy → photosynthesis makes glucose → the plant joins glucose into starch (a polymer) → you eat the plant in a balanced diet → enzymes in your gut break polymers into monomers → respiration in your mitochondria releases energy as ATP."
+  ],
+  [
+   "(b) Flow chart",
+   "Sun →(light energy, chlorophyll)→ leaf →(photosynthesis)→ glucose →(joined into a polymer)→ starch →(eaten in a balanced diet)→ gut →(amylase enzyme digests starch into the monomer glucose)→ blood →(absorbed and carried to cells)→ muscle cells →(respiration in mitochondria, using oxygen)→ energy as ATP."
+  ]
+ ],
+ "3": [
+  [
+   "Quiz answers",
+   "1 C many units joined · 2 B glucose · 3 A amino acids · 4 B energy · 5 A growth and repair · 6 C starch · 7 B protein · 8 A reducing sugar · 9 B denatured · 10 C mitochondria."
+  ]
+ ],
+ "4": [
+  [
+   "Card A",
+   "Enzymes in the gut digest (break down) large polymers into small monomers that can be absorbed: amylase breaks starch into glucose, protease breaks proteins into amino acids, lipase breaks lipids into fatty acids and glycerol (in the stomach and small intestine)."
+  ],
+  [
+   "Card B",
+   "Chlorophyll, the green pigment in the chloroplasts of leaf cells (palisade cells), absorbs light energy from the Sun, mainly red and blue light."
+  ],
+  [
+   "Card C",
+   "In respiration, glucose reacts with oxygen in the mitochondria; energy is released as ATP for muscle contraction, and carbon dioxide and water are produced (aerobic respiration)."
+  ],
+  [
+   "Card D",
+   "Photosynthesis in the chloroplasts uses light energy to turn carbon dioxide and water into glucose and oxygen: light energy becomes chemical energy."
+  ],
+  [
+   "Card E",
+   "The plant joins glucose monomers into starch, a polymer, to store energy; it also makes cellulose, proteins (from amino acids) and lipids (from fatty acids and glycerol)."
+  ],
+  [
+   "Card F",
+   "We eat the plant as part of a balanced diet: carbohydrate, protein, fat, vitamins, minerals, fibre and water in the right amounts; too much or too little of a nutrient is malnutrition."
+  ]
+ ],
+ "5": [
+  [
+   "(a)",
+   "Protein and vitamins/minerals (fibre is also missing)."
+  ],
+  [
+   "(b)",
+   "Any two: too much fat and sugar can lead to obesity (overweight), tooth decay or type 2 diabetes; too little protein slows growth and repair; too few vitamins and minerals can cause deficiency diseases such as scurvy or anaemia."
+  ],
+  [
+   "(c)",
+   "For example: ugali or rice (carbohydrate/starch), beans, fish or eggs (protein), sukuma wiki or cabbage (vitamins, minerals and fibre), an orange or banana (vitamin C) and a glass of water."
+  ],
+  [
+   "(d)",
+   "Starch: add a few drops of iodine solution to crushed chips; orange-brown turns blue-black if starch is present [1]. Fat: shake crushed chips with ethanol, then pour the liquid into water; a cloudy white emulsion shows fat [1]."
+  ]
+ ],
+ "6": [
+  [
+   "Reflection (not marked)",
+   "Your RED and AMBER lines are your revision list. Re-read those notes, then try that step again."
+  ]
+ ]
+};</script>
+<script src="/assets/lesson-tools.js?v=91ade111"></script>
+</body>
+</html>

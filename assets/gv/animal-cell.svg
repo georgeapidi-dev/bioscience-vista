@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Diagram of an animal cell">
+  <title>Animal cell (unlabelled)</title>
+  <defs>
+    <radialGradient id="cy" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#fdf6e3"/><stop offset="1" stop-color="#f5deb3"/></radialGradient>
+    <radialGradient id="nu" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></radialGradient>
+  </defs>
+  <ellipse cx="50" cy="52" rx="44" ry="44" fill="url(#cy)" stroke="#b45309" stroke-width="1.6"/>
+  <circle cx="45" cy="45" r="12" fill="url(#nu)" stroke="#5b21b6" stroke-width="1"/>
+  <circle cx="47" cy="43" r="3.2" fill="#4c1d95" opacity=".75"/>
+  <g transform="rotate(-25 71 66)">
+    <ellipse cx="71" cy="66" rx="8.5" ry="4.6" fill="#fca5a5" stroke="#b91c1c" stroke-width=".8"/>
+    <path d="M64.5 66 q1.6 -3 3.2 0 t3.2 0 t3.2 0 t3.2 0" fill="none" stroke="#b91c1c" stroke-width=".7"/>
+  </g>
+  <g fill="#64748b" opacity=".7">
+    <circle cx="26" cy="38" r=".9"/><circle cx="30" cy="70" r=".9"/><circle cx="62" cy="30" r=".9"/><circle cx="74" cy="44" r=".9"/><circle cx="40" cy="78" r=".9"/><circle cx="58" cy="82" r=".9"/><circle cx="22" cy="56" r=".9"/>
+  </g>
+</svg>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en"><head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><style id="bv-mobile">img,video,iframe,canvas,svg{max-width:100%}img,video{height:auto}select,input,textarea{max-width:100%}h1,h2,h3,h4{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap;overflow-x:auto}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}html,body{overflow-x:clip}}html body .notes>.say,html body button.say{position:static!important;float:right;margin:0 0 6px 10px!important;padding:2px 7px!important;font-size:.85rem!important;line-height:1.3!important;box-shadow:none!important}.totalbar{padding:3px 12px!important;font-size:.8rem!important}body{padding-bottom:64px}html body #dlkit-btn,html body #dlkit-pdf,html body #bvdock-btn{font-size:0!important;max-width:38px!important;width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;left:auto!important;right:calc(10px + env(safe-area-inset-right,0px))!important;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)!important}#dlkit-btn:hover,#dlkit-pdf:hover,#bvdock-btn:hover,#dlkit-btn:focus-visible,#dlkit-pdf:focus-visible,#bvdock-btn:focus-visible{opacity:1}html body #dlkit-btn{bottom:calc(44px + env(safe-area-inset-bottom,0px))!important}html body #dlkit-pdf{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}html body #bvdock-btn{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}#dlkit-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-pdf::before{content:"PDF";font:700 11px/1 system-ui,Arial,sans-serif}#bvdock-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-toast{bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}html body nav.a11y{display:grid!important;grid-template-columns:max-content repeat(3,max-content);gap:8px;align-items:stretch;justify-content:start;margin:0 0 14px!important}html body nav.a11y>span{align-self:center}html body nav.a11y>span{margin:0 4px 0 0!important;font-size:.95rem}html body nav.a11y button{position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:0!important;padding:6px 14px!important;font-size:.9rem!important;line-height:1.2;text-align:center;white-space:nowrap;border-radius:10px!important;border:2px solid #1f2937!important}html body nav.a11y button::before{font:700 .85rem/1 system-ui,Arial,sans-serif;display:inline-block;min-width:1.4em}nav.a11y button[data-a11y=big]::before{content:"A+"}nav.a11y button[data-a11y=dys]::before{content:"Aa"}nav.a11y button[data-a11y=hc]::before{content:"";width:14px;height:14px;min-width:0!important;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}body.a11y-hc nav.a11y button,html.a11y-hc nav.a11y button{border-color:#fff!important}nav.a11y button[aria-pressed=true]{padding-right:24px!important}nav.a11y button[aria-pressed=true]::after{content:"✓";font-weight:700;position:absolute;top:3px;right:7px;font-size:.8rem}@media (max-width:640px){html body nav.a11y{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;width:100%}html body nav.a11y>span{grid-column:1/-1}html body nav.a11y button{width:100%}html body nav.a11y button{flex-direction:column;gap:2px;white-space:normal;padding:6px 4px!important;font-size:.8rem!important;min-height:56px}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D1.1.4–D1.1.5 PCR, gel electrophoresis and their applications · BSV Science</title><script>/* low-data mode (28 Nov 2026): smaller pictures on this device */
+(function(){try{if(localStorage.getItem('bv-lowdata')!=='1')return;}catch(e){return;}document.documentElement.classList.add('bv-lowdata');
+function small(i){var s=i.getAttribute('src')||'';if(/[?&]width=\d+/.test(s)){var n=s.replace(/([?&]width=)\d+/,'$1420');if(n!==s)i.setAttribute('src',n);}i.setAttribute('loading','lazy');i.setAttribute('decoding','async');}
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==='IMG')small(n);else if(n.querySelectorAll)n.querySelectorAll('img').forEach(small);});});}).observe(document.documentElement,{childList:true,subtree:true});})();</script><style>
+
+:root{--bg:#f6f8f6;--card:#ffffff;--ink:#1f2a24;--muted:#5d6b62;--green:#1b6b3a;--green2:#2e8b57;--tint:#e8f3ec;--amber:#fff4d6;--amberline:#c98a00;--line:#d5e0d8;--red:#b03a2e;--focus:#2e86ab}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}}
+:root[data-theme="dark"]{--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header.hero{background:var(--green);color:#fff;border-radius:14px;padding:22px 22px 18px}
+:root[data-theme="dark"] header.hero{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) header.hero{color:#0d1510}}
+.hero h1{margin:0 0 4px;font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.2}
+.hero .meta{opacity:.9;font-size:.9rem}
+.hero .big{margin-top:12px;font-size:1.1rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.signin{display:grid;grid-template-columns:1fr 140px;gap:10px}
+@media(max-width:520px){.signin{grid-template-columns:1fr}}
+label.f{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+.dots{display:flex;gap:6px}
+.dot{flex:1;text-align:center;font-size:.72rem;color:var(--muted);text-decoration:none}
+.dot span{display:block;height:8px;border-radius:5px;background:var(--line);margin-bottom:4px}
+.dot.done span{background:var(--green2)}
+.dot.done{color:var(--green);font-weight:600}
+.step{scroll-margin-top:70px}
+.stephead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.8rem;letter-spacing:.04em}
+:root[data-theme="dark"] .chip{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .chip{color:#0d1510}}
+.stephead h2{margin:0;font-size:1.3rem}
+.mins{color:var(--muted);font-size:.85rem}
+.notes{background:var(--tint);border-color:transparent}
+.notes h3,.task h3{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:3px 0}
+.withqr{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.qr{text-align:center;font-size:.75rem;color:var(--muted);max-width:120px}
+.qr img{width:96px;height:96px;background:#fff;padding:4px;border-radius:6px}
+figure{margin:14px 0 0;text-align:center}
+figure img{max-width:100%;border-radius:8px}
+figcaption{font-size:.85rem;color:var(--muted);font-style:italic}
+.credit{font-size:.72rem;color:var(--muted)}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.choices label{border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--card)}
+.choices input{accent-color:var(--green)}
+ol.method{padding-left:22px;margin:6px 0}
+.safety{border-left:0;background:color-mix(in srgb,var(--red) 10%,var(--card));border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.safety b{color:var(--red)}
+.task{border:2px solid var(--green)}
+.q{margin:12px 0}
+.q .ql{font-weight:600;margin-bottom:4px}
+.q .ql em{font-style:normal;color:var(--muted);font-weight:400;font-size:.8rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:var(--tint)}
+td input{min-width:52px;text-align:center;padding:6px 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;background:var(--green);color:#fff;font-weight:600}
+:root[data-theme="dark"] button{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) button{color:#0d1510}}
+button.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+button[disabled]{opacity:.6;cursor:wait}
+.status{font-size:.88rem;color:var(--muted)}
+.status.ok{color:var(--green);font-weight:600}
+.status.err{color:var(--red);font-weight:600}
+canvas{width:100%;max-width:640px;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:10px}
+footer{color:var(--muted);font-size:.78rem;margin:30px 0 40px}
+footer a{color:var(--green)}
+.banner{background:var(--amber);border:1px solid var(--amberline);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+.hidden{display:none}
+.simcard h3{margin:0 0 2px;font-size:1.05rem;color:var(--green)}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:10px}
+@media(max-width:700px){.simgrid{grid-template-columns:1fr}}
+.ctrl{margin:8px 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--green)}
+.ctrl select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.readout div{background:var(--tint);border-radius:8px;padding:8px;text-align:center}
+.readout b{display:block;font-size:1.35rem;color:var(--green);font-variant-numeric:tabular-nums}
+.readout span{font-size:.75rem;color:var(--muted)}
+#simcanvas{width:100%;margin-top:0;aspect-ratio:4/3}
+#simgraph{width:100%;max-width:none}
+.simtable td,.simtable th{font-variant-numeric:tabular-nums}
+.simtable td.mean{font-weight:700;color:var(--green)}
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .tip{color:var(--ink)}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.x{background:none;color:var(--muted);padding:2px 8px;border:1px solid var(--line);font-weight:400}
+
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.cards{display:grid;gap:8px;margin-top:8px}
+.cardrow{display:grid;grid-template-columns:44px 1fr 110px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.cardrow b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;align-items:center;justify-content:center}
+:root[data-theme="dark"] .cardrow b{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .cardrow b{color:#0d1510}}
+.cardrow select,.sel{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.9rem}
+.chain span.link{background:var(--tint);border-radius:8px;padding:4px 8px}
+.quiz{display:grid;gap:12px}
+.qq{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qq .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+@media(max-width:560px){.qq .opts{grid-template-columns:1fr}}
+.qq label{border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;background:var(--card)}
+.qq input{accent-color:var(--green)}
+.tl{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.tl .btns{display:flex;gap:4px}
+.tl label{padding:4px 10px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.85rem}
+.tl input{display:none}
+.tl input:checked+span{font-weight:700}
+.tl .g input:checked+span{color:#2e7d32}.tl .a input:checked+span{color:#b7791f}.tl .r input:checked+span{color:#c0392b}
+.figs2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.figs2{grid-template-columns:1fr}}
+.totalbar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px;font-size:.9rem;text-align:center;z-index:5}
+
+.small{font-size:.82rem}figure img{height:auto}.muted{color:var(--muted)}
+details.card summary{cursor:pointer}
+table.left td,table.left th{text-align:left}
+.udl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.udl>div{background:var(--tint);border-radius:10px;padding:10px 12px}
+.udl b{color:var(--green)}.udl ul{margin:4px 0 0;padding-left:18px;font-size:.9rem}
+@media(max-width:640px){.udl{grid-template-columns:1fr}}
+.notes{position:relative}
+.say{position:absolute;top:8px;right:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:4px 9px;font-size:1rem}
+:root[data-theme="dark"] .say{color:var(--ink)}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .say{color:var(--ink)}}
+.notes ul,.notes ol{padding-right:40px}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:14px}
+.vid{display:grid;gap:2px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);text-decoration:none;color:var(--ink)}
+.vid b{color:var(--green)}.vid span{font-size:.8rem;color:var(--muted)}
+.vid:hover{border-color:var(--green)}
+.matchlist{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:1fr minmax(0,220px);gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+@media(max-width:560px){.mrow{grid-template-columns:1fr}}
+.order{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.order{grid-template-columns:1fr 1fr}}
+.order label{display:grid;gap:4px}.order label span{font-weight:700;color:var(--green)}
+.tick{display:inline-flex;gap:8px;align-items:center}
+.hint{font-weight:400;font-size:.8rem;color:var(--muted)}
+#sim{width:100%;max-width:none;margin-top:0;aspect-ratio:4/3;background:#f4f7f5}
+.ctrl select{width:100%}
+
+.withlink{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btnlink{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:600;border-radius:9px;padding:9px 16px}
+:root[data-theme="dark"] .btnlink{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .btnlink{color:#0d1510}}
+.notes h3{padding-right:40px}
+details.hint{margin-top:4px;font-size:.88rem;color:var(--muted)}
+details.hint summary{cursor:pointer;color:var(--green)}
+.chal{border-top:1px dashed var(--line);padding-top:10px}
+table.sort td.lbl{text-align:left}
+table.sort select{min-width:136px}
+.model{margin-top:10px}
+.model summary{cursor:pointer}
+.model ul{margin:6px 0 0;padding-left:20px}
+.model li{margin:4px 0}
+details.card>.model{background:var(--tint);border-radius:8px;padding:8px 12px}
+.tl .btns label{min-width:34px;text-align:center}
+
+h3.nh{margin:18px 0 0;font-size:1.02rem;color:var(--green)}
+figure.wide img{background:#fff;padding:6px}
+textarea.cell{min-height:60px;min-width:200px}
+.savecard{border-style:dashed}
+.where{display:grid;gap:6px;margin:0}.where div{display:grid;grid-template-columns:150px 1fr;gap:10px}
+@media(max-width:560px){.where div{grid-template-columns:1fr;gap:0}}
+.linkrow{display:flex;flex-wrap:wrap;gap:8px}
+.tl .btns label{min-width:38px;text-align:center}
+.skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:12px;top:12px;background:#fff;color:#111;padding:8px 12px;border-radius:8px;z-index:50}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.a11y{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.a11y span{font-weight:700;margin-right:4px}
+.a11y button{border:2px solid currentColor;background:#fff;color:#1f2937;border-radius:9px;padding:8px 12px;font-weight:600;font-size:.95rem;cursor:pointer}
+.a11y button[aria-pressed="true"]{background:#1f2937;color:#fff}
+body.a11y-big{font-size:118%}
+body.a11y-dys{font-family:Verdana,Arial,sans-serif;letter-spacing:.04em;word-spacing:.12em;line-height:1.8}
+body.a11y-hc{background:#000!important;color:#fff!important}
+body.a11y-hc .card,body.a11y-hc .hero{background:#111!important;color:#fff!important;border:2px solid #fff!important}
+body.a11y-hc a,body.a11y-hc .btnlink{color:#ffe600!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header.hero{background:linear-gradient(135deg,#1e3a8a 0%,#6d28d9 55%,#be185d 100%)!important;color:#fff;border-radius:16px;padding:22px 24px;border:0}
+header.hero h1{color:#fff}header.hero .meta{color:#e0e7ff}header.hero .big{color:#fff;font-weight:700}
+header.hero a{color:#fff}header.hero .linkrow a{background:#fff;color:#1e3a8a;border-radius:999px;padding:4px 12px;text-decoration:none;font-weight:700}
+.hook{background:#fef08a;color:#1f2937;border-radius:14px;padding:16px 18px;border-left:8px solid #f59e0b;margin:12px 0}
+.hook b{display:block;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;color:#78350f}
+.hook p{margin:6px 0 0;font-size:1.1rem}
+#step1 .chip{background:#fcd34d;color:#111827}#step2 .chip{background:#6ee7b7;color:#111827}#step3 .chip{background:#93c5fd;color:#111827}
+#step4 .chip{background:#c4b5fd;color:#111827}#step5 .chip{background:#f9a8d4;color:#111827}#step6 .chip{background:#5eead4;color:#111827}
+#step1,#step2,#step3,#step4,#step5,#step6{border-top:6px solid #cbd5e1}
+#step1{border-top-color:#f59e0b}#step2{border-top-color:#10b981}#step3{border-top-color:#3b82f6}#step4{border-top-color:#8b5cf6}#step5{border-top-color:#ec4899}#step6{border-top-color:#14b8a6}
+body.a11y-hc header.hero{background:#000!important;color:#fff;border:3px solid #fff}body.a11y-hc header.hero .linkrow a{background:#fff;color:#000}
+body.a11y-hc .hook{background:#fff;color:#000;border:3px solid #000;border-left-width:12px}body.a11y-hc .hook b{color:#000}
+body.a11y-hc .step .chip{background:#fff;color:#000;border:2px solid #000}
+body.a11y-hc .step{border-top-color:#000}
+.card.notes{background:#ede9fe;border-color:#c4b5fd}
+body.a11y-hc .card.notes{background:#fff;border:2px solid #000}
+</style><script src="/assets/wordbank.js?v=91ade111" defer></script><script src="/assets/icons.js?v=91ade111" defer></script><script src="/assets/search.js?v=91ade111" defer></script><script src="/assets/guard.js?v=91ade111" defer></script></head>
+<body><div id="ev-subj" data-s="b" hidden></div><div style="font:600 14px/1.4 system-ui,Arial,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;max-width:100%;overflow-wrap:anywhere"><a href="/bio/" style="color:#2d6a4f;text-decoration:none">← IB Biology lessons</a> · <a href="/lessons/" style="color:#2d6a4f;text-decoration:none">All classes</a> · <a href="/dashboard/" style="color:#be185d;text-decoration:none">My dashboard</a> · <a href="/" style="color:#2d6a4f;text-decoration:none">BioScienceVista home</a><span style="display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle"><a href="/international-baccalaureate/" style="padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">IB</a><a href="/cambridge-international/" style="padding:2px 10px;border-radius:999px;background:#0369a1;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Cambridge</a><a href="/cbe/" style="padding:2px 10px;border-radius:999px;background:#15803d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Kenya CBE</a><a href="/edexcel/" style="padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Edexcel</a></span></div><a class="skip" href="#lessonmain">Skip to the lesson</a><div class="wrap" id="lessonmain">
+<header class="hero"><h1>D1.1.4–D1.1.5 PCR, gel electrophoresis and their applications</h1><div class="meta">IB Diploma Biology · D1.1 DNA replication · Lesson 2 · D1.1.4 – D1.1.5 · SL and HL · 75 minutes · Prepared by BioScienceVista</div><div class="big">Guiding question: How can a single hair at a crime scene identify a person?</div><div class="linkrow"><a class="btnlink" href="/simulations/" target="_blank" rel="noopener">Virtual labs</a><a class="btnlink" href="/tools/" target="_blank" rel="noopener">Graph and drawing tools</a></div></header><section class="hook" aria-labelledby="hookh"><b id="hookh">🎯 Start here</b><p>A few cells left on a cup contain only a few trillionths of a gram of DNA. Forensic scientists can turn that into enough DNA to produce a profile within hours. How?</p><button type="button" class="say" aria-label="Read the hook aloud">🔊 Read aloud</button></section><nav class="a11y" aria-label="Reading options"><span>Make it easier to read:</span>
+<button type="button" data-a11y="big">Bigger text</button><button type="button" data-a11y="dys">Easy-read font</button><button type="button" data-a11y="hc">High contrast</button></nav><div class="card"><div class="signin">
+<div><label class="f" for="sname">Your full name</label><input id="sname" type="text" autocomplete="name" placeholder="e.g. Amina Otieno"></div>
+<div><label class="f" for="scls">Class</label><input id="scls" type="text" placeholder="DP1"></div></div>
+<div class="status" style="margin-top:8px">Type your answers here: your exercise book is for notes, a summary and a simple diagram (see 📓 In your book). Answer every question in a step and press <b>Save step</b>: it marks your work, shows the model answers and sends your mark to your teacher. <b>Your first save of each step is the mark that counts.</b></div></div><section class="card" id="bv-book" style="border-left:8px solid #0d9488;background:#f0fdfa;color:#1f2937"><h3 style="margin:0 0 6px">📓 In your book</h3><p class="small" style="margin:0 0 8px">Your book is for notes, not answers. Type your answers in the lesson: they are saved and marked here. Write only this, neatly, on a new page:</p><ol style="margin:0;padding-left:1.3em"><li><b>Date and title:</b> D1.1.4–D1.1.5 PCR, gel electrophoresis and their applications</li><li><b>Lesson objectives:</b> copy the 3 objectives under “By the end of this lesson” below.</li><li><b>Key terms:</b> PCR, denaturation, annealing, extension, primer, Taq polymerase, thermal cycler, gel electrophoresis, each with a one-line meaning.</li><li><b>Short notes:</b> 3–5 bullet points in your own words from the notes in steps 1–5.</li><li><b>Summary:</b> two or three sentences that explain the big idea: “PCR copies a chosen DNA sequence exponentially by cycles of heating and cooling; electrophoresis separates fragments by size; together they produce DNA profiles.”</li><li><b>Diagram:</b> A simple labelled sketch: The polymerase chain reaction. Pencil, 4–6 labels, no shading.</li></ol></section><link rel="stylesheet" href="/assets/slides.css?v=91ade111"><div id="lv-deck" class="card"><p class="small muted">Loading the lesson slides…</p></div><script src="/assets/slides.js?v=91ade111" defer></script><div class="progress"><div class="dots" id="dots"></div></div><div class="card notes"><h3>By the end of this lesson I will be able to</h3><ul><li>Explain PCR: primers, temperature changes and Taq polymerase.</li><li>Explain separation of DNA fragments by gel electrophoresis.</li><li>Describe applications including DNA profiling for paternity and forensic investigations.</li></ul></div><div id="lv-slidenotes" hidden><section data-h="PCR"><ul><li>95 °C denature; 55 °C primers anneal; 72 °C Taq extends.</li><li>Doubling each cycle.</li></ul></section><section data-h="Gel electrophoresis"><ul><li>Negative DNA moves to positive electrode.</li><li>Small fragments move further.</li></ul></section><section data-h="Applications"><ul><li>DNA profiling with STRs: paternity and forensics.</li><li>Diagnostics and species identification.</li></ul></section></div><div class="card"><div class="where"><div><b>The big idea</b><span>PCR copies a chosen DNA sequence exponentially by cycles of heating and cooling; electrophoresis separates fragments by size; together they produce DNA profiles.</span></div><div><b>How to answer</b><span>Answer IB-style: use the command term (state, outline, describe, explain, compare, distinguish).</span></div><div><b>Assessment</b><span>51 marks in total: 19 in the six steps, marked as you save each step, and 32 in the exam-style questions, marked when you hand them in. Written answers are marked against mark-scheme points; your teacher checks every mark.</span></div></div></div><div class="card"><h3 style="margin:0 0 6px;font-size:1rem">Choose how you learn and show it</h3><div class="udl"><div><b>Engage</b><ul><li>Start from a real question</li><li>Videos chosen by your teacher</li><li>Exam-style challenge at the end</li></ul></div><div><b>Learn</b><ul><li>Notes plus labelled diagrams</li><li>Press 🔊 to hear the notes read aloud</li><li>Support hint under written questions</li></ul></div><div><b>Show</b><ul><li>Type your answers here</li><li>Notes, summary and a simple diagram go in your book</li><li>Model answers appear after you save</li></ul></div></div><div class="small muted" style="margin-top:8px"><b>Word bank</b> <span class="bv-wbhint">click a word to see what it means</span><br><span class="bv-wb"><button type="button" class="bv-term" aria-expanded="false">PCR</button> <button type="button" class="bv-term" aria-expanded="false">denaturation</button> <button type="button" class="bv-term" aria-expanded="false">annealing</button> <button type="button" class="bv-term" aria-expanded="false">extension</button> <button type="button" class="bv-term" aria-expanded="false">primer</button> <button type="button" class="bv-term" aria-expanded="false">Taq polymerase</button> <button type="button" class="bv-term" aria-expanded="false">thermal cycler</button> <button type="button" class="bv-term" aria-expanded="false">gel electrophoresis</button> <button type="button" class="bv-term" aria-expanded="false">agarose</button> <button type="button" class="bv-term" aria-expanded="false">fragment</button> <button type="button" class="bv-term" aria-expanded="false">DNA profiling</button> <button type="button" class="bv-term" aria-expanded="false">STR</button> <button type="button" class="bv-term" aria-expanded="false">paternity</button> <button type="button" class="bv-term" aria-expanded="false">forensic</button></span></div><style>.vhead{margin:18px 0 8px;font-size:1.05rem}.videos{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr))!important;gap:14px!important;margin-top:6px!important}.vwrap{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 8px rgba(15,23,42,.06);transition:transform .15s,box-shadow .15s}.vwrap:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.12)}.vwrap .vid{display:block!important;position:relative;border:0!important;border-radius:0!important;padding:0!important;background:none!important;flex:1}.vwrap .vid img{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:cover;border-radius:0!important;background:#0f172a}.vwrap .vid:has(img)::after{content:"\25B6";position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;display:grid;place-items:center;color:#fff;font-size:2rem;text-shadow:0 2px 10px rgba(0,0,0,.6);background:linear-gradient(transparent 55%,rgba(0,0,0,.25))}.vwrap .vid>div{padding:10px 12px 4px}.vwrap .vid:not(:has(img)){padding:14px 12px 4px!important}.vwrap .vid b{color:var(--ink)!important;font-size:.95rem;line-height:1.3}.vwrap .vid span{display:block;margin-top:4px;font-size:.78rem;color:var(--green)}.vwrap .lv-qr{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:6px 12px 12px;font-size:.74rem;color:var(--muted)}.vwrap .lv-qr svg{width:44px!important;height:44px!important;border:1px solid var(--line)}.vwrap .lv-qr i{font-style:normal}@media print{.vwrap .lv-qr svg{width:72px!important;height:72px!important}}</style><h3 class="vhead">🎬 Videos for this lesson</h3><div class="videos"><div class="vwrap"><a class="vid" href="https://www.youtube.com/watch?v=05VKmvVWRtk" rel="noopener" style="display:flex;gap:10px;align-items:center"><img src="https://i.ytimg.com/vi/05VKmvVWRtk/mqdefault.jpg" alt="" loading="lazy" width="120" height="68" style="border-radius:6px;flex:none;object-fit:cover"><div><b style="display:block">D1.1 DNA Replication (IB Biology, new curriculum)</b><span>Plays here in the lesson</span></div></a></div><div class="vwrap"><a class="vid" href="https://www.youtube.com/watch?v=SWxSQDMOBrU" rel="noopener" style="display:flex;gap:10px;align-items:center"><img src="https://i.ytimg.com/vi/SWxSQDMOBrU/mqdefault.jpg" alt="" loading="lazy" width="120" height="68" style="border-radius:6px;flex:none;object-fit:cover"><div><b style="display:block">IB Biology D1.1 DNA Replication</b><span>Plays here in the lesson</span></div></a></div></div></div><script type="application/json" id="sx-data">{"inquiry": {"f": "How can a tiny DNA sample convict a criminal?", "c": "How do PCR and gel electrophoresis work?", "d": "How reliable is DNA profiling?"}, "dp": "Forensic and paternity testing.", "recall": {"title": "Semi-conservative replication, helicase and DNA polymerase", "qs": [["Which enzyme breaks the hydrogen bonds between DNA strands?", "Helicase."], ["Explain why DNA replication is described as semi-conservative.", "Each original strand acts as a template, so each new DNA molecule consists of one original (conserved) strand and one newly synthesised strand."]]}, "dqm": {"hint": "Think about how PCR copies a tiny amount of DNA and how gel electrophoresis separates fragments by size.", "model": "The polymerase chain reaction (PCR) amplifies the small amount of DNA in a hair root: cycles of heating to separate strands, cooling so primers bind, and extension by heat-stable Taq polymerase double the target sequences each cycle. Regions with variable numbers of short tandem repeats are copied, then gel electrophoresis separates the fragments by size, as smaller fragments move further through the gel towards the positive electrode. The band pattern is almost unique to each person, so it can be compared with a suspect's profile."}}</script><div class="card lv-media"><h3>🎬 Watch: D1.1 video lessons</h3><div class="lv-vids"><div class="lv-v"><div class="lv-frame"><button type="button" class="lv-play" data-play="1jLvb53UngcExACVl_BsOpYD6-FKTVEUe" data-title="DNA Replication">▶ DNA Replication</button></div><p class="small"><b>DNA Replication</b></p></div></div><p class="small muted">Videos by <b>Teach Me Biology</b>, used with permission.</p></div><style>.lv-vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}.lv-v{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 8px rgba(15,23,42,.06)}.lv-v>p{margin:0;padding:10px 12px 12px}.lv-v.on{grid-column:1/-1}.lv-frame{position:relative;padding-top:56.25%;background:#0f172a;overflow:hidden}.lv-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:radial-gradient(circle,#1e3a8a,#0f172a);color:#fff;font:700 1rem system-ui;cursor:pointer;padding:12px}.lv-slides{max-height:80vh;overflow:auto;margin-top:10px;padding:8px;background:#f8fafc;border-radius:10px}.lv-qr{display:inline-block;vertical-align:middle;margin-left:8px}</style><script src="/assets/media.js?v=91ade111" defer></script><main><section class="step" id="step1"><div class="stephead"><span class="chip">STEP 1 · QUESTION</span><h2>PCR</h2><span class="mins">0 – 22 min · D1.1.4</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>The polymerase chain reaction amplifies a specific DNA sequence. Each cycle:</li><li>1. <b>Denaturation</b> at about 95 °C: hydrogen bonds break; strands separate.</li><li>2. <b>Annealing</b> at about 55 °C: <b>primers</b> (short single-stranded DNA sequences) bind to the ends of the target sequence on each strand.</li><li>3. <b>Extension</b> at about 72 °C: <b>Taq polymerase</b> (from the hot-spring bacterium <i>Thermus aquaticus</i>, stable at high temperature) adds nucleotides from the primers.</li><li>The amount of DNA doubles each cycle: 30 cycles give about a billion copies.</li></ul></div><figure class="wide" data-vd data-vd-src="/assets/figs/dpbio/interactive/pcr.svg" data-vd-orig="https://commons.wikimedia.org/wiki/Special:FilePath/Polymerase_chain_reaction.svg?width=900" data-vd-orig-alt="Figure 1 · The polymerase chain reaction." data-vd-orig-credit="Original image: Image: The polymerase chain reaction · Enzoklop, CC BY-SA 3.0, via Wikimedia Commons"><img class="vd-ph" src="/assets/figs/dpbio/interactive/pcr.svg" alt="PCR" loading="lazy" width="1200" height="700" style="width:100%;height:auto;background:#fff;border-radius:10px"><figcaption>Figure 1 · The polymerase chain reaction. <span class="vd-tip">Click any structure to read about it; use Test yourself to practise the labels.</span></figcaption><div class="credit">Diagram drawn for BSV Science</div></figure><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: Going deeper</h3><p>PCR cycles: 95 °C denature, ~55 °C primers anneal, 72 °C Taq polymerase extends; each cycle doubles the DNA.</p></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q1. Match each PCR stage to its temperature and event. <em>[3]</em></div><div class="matchlist"><div class="mrow"><span>Denaturation</span><select class="sel" data-save="q1_0_0" aria-label="Denaturation"><option value="">choose…</option><option>95 °C: strands separate</option><option>72 °C: Taq builds new strands</option><option>55 °C: primers bind</option></select></div><div class="mrow"><span>Annealing</span><select class="sel" data-save="q1_0_1" aria-label="Annealing"><option value="">choose…</option><option>95 °C: strands separate</option><option>72 °C: Taq builds new strands</option><option>55 °C: primers bind</option></select></div><div class="mrow"><span>Extension</span><select class="sel" data-save="q1_0_2" aria-label="Extension"><option value="">choose…</option><option>95 °C: strands separate</option><option>72 °C: Taq builds new strands</option><option>55 °C: primers bind</option></select></div></div></div><div class="q"><div class="ql">Q2. Explain why Taq polymerase is used in PCR. <em>[2]</em></div><textarea data-save="q1_1" data-label="Q2"></textarea><details class="hint"><summary>Support hint</summary>What happens to normal enzymes at 95 °C? 2 marks, so make 2 separate points, one for each idea: (1) heat; (2) thermus.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="1">Save step 1</button><span class="status" id="st1"></span><span class="muted small">This step: 5 marks</span></div><div class="feedback hidden" id="fb1"></div></div></section><section class="card" id="cbe-labs" style="border-left:8px solid #0f766e;background:#f0fdfa;color:#1f2937"><h2 style="margin-top:0">🔬 Virtual lab for this lesson</h2><p>Do the practical online: plan it, collect results, draw the graph and write it up. Nothing to install: it runs in the browser, so it works on a shared school computer.</p><p style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn" href="/simulations/pcr/" style="display:inline-block;padding:8px 14px;border-radius:10px;background:#0f766e;color:#fff;text-decoration:none;font-weight:600">PCR and gel electrophoresis laboratory</a></p><p class="small" style="margin:4px 0 0"><b>Quick simulators:</b> <a href="/simulations/play/?s=gel" style="color:#0f766e;font-weight:600">Gel electrophoresis: DNA bands separate by size</a></p></section><div class="card sim" data-sim="gel"></div><section class="step" id="step2"><div class="stephead"><span class="chip">STEP 2 · EXPLORE</span><h2>Gel electrophoresis</h2><span class="mins">22 – 38 min · D1.1.4</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>DNA samples are loaded into wells in an agarose gel and an electric current is applied.</li><li>DNA is <b>negatively charged</b> (phosphate groups), so it moves towards the <b>positive electrode</b>.</li><li>The gel acts as a sieve: <b>smaller fragments move further</b> than larger ones in the same time, so fragments separate by size; a ladder of known sizes allows comparison.</li></ul></div><figure class="wide"><img alt="Figure 2 · DNA bands in an electrophoresis gel." src="https://commons.wikimedia.org/wiki/Special:FilePath/Gel_electrophoresis_2.jpg?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 2 · DNA bands in an electrophoresis gel.</figcaption><div class="credit">Image: DNA bands in an electrophoresis gel · Mnolf, CC BY-SA 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Gel_electrophoresis_2.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: Going deeper</h3><p>Gel electrophoresis: DNA is negatively charged and moves to the positive electrode; smaller fragments move further.</p></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q3. Explain how gel electrophoresis separates DNA fragments. <em>[3]</em></div><textarea data-save="q2_0" data-label="Q3"></textarea><details class="hint"><summary>Support hint</summary>Charge and size. 3 marks, so make 3 separate points, one for each idea: (1) negative; (2) positive electrode; (3) small.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="2">Save step 2</button><span class="status" id="st2"></span><span class="muted small">This step: 3 marks</span></div><div class="feedback hidden" id="fb2"></div></div></section><section class="step" id="step3"><div class="stephead"><span class="chip">STEP 3 · TEST</span><h2>DNA profiling</h2><span class="mins">38 – 58 min · D1.1.5</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>PCR and electrophoresis have many applications: DNA profiling, diagnosing genetic diseases, detecting pathogens (COVID-19 tests), studying evolution, identifying species.</li><li><b>DNA profiling</b>: short tandem repeats (STRs) vary in length between people. PCR amplifies several STR loci, electrophoresis separates them, giving a band pattern unique to each person (except identical twins).</li><li><b>Paternity</b>: every band in a child must come from either the mother or the father. <b>Forensics</b>: compare crime-scene DNA with suspects’ profiles.</li><li><b>Nature of science:</b> reliability is enhanced by using more loci and by replicate analyses.</li></ul></div><figure class="wide" data-vd><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 720" class="vd-svg" role="img" aria-labelledby="gl-title gl-desc" font-family="system-ui,Segoe UI,Arial,sans-serif" data-interactive="1" data-vd-play="gl-play" data-vd-play-label="Play: run the gel" data-vd-steps="[[0, &quot;A gel electrophoresis tank. DNA samples are loaded into wells at the negative (black) end.&quot;], [3, &quot;The current is switched on: negatively charged DNA moves towards the positive electrode.&quot;], [6, &quot;Smaller fragments move faster through the gel mesh, so the fragments separate by size.&quot;], [13, &quot;The gel is stained so the DNA bands show up.&quot;], [16, &quot;Compare with the ladder of known sizes...&quot;], [19, &quot;...and compare profiles: the crime-scene bands match suspect 2.&quot;]]" data-vd-dur="24">
+<title id="gl-title">Gel electrophoresis and DNA profiling</title><desc id="gl-desc">A gel with wells at the negative electrode: DNA samples from a crime scene and three suspects, plus a ladder, move towards the positive electrode, smaller fragments further; after staining, the crime-scene bands match suspect 2.</desc>
+<style>
+.vd-svg .part{cursor:pointer;transition:filter .15s}
+.vd-svg .part:hover,.vd-svg .part:focus{filter:brightness(1.06) drop-shadow(0 0 3px #2563eb)}
+.vd-svg .part.on{filter:drop-shadow(0 0 5px #2563eb) brightness(1.04)}
+.vd-svg .lbl text{font-size:17px;fill:#1f2937}
+.vd-svg .lbl line,.vd-svg .lbl polyline{stroke:#334155;stroke-width:1.3;fill:none}
+.vd-svg .lbl circle{fill:#334155}
+.vd-svg.hide-labels .lbl{opacity:0}
+.vd-svg.hide-labels .lbl.shown{opacity:1}
+.vd-svg .lbl.on text{fill:#1d4ed8;font-weight:600}
+.vd-svg .note{font-size:14px;fill:#475569;font-style:italic}
+.vd-svg .head{font-size:18px;font-weight:700;fill:#111827}
+@media (prefers-reduced-motion: reduce){.vd-svg .anim{display:none}}
+</style>
+<rect width="1220" height="720" fill="#ffffff"/>
+<g aria-hidden="true"><animate id="gl-play" attributeName="opacity" from="1" to="1" dur="0.01s" begin="indefinite"/></g>
+<defs><radialGradient id="gl-env" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff7ed"/><stop offset=".55" stop-color="#fed7aa"/><stop offset="1" stop-color="#c2410c"/></radialGradient><radialGradient id="gl-in" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fffbeb"/><stop offset="1" stop-color="#fde68a"/></radialGradient><radialGradient id="gl-sp" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ccfbf1"/><stop offset=".6" stop-color="#14b8a6"/><stop offset="1" stop-color="#115e59"/></radialGradient><radialGradient id="gl-cap" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#dbeafe"/><stop offset=".6" stop-color="#60a5fa"/><stop offset="1" stop-color="#1e3a8a"/></radialGradient><radialGradient id="gl-ec" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f0fdf4"/><stop offset=".7" stop-color="#bbf7d0"/><stop offset="1" stop-color="#4ade80"/></radialGradient><linearGradient id="gl-mem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset=".5" stop-color="#fff7ed"/><stop offset="1" stop-color="#fdba74"/></linearGradient><linearGradient id="gl-tail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b21b6"/><stop offset=".45" stop-color="#c4b5fd"/><stop offset="1" stop-color="#4c1d95"/></linearGradient><filter id="gl-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="5" stdDeviation="5" flood-color="#0f172a" flood-opacity=".25"/></filter></defs><defs><marker id="gl-475569" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="6.3" refY="7.0" orient="auto"><path d="M0,0 L14,7.0 L0,14 z" fill="#475569"/></marker><marker id="gl-dc2626" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="6.3" refY="7.0" orient="auto"><path d="M0,0 L14,7.0 L0,14 z" fill="#dc2626"/></marker><marker id="gl-16a34a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="6.3" refY="7.0" orient="auto"><path d="M0,0 L14,7.0 L0,14 z" fill="#16a34a"/></marker><marker id="gl-7c3aed" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="6.3" refY="7.0" orient="auto"><path d="M0,0 L14,7.0 L0,14 z" fill="#7c3aed"/></marker><marker id="gl-ea580c" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="6.3" refY="7.0" orient="auto"><path d="M0,0 L14,7.0 L0,14 z" fill="#ea580c"/></marker></defs>
+<text class="head" x="30" y="34">Gel electrophoresis: separating DNA by size</text><text class="note" x="30" y="56">Band positions illustrative.</text>
+<rect x="100" y="80" width="720" height="580" rx="16" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+<g class="part" data-part="sieve" data-name="Gel as a sieve" data-info="Agarose gel is a mesh: small fragments move through it faster and further than large ones, so fragments separate by size (length)." tabindex="0" role="button" aria-label="Gel as a sieve"><rect x="140" y="110" width="640" height="520" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M 140 130 h 640" stroke="#e2e8f0"/><path d="M 140 155 h 640" stroke="#e2e8f0"/><path d="M 140 180 h 640" stroke="#e2e8f0"/><path d="M 140 205 h 640" stroke="#e2e8f0"/><path d="M 140 230 h 640" stroke="#e2e8f0"/><path d="M 140 255 h 640" stroke="#e2e8f0"/><path d="M 140 280 h 640" stroke="#e2e8f0"/><path d="M 140 305 h 640" stroke="#e2e8f0"/><path d="M 140 330 h 640" stroke="#e2e8f0"/><path d="M 140 355 h 640" stroke="#e2e8f0"/><path d="M 140 380 h 640" stroke="#e2e8f0"/><path d="M 140 405 h 640" stroke="#e2e8f0"/><path d="M 140 430 h 640" stroke="#e2e8f0"/><path d="M 140 455 h 640" stroke="#e2e8f0"/><path d="M 140 480 h 640" stroke="#e2e8f0"/><path d="M 140 505 h 640" stroke="#e2e8f0"/><path d="M 140 530 h 640" stroke="#e2e8f0"/><path d="M 140 555 h 640" stroke="#e2e8f0"/><path d="M 140 580 h 640" stroke="#e2e8f0"/><path d="M 140 605 h 640" stroke="#e2e8f0"/></g>
+<g class="part" data-part="current" data-name="Electric current" data-info="DNA is negatively charged (phosphate groups), so the fragments move through the gel towards the positive electrode." tabindex="0" role="button" aria-label="Electric current"><rect x="110" y="86" width="700" height="16" rx="6" fill="#0f172a"/><text x="80" y="100" text-anchor="middle" font-size="26" font-weight="900" fill="#0f172a">−</text><rect x="110" y="638" width="700" height="16" rx="6" fill="#dc2626"/><text x="80" y="654" text-anchor="middle" font-size="26" font-weight="900" fill="#dc2626">+</text><g><animate attributeName="opacity" keyTimes="0.0000;0.1250;0.1375;1.0000" values="0;0;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><path d="M 830 150 L 830 590" stroke="#dc2626" stroke-width="4" marker-end="url(#gl-dc2626)"/><text x="850" y="370.0" transform="rotate(90 850 370.0)" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">DNA (−) moves to +</text></g></g>
+<rect x="168.0" y="120" width="72" height="9" rx="3" fill="#475569" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.2165;1.0000" values="120;120;230;230" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<rect x="168.0" y="120" width="72" height="9" rx="3" fill="#475569" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.2622;1.0000" values="120;120;280;280" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<rect x="168.0" y="120" width="72" height="9" rx="3" fill="#475569" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.3079;1.0000" values="120;120;330;330" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<rect x="168.0" y="120" width="72" height="9" rx="3" fill="#475569" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.3628;1.0000" values="120;120;390;390" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<rect x="168.0" y="120" width="72" height="9" rx="3" fill="#475569" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.4268;1.0000" values="120;120;460;460" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<rect x="168.0" y="120" width="72" height="9" rx="3" fill="#475569" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.5000;1.0000" values="120;120;540;540" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<rect x="296.0" y="120" width="72" height="9" rx="3" fill="#7c3aed" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.2530;1.0000" values="120;120;270;270" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<rect x="296.0" y="120" width="72" height="9" rx="3" fill="#7c3aed" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.3354;1.0000" values="120;120;360;360" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<rect x="296.0" y="120" width="72" height="9" rx="3" fill="#7c3aed" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.4451;1.0000" values="120;120;480;480" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<rect x="424.0" y="120" width="72" height="9" rx="3" fill="#2563eb" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.2348;1.0000" values="120;120;250;250" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<rect x="424.0" y="120" width="72" height="9" rx="3" fill="#2563eb" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.3628;1.0000" values="120;120;390;390" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<rect x="424.0" y="120" width="72" height="9" rx="3" fill="#2563eb" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.4726;1.0000" values="120;120;510;510" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<rect x="552.0" y="120" width="72" height="9" rx="3" fill="#16a34a" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.2530;1.0000" values="120;120;270;270" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<rect x="552.0" y="120" width="72" height="9" rx="3" fill="#16a34a" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.3354;1.0000" values="120;120;360;360" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<rect x="552.0" y="120" width="72" height="9" rx="3" fill="#16a34a" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.4451;1.0000" values="120;120;480;480" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<rect x="680.0" y="120" width="72" height="9" rx="3" fill="#ea580c" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.2805;1.0000" values="120;120;300;300" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<rect x="680.0" y="120" width="72" height="9" rx="3" fill="#ea580c" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.3171;1.0000" values="120;120;340;340" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<rect x="680.0" y="120" width="72" height="9" rx="3" fill="#ea580c" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0417;0.0625;0.5417;0.5625;1.0000" values="0;0;0.5;0.5;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.1250;0.3994;1.0000" values="120;120;430;430" dur="24s" begin="gl-play.begin+0s" fill="freeze"/></rect>
+<g class="part" data-part="wells" data-name="Wells" data-info="DNA samples, cut into fragments by restriction enzymes or amplified by PCR, are loaded into wells at the negative end of the gel." tabindex="0" role="button" aria-label="Wells"><rect x="164.0" y="116" width="80" height="14" rx="3" fill="#cbd5e1" stroke="#64748b"/><text x="204.0" y="680" text-anchor="middle" font-size="13" font-weight="900" fill="#475569">ladder</text><rect x="292.0" y="116" width="80" height="14" rx="3" fill="#cbd5e1" stroke="#64748b"/><text x="332.0" y="680" text-anchor="middle" font-size="13" font-weight="900" fill="#7c3aed">crime scene</text><rect x="420.0" y="116" width="80" height="14" rx="3" fill="#cbd5e1" stroke="#64748b"/><text x="460.0" y="680" text-anchor="middle" font-size="13" font-weight="900" fill="#2563eb">suspect 1</text><rect x="548.0" y="116" width="80" height="14" rx="3" fill="#cbd5e1" stroke="#64748b"/><text x="588.0" y="680" text-anchor="middle" font-size="13" font-weight="900" fill="#16a34a">suspect 2</text><rect x="676.0" y="116" width="80" height="14" rx="3" fill="#cbd5e1" stroke="#64748b"/><text x="716.0" y="680" text-anchor="middle" font-size="13" font-weight="900" fill="#ea580c">suspect 3</text></g>
+<g class="part" data-part="ladder" data-name="DNA ladder" data-info="Fragments of known size, run alongside, used to estimate the size of the unknown fragments." tabindex="0" role="button" aria-label="DNA ladder"><g><animate attributeName="opacity" keyTimes="0.0000;0.6667;0.6792;1.0000" values="0;0;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><text x="130" y="238" text-anchor="end" font-size="11" font-weight="800" fill="#475569">5000</text><text x="130" y="288" text-anchor="end" font-size="11" font-weight="800" fill="#475569">3000</text><text x="130" y="338" text-anchor="end" font-size="11" font-weight="800" fill="#475569">2000</text><text x="130" y="398" text-anchor="end" font-size="11" font-weight="800" fill="#475569">1000</text><text x="130" y="468" text-anchor="end" font-size="11" font-weight="800" fill="#475569">500</text><text x="130" y="548" text-anchor="end" font-size="11" font-weight="800" fill="#475569">250</text><text x="130" y="200" text-anchor="end" font-size="11" font-weight="800" fill="#475569">bp</text></g></g>
+<g class="part" data-part="match" data-name="DNA profiling" data-info="Each person has a different set of short tandem repeat (STR) lengths, giving a unique pattern of bands. A suspect whose bands all match the crime-scene sample is the likely source." tabindex="0" role="button" aria-label="DNA profiling"><g><animate attributeName="opacity" keyTimes="0.0000;0.7917;0.8042;1.0000" values="0;0;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><rect x="274.0" y="250" width="116.0" height="260" rx="8" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="6 4"/><rect x="530.0" y="250" width="116.0" height="260" rx="8" fill="none" stroke="#16a34a" stroke-width="3" stroke-dasharray="6 4"/><path d="M 366.0 274 L 554.0 274" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4"/><path d="M 366.0 364 L 554.0 364" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4"/><path d="M 366.0 484 L 554.0 484" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4"/></g></g>
+<rect x="880" y="110" width="320" height="420" rx="18" fill="#fff" stroke="#334155" stroke-width="2"/><text x="1040" y="140" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">Key ideas</text><g><animate attributeName="opacity" keyTimes="0.0000;0.0000;0.0125;1.0000" values="0;0;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><text x="1040" y="180" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">DNA is negatively charged</text><text x="1040" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">(phosphate groups)</text></g><g><animate attributeName="opacity" keyTimes="0.0000;0.1250;0.1375;1.0000" values="0;0;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><text x="1040" y="246" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">smaller fragments move</text><text x="1040" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">further in the same time</text></g><g><animate attributeName="opacity" keyTimes="0.0000;0.2500;0.2625;1.0000" values="0;0;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><text x="1040" y="312" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">ladder of known sizes</text><text x="1040" y="332" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">estimates fragment length</text></g><g><animate attributeName="opacity" keyTimes="0.0000;0.6667;0.6792;1.0000" values="0;0;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><text x="1040" y="378" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">STR lengths differ</text><text x="1040" y="398" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">between people</text></g><g><animate attributeName="opacity" keyTimes="0.0000;0.7917;0.8042;1.0000" values="0;0;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><text x="1040" y="444" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">all bands match:</text><text x="1040" y="464" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">suspect 2</text></g>
+<g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0000;0.0125;0.1667;0.1792;1.0000" values="0;0;1;1;0;0" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><rect x="761.8" y="28" width="356.40000000000003" height="24" rx="12" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/><text x="940" y="45" text-anchor="middle" font-size="12" font-weight="700">Predict: which fragments will travel furthest?</text></g><g opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.7917;0.8042;1.0000" values="0;0;1;1" dur="24s" begin="gl-play.begin+0s" fill="freeze"/><rect x="617.8" y="28" width="644.4" height="24" rx="12" fill="#ede9fe" stroke="#1f2937" stroke-width="1"/><text x="940" y="45" text-anchor="middle" font-size="12" font-weight="700">Reflect: why must all the bands match before concluding the DNA came from the suspect?</text></g>
+<text x="1206" y="710" text-anchor="end" font-size="11" fill="#64748b" font-style="italic">Diagram drawn for BSV Science.</text>
+</svg><figcaption>Figure 3 · Gel electrophoresis and DNA profiling: fragments separate by size; the crime-scene profile matches one suspect (animated).</figcaption><div class="credit">Diagram drawn for BSV Science</div></figure><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: Going deeper</h3><p>DNA profiles compare short tandem repeats at several loci; matching all bands strongly links a sample to a person.</p></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q4. Paternity test: the child has bands at 2, 5, 7 and 9 kb. The mother has 2, 4, 7, 8. Which man could be the father? <em>[3]</em></div><div class="matchlist"><div class="mrow"><span>Man A: 3, 5, 6, 9</span><select class="sel" data-save="q3_0_0" aria-label="Man A: 3, 5, 6, 9"><option value="">choose…</option><option>Excluded</option><option>Possible father</option></select></div><div class="mrow"><span>Man B: 5, 6, 8, 10</span><select class="sel" data-save="q3_0_1" aria-label="Man B: 5, 6, 8, 10"><option value="">choose…</option><option>Excluded</option><option>Possible father</option></select></div><div class="mrow"><span>Man C: 1, 4, 9, 11</span><select class="sel" data-save="q3_0_2" aria-label="Man C: 1, 4, 9, 11"><option value="">choose…</option><option>Excluded</option><option>Possible father</option></select></div></div></div><div class="q"><div class="ql">Q5. Explain how DNA profiling can be used in a forensic investigation. <em>[3]</em></div><textarea data-save="q3_1" data-label="Q5"></textarea><details class="hint"><summary>Support hint</summary>Amplify, separate, compare. 3 marks, so make 3 separate points, one for each idea: (1) pcr; (2) electrophoresis; (3) compare.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="3">Save step 3</button><span class="status" id="st3"></span><span class="muted small">This step: 6 marks</span></div><div class="feedback hidden" id="fb3"></div></div></section><section class="step" id="step4"><div class="stephead"><span class="chip">STEP 4 · EXPLAIN</span><h2>Calculate amplification</h2><span class="mins">58 – 64 min · D1.1.4</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Copies after n cycles = starting copies × 2ⁿ.</li></ul></div><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: Going deeper</h3><p>After n cycles the number of copies is 2ⁿ: 30 cycles gives about 10⁹ copies.</p></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q6. Starting with 1 DNA molecule, how many copies after: <em>[3]</em></div><div class="matchlist"><div class="mrow"><span>5 cycles</span><select class="sel" data-save="q4_0_0" aria-label="5 cycles"><option value="">choose…</option><option>32</option><option>1 048 576</option><option>1 024</option></select></div><div class="mrow"><span>10 cycles</span><select class="sel" data-save="q4_0_1" aria-label="10 cycles"><option value="">choose…</option><option>32</option><option>1 048 576</option><option>1 024</option></select></div><div class="mrow"><span>20 cycles</span><select class="sel" data-save="q4_0_2" aria-label="20 cycles"><option value="">choose…</option><option>32</option><option>1 048 576</option><option>1 024</option></select></div></div></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="4">Save step 4</button><span class="status" id="st4"></span><span class="muted small">This step: 3 marks</span></div><div class="feedback hidden" id="fb4"></div></div></section><section class="step" id="step5"><div class="stephead"><span class="chip">STEP 5 · CHALLENGE</span><h2>Exam challenge</h2><span class="mins">64 – 72 min · D1.1.4 – D1.1.5</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Exam tip: give all three PCR temperatures and the role of primers.</li></ul></div><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: How to tackle it</h3><p>Identify the command term, use precise IB terminology, link structure to function, and quote data with units where given.</p></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q7. Outline the role of primers in PCR. <em>[2]</em></div><textarea data-save="q5_0" data-label="Q7"></textarea><details class="hint"><summary>Support hint</summary>Bind and start. 2 marks, so make 2 separate points, one for each idea: (1) bind; (2) start.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="5">Save step 5</button><span class="status" id="st5"></span><span class="muted small">This step: 2 marks</span></div><div class="feedback hidden" id="fb5"></div></div></section><section class="step" id="step6"><div class="stephead"><span class="chip">STEP 6 · REFLECT</span><h2>Content check</h2><span class="mins">5 min</span></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Exit ticket. Why do smaller DNA fragments travel further in a gel? <em>not marked</em></div><textarea data-save="q6_0" data-label="Exit ticket"></textarea></div><h3>Traffic-light checklist: rate each statement (not marked)</h3><div class="tl"><span><b class="tl-code">D1.1.4</b> I can explain PCR.</span><span class="btns"><label class="g"><input type="radio" name="cc0" value="tick" data-save="cc0"><span>✓</span></label><label class="a"><input type="radio" name="cc0" value="half" data-save="cc0"><span>½</span></label><label class="r"><input type="radio" name="cc0" value="cross" data-save="cc0"><span>✗</span></label></span></div><div class="tl"><span><b class="tl-code">D1.1.4</b> I can explain gel electrophoresis.</span><span class="btns"><label class="g"><input type="radio" name="cc1" value="tick" data-save="cc1"><span>✓</span></label><label class="a"><input type="radio" name="cc1" value="half" data-save="cc1"><span>½</span></label><label class="r"><input type="radio" name="cc1" value="cross" data-save="cc1"><span>✗</span></label></span></div><div class="tl"><span><b class="tl-code">D1.1.5</b> I can interpret DNA profiles.</span><span class="btns"><label class="g"><input type="radio" name="cc2" value="tick" data-save="cc2"><span>✓</span></label><label class="a"><input type="radio" name="cc2" value="half" data-save="cc2"><span>½</span></label><label class="r"><input type="radio" name="cc2" value="cross" data-save="cc2"><span>✗</span></label></span></div><div class="q"><div class="ql">Anything amber or red is your revision list. Which will you revise first, and how?</div><textarea data-save="s6rev" data-label="Revision plan"></textarea></div><div class="q"><div class="ql">One question you still have</div><textarea data-save="s6q" data-label="Question"></textarea></div><div class="row"><button type="button" data-step="6">Save step 6</button><span class="status" id="st6"></span><span class="muted small"></span></div><div class="feedback hidden" id="fb6"></div></div></section><section class="card" id="lv-dpexam" data-marks="32" style="border-left:8px solid #7c3aed;background:#f5f3ff;color:#1f2937"><h3 style="margin:0 0 6px">📝 Exam-style questions · Paper 1A, 1B, 2A and 2B</h3><p style="margin:0 0 10px">17 questions, 32 marks, about 50 minutes, in the style of the IB Biology papers: multiple choice (1A), a data-based question (1B), data analysis and short answers (2A) and an extended response (2B). Answer them after the six steps. You get detailed feedback when you submit, and your result as an IB grade 1–7.</p><a class="btnlink" style="background:#7c3aed;color:#fff" href="/quizzes/#fd898748-aa34-54b9-8b44-0d2e9a552e94">Open the exam-style questions</a></section></main><footer>Notes by BioScienceVista, written for the IB Biology guide (first assessment 2028). Images from Wikimedia Commons (credited under each image). Videos open on YouTube.<br>Prepared by BioScienceVista • IB Diploma Biology</footer></div>
+<div class="totalbar" id="totalbar">Marked so far: 0 / 19</div>
+<script>var SB_URL = 'https://syfwkraeylsvkavfmiha.supabase.co', SB_KEY = 'sb_publishable_Tm8gdqIuBo1DvcGcpZ8P1Q_L6jyh8y9';
+(function(){
+  var K='bv-reading';
+  function load(){try{return JSON.parse(localStorage.getItem(K))||{};}catch(e){return {};}}
+  function save(o){try{localStorage.setItem(K,JSON.stringify(o));}catch(e){}}
+  var st=load();
+  function apply(){
+    var b=document.body;
+    b.classList.toggle('a11y-big',!!st.big); b.classList.toggle('a11y-dys',!!st.dys); b.classList.toggle('a11y-hc',!!st.hc);
+    document.querySelectorAll('[data-a11y]').forEach(function(x){x.setAttribute('aria-pressed',String(!!st[x.getAttribute('data-a11y')]));});
+  }
+  document.querySelectorAll('[data-a11y]').forEach(function(x){
+    x.addEventListener('click',function(){var k=x.getAttribute('data-a11y'); st[k]=!st[k]; save(st); apply();});
+  });
+  document.querySelectorAll('textarea[data-label]').forEach(function(t){ if(!t.getAttribute('aria-label')) t.setAttribute('aria-label', t.getAttribute('data-label')); });
+  document.querySelectorAll('.stepnotes').forEach(function(c){
+    var b=document.createElement('button'); b.type='button'; b.className='say'; b.setAttribute('aria-label','Read these notes aloud'); b.textContent='🔊';
+    c.insertBefore(b, c.firstChild);
+  });
+  apply();
+})();
+
+var SPEC = {"id": "DP1-D11-L2", "total": 19, "marks": {"1": [{"kind": "choice", "id": "q1_0", "q": "Q1", "max": 3, "n": 3, "ans": ["95 °C: strands separate", "55 °C: primers bind", "72 °C: Taq builds new strands"], "tip": "Hot, cool, warm."}, {"kind": "text", "id": "q1_1", "q": "Q2", "max": 2, "pts": [["heat", "high temperature", "thermostable", "stable", "not denatur"], ["thermus", "hot spring", "repeated", "95"]], "tips": ["What happens to normal enzymes at 95 °C? 2 marks, so make 2 separate points, one for each idea: (1) heat; (2) thermus."]}], "2": [{"kind": "text", "id": "q2_0", "q": "Q3", "max": 3, "pts": [["negative", "phosphate"], ["positive electrode", "anode", "move towards"], ["small", "size", "further", "faster"]], "tips": ["Charge and size. 3 marks, so make 3 separate points, one for each idea: (1) negative; (2) positive electrode; (3) small."]}], "3": [{"kind": "choice", "id": "q3_0", "q": "Q4", "max": 3, "n": 3, "ans": ["Possible father", "Excluded", "Excluded"], "tip": "Bands not from the mother must come from the father."}, {"kind": "text", "id": "q3_1", "q": "Q5", "max": 3, "pts": [["pcr", "amplif"], ["electrophoresis", "band", "separate"], ["compare", "match", "suspect"]], "tips": ["Amplify, separate, compare. 3 marks, so make 3 separate points, one for each idea: (1) pcr; (2) electrophoresis; (3) compare."]}], "4": [{"kind": "choice", "id": "q4_0", "q": "Q6", "max": 3, "n": 3, "ans": ["32", "1 024", "1 048 576"], "tip": "2ⁿ."}], "5": [{"kind": "text", "id": "q5_0", "q": "Q7", "max": 2, "pts": [["bind", "anneal", "complementary"], ["start", "starting point", "polymerase", "target", "specific"]], "tips": ["Bind and start. 2 marks, so make 2 separate points, one for each idea: (1) bind; (2) start."]}]}, "models": {"1": [["Q1", "Denaturation 95 °C; annealing 55 °C; extension 72 °C."], ["Q2", "Taq polymerase is heat-stable and is not denatured at the high temperatures (95 °C) used in each cycle [1], because it comes from Thermus aquaticus, a bacterium of hot springs [1]."]], "2": [["Q3", "DNA is negatively charged due to phosphate groups [1], so it moves through the gel towards the positive electrode [1]; smaller fragments move faster and further, separating fragments by size [1]."]], "3": [["Q4", "Child’s 5 and 9 kb bands are not from the mother; only Man A has both."], ["Q5", "DNA from the crime scene is amplified by PCR [1]; fragments are separated by gel electrophoresis to give a band pattern [1]; this is compared with profiles from suspects to find a match [1]."]], "4": [["Q6", "2⁵ = 32; 2¹⁰ = 1 024; 2²⁰ = 1 048 576."]], "5": [["Q7", "Primers bind (anneal) to complementary sequences at each end of the target sequence [1], providing a starting point for Taq polymerase so only the target is copied [1]."]], "6": [["Exit ticket", "They pass more easily through the pores of the gel."]]}};
+var LESSON_ID = SPEC.id, TOTAL_MAX = SPEC.total;
+var FORM = { url: '',
+  lesson: 'entry.278587299', name: 'entry.1904342126', cls: 'entry.386386694', step: 'entry.221444120', answers: 'entry.1787489026' };
+var KEY = LESSON_ID + ':';
+var store = { get: function (k) { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} } };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function norm(s) { return ' ' + String(s || '').toLowerCase().replace(/α/g, ' alpha ').replace(/β/g, ' beta ').replace(/δ\s*[−–-]/g, ' partial negative ').replace(/δ\s*\+/g, ' partial positive ').replace(/₂/g, '2').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+function hit(t, alt) { return alt.split('+').every(function (p) { var core = norm(p).trim(); return t.indexOf(' ' + core + (/\s$/.test(p) ? ' ' : '')) >= 0; }); }
+
+/* read-aloud for notes (UDL) */
+document.querySelectorAll('button.say').forEach(function (b) {
+  if (!('speechSynthesis' in window)) { b.remove(); return; }
+  b.addEventListener('click', function () {
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+    var t = b.parentNode.cloneNode(true); t.querySelectorAll('button').forEach(function (x) { x.remove(); });
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/\s+/g, ' ')); u.rate = 0.95; speechSynthesis.speak(u);
+  });
+});
+
+/* drafts */
+var draft = store.get('draft') || {};
+document.querySelectorAll('[data-save]').forEach(function (inp) {
+  var k = inp.getAttribute('data-save');
+  if (inp.type === 'radio') { if (draft[k] === inp.value) inp.checked = true; } else if (draft[k] != null) inp.value = draft[k];
+  function keep() { if (inp.type !== 'radio' || inp.checked) { draft[k] = inp.value; store.set('draft', draft); } }
+  inp.addEventListener('change', keep); inp.addEventListener('input', keep);
+});
+var who = store.get('who') || {}, nameEl = document.getElementById('sname'), clsEl = document.getElementById('scls');
+nameEl.value = who.name || ''; clsEl.value = who.cls || "DP1";
+[nameEl, clsEl].forEach(function (x) { x.addEventListener('input', function () { store.set('who', { name: nameEl.value, cls: clsEl.value }); }); });
+function val(k) { var e = document.querySelector('[data-save="' + k + '"]:not([type=radio])') || document.querySelector('[data-save="' + k + '"]:checked'); return e ? e.value : ''; }
+
+/* marking */
+function mark(n) {
+  var items = SPEC.marks[n]; if (!items) return null;
+  var out = [], missing = 0;
+  items.forEach(function (it) {
+    if (it.kind === 'text') {
+      var raw = val(it.id); if (raw.trim().length < 3) missing++;
+      var t = norm(raw), got = 0, tips = [];
+      it.pts.forEach(function (alts, i) {
+        if (alts.some(function (a) { return hit(t, a); })) got++; else if (it.tips[i] && !it.ms) tips.push(it.tips[i]);
+      });
+      got = Math.min(got, it.max); if (got >= it.max) tips = [];
+      if (it.ms && got < it.max) tips.push('Compare your answer with the mark scheme below.');
+      out.push({ q: it.q, got: got, max: it.max, tip: tips.join(' ') });
+    } else if (it.kind === 'mcq') {
+      var v = val(it.id); if (!v) missing++;
+      out.push({ q: it.q, got: v === it.ans ? 1 : 0, max: 1, tip: v === it.ans ? '' : 'Check the model answer below and why the other options are wrong.' });
+    } else if (it.kind === 'choice') {
+      var right = 0;
+      for (var ci = 0; ci < it.n; ci++) { var cv = val(it.id + '_' + ci); if (!cv) missing++; if (cv === it.ans[ci]) right++; }
+      var g = right === it.n ? it.max : Math.min(it.max - 1, Math.floor(right * it.max / it.n));
+      out.push({ q: it.q, got: g, max: it.max, tip: g < it.max ? it.tip + ' (' + right + ' of ' + it.n + ' right)' : '' });
+    } else if (it.kind === 'rows') {
+      var okr = 0, bad = [];
+      it.rows.forEach(function (row, ri) {
+        var good = true;
+        (row.sel || []).forEach(function (ans, si) { var x = val(it.id + '_r' + ri + '_s' + si); if (!x) missing++; if (x !== ans) good = false; });
+        if (row.pts && row.pts.length) { var raw = val(it.id + '_r' + ri + '_t'); if (raw.trim().length < 3) missing++;
+          var tt = norm(raw); row.pts.forEach(function (alts) { if (!alts.some(function (a) { return hit(tt, a); })) good = false; }); }
+        if (good) okr++; else bad.push(row.label);
+      });
+      out.push({ q: it.q, got: okr, max: it.rows.length, tip: bad.length ? it.tip + ' Check: ' + bad.join(', ') + '.' : '' });
+    } else if (it.kind === 'sort') {
+      var ok = 0, wrong = [];
+      for (var r = 0; r < it.rows; r++) {
+        var all = true;
+        for (var c = 0; c < it.cols; c++) { var x = val('sort' + r + '_' + c); if (!x) missing++; if (it.ans[r][c].indexOf(x) < 0) all = false; }
+        if (all) ok++; else wrong.push(r + 1);
+      }
+      out.push({ q: 'Table', got: ok, max: it.rows, tip: wrong.length ? 'Check row' + (wrong.length > 1 ? 's ' : ' ') + wrong.join(', ') + ' against the notes, then correct it in your book.' : '' });
+    }
+  });
+  var m = { score: 0, max: 0, items: out, missing: missing };
+  out.forEach(function (i) { m.score += i.got; m.max += i.max; });
+  return m;
+}
+var marks = store.get('marks') || {};
+function total() { var s = 0; Object.keys(marks).forEach(function (k) { s += marks[k].score; }); return s; }
+function lead(m) { var p = m.max ? m.score / m.max : 0; return p === 1 ? 'Excellent: full marks.' : p >= 0.6 ? 'Good work. To reach full marks:' : p > 0 ? 'A start. To improve:' : 'Not there yet. Use these to improve:'; }
+function tipsOf(m) { var t = []; m.items.forEach(function (it) { if (it.tip) t.push(it.q + ': ' + it.tip); }); return t; }
+function modelsHtml(n) {
+  var md = SPEC.models[n]; if (!md || !md.length) return '';
+  return '<details class="model" open><summary><b>Model answers: check your work and correct it in your book</b></summary><ul>' +
+    md.map(function (x) { return '<li><b>' + esc(x[0]) + '</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ul></details>';
+}
+function show(n, m) {
+  var box = document.getElementById('fb' + n);
+  if (!m) { box.innerHTML = '<h4>Saved</h4><div>This step is not marked. Well done for completing it.</div>' + modelsHtml(n); box.classList.remove('hidden'); return; }
+  var tips = tipsOf(m);
+  box.innerHTML = '<h4>Marked: ' + m.score + ' / ' + m.max + '</h4><div>' + esc(lead(m)) + '</div>' +
+    (tips.length ? '<ul>' + tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    '<div class="small">' + m.items.map(function (it) { return it.q + ': ' + it.got + '/' + it.max; }).join(' · ') + '</div>' +
+    modelsHtml(n) + '<div class="small">This mark is locked. Your teacher checks every mark and may adjust it.</div>';
+  box.classList.remove('hidden');
+}
+function bar() { document.getElementById('totalbar').textContent = 'Marked so far: ' + total() + ' / ' + TOTAL_MAX; }
+Object.keys(marks).forEach(function (n) { show(Number(n), marks[n]); }); bar();
+
+/* progress dots */
+var saved = store.get('saved') || {};
+['Question', 'Explore', 'Test', 'Explain', 'Challenge', 'Reflect'].forEach(function (s, i) {
+  document.getElementById('dots').insertAdjacentHTML('beforeend', '<a class="dot" id="dot' + (i + 1) + '" href="#step' + (i + 1) + '"><span></span>' + (i + 1) + ' ' + s + '</a>'); });
+function paint() { for (var i = 1; i <= 6; i++) document.getElementById('dot' + i).classList.toggle('done', !!saved[i]); }
+paint();
+
+/* save and send */
+document.querySelectorAll('button[data-step]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var n = Number(btn.getAttribute('data-step')), st = document.getElementById('st' + n);
+    var name = nameEl.value.trim(), cls = clsEl.value.trim();
+    if (!name || !cls) { st.className = 'status err'; st.textContent = 'Type your name and class at the top first.'; nameEl.focus(); return; }
+    var m = mark(n);
+    if (m && !marks[n] && m.missing) { st.className = 'status err'; st.textContent = 'Answer every question in this step first (' + m.missing + ' still empty). Your first save is the mark that counts.'; return; }
+    if (m && !marks[n]) { delete m.missing; marks[n] = m; store.set('marks', marks); }
+    show(n, m ? marks[n] : null); bar();
+    var parts = [], sec = document.getElementById('step' + n);
+    sec.querySelectorAll('select[data-save]').length && parts.push('Table: ' + Array.prototype.map.call(sec.querySelectorAll('tr'), function (tr) {
+      var s = tr.querySelectorAll('select'); return s.length ? Array.prototype.map.call(s, function (x) { return x.value || '-'; }).join('/') : null; }).filter(Boolean).join('; '));
+    sec.querySelectorAll('.opts').forEach(function (o, i) { var c = o.querySelector('input:checked'); parts.push(o.parentNode.querySelector('b').textContent.split(' ')[0] + ': ' + (c ? c.value : '-')); });
+    var fmt = sec.querySelector('[name^=fmt]:checked'); if (fmt) parts.push('Format: ' + fmt.value);
+    if (n === 6) parts.push('Confidence: ' + Array.prototype.map.call(sec.querySelectorAll('.tl'), function (r, i) { return 'O' + (i + 1) + '=' + (val('ob' + i) || '-'); }).join(', '));
+    sec.querySelectorAll('textarea').forEach(function (t) { parts.push(t.getAttribute('data-label') + ': ' + (t.value.trim() || '-').replace(/\s*\n\s*/g, ' / ')); });
+    var fb = Object.keys(marks).sort().map(function (s) { var t = tipsOf(marks[s]); return 'Step ' + s + ' (' + marks[s].score + '/' + marks[s].max + '): ' + lead(marks[s]) + (t.length ? ' ' + t.join(' ') : ''); });
+    var line = '[AUTO A=' + total() + ' TOTAL=' + total() + '/' + TOTAL_MAX + (marks[n] ? ' THIS=' + marks[n].score + '/' + marks[n].max : '') + '] ' + parts.join('  ‖  ') + '  ‖  Feedback: ' + (fb.length ? fb.join(' | ') : 'no marked steps yet.');
+    var body = new URLSearchParams();
+    body.append(FORM.lesson, LESSON_ID); body.append(FORM.name, name); body.append(FORM.cls, cls); body.append(FORM.step, String(n)); body.append(FORM.answers, line);
+    btn.disabled = true; st.className = 'status'; st.textContent = 'Saving...';
+    var time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    fetch(SB_URL + '/rest/v1/lesson_work', { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify({ lesson: LESSON_ID, student_name: name, class_name: cls, step: n, answers: line }) }).then(function (r) { if (!r.ok) throw new Error('save failed'); })
+      .then(function () { btn.disabled = false; st.className = 'status ok'; st.textContent = (marks[n] ? 'Marked and sent' : 'Sent') + ' to your teacher at ' + time; saved[n] = 1; store.set('saved', saved); paint(); })
+      .catch(function () { btn.disabled = false; st.className = 'status err'; st.textContent = 'Not sent. Check your internet and press Save again.'; });
+  });
+});
+</script>
+<script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script><script src="/assets/sb-lesson.js?v=91ade111"></script><script src="/assets/tasktimer.js?v=91ade111" data-auto="lesson"></script>
+<script src="/kit/autosave.js"></script>
+<script src="/kit/download.js"></script>
+<script src="/assets/i18n.js?v=91ade111"></script>
+<script src="/assets/readopts.js?v=91ade111"></script>
+<script src="/assets/listen.js?v=91ade111" defer></script>
+<script src="/assets/toolsdock.js?v=91ade111" defer></script>
+<script src="/assets/helpdock.js?help=1&v=91ade111" defer></script>
+<script src="/assets/support-chat.js?v=91ade111" defer></script>
+<script>window.BV_LESSON = {"path": "d11-lesson2", "title": "D1.1.4–D1.1.5 PCR, gel electrophoresis and their applications", "course": "dp1", "courseName": "DP1", "subject": "Biology", "curriculum": "IB Diploma", "unit": "D1.1 DNA replication", "topic": "D1.1 DNA replication"};</script><script src="/assets/notebook.js?v=91ade111" defer></script>
+<script src="/assets/lesson-feedback.js?v=91ade111" defer></script>
+<script src="/assets/stuck.js?v=91ade111" defer></script>
+<link rel="stylesheet" href="/assets/sixstep.css?v=91ade111"><script src="/assets/sixstep.js?v=91ade111" defer></script>
+<script src="/assets/sim.js?v=91ade111" defer></script>
+<script src="/assets/diagram.js?v=91ade111" defer></script>
+<script src="/assets/shade.js?v=91ade111" defer></script>
+<script>window.BV_SCALE = "DP";</script>
+<script>window.BV_IBL = {"code": "D1.1", "topic": "DNA replication", "n": 2, "of": 3, "minutes": 50, "level": "SL", "hour": "Hour 2", "range": "D1.1.4 – D1.1.5", "sl_h": 2, "hl_h": 4, "hl_only": false, "subj": "IB Biology", "plan": "/ib-biology-plan/"};</script><script src="/assets/ibbadge.js?v=91ade111" defer></script>
+<script src="/assets/qtools.js?v=91ade111" defer></script>
+<script src="/assets/lessonplus.js?v=91ade111" defer></script>
+<script src="/assets/imgsim.js?v=91ade111" defer></script>
+<script src="/assets/lvideo.js?v=91ade111" defer></script>
+<script src="/assets/lesson-tools.js?v=91ade111"></script>
+<script type="application/json" id="bv-defs">{"pcr": {"d": "Polymerase chain reaction: a method that makes many copies of a piece of DNA."}, "denaturation": {"d": "A permanent change in the shape of a protein, such as an enzyme, by heat or pH."}, "annealing": {"d": "In PCR, cooling so primers stick to DNA."}, "extension": {"d": "Increase in length; also straightening a joint."}, "primer": {"d": "A short piece of DNA that starts DNA copying."}, "taq polymerase": {"d": "Extension at about 72 °C: Taq polymerase (from the hot-spring bacterium Thermus aquaticus, stable at high temperature) adds nucleotides from the primers.", "l": 1}, "gel electrophoresis": {"d": "Separating DNA fragments by size by moving them through a gel with an electric current."}, "agarose": {"d": "DNA samples are loaded into wells in an agarose gel and an electric current is applied.", "l": 1}, "fragment": {"d": "A piece broken off something larger."}, "dna profiling": {"d": "Comparing patterns of DNA fragments to identify individuals or relationships."}, "str": {"d": "PCR amplifies several STR loci, electrophoresis separates them, giving a band pattern unique to each person (except identical twins).", "l": 1}, "paternity": {"d": "Paternity: every band in a child must come from either the mother or the father.", "l": 1}, "forensic": {"d": "Used to solve crimes, e.g. DNA evidence."}}</script></body></html>

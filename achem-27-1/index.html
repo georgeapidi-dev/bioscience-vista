@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en"><head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><style id="bv-mobile">img,video,iframe,canvas,svg{max-width:100%}img,video{height:auto}select,input,textarea{max-width:100%}h1,h2,h3,h4{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap;overflow-x:auto}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}html,body{overflow-x:clip}}html body .notes>.say,html body button.say{position:static!important;float:right;margin:0 0 6px 10px!important;padding:2px 7px!important;font-size:.85rem!important;line-height:1.3!important;box-shadow:none!important}.totalbar{padding:3px 12px!important;font-size:.8rem!important}body{padding-bottom:64px}html body #dlkit-btn,html body #dlkit-pdf,html body #bvdock-btn{font-size:0!important;max-width:38px!important;width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;left:auto!important;right:calc(10px + env(safe-area-inset-right,0px))!important;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)!important}#dlkit-btn:hover,#dlkit-pdf:hover,#bvdock-btn:hover,#dlkit-btn:focus-visible,#dlkit-pdf:focus-visible,#bvdock-btn:focus-visible{opacity:1}html body #dlkit-btn{bottom:calc(44px + env(safe-area-inset-bottom,0px))!important}html body #dlkit-pdf{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}html body #bvdock-btn{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}#dlkit-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-pdf::before{content:"PDF";font:700 11px/1 system-ui,Arial,sans-serif}#bvdock-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-toast{bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}html body nav.a11y{display:grid!important;grid-template-columns:max-content repeat(3,max-content);gap:8px;align-items:stretch;justify-content:start;margin:0 0 14px!important}html body nav.a11y>span{align-self:center}html body nav.a11y>span{margin:0 4px 0 0!important;font-size:.95rem}html body nav.a11y button{position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:0!important;padding:6px 14px!important;font-size:.9rem!important;line-height:1.2;text-align:center;white-space:nowrap;border-radius:10px!important;border:2px solid #1f2937!important}html body nav.a11y button::before{font:700 .85rem/1 system-ui,Arial,sans-serif;display:inline-block;min-width:1.4em}nav.a11y button[data-a11y=big]::before{content:"A+"}nav.a11y button[data-a11y=dys]::before{content:"Aa"}nav.a11y button[data-a11y=hc]::before{content:"";width:14px;height:14px;min-width:0!important;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}body.a11y-hc nav.a11y button,html.a11y-hc nav.a11y button{border-color:#fff!important}nav.a11y button[aria-pressed=true]{padding-right:24px!important}nav.a11y button[aria-pressed=true]::after{content:"✓";font-weight:700;position:absolute;top:3px;right:7px;font-size:.8rem}@media (max-width:640px){html body nav.a11y{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;width:100%}html body nav.a11y>span{grid-column:1/-1}html body nav.a11y button{width:100%}html body nav.a11y button{flex-direction:column;gap:2px;white-space:normal;padding:6px 4px!important;font-size:.8rem!important;min-height:56px}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal decomposition of Group 2 nitrates · BSV Science</title><script>/* low-data mode (28 Nov 2026): smaller pictures on this device */
+(function(){try{if(localStorage.getItem('bv-lowdata')!=='1')return;}catch(e){return;}document.documentElement.classList.add('bv-lowdata');
+function small(i){var s=i.getAttribute('src')||'';if(/[?&]width=\d+/.test(s)){var n=s.replace(/([?&]width=)\d+/,'$1420');if(n!==s)i.setAttribute('src',n);}i.setAttribute('loading','lazy');i.setAttribute('decoding','async');}
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==='IMG')small(n);else if(n.querySelectorAll)n.querySelectorAll('img').forEach(small);});});}).observe(document.documentElement,{childList:true,subtree:true});})();</script><style>
+
+:root{--bg:#f6f8f6;--card:#ffffff;--ink:#1f2a24;--muted:#5d6b62;--green:#1b6b3a;--green2:#2e8b57;--tint:#e8f3ec;--amber:#fff4d6;--amberline:#c98a00;--line:#d5e0d8;--red:#b03a2e;--focus:#2e86ab}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}}
+:root[data-theme="dark"]{--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header.hero{background:var(--green);color:#fff;border-radius:14px;padding:22px 22px 18px}
+:root[data-theme="dark"] header.hero{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) header.hero{color:#0d1510}}
+.hero h1{margin:0 0 4px;font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.2}
+.hero .meta{opacity:.9;font-size:.9rem}
+.hero .big{margin-top:12px;font-size:1.1rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.signin{display:grid;grid-template-columns:1fr 140px;gap:10px}
+@media(max-width:520px){.signin{grid-template-columns:1fr}}
+label.f{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+.dots{display:flex;gap:6px}
+.dot{flex:1;text-align:center;font-size:.72rem;color:var(--muted);text-decoration:none}
+.dot span{display:block;height:8px;border-radius:5px;background:var(--line);margin-bottom:4px}
+.dot.done span{background:var(--green2)}
+.dot.done{color:var(--green);font-weight:600}
+.step{scroll-margin-top:70px}
+.stephead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.8rem;letter-spacing:.04em}
+:root[data-theme="dark"] .chip{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .chip{color:#0d1510}}
+.stephead h2{margin:0;font-size:1.3rem}
+.mins{color:var(--muted);font-size:.85rem}
+.notes{background:var(--tint);border-color:transparent}
+.notes h3,.task h3{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:3px 0}
+.withqr{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.qr{text-align:center;font-size:.75rem;color:var(--muted);max-width:120px}
+.qr img{width:96px;height:96px;background:#fff;padding:4px;border-radius:6px}
+figure{margin:14px 0 0;text-align:center}
+figure img{max-width:100%;border-radius:8px}
+figcaption{font-size:.85rem;color:var(--muted);font-style:italic}
+.credit{font-size:.72rem;color:var(--muted)}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.choices label{border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--card)}
+.choices input{accent-color:var(--green)}
+ol.method{padding-left:22px;margin:6px 0}
+.safety{border-left:0;background:color-mix(in srgb,var(--red) 10%,var(--card));border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.safety b{color:var(--red)}
+.task{border:2px solid var(--green)}
+.q{margin:12px 0}
+.q .ql{font-weight:600;margin-bottom:4px}
+.q .ql em{font-style:normal;color:var(--muted);font-weight:400;font-size:.8rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:var(--tint)}
+td input{min-width:52px;text-align:center;padding:6px 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;background:var(--green);color:#fff;font-weight:600}
+:root[data-theme="dark"] button{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) button{color:#0d1510}}
+button.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+button[disabled]{opacity:.6;cursor:wait}
+.status{font-size:.88rem;color:var(--muted)}
+.status.ok{color:var(--green);font-weight:600}
+.status.err{color:var(--red);font-weight:600}
+canvas{width:100%;max-width:640px;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:10px}
+footer{color:var(--muted);font-size:.78rem;margin:30px 0 40px}
+footer a{color:var(--green)}
+.banner{background:var(--amber);border:1px solid var(--amberline);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+.hidden{display:none}
+.simcard h3{margin:0 0 2px;font-size:1.05rem;color:var(--green)}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:10px}
+@media(max-width:700px){.simgrid{grid-template-columns:1fr}}
+.ctrl{margin:8px 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--green)}
+.ctrl select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.readout div{background:var(--tint);border-radius:8px;padding:8px;text-align:center}
+.readout b{display:block;font-size:1.35rem;color:var(--green);font-variant-numeric:tabular-nums}
+.readout span{font-size:.75rem;color:var(--muted)}
+#simcanvas{width:100%;margin-top:0;aspect-ratio:4/3}
+#simgraph{width:100%;max-width:none}
+.simtable td,.simtable th{font-variant-numeric:tabular-nums}
+.simtable td.mean{font-weight:700;color:var(--green)}
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .tip{color:var(--ink)}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.x{background:none;color:var(--muted);padding:2px 8px;border:1px solid var(--line);font-weight:400}
+
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.cards{display:grid;gap:8px;margin-top:8px}
+.cardrow{display:grid;grid-template-columns:44px 1fr 110px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.cardrow b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;align-items:center;justify-content:center}
+:root[data-theme="dark"] .cardrow b{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .cardrow b{color:#0d1510}}
+.cardrow select,.sel{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.9rem}
+.chain span.link{background:var(--tint);border-radius:8px;padding:4px 8px}
+.quiz{display:grid;gap:12px}
+.qq{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qq .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+@media(max-width:560px){.qq .opts{grid-template-columns:1fr}}
+.qq label{border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;background:var(--card)}
+.qq input{accent-color:var(--green)}
+.tl{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.tl .btns{display:flex;gap:4px}
+.tl label{padding:4px 10px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.85rem}
+.tl input{display:none}
+.tl input:checked+span{font-weight:700}
+.tl .g input:checked+span{color:#2e7d32}.tl .a input:checked+span{color:#b7791f}.tl .r input:checked+span{color:#c0392b}
+.figs2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.figs2{grid-template-columns:1fr}}
+.totalbar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px;font-size:.9rem;text-align:center;z-index:5}
+
+.small{font-size:.82rem}figure img{height:auto}.muted{color:var(--muted)}
+details.card summary{cursor:pointer}
+table.left td,table.left th{text-align:left}
+.udl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.udl>div{background:var(--tint);border-radius:10px;padding:10px 12px}
+.udl b{color:var(--green)}.udl ul{margin:4px 0 0;padding-left:18px;font-size:.9rem}
+@media(max-width:640px){.udl{grid-template-columns:1fr}}
+.notes{position:relative}
+.say{position:absolute;top:8px;right:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:4px 9px;font-size:1rem}
+:root[data-theme="dark"] .say{color:var(--ink)}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .say{color:var(--ink)}}
+.notes ul,.notes ol{padding-right:40px}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:14px}
+.vid{display:grid;gap:2px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);text-decoration:none;color:var(--ink)}
+.vid b{color:var(--green)}.vid span{font-size:.8rem;color:var(--muted)}
+.vid:hover{border-color:var(--green)}
+.matchlist{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:1fr minmax(0,220px);gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+@media(max-width:560px){.mrow{grid-template-columns:1fr}}
+.order{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.order{grid-template-columns:1fr 1fr}}
+.order label{display:grid;gap:4px}.order label span{font-weight:700;color:var(--green)}
+.tick{display:inline-flex;gap:8px;align-items:center}
+.hint{font-weight:400;font-size:.8rem;color:var(--muted)}
+#sim{width:100%;max-width:none;margin-top:0;aspect-ratio:4/3;background:#f4f7f5}
+.ctrl select{width:100%}
+
+.withlink{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btnlink{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:600;border-radius:9px;padding:9px 16px}
+:root[data-theme="dark"] .btnlink{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .btnlink{color:#0d1510}}
+.notes h3{padding-right:40px}
+details.hint{margin-top:4px;font-size:.88rem;color:var(--muted)}
+details.hint summary{cursor:pointer;color:var(--green)}
+.chal{border-top:1px dashed var(--line);padding-top:10px}
+table.sort td.lbl{text-align:left}
+table.sort select{min-width:136px}
+.model{margin-top:10px}
+.model summary{cursor:pointer}
+.model ul{margin:6px 0 0;padding-left:20px}
+.model li{margin:4px 0}
+details.card>.model{background:var(--tint);border-radius:8px;padding:8px 12px}
+.tl .btns label{min-width:34px;text-align:center}
+
+h3.nh{margin:18px 0 0;font-size:1.02rem;color:var(--green)}
+figure.wide img{background:#fff;padding:6px}
+textarea.cell{min-height:60px;min-width:200px}
+.savecard{border-style:dashed}
+.where{display:grid;gap:6px;margin:0}.where div{display:grid;grid-template-columns:150px 1fr;gap:10px}
+@media(max-width:560px){.where div{grid-template-columns:1fr;gap:0}}
+.linkrow{display:flex;flex-wrap:wrap;gap:8px}
+.tl .btns label{min-width:38px;text-align:center}
+.skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:12px;top:12px;background:#fff;color:#111;padding:8px 12px;border-radius:8px;z-index:50}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.a11y{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.a11y span{font-weight:700;margin-right:4px}
+.a11y button{border:2px solid currentColor;background:#fff;color:#1f2937;border-radius:9px;padding:8px 12px;font-weight:600;font-size:.95rem;cursor:pointer}
+.a11y button[aria-pressed="true"]{background:#1f2937;color:#fff}
+body.a11y-big{font-size:118%}
+body.a11y-dys{font-family:Verdana,Arial,sans-serif;letter-spacing:.04em;word-spacing:.12em;line-height:1.8}
+body.a11y-hc{background:#000!important;color:#fff!important}
+body.a11y-hc .card,body.a11y-hc .hero{background:#111!important;color:#fff!important;border:2px solid #fff!important}
+body.a11y-hc a,body.a11y-hc .btnlink{color:#ffe600!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header.hero{background:linear-gradient(135deg,#1e3a8a 0%,#6d28d9 55%,#be185d 100%)!important;color:#fff;border-radius:16px;padding:22px 24px;border:0}
+header.hero h1{color:#fff}header.hero .meta{color:#e0e7ff}header.hero .big{color:#fff;font-weight:700}
+header.hero a{color:#fff}header.hero .linkrow a{background:#fff;color:#1e3a8a;border-radius:999px;padding:4px 12px;text-decoration:none;font-weight:700}
+.hook{background:#fef08a;color:#1f2937;border-radius:14px;padding:16px 18px;border-left:8px solid #f59e0b;margin:12px 0}
+.hook b{display:block;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;color:#78350f}
+.hook p{margin:6px 0 0;font-size:1.1rem}
+#step1 .chip{background:#fcd34d;color:#111827}#step2 .chip{background:#6ee7b7;color:#111827}#step3 .chip{background:#93c5fd;color:#111827}
+#step4 .chip{background:#c4b5fd;color:#111827}#step5 .chip{background:#f9a8d4;color:#111827}#step6 .chip{background:#5eead4;color:#111827}
+#step1,#step2,#step3,#step4,#step5,#step6{border-top:6px solid #cbd5e1}
+#step1{border-top-color:#f59e0b}#step2{border-top-color:#10b981}#step3{border-top-color:#3b82f6}#step4{border-top-color:#8b5cf6}#step5{border-top-color:#ec4899}#step6{border-top-color:#14b8a6}
+body.a11y-hc header.hero{background:#000!important;color:#fff;border:3px solid #fff}body.a11y-hc header.hero .linkrow a{background:#fff;color:#000}
+body.a11y-hc .hook{background:#fff;color:#000;border:3px solid #000;border-left-width:12px}body.a11y-hc .hook b{color:#000}
+body.a11y-hc .step .chip{background:#fff;color:#000;border:2px solid #000}
+body.a11y-hc .step{border-top-color:#000}
+.card.notes{background:#ede9fe;border-color:#c4b5fd}
+body.a11y-hc .card.notes{background:#fff;border:2px solid #000}
+</style><script src="/assets/wordbank.js?v=91ade111" defer></script><script src="/assets/icons.js?v=91ade111" defer></script><script src="/assets/search.js?v=91ade111" defer></script><script src="/assets/guard.js?v=91ade111" defer></script></head>
+<body><div id="ev-subj" data-s="c" hidden></div><div style="font:600 14px/1.4 system-ui,Arial,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;max-width:100%;overflow-wrap:anywhere"><a href="/alevel-chem/" style="color:#2d6a4f;text-decoration:none">← A Level Chemistry lessons</a> · <a href="/lessons/" style="color:#2d6a4f;text-decoration:none">All classes</a> · <a href="/dashboard/" style="color:#be185d;text-decoration:none">My dashboard</a> · <a href="/" style="color:#2d6a4f;text-decoration:none">BioScienceVista home</a><span style="display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle"><a href="/international-baccalaureate/" style="padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">IB</a><a href="/cambridge-international/" style="padding:2px 10px;border-radius:999px;background:#0369a1;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Cambridge</a><a href="/cbe/" style="padding:2px 10px;border-radius:999px;background:#15803d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Kenya CBE</a><a href="/edexcel/" style="padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Edexcel</a></span></div><a class="skip" href="#lessonmain">Skip to the lesson</a><div class="wrap" id="lessonmain">
+<header class="hero"><h1>Thermal decomposition of Group 2 nitrates</h1><div class="meta">Cambridge AS &amp; A Level Chemistry 9701 · 27.1 Similarities and trends in the properties of the Group 2 metals, magnesium to barium, and their compounds · Lesson 1 · 27.1.1 – 27.1.2 · A Level · 60 minutes · Prepared by BioScienceVista</div><div class="big">Guiding question: Why does magnesium carbonate break down easily on heating, while barium carbonate needs a furnace?</div><div class="linkrow"><a class="btnlink" href="/simulations/" target="_blank" rel="noopener">Virtual labs</a><a class="btnlink" href="/tools/" target="_blank" rel="noopener">Graph and drawing tools</a></div></header><section class="hook" aria-labelledby="hookh"><b id="hookh">🎯 Start here</b><p>Limestone (calcium carbonate) is heated to about 900 °C in lime kilns to make quicklime. Magnesium carbonate breaks down at a much lower temperature, barium carbonate at a much higher one. The size of the metal ion decides.</p><button type="button" class="say" aria-label="Read the hook aloud">🔊 Read aloud</button></section><nav class="a11y" aria-label="Reading options"><span>Make it easier to read:</span>
+<button type="button" data-a11y="big">Bigger text</button><button type="button" data-a11y="dys">Easy-read font</button><button type="button" data-a11y="hc">High contrast</button></nav><div class="card"><div class="signin">
+<div><label class="f" for="sname">Your full name</label><input id="sname" type="text" autocomplete="name" placeholder="e.g. Amina Otieno"></div>
+<div><label class="f" for="scls">Class</label><input id="scls" type="text" placeholder="A Level Chemistry"></div></div>
+<div class="status" style="margin-top:8px">Type your answers here: your exercise book is for notes, a summary and a simple diagram (see 📓 In your book). Answer every question in a step and press <b>Save step</b>: it marks your work, shows the model answers and sends your mark to your teacher. <b>Your first save of each step is the mark that counts.</b></div></div><section class="card" id="bv-book" style="border-left:8px solid #0d9488;background:#f0fdfa;color:#1f2937"><h3 style="margin:0 0 6px">📓 In your book</h3><p class="small" style="margin:0 0 8px">Your book is for notes, not answers. Type your answers in the lesson: they are saved and marked here. Write only this, neatly, on a new page:</p><ol style="margin:0;padding-left:1.3em"><li><b>Date and title:</b> Thermal decomposition of Group 2 nitrates</li><li><b>Lesson objectives:</b> copy the 2 objectives under “By the end of this lesson” below.</li><li><b>Key terms:</b> thermal decomposition, thermal stability, charge density, polarisation, carbonate, nitrate, each with a one-line meaning.</li><li><b>Short notes:</b> 3–5 bullet points in your own words from the notes in steps 1–5.</li><li><b>Summary:</b> two or three sentences that explain the big idea: “Group 2 carbonates and nitrates decompose on heating; thermal stability increases down the group because larger cations have lower charge density and polarise the anion less.”</li><li><b>Diagram:</b> A simple flow chart or spider diagram linking the key terms below.</li></ol></section><link rel="stylesheet" href="/assets/slides.css?v=91ade111"><div id="lv-deck" class="card"><p class="small muted">Loading the lesson slides…</p></div><script src="/assets/slides.js?v=91ade111" defer></script><div class="progress"><div class="dots" id="dots"></div></div><div class="card notes"><h3>By the end of this lesson I will be able to</h3><ul><li>describe the thermal decomposition of Group 2 nitrates and carbonates</li><li>explain the trend in thermal stability in terms of the charge density of the cation and the polarisation of the anion</li></ul></div><div class="card"><div class="where"><div><b>The big idea</b><span>Group 2 carbonates and nitrates decompose on heating; thermal stability increases down the group because larger cations have lower charge density and polarise the anion less.</span></div><div><b>How to answer</b><span>Answer Cambridge-style: read the command word (state, describe, explain, calculate, show your working) and give as many points as the marks ask for.</span></div><div><b>Assessment</b><span>14 marks, marked as you save each step. Written answers are marked against mark-scheme points; your teacher checks every mark.</span></div></div></div><div class="card"><h3 style="margin:0 0 6px;font-size:1rem">Choose how you learn and show it</h3><div class="udl"><div><b>Engage</b><ul><li>Start from a real question</li><li>Videos chosen by your teacher</li><li>Exam-style challenge at the end</li></ul></div><div><b>Learn</b><ul><li>Notes plus labelled diagrams</li><li>Press 🔊 to hear the notes read aloud</li><li>Support hint under written questions</li></ul></div><div><b>Show</b><ul><li>Type your answers here</li><li>Notes, summary and a simple diagram go in your book</li><li>Model answers appear after you save</li></ul></div></div><div class="small muted" style="margin-top:8px"><b>Word bank</b> <span class="bv-wbhint">click a word to see what it means</span><br><span class="bv-wb"><button type="button" class="bv-term" aria-expanded="false">thermal decomposition</button> <button type="button" class="bv-term" aria-expanded="false">thermal stability</button> <button type="button" class="bv-term" aria-expanded="false">charge density</button> <button type="button" class="bv-term" aria-expanded="false">polarisation</button> <button type="button" class="bv-term" aria-expanded="false">carbonate</button> <button type="button" class="bv-term" aria-expanded="false">nitrate</button></span></div><style>.vhead{margin:18px 0 8px;font-size:1.05rem}.videos{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr))!important;gap:14px!important;margin-top:6px!important}.vwrap{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 8px rgba(15,23,42,.06);transition:transform .15s,box-shadow .15s}.vwrap:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.12)}.vwrap .vid{display:block!important;position:relative;border:0!important;border-radius:0!important;padding:0!important;background:none!important;flex:1}.vwrap .vid img{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:cover;border-radius:0!important;background:#0f172a}.vwrap .vid:has(img)::after{content:"\25B6";position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;display:grid;place-items:center;color:#fff;font-size:2rem;text-shadow:0 2px 10px rgba(0,0,0,.6);background:linear-gradient(transparent 55%,rgba(0,0,0,.25))}.vwrap .vid>div{padding:10px 12px 4px}.vwrap .vid:not(:has(img)){padding:14px 12px 4px!important}.vwrap .vid b{color:var(--ink)!important;font-size:.95rem;line-height:1.3}.vwrap .vid span{display:block;margin-top:4px;font-size:.78rem;color:var(--green)}.vwrap .lv-qr{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:6px 12px 12px;font-size:.74rem;color:var(--muted)}.vwrap .lv-qr svg{width:44px!important;height:44px!important;border:1px solid var(--line)}.vwrap .lv-qr i{font-style:normal}@media print{.vwrap .lv-qr svg{width:72px!important;height:72px!important}}</style><h3 class="vhead">🎬 Videos for this lesson</h3><div class="videos"><div class="vwrap"><a class="vid" href="https://www.youtube.com/results?search_query=A+level+chemistry+group+2+thermal+stability+carbonates+nitrates+polarisation+solubility+sulfates" target="_blank" rel="noopener"><b>▶ Group 2 thermal stability and solubility</b><span>Opens YouTube search results chosen by your teacher</span></a></div></div></div><script type="application/json" id="sx-data">{"inquiry": {"f": "Why does magnesium carbonate decompose more easily than barium carbonate?", "c": "How does charge density explain thermal stability?", "d": "How do models of polarisation explain data?"}, "misc": [["Thermal stability decreases down Group 2.", false, "Increases."], ["Mg²⁺ polarises CO₃²⁻ more than Ba²⁺.", true, "Higher charge density."], ["Nitrates decompose to nitrites in Group 2.", false, "To oxide + NO₂ + O₂."]], "ext": {"2": "Write decomposition equations for Mg(NO₃)₂ and CaCO₃.", "4": "Explain the trend with charge density."}, "dp": "Cement production depends on CaCO₃ decomposition.", "dqm": {"hint": "Think about the polarising power of the cation and distortion of the carbonate ion.", "model": "Mg²⁺ ions are small and have a high charge density, so they strongly polarise (distort) the electron cloud of the large carbonate ion, weakening the C–O bonds and making it easier to break down into the oxide and CO₂. Ba²⁺ ions are much larger, with a lower charge density, so they polarise the carbonate ion much less. Barium carbonate is therefore more thermally stable and needs a much higher temperature to decompose."}}</script><main><section class="step" id="step1"><div class="stephead"><span class="chip">STEP 1 · QUESTION</span><h2>Decomposition on heating</h2><span class="mins">0 – 8 min · 27.1.1</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li><b>Carbonates</b>: MCO₃(s) → MO(s) + CO₂(g). Example: CaCO₃ → CaO + CO₂.</li><li><b>Nitrates</b>: 2M(NO₃)₂(s) → 2MO(s) + 4NO₂(g) + O₂(g). Brown fumes of NO₂ are seen.</li><li>Down the group, a <b>higher temperature</b> is needed: <b>thermal stability increases</b> from Mg to Ba.</li></ul></div><figure class="wide" data-vd><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" class="vd-svg" role="img" aria-labelledby="g2-title g2-desc" font-family="system-ui,Segoe UI,Arial,sans-serif" data-interactive="1" data-vd-play="g2-play" data-vd-play-label="Play: down the group" data-vd-steps="[[0, &quot;Group 2 trends.&quot;], [1, &quot;Reaction with water: more vigorous down the group.&quot;], [6, &quot;Hydroxides: more soluble down; sulfates: less soluble down.&quot;], [10.5, &quot;Carbonates: more stable down the group (higher decomposition temperature).&quot;]]" data-vd-dur="15">
+<title id="g2-title">Group 2 trends</title><desc id="g2-desc">Rates of hydrogen bubbles from magnesium, calcium, strontium and barium in water increasing down the group, solubility of hydroxides increasing and sulfates decreasing, and thermal stability of carbonates increasing down the group.</desc>
+<style>
+.vd-svg .part{cursor:pointer;transition:filter .15s}
+.vd-svg .part:hover,.vd-svg .part:focus{filter:brightness(1.06) drop-shadow(0 0 3px #2563eb)}
+.vd-svg .part.on{filter:drop-shadow(0 0 5px #2563eb) brightness(1.04)}
+.vd-svg .lbl text{font-size:17px;fill:#1f2937}
+.vd-svg .lbl line,.vd-svg .lbl polyline{stroke:#334155;stroke-width:1.3;fill:none}
+.vd-svg .lbl circle{fill:#334155}
+.vd-svg.hide-labels .lbl{opacity:0}
+.vd-svg.hide-labels .lbl.shown{opacity:1}
+.vd-svg .lbl.on text{fill:#1d4ed8;font-weight:600}
+.vd-svg .note{font-size:14px;fill:#475569;font-style:italic}
+.vd-svg .head{font-size:18px;font-weight:700;fill:#111827}
+@media (prefers-reduced-motion: reduce){.vd-svg .anim{display:none}}
+</style>
+<rect width="1100" height="560" fill="#ffffff"/>
+<g aria-hidden="true"><animate id="g2-play" attributeName="opacity" from="1" to="1" dur="0.01s" begin="indefinite"/></g>
+<text class="head" x="30" y="34">Group 2: trends down the group</text><text class="note" x="30" y="56">Mg → Ba: larger atoms, outer electrons lost more easily.</text>
+<g class="part" data-part="water" data-name="With water" data-info="Reactivity increases down the group: Mg reacts very slowly with cold water (fast with steam → MgO + H₂); Ca, Sr, Ba react with cold water → M(OH)₂ + H₂, increasingly vigorously." tabindex="0" role="button" aria-label="With water"><rect x="30" y="80" width="520" height="240" rx="16" fill="#f8fafc" stroke="#cbd5e1"/><text x="290" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">metal + cold water → M(OH)₂ + H₂</text><path d="M 66 140 L 66 280 L 134 280 L 134 140" fill="#e0f2fe" stroke="#334155" stroke-width="2"/><rect x="88" y="256" width="24" height="16" fill="#a1a1aa"/><text x="100" y="306" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">Mg</text><circle cx="80" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="1.6s" begin="0.00s" repeatCount="indefinite"/></circle><path d="M 191 140 L 191 280 L 259 280 L 259 140" fill="#e0f2fe" stroke="#334155" stroke-width="2"/><rect x="213" y="256" width="24" height="16" fill="#a1a1aa"/><text x="225" y="306" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">Ca</text><circle cx="205" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="1.3s" begin="0.00s" repeatCount="indefinite"/></circle><circle cx="218" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="1.3s" begin="0.15s" repeatCount="indefinite"/></circle><circle cx="231" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="1.3s" begin="0.30s" repeatCount="indefinite"/></circle><circle cx="244" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="1.3s" begin="0.45s" repeatCount="indefinite"/></circle><path d="M 316 140 L 316 280 L 384 280 L 384 140" fill="#e0f2fe" stroke="#334155" stroke-width="2"/><rect x="338" y="256" width="24" height="16" fill="#a1a1aa"/><text x="350" y="306" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">Sr</text><circle cx="330" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="1.0s" begin="0.00s" repeatCount="indefinite"/></circle><circle cx="343" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="1.0s" begin="0.15s" repeatCount="indefinite"/></circle><circle cx="356" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="1.0s" begin="0.30s" repeatCount="indefinite"/></circle><circle cx="369" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="1.0s" begin="0.45s" repeatCount="indefinite"/></circle><circle cx="342" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="1.0s" begin="0.60s" repeatCount="indefinite"/></circle><circle cx="355" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="1.0s" begin="0.75s" repeatCount="indefinite"/></circle><circle cx="368" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="1.0s" begin="0.90s" repeatCount="indefinite"/></circle><path d="M 441 140 L 441 280 L 509 280 L 509 140" fill="#e0f2fe" stroke="#334155" stroke-width="2"/><rect x="463" y="256" width="24" height="16" fill="#a1a1aa"/><text x="475" y="306" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">Ba</text><circle cx="455" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="0.7s" begin="0.00s" repeatCount="indefinite"/></circle><circle cx="468" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="0.7s" begin="0.15s" repeatCount="indefinite"/></circle><circle cx="481" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="0.7s" begin="0.30s" repeatCount="indefinite"/></circle><circle cx="494" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="0.7s" begin="0.45s" repeatCount="indefinite"/></circle><circle cx="467" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="0.7s" begin="0.60s" repeatCount="indefinite"/></circle><circle cx="480" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="0.7s" begin="0.75s" repeatCount="indefinite"/></circle><circle cx="493" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="0.7s" begin="0.90s" repeatCount="indefinite"/></circle><circle cx="466" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="0.7s" begin="1.05s" repeatCount="indefinite"/></circle><circle cx="479" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="0.7s" begin="1.20s" repeatCount="indefinite"/></circle><circle cx="492" r="3" fill="#fff" stroke="#0369a1" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0667;0.0867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="cy" values="260;145" dur="0.7s" begin="1.35s" repeatCount="indefinite"/></circle></g>
+<g class="part" data-part="sol" data-name="Solubility" data-info="Hydroxides become MORE soluble down the group (Mg(OH)₂ sparingly soluble → Ba(OH)₂ soluble); sulfates become LESS soluble (BaSO₄ insoluble: used as the test for sulfate)." tabindex="0" role="button" aria-label="Solubility"><rect x="570" y="80" width="500" height="240" rx="16" fill="#f8fafc" stroke="#cbd5e1"/><text x="820" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">solubility in water</text><rect x="620" y="261" width="34" height="29" fill="#60a5fa"><animate attributeName="height" keyTimes="0.0000;0.4000;0.4667;1.0000" values="0;0;29.030899869919438;29.030899869919438" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.4000;0.4667;1.0000" values="290;290;260.96910013008056;260.96910013008056" dur="15s" begin="g2-play.begin+0s" fill="freeze"/></rect><rect x="660" y="170" width="34" height="120" fill="#f59e0b"><animate attributeName="height" keyTimes="0.0000;0.5000;0.5667;1.0000" values="0;0;119.96949697570606;119.96949697570606" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.5000;0.5667;1.0000" values="290;290;170.03050302429392;170.03050302429392" dur="15s" begin="g2-play.begin+0s" fill="freeze"/></rect><text x="657" y="308" text-anchor="middle" font-size="12" font-weight="800" fill="#111827">Mg</text><rect x="730" y="201" width="34" height="89" fill="#60a5fa"><animate attributeName="height" keyTimes="0.0000;0.4000;0.4667;1.0000" values="0;0;89.03089986991944;89.03089986991944" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.4000;0.4667;1.0000" values="290;290;200.96910013008056;200.96910013008056" dur="15s" begin="g2-play.begin+0s" fill="freeze"/></rect><rect x="770" y="197" width="34" height="93" fill="#f59e0b"><animate attributeName="height" keyTimes="0.0000;0.5000;0.5667;1.0000" values="0;0;92.62265990460759;92.62265990460759" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.5000;0.5667;1.0000" values="290;290;197.3773400953924;197.3773400953924" dur="15s" begin="g2-play.begin+0s" fill="freeze"/></rect><text x="767" y="308" text-anchor="middle" font-size="12" font-weight="800" fill="#111827">Ca</text><rect x="840" y="180" width="34" height="110" fill="#60a5fa"><animate attributeName="height" keyTimes="0.0000;0.4000;0.4667;1.0000" values="0;0;110.0;110.0" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.4000;0.4667;1.0000" values="290;290;180.0;180.0" dur="15s" begin="g2-play.begin+0s" fill="freeze"/></rect><rect x="880" y="226" width="34" height="64" fill="#f59e0b"><animate attributeName="height" keyTimes="0.0000;0.5000;0.5667;1.0000" values="0;0;64.0;64.0" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.5000;0.5667;1.0000" values="290;290;226.0;226.0" dur="15s" begin="g2-play.begin+0s" fill="freeze"/></rect><text x="877" y="308" text-anchor="middle" font-size="12" font-weight="800" fill="#111827">Sr</text><rect x="950" y="162" width="34" height="128" fill="#60a5fa"><animate attributeName="height" keyTimes="0.0000;0.4000;0.4667;1.0000" values="0;0;128.06179973983888;128.06179973983888" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.4000;0.4667;1.0000" values="290;290;161.93820026016112;161.93820026016112" dur="15s" begin="g2-play.begin+0s" fill="freeze"/></rect><rect x="990" y="263" width="34" height="27" fill="#f59e0b"><animate attributeName="height" keyTimes="0.0000;0.5000;0.5667;1.0000" values="0;0;26.622659904607588;26.622659904607588" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><animate attributeName="y" keyTimes="0.0000;0.5000;0.5667;1.0000" values="290;290;263.3773400953924;263.3773400953924" dur="15s" begin="g2-play.begin+0s" fill="freeze"/></rect><text x="987" y="308" text-anchor="middle" font-size="12" font-weight="800" fill="#111827">Ba</text><g><animate attributeName="opacity" keyTimes="0.0000;0.4000;0.4200;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><text x="640" y="130" text-anchor="start" font-size="11" font-weight="800" fill="#1d4ed8">■ hydroxide: more soluble ↓</text><text x="860" y="130" text-anchor="start" font-size="11" font-weight="800" fill="#b45309">■ sulfate: less soluble ↓</text></g><text x="820" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">(relative, log scale)</text></g>
+<g class="part" data-part="dec" data-name="Thermal decomposition" data-info="MCO₃ → MO + CO₂: carbonates (and nitrates) need higher temperatures down the group: larger cations polarise the anion less." tabindex="0" role="button" aria-label="Thermal decomposition"><rect x="30" y="340" width="1040" height="200" rx="16" fill="#fff7ed" stroke="#fdba74"/><text x="550" y="366" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">thermal decomposition: MCO₃ → MO + CO₂ — needs a higher temperature down the group</text><g><animate attributeName="opacity" keyTimes="0.0000;0.7000;0.7200;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><rect x="100" y="400" width="120" height="70" rx="12" fill="#fff" stroke="#c2410c" stroke-width="2"/><text x="160" y="432" text-anchor="middle" font-size="14" font-weight="800" fill="#111827">MgCO₃</text><text x="160" y="456" text-anchor="middle" font-size="11" font-weight="800" fill="#c2410c">lowest T</text><rect x="110" y="490" width="25" height="16" fill="#ef4444"/></g><g><animate attributeName="opacity" keyTimes="0.0000;0.7400;0.7600;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><rect x="350" y="400" width="120" height="70" rx="12" fill="#fff" stroke="#c2410c" stroke-width="2"/><text x="410" y="432" text-anchor="middle" font-size="14" font-weight="800" fill="#111827">CaCO₃</text><text x="410" y="456" text-anchor="middle" font-size="11" font-weight="800" fill="#c2410c">↑</text><rect x="360" y="490" width="50" height="16" fill="#ef4444"/></g><g><animate attributeName="opacity" keyTimes="0.0000;0.7800;0.8000;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><rect x="600" y="400" width="120" height="70" rx="12" fill="#fff" stroke="#c2410c" stroke-width="2"/><text x="660" y="432" text-anchor="middle" font-size="14" font-weight="800" fill="#111827">SrCO₃</text><text x="660" y="456" text-anchor="middle" font-size="11" font-weight="800" fill="#c2410c">↑</text><rect x="610" y="490" width="75" height="16" fill="#ef4444"/></g><g><animate attributeName="opacity" keyTimes="0.0000;0.8200;0.8400;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><rect x="850" y="400" width="120" height="70" rx="12" fill="#fff" stroke="#c2410c" stroke-width="2"/><text x="910" y="432" text-anchor="middle" font-size="14" font-weight="800" fill="#111827">BaCO₃</text><text x="910" y="456" text-anchor="middle" font-size="11" font-weight="800" fill="#c2410c">highest T</text><rect x="860" y="490" width="100" height="16" fill="#ef4444"/></g><g><animate attributeName="opacity" keyTimes="0.0000;0.8667;0.8867;1.0000" values="0;0;1;1" dur="15s" begin="g2-play.begin+0s" fill="freeze"/><text x="550" y="530" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">smaller cations (Mg²⁺) polarise the carbonate ion more, weakening it</text></g></g>
+</svg><figcaption>Figure 1 · Thermal decomposition.</figcaption><div class="credit">Diagram drawn for BSV Science</div></figure><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: How to tackle it</h3><p>Carbonates: MCO₃ → MO + CO₂. Nitrates: 2M(NO₃)₂ → 2MO + 4NO₂ + O₂ (brown fumes, glowing splint relights).</p><p>Common mistakes: giving nitrites as Group 2 products.</p></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q1. Write the equation for the thermal decomposition of magnesium nitrate and give one observation. <em>[2]</em></div><textarea data-save="q1_0" data-label="Q1"></textarea><details class="hint"><summary>Support hint</summary>Oxide, NO₂ and O₂.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="1">Save step 1</button><span class="status" id="st1"></span><span class="muted small">This step: 2 marks</span></div><div class="feedback hidden" id="fb1"></div></div></section><section class="card" id="cbe-labs" style="border-left:8px solid #0f766e;background:#f0fdfa;color:#1f2937"><h2 style="margin-top:0">🔬 Virtual lab for this lesson</h2><p>Do the practical online: plan it, collect results, draw the graph and write it up. Nothing to install: it runs in the browser, so it works on a shared school computer.</p><p style="display:flex;flex-wrap:wrap;gap:8px"></p><p class="small" style="margin:4px 0 0"><b>Quick simulators:</b> <a href="/simulations/play/?s=trends" style="color:#0f766e;font-weight:600">Periodic trends: radius, ionisation energy, electronegativity</a></p></section><div class="card sim" data-sim="trends"></div><section class="step" id="step2"><div class="stephead"><span class="chip">STEP 2 · EXPLORE</span><h2>Why stability increases</h2><span class="mins">8 – 20 min · 27.1.1</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>The cations Mg²⁺ → Ba²⁺ all have a 2+ charge but get <b>larger</b>, so their <b>charge density decreases</b>.</li><li>A small, high-charge-density cation such as Mg²⁺ <b>polarises</b> (distorts) the electron cloud of the large carbonate or nitrate ion.</li><li>This weakens the C–O (or N–O) bonds in the anion, so it breaks up more easily on heating.</li><li>Ba²⁺ polarises the anion least, so BaCO₃ is the most stable.</li></ul></div><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: Polarisation</h3><p>Small Mg²⁺ distorts the CO₃²⁻ electron cloud, weakening C–O bonds, so less energy is needed.</p></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q2. Explain why calcium carbonate decomposes at a lower temperature than barium carbonate. <em>[3]</em></div><textarea data-save="q2_0" data-label="Q2"></textarea><details class="hint"><summary>Support hint</summary>Size, charge density, polarisation.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="2">Save step 2</button><span class="status" id="st2"></span><span class="muted small">This step: 3 marks</span></div><div class="feedback hidden" id="fb2"></div></div></section><section class="step" id="step3"><div class="stephead"><span class="chip">STEP 3 · TEST</span><h2>Practise: products and trends</h2><span class="mins">20 – 32 min · 27.1.1</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Carbonate → oxide + CO₂. Nitrate → oxide + NO₂ + O₂.</li></ul></div><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: How to tackle it</h3><p>Smaller cation → higher charge density → polarises anion more → decomposes at lower temperature.</p></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q3. Which decomposes more easily? <em>[4]</em></div><div class="matchlist"><div class="mrow"><span>MgCO₃ or CaCO₃</span><select class="sel" data-save="q3_0_0" aria-label="MgCO₃ or CaCO₃"><option value="">choose…</option><option>Second</option><option>First</option></select></div><div class="mrow"><span>Ba(NO₃)₂ or Sr(NO₃)₂</span><select class="sel" data-save="q3_0_1" aria-label="Ba(NO₃)₂ or Sr(NO₃)₂"><option value="">choose…</option><option>Second</option><option>First</option></select></div><div class="mrow"><span>CaCO₃ or SrCO₃</span><select class="sel" data-save="q3_0_2" aria-label="CaCO₃ or SrCO₃"><option value="">choose…</option><option>Second</option><option>First</option></select></div><div class="mrow"><span>Mg(NO₃)₂ or Ba(NO₃)₂</span><select class="sel" data-save="q3_0_3" aria-label="Mg(NO₃)₂ or Ba(NO₃)₂"><option value="">choose…</option><option>Second</option><option>First</option></select></div></div></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="3">Save step 3</button><span class="status" id="st3"></span><span class="muted small">This step: 4 marks</span></div><div class="feedback hidden" id="fb3"></div></div></section><section class="step" id="step4"><div class="stephead"><span class="chip">STEP 4 · EXPLAIN</span><h2>Charge density explained</h2><span class="mins">32 – 46 min · 27.1.1</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Charge density = charge ÷ size of the ion.</li><li>Ionic radii (nm): Mg²⁺ 0.072, Ca²⁺ 0.100, Sr²⁺ 0.113, Ba²⁺ 0.136.</li><li>Same charge, larger ion: lower charge density, less distortion of the anion.</li></ul></div><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: How to tackle it</h3><p>Same charge, smaller radius → charge concentrated in smaller volume.</p></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q4. Explain why Mg²⁺ has a higher charge density than Ba²⁺. <em>[2]</em></div><textarea data-save="q4_0" data-label="Q4"></textarea><details class="hint"><summary>Support hint</summary>Charge and size.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="4">Save step 4</button><span class="status" id="st4"></span><span class="muted small">This step: 2 marks</span></div><div class="feedback hidden" id="fb4"></div></div></section><section class="step" id="step5"><div class="stephead"><span class="chip">STEP 5 · CHALLENGE</span><h2>Exam-style challenge: nitrates</h2><span class="mins">46 – 58 min · 27.1.1</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Give the equation and the explanation.</li></ul></div><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: How to tackle it</h3><p>2M(NO₃)₂ → 2MO + 4NO₂ + O₂; explain with polarisation of the nitrate ion by a smaller cation.</p></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q5. Write the equation for the thermal decomposition of calcium nitrate, and explain why it decomposes more easily than barium nitrate. <em>[3]</em></div><textarea data-save="q5_0" data-label="Q5"></textarea><details class="hint"><summary>Support hint</summary>Equation, then charge density and polarisation.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="5">Save step 5</button><span class="status" id="st5"></span><span class="muted small">This step: 3 marks</span></div><div class="feedback hidden" id="fb5"></div></div></section><section class="step" id="step6"><div class="stephead"><span class="chip">STEP 6 · REFLECT</span><h2>Content check</h2><span class="mins">5 min</span></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Exit ticket. Which is more thermally stable, MgCO₃ or BaCO₃? <em>not marked</em></div><textarea data-save="q6_0" data-label="Exit ticket"></textarea></div><h3>Tick, half-tick or cross each statement (not marked)</h3><div class="tl"><span><b class="tl-code">27.1.1</b> I can describe the decomposition of nitrates and carbonates</span><span class="btns"><label class="g"><input type="radio" name="cc0" value="tick" data-save="cc0"><span>✓</span></label><label class="a"><input type="radio" name="cc0" value="half" data-save="cc0"><span>½</span></label><label class="r"><input type="radio" name="cc0" value="cross" data-save="cc0"><span>✗</span></label></span></div><div class="tl"><span><b class="tl-code">27.1.2</b> I can explain the trend in thermal stability</span><span class="btns"><label class="g"><input type="radio" name="cc1" value="tick" data-save="cc1"><span>✓</span></label><label class="a"><input type="radio" name="cc1" value="half" data-save="cc1"><span>½</span></label><label class="r"><input type="radio" name="cc1" value="cross" data-save="cc1"><span>✗</span></label></span></div><div class="q"><div class="ql">Anything not ticked is your revision list. Which will you revise first, and how?</div><textarea data-save="s6rev" data-label="Revision plan"></textarea></div><div class="q"><div class="ql">One question you still have</div><textarea data-save="s6q" data-label="Question"></textarea></div><div class="row"><button type="button" data-step="6">Save step 6</button><span class="status" id="st6"></span><span class="muted small"></span></div><div class="feedback hidden" id="fb6"></div></div></section><section class="card" id="lv-exam" style="border-left:8px solid #7c3aed;background:#f5f3ff;color:#1f2937"><h3 style="margin:0 0 6px">📝 Exam-style questions</h3><p style="margin:0 0 10px">4 questions, 7 marks, written in the style of the Cambridge International AS &amp; A Level Chemistry (9701) papers and based on this lesson. Answer them after the six steps. You get detailed feedback on every answer when you submit.</p><a class="btnlink" style="background:#7c3aed;color:#fff" href="/quizzes/#7295d707-3a8e-577a-a903-ac9a74629f33">Open the exam-style questions</a></section></main><footer>Notes by BioScienceVista, written for the Cambridge International AS &amp; A Level Chemistry (9701) syllabus. Images from Wikimedia Commons (credited under each image). Videos open on YouTube.<br>Prepared by BioScienceVista • Cambridge AS &amp; A Level Chemistry 9701</footer></div>
+<div class="totalbar" id="totalbar">Marked so far: 0 / 14</div>
+<script>var SB_URL = 'https://syfwkraeylsvkavfmiha.supabase.co', SB_KEY = 'sb_publishable_Tm8gdqIuBo1DvcGcpZ8P1Q_L6jyh8y9';
+(function(){
+  var K='bv-reading';
+  function load(){try{return JSON.parse(localStorage.getItem(K))||{};}catch(e){return {};}}
+  function save(o){try{localStorage.setItem(K,JSON.stringify(o));}catch(e){}}
+  var st=load();
+  function apply(){
+    var b=document.body;
+    b.classList.toggle('a11y-big',!!st.big); b.classList.toggle('a11y-dys',!!st.dys); b.classList.toggle('a11y-hc',!!st.hc);
+    document.querySelectorAll('[data-a11y]').forEach(function(x){x.setAttribute('aria-pressed',String(!!st[x.getAttribute('data-a11y')]));});
+  }
+  document.querySelectorAll('[data-a11y]').forEach(function(x){
+    x.addEventListener('click',function(){var k=x.getAttribute('data-a11y'); st[k]=!st[k]; save(st); apply();});
+  });
+  document.querySelectorAll('textarea[data-label]').forEach(function(t){ if(!t.getAttribute('aria-label')) t.setAttribute('aria-label', t.getAttribute('data-label')); });
+  document.querySelectorAll('.stepnotes').forEach(function(c){
+    var b=document.createElement('button'); b.type='button'; b.className='say'; b.setAttribute('aria-label','Read these notes aloud'); b.textContent='🔊';
+    c.insertBefore(b, c.firstChild);
+  });
+  apply();
+})();
+
+var SPEC = {"id": "ACHEM-27-1", "total": 14, "marks": {"1": [{"kind": "text", "id": "q1_0", "q": "Q1", "max": 2, "pts": [["2mg(no3)2 → 2mgo + 4no2 + o2", "2mgo + 4no2 + o2", "4no2", "4no₂"], ["brown", "white residue", "gas", "fumes", "relights"]], "tips": ["Oxide, NO₂ and O₂."]}], "2": [{"kind": "text", "id": "q2_0", "q": "Q2", "max": 3, "pts": [["smaller", "ca2+ is smaller", "ca²⁺ is smaller", "larger ba"], ["charge density"], ["polaris", "polariz", "distort"]], "tips": ["Size, charge density, polarisation."]}], "3": [{"kind": "choice", "id": "q3_0", "q": "Q3", "max": 4, "n": 4, "ans": ["First", "Second", "First", "First"], "tip": "Smaller cation, easier decomposition."}], "4": [{"kind": "text", "id": "q4_0", "q": "Q4", "max": 2, "pts": [["same charge", "2+"], ["smaller", "radius"]], "tips": ["Charge and size."]}], "5": [{"kind": "text", "id": "q5_0", "q": "Q5", "max": 3, "pts": [["2ca(no₃)₂", "2ca(no3)2", "2cao + 4no2", "4no₂"], ["smaller", "charge density"], ["polaris", "distort", "weaken"]], "tips": ["Equation, then charge density and polarisation."]}]}, "models": {"1": [["Q1", "2Mg(NO₃)₂ → 2MgO + 4NO₂ + O₂ [1]; brown fumes (NO₂) are given off / a white solid remains [1]."]], "2": [["Q2", "Ca²⁺ is smaller than Ba²⁺ (same charge) [1], so it has a higher charge density [1]; it polarises the carbonate ion more, weakening its C–O bonds [1]."]], "3": [["Q3", "MgCO₃, Sr(NO₃)₂, CaCO₃ and Mg(NO₃)₂: smaller cations polarise the anion more."]], "4": [["Q4", "Both ions have the same 2+ charge [1], but Mg²⁺ is much smaller, so its charge is concentrated in a smaller volume [1]."]], "5": [["Q5", "2Ca(NO₃)₂ → 2CaO + 4NO₂ + O₂ [1]; Ca²⁺ is smaller with a higher charge density than Ba²⁺ [1], so it polarises the nitrate ion more, weakening its N–O bonds [1]."]], "6": [["Exit ticket", "BaCO₃: Ba²⁺ is larger and polarises the carbonate ion less."]]}};
+var LESSON_ID = SPEC.id, TOTAL_MAX = SPEC.total;
+var FORM = { url: '',
+  lesson: 'entry.278587299', name: 'entry.1904342126', cls: 'entry.386386694', step: 'entry.221444120', answers: 'entry.1787489026' };
+var KEY = LESSON_ID + ':';
+var store = { get: function (k) { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} } };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function norm(s) { return ' ' + String(s || '').toLowerCase().replace(/α/g, ' alpha ').replace(/β/g, ' beta ').replace(/δ\s*[−–-]/g, ' partial negative ').replace(/δ\s*\+/g, ' partial positive ').replace(/₂/g, '2').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+function hit(t, alt) { return alt.split('+').every(function (p) { var core = norm(p).trim(); return t.indexOf(' ' + core + (/\s$/.test(p) ? ' ' : '')) >= 0; }); }
+
+/* read-aloud for notes (UDL) */
+document.querySelectorAll('button.say').forEach(function (b) {
+  if (!('speechSynthesis' in window)) { b.remove(); return; }
+  b.addEventListener('click', function () {
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+    var t = b.parentNode.cloneNode(true); t.querySelectorAll('button').forEach(function (x) { x.remove(); });
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/\s+/g, ' ')); u.rate = 0.95; speechSynthesis.speak(u);
+  });
+});
+
+/* drafts */
+var draft = store.get('draft') || {};
+document.querySelectorAll('[data-save]').forEach(function (inp) {
+  var k = inp.getAttribute('data-save');
+  if (inp.type === 'radio') { if (draft[k] === inp.value) inp.checked = true; } else if (draft[k] != null) inp.value = draft[k];
+  function keep() { if (inp.type !== 'radio' || inp.checked) { draft[k] = inp.value; store.set('draft', draft); } }
+  inp.addEventListener('change', keep); inp.addEventListener('input', keep);
+});
+var who = store.get('who') || {}, nameEl = document.getElementById('sname'), clsEl = document.getElementById('scls');
+nameEl.value = who.name || ''; clsEl.value = who.cls || "A Level Chemistry";
+[nameEl, clsEl].forEach(function (x) { x.addEventListener('input', function () { store.set('who', { name: nameEl.value, cls: clsEl.value }); }); });
+function val(k) { var e = document.querySelector('[data-save="' + k + '"]:not([type=radio])') || document.querySelector('[data-save="' + k + '"]:checked'); return e ? e.value : ''; }
+
+/* marking */
+function mark(n) {
+  var items = SPEC.marks[n]; if (!items) return null;
+  var out = [], missing = 0;
+  items.forEach(function (it) {
+    if (it.kind === 'text') {
+      var raw = val(it.id); if (raw.trim().length < 3) missing++;
+      var t = norm(raw), got = 0, tips = [];
+      it.pts.forEach(function (alts, i) {
+        if (alts.some(function (a) { return hit(t, a); })) got++; else if (it.tips[i] && !it.ms) tips.push(it.tips[i]);
+      });
+      got = Math.min(got, it.max); if (got >= it.max) tips = [];
+      if (it.ms && got < it.max) tips.push('Compare your answer with the mark scheme below.');
+      out.push({ q: it.q, got: got, max: it.max, tip: tips.join(' ') });
+    } else if (it.kind === 'mcq') {
+      var v = val(it.id); if (!v) missing++;
+      out.push({ q: it.q, got: v === it.ans ? 1 : 0, max: 1, tip: v === it.ans ? '' : 'Check the model answer below and why the other options are wrong.' });
+    } else if (it.kind === 'choice') {
+      var right = 0;
+      for (var ci = 0; ci < it.n; ci++) { var cv = val(it.id + '_' + ci); if (!cv) missing++; if (cv === it.ans[ci]) right++; }
+      var g = right === it.n ? it.max : Math.min(it.max - 1, Math.floor(right * it.max / it.n));
+      out.push({ q: it.q, got: g, max: it.max, tip: g < it.max ? it.tip + ' (' + right + ' of ' + it.n + ' right)' : '' });
+    } else if (it.kind === 'rows') {
+      var okr = 0, bad = [];
+      it.rows.forEach(function (row, ri) {
+        var good = true;
+        (row.sel || []).forEach(function (ans, si) { var x = val(it.id + '_r' + ri + '_s' + si); if (!x) missing++; if (x !== ans) good = false; });
+        if (row.pts && row.pts.length) { var raw = val(it.id + '_r' + ri + '_t'); if (raw.trim().length < 3) missing++;
+          var tt = norm(raw); row.pts.forEach(function (alts) { if (!alts.some(function (a) { return hit(tt, a); })) good = false; }); }
+        if (good) okr++; else bad.push(row.label);
+      });
+      out.push({ q: it.q, got: okr, max: it.rows.length, tip: bad.length ? it.tip + ' Check: ' + bad.join(', ') + '.' : '' });
+    } else if (it.kind === 'sort') {
+      var ok = 0, wrong = [];
+      for (var r = 0; r < it.rows; r++) {
+        var all = true;
+        for (var c = 0; c < it.cols; c++) { var x = val('sort' + r + '_' + c); if (!x) missing++; if (it.ans[r][c].indexOf(x) < 0) all = false; }
+        if (all) ok++; else wrong.push(r + 1);
+      }
+      out.push({ q: 'Table', got: ok, max: it.rows, tip: wrong.length ? 'Check row' + (wrong.length > 1 ? 's ' : ' ') + wrong.join(', ') + ' against the notes, then correct it in your book.' : '' });
+    }
+  });
+  var m = { score: 0, max: 0, items: out, missing: missing };
+  out.forEach(function (i) { m.score += i.got; m.max += i.max; });
+  return m;
+}
+var marks = store.get('marks') || {};
+function total() { var s = 0; Object.keys(marks).forEach(function (k) { s += marks[k].score; }); return s; }
+function lead(m) { var p = m.max ? m.score / m.max : 0; return p === 1 ? 'Excellent: full marks.' : p >= 0.6 ? 'Good work. To reach full marks:' : p > 0 ? 'A start. To improve:' : 'Not there yet. Use these to improve:'; }
+function tipsOf(m) { var t = []; m.items.forEach(function (it) { if (it.tip) t.push(it.q + ': ' + it.tip); }); return t; }
+function modelsHtml(n) {
+  var md = SPEC.models[n]; if (!md || !md.length) return '';
+  return '<details class="model" open><summary><b>Model answers: check your work and correct it in your book</b></summary><ul>' +
+    md.map(function (x) { return '<li><b>' + esc(x[0]) + '</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ul></details>';
+}
+function show(n, m) {
+  var box = document.getElementById('fb' + n);
+  if (!m) { box.innerHTML = '<h4>Saved</h4><div>This step is not marked. Well done for completing it.</div>' + modelsHtml(n); box.classList.remove('hidden'); return; }
+  var tips = tipsOf(m);
+  box.innerHTML = '<h4>Marked: ' + m.score + ' / ' + m.max + '</h4><div>' + esc(lead(m)) + '</div>' +
+    (tips.length ? '<ul>' + tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    '<div class="small">' + m.items.map(function (it) { return it.q + ': ' + it.got + '/' + it.max; }).join(' · ') + '</div>' +
+    modelsHtml(n) + '<div class="small">This mark is locked. Your teacher checks every mark and may adjust it.</div>';
+  box.classList.remove('hidden');
+}
+function bar() { document.getElementById('totalbar').textContent = 'Marked so far: ' + total() + ' / ' + TOTAL_MAX; }
+Object.keys(marks).forEach(function (n) { show(Number(n), marks[n]); }); bar();
+
+/* progress dots */
+var saved = store.get('saved') || {};
+['Question', 'Explore', 'Test', 'Explain', 'Challenge', 'Reflect'].forEach(function (s, i) {
+  document.getElementById('dots').insertAdjacentHTML('beforeend', '<a class="dot" id="dot' + (i + 1) + '" href="#step' + (i + 1) + '"><span></span>' + (i + 1) + ' ' + s + '</a>'); });
+function paint() { for (var i = 1; i <= 6; i++) document.getElementById('dot' + i).classList.toggle('done', !!saved[i]); }
+paint();
+
+/* save and send */
+document.querySelectorAll('button[data-step]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var n = Number(btn.getAttribute('data-step')), st = document.getElementById('st' + n);
+    var name = nameEl.value.trim(), cls = clsEl.value.trim();
+    if (!name || !cls) { st.className = 'status err'; st.textContent = 'Type your name and class at the top first.'; nameEl.focus(); return; }
+    var m = mark(n);
+    if (m && !marks[n] && m.missing) { st.className = 'status err'; st.textContent = 'Answer every question in this step first (' + m.missing + ' still empty). Your first save is the mark that counts.'; return; }
+    if (m && !marks[n]) { delete m.missing; marks[n] = m; store.set('marks', marks); }
+    show(n, m ? marks[n] : null); bar();
+    var parts = [], sec = document.getElementById('step' + n);
+    sec.querySelectorAll('select[data-save]').length && parts.push('Table: ' + Array.prototype.map.call(sec.querySelectorAll('tr'), function (tr) {
+      var s = tr.querySelectorAll('select'); return s.length ? Array.prototype.map.call(s, function (x) { return x.value || '-'; }).join('/') : null; }).filter(Boolean).join('; '));
+    sec.querySelectorAll('.opts').forEach(function (o, i) { var c = o.querySelector('input:checked'); parts.push(o.parentNode.querySelector('b').textContent.split(' ')[0] + ': ' + (c ? c.value : '-')); });
+    var fmt = sec.querySelector('[name^=fmt]:checked'); if (fmt) parts.push('Format: ' + fmt.value);
+    if (n === 6) parts.push('Confidence: ' + Array.prototype.map.call(sec.querySelectorAll('.tl'), function (r, i) { return 'O' + (i + 1) + '=' + (val('ob' + i) || '-'); }).join(', '));
+    sec.querySelectorAll('textarea').forEach(function (t) { parts.push(t.getAttribute('data-label') + ': ' + (t.value.trim() || '-').replace(/\s*\n\s*/g, ' / ')); });
+    var fb = Object.keys(marks).sort().map(function (s) { var t = tipsOf(marks[s]); return 'Step ' + s + ' (' + marks[s].score + '/' + marks[s].max + '): ' + lead(marks[s]) + (t.length ? ' ' + t.join(' ') : ''); });
+    var line = '[AUTO A=' + total() + ' TOTAL=' + total() + '/' + TOTAL_MAX + (marks[n] ? ' THIS=' + marks[n].score + '/' + marks[n].max : '') + '] ' + parts.join('  ‖  ') + '  ‖  Feedback: ' + (fb.length ? fb.join(' | ') : 'no marked steps yet.');
+    var body = new URLSearchParams();
+    body.append(FORM.lesson, LESSON_ID); body.append(FORM.name, name); body.append(FORM.cls, cls); body.append(FORM.step, String(n)); body.append(FORM.answers, line);
+    btn.disabled = true; st.className = 'status'; st.textContent = 'Saving...';
+    var time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    fetch(SB_URL + '/rest/v1/lesson_work', { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify({ lesson: LESSON_ID, student_name: name, class_name: cls, step: n, answers: line }) }).then(function (r) { if (!r.ok) throw new Error('save failed'); })
+      .then(function () { btn.disabled = false; st.className = 'status ok'; st.textContent = (marks[n] ? 'Marked and sent' : 'Sent') + ' to your teacher at ' + time; saved[n] = 1; store.set('saved', saved); paint(); })
+      .catch(function () { btn.disabled = false; st.className = 'status err'; st.textContent = 'Not sent. Check your internet and press Save again.'; });
+  });
+});
+</script>
+<script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script><script src="/assets/sb-lesson.js?v=91ade111"></script><script src="/assets/tasktimer.js?v=91ade111" data-auto="lesson"></script>
+<script src="/kit/autosave.js"></script>
+<script src="/kit/download.js"></script>
+<script src="/assets/i18n.js?v=91ade111"></script>
+<script src="/assets/readopts.js?v=91ade111"></script>
+<script src="/assets/listen.js?v=91ade111" defer></script>
+<script src="/assets/toolsdock.js?v=91ade111" defer></script>
+<script src="/assets/helpdock.js?help=1&v=91ade111" defer></script>
+<script src="/assets/support-chat.js?v=91ade111" defer></script>
+<script>window.BV_LESSON = {"path": "achem-27-1", "title": "Thermal decomposition of Group 2 nitrates", "course": "alevel-chem", "courseName": "A Level Chemistry", "subject": "Chemistry", "curriculum": "Cambridge AS & A Level", "unit": "27 Group 2", "topic": "27.1"};</script><script src="/assets/notebook.js?v=91ade111" defer></script>
+<script src="/assets/lesson-feedback.js?v=91ade111" defer></script>
+<script src="/assets/stuck.js?v=91ade111" defer></script>
+<link rel="stylesheet" href="/assets/sixstep.css?v=91ade111"><script src="/assets/sixstep.js?v=91ade111" defer></script>
+<script src="/assets/sim.js?v=91ade111" defer></script>
+<script src="/assets/diagram.js?v=91ade111" defer></script>
+<script src="/assets/shade.js?v=91ade111" defer></script>
+<script src="/assets/qtools.js?v=91ade111" defer></script>
+<script src="/assets/lessonplus.js?v=91ade111" defer></script>
+<script src="/assets/lvideo.js?v=91ade111" defer></script>
+<script src="/assets/lesson-tools.js?v=91ade111"></script>
+<script type="application/json" id="bv-defs">{"thermal decomposition": {"d": "Breaking down a substance by heating it."}, "thermal stability": {"d": "How well a substance resists breaking down when heated."}, "charge density": {"d": "How much charge there is for the size of an ion."}, "polarisation": {"d": "When transverse waves vibrate in only one plane."}, "carbonate": {"d": "A compound containing the CO₃²⁻ ion; it fizzes with acids, giving carbon dioxide."}, "nitrate": {"d": "An ion (NO₃⁻) that plants take in to make proteins."}}</script></body></html>

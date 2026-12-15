@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en"><head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><style id="bv-mobile">img,video,iframe,canvas,svg{max-width:100%}img,video{height:auto}select,input,textarea{max-width:100%}h1,h2,h3,h4{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap;overflow-x:auto}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}html,body{overflow-x:clip}}html body .notes>.say,html body button.say{position:static!important;float:right;margin:0 0 6px 10px!important;padding:2px 7px!important;font-size:.85rem!important;line-height:1.3!important;box-shadow:none!important}.totalbar{padding:3px 12px!important;font-size:.8rem!important}body{padding-bottom:64px}html body #dlkit-btn,html body #dlkit-pdf,html body #bvdock-btn{font-size:0!important;max-width:38px!important;width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;left:auto!important;right:calc(10px + env(safe-area-inset-right,0px))!important;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)!important}#dlkit-btn:hover,#dlkit-pdf:hover,#bvdock-btn:hover,#dlkit-btn:focus-visible,#dlkit-pdf:focus-visible,#bvdock-btn:focus-visible{opacity:1}html body #dlkit-btn{bottom:calc(44px + env(safe-area-inset-bottom,0px))!important}html body #dlkit-pdf{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}html body #bvdock-btn{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}#dlkit-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-pdf::before{content:"PDF";font:700 11px/1 system-ui,Arial,sans-serif}#bvdock-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-toast{bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}html body nav.a11y{display:grid!important;grid-template-columns:max-content repeat(3,max-content);gap:8px;align-items:stretch;justify-content:start;margin:0 0 14px!important}html body nav.a11y>span{align-self:center}html body nav.a11y>span{margin:0 4px 0 0!important;font-size:.95rem}html body nav.a11y button{position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:0!important;padding:6px 14px!important;font-size:.9rem!important;line-height:1.2;text-align:center;white-space:nowrap;border-radius:10px!important;border:2px solid #1f2937!important}html body nav.a11y button::before{font:700 .85rem/1 system-ui,Arial,sans-serif;display:inline-block;min-width:1.4em}nav.a11y button[data-a11y=big]::before{content:"A+"}nav.a11y button[data-a11y=dys]::before{content:"Aa"}nav.a11y button[data-a11y=hc]::before{content:"";width:14px;height:14px;min-width:0!important;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}body.a11y-hc nav.a11y button,html.a11y-hc nav.a11y button{border-color:#fff!important}nav.a11y button[aria-pressed=true]{padding-right:24px!important}nav.a11y button[aria-pressed=true]::after{content:"✓";font-weight:700;position:absolute;top:3px;right:7px;font-size:.8rem}@media (max-width:640px){html body nav.a11y{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;width:100%}html body nav.a11y>span{grid-column:1/-1}html body nav.a11y button{width:100%}html body nav.a11y button{flex-direction:column;gap:2px;white-space:normal;padding:6px 4px!important;font-size:.8rem!important;min-height:56px}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where does the missing oxygen go? Gas exchange · BSV Science</title>
+<style>:root{--ink:#1f2a2a;--teal:#0b7a70;--deep:#0b4f4a;--pale:#e6f2f0;--o2:#1e88e5;--co2:#f57c00;--q:#c2185b;--ch:#6a1b9a;--rf:#558b2f;--bg:#f7faf9;--card:#fff;--line:#cfe3df;--fs:17px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Calibri,Arial,sans-serif;font-size:var(--fs);line-height:1.55;color:var(--ink);background:var(--bg)}
+body.dys{font-family:Verdana,Arial,sans-serif;letter-spacing:.04em;word-spacing:.12em;line-height:1.8}
+body.hc{--bg:#fff;--card:#fff;--pale:#fff;--line:#000;--ink:#000}
+body.hc .card{border:2px solid #000}
+header.top{background:var(--deep);color:#fff;padding:22px 24px 16px}
+header.top h1{margin:0 0 4px;font-family:Cambria,Georgia,serif;font-size:1.9em}
+header.top p{margin:0;opacity:.85}
+.toolbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px;align-items:center}
+.toolbar button,.btn{font:inherit;font-size:.85em;border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.toolbar button:hover,.btn:hover{border-color:var(--teal)}
+.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.small{font-size:.8em;padding:4px 10px}
+.toolbar .sp{flex:1}
+nav.steps{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px;max-width:1100px;margin:0 auto}
+nav.steps button{flex:1;min-width:110px;border:none;border-radius:12px;padding:10px 8px;font:inherit;font-weight:600;color:#fff;cursor:pointer;opacity:.55}
+nav.steps button.on{opacity:1;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+nav.steps button .tick{margin-left:4px}
+main{max-width:1100px;margin:0 auto;padding:0 16px 60px}
+section.step{display:none}section.step.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.card h2{margin:0 0 8px;font-family:Cambria,Georgia,serif;color:var(--deep);font-size:1.35em}
+.card h3{margin:12px 0 6px;color:var(--teal)}
+.tag{display:inline-block;font-size:.72em;font-weight:700;color:#fff;border-radius:10px;padding:2px 10px;margin-bottom:6px;letter-spacing:.04em}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+img.fig{max-width:100%;border-radius:10px;border:1px solid var(--line);background:#fff}
+.cap{font-size:.75em;color:#667;font-style:italic;margin-top:2px}
+.term{border-bottom:2px dotted var(--teal);cursor:help;position:relative}
+.term .tip{display:none;position:absolute;left:0;top:1.6em;width:260px;background:var(--deep);color:#fff;font-size:.82em;padding:8px 10px;border-radius:8px;z-index:30;line-height:1.4}
+.term:hover .tip,.term:focus .tip{display:block}
+.resp{border:1px dashed var(--line);border-radius:12px;padding:10px;margin:8px 0;background:#fbfdfc}
+.resp .q{font-weight:600;margin-bottom:6px}
+.modes{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.modes button{font:inherit;font-size:.78em;border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 9px;cursor:pointer}
+.modes button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.resp textarea{width:100%;min-height:70px;font:inherit;font-size:.95em;border:1px solid var(--line);border-radius:8px;padding:8px}
+.resp canvas{border:1px solid var(--line);border-radius:8px;background:#fff;touch-action:none;max-width:100%}
+.drawtools{display:flex;gap:6px;align-items:center;margin:4px 0;flex-wrap:wrap;font-size:.8em}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #999;cursor:pointer}
+.builder select{font:inherit;font-size:.9em;margin:2px;padding:3px;border-radius:6px;border:1px solid var(--line)}
+.model{display:none;margin-top:8px;background:#eef7ee;border-left:4px solid var(--rf);padding:8px 12px;border-radius:8px;font-size:.93em}
+.model.show{display:block}
+.mcq label{display:block;padding:6px 10px;margin:4px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:#fff}
+.mcq label.right{background:#e8f5e9;border-color:#43a047}.mcq label.wrong{background:#ffebee;border-color:#e53935}
+.fb{font-size:.9em;margin-top:6px}
+.pill{display:inline-block;padding:4px 12px;border-radius:14px;margin:3px;cursor:grab;color:#fff;font-weight:600;font-size:.9em;user-select:none}
+.drop{min-height:40px;border:2px dashed var(--line);border-radius:10px;padding:4px;margin:4px 0;background:#fff}
+.drop.over{border-color:var(--teal);background:var(--pale)}
+.match-row{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;align-items:center;margin:6px 0}
+.feat{background:var(--pale);border-radius:10px;padding:8px 10px;font-weight:600}
+.sim{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;display:block}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0;font-size:.92em}
+.ctrl input[type=range]{width:200px}
+.stat{display:inline-block;background:var(--pale);border-radius:10px;padding:6px 12px;margin:3px;font-weight:600}
+table.data{border-collapse:collapse;width:100%;font-size:.92em;margin:8px 0}
+table.data th{background:var(--teal);color:#fff;padding:6px;text-align:left}
+table.data td{border:1px solid var(--line);padding:5px}
+table.data input{width:80px;font:inherit;font-size:.95em}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#fff8e1;border:1px solid #ffe082;border-radius:20px;padding:4px 12px;margin:3px;font-size:.85em}
+.route{border-radius:14px;padding:14px;color:#fff;cursor:pointer;border:3px solid transparent}
+.route.on{border-color:#222}
+.tl button{font-size:1.4em;border:none;background:none;cursor:pointer;opacity:.35}.tl button.on{opacity:1}
+.choice{display:flex;gap:8px;flex-wrap:wrap}
+.choice button{flex:1;min-width:160px;font:inherit;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px;cursor:pointer}
+.choice button.on{border-color:var(--teal);background:var(--pale)}
+.hidden{display:none}
+.flip{perspective:800px;cursor:pointer;min-height:130px}
+.flip .in{position:relative;width:100%;min-height:130px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:center;text-align:center}
+.flip .f{background:var(--deep);color:#fff;font-weight:700;font-size:1.05em}
+.flip .b{background:var(--pale);transform:rotateY(180deg);font-size:.9em}
+footer{text-align:center;font-size:.75em;color:#778;padding:20px}
+@media print{.toolbar,nav.steps,.modes,.btn{display:none!important}section.step{display:block!important}}
+</style><script src="/assets/icons.js?v=91ade111" defer></script><script src="/assets/search.js?v=91ade111" defer></script><script src="/assets/guard.js?v=91ade111" defer></script></head>
+<body><div id="ev-subj" data-s="b" hidden></div><div style="font:600 14px/1.4 system-ui,Arial,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;max-width:100%;overflow-wrap:anywhere"><a href="/grade-9/#biology" style="color:#15803d;text-decoration:none">← Grade 9 Biology lessons</a> · <a href="/lessons/" style="color:#2d6a4f;text-decoration:none">All classes</a> · <a href="/dashboard/" style="color:#be185d;text-decoration:none">My dashboard</a> · <a href="/" style="color:#2d6a4f;text-decoration:none">BioScienceVista home</a><span style="display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle"><a href="/international-baccalaureate/" style="padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">IB</a><a href="/cambridge-international/" style="padding:2px 10px;border-radius:999px;background:#0369a1;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Cambridge</a><a href="/cbe/" style="padding:2px 10px;border-radius:999px;background:#15803d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Kenya CBE</a><a href="/edexcel/" style="padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Edexcel</a></span></div>
+<header class="top"><h1>Where does the missing oxygen go?</h1><p>Grade 9 Biology • Gas Exchange in Humans • Author: BioScienceVista</p></header>
+<div class="toolbar" role="toolbar" aria-label="Learning tools">
+  <button id="tSmall" title="Smaller text">A−</button><button id="tBig" title="Larger text">A+</button>
+  <button id="tDys">Easy-read font</button><button id="tHc">High contrast</button>
+  <button id="tRead" title="Reads the selected text, or this step">🔊 Read aloud</button>
+  <span class="sp"></span><span class="cap" id="mcqScore"></span>
+  <button id="tSave" class="btn primary">⬇ Download my work</button><button id="tPrint">🖨 Print</button>
+</div>
+<nav class="steps">
+  <button data-go="s1" data-label="Questioner" style="background:var(--q)">1 Question</button>
+  <button data-go="s2" data-label="Explorer" style="background:var(--o2)">2 Explore</button>
+  <button data-go="s3" data-label="Tester" style="background:var(--co2)">3 Test</button>
+  <button data-go="s4" data-label="Explainer" style="background:var(--teal)">4 Explain</button>
+  <button data-go="s5" data-label="Challenger" style="background:var(--ch)">5 Challenge</button>
+  <button data-go="s6" data-label="Reflector" style="background:var(--rf)">6 Reflect</button>
+</nav>
+<div class="card lv-media"><h3>📺 Videos for this lesson</h3><div style="display:flex;gap:12px;align-items:center"><a class="btn sm" href="https://www.youtube.com/results?search_query=Where+does+the+missing+oxygen+go+Gas+exchange+Unit+6+Transport+and+gas+exchange+extra" target="_blank" rel="noopener">▶ Find videos on this topic</a>
+<svg role="img" aria-label="QR code" style="width:72px;height:72px;background:#fff;border-radius:6px;flex:none" version="1.1" viewBox="0 0 51 51" xmlns="http://www.w3.org/2000/svg"><path d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM10,1H11V2H10zM11,1H12V2H11zM12,1H13V2H12zM15,1H16V2H15zM16,1H17V2H16zM17,1H18V2H17zM20,1H21V2H20zM21,1H22V2H21zM24,1H25V2H24zM31,1H32V2H31zM32,1H33V2H32zM34,1H35V2H34zM36,1H37V2H36zM37,1H38V2H37zM38,1H39V2H38zM41,1H42V2H41zM43,1H44V2H43zM44,1H45V2H44zM45,1H46V2H45zM46,1H47V2H46zM47,1H48V2H47zM48,1H49V2H48zM49,1H50V2H49zM1,2H2V3H1zM7,2H8V3H7zM10,2H11V3H10zM11,2H12V3H11zM12,2H13V3H12zM13,2H14V3H13zM14,2H15V3H14zM15,2H16V3H15zM16,2H17V3H16zM18,2H19V3H18zM19,2H20V3H19zM23,2H24V3H23zM24,2H25V3H24zM26,2H27V3H26zM28,2H29V3H28zM30,2H31V3H30zM31,2H32V3H31zM34,2H35V3H34zM37,2H38V3H37zM38,2H39V3H38zM39,2H40V3H39zM40,2H41V3H40zM41,2H42V3H41zM43,2H44V3H43zM49,2H50V3H49zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM9,3H10V4H9zM10,3H11V4H10zM12,3H13V4H12zM13,3H14V4H13zM15,3H16V4H15zM16,3H17V4H16zM22,3H23V4H22zM23,3H24V4H23zM24,3H25V4H24zM25,3H26V4H25zM26,3H27V4H26zM29,3H30V4H29zM30,3H31V4H30zM33,3H34V4H33zM36,3H37V4H36zM37,3H38V4H37zM40,3H41V4H40zM41,3H42V4H41zM43,3H44V4H43zM45,3H46V4H45zM46,3H47V4H46zM47,3H48V4H47zM49,3H50V4H49zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM9,4H10V5H9zM10,4H11V5H10zM11,4H12V5H11zM12,4H13V5H12zM13,4H14V5H13zM14,4H15V5H14zM19,4H20V5H19zM20,4H21V5H20zM22,4H23V5H22zM25,4H26V5H25zM26,4H27V5H26zM30,4H31V5H30zM34,4H35V5H34zM36,4H37V5H36zM37,4H38V5H37zM38,4H39V5H38zM40,4H41V5H40zM43,4H44V5H43zM45,4H46V5H45zM46,4H47V5H46zM47,4H48V5H47zM49,4H50V5H49zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM9,5H10V6H9zM10,5H11V6H10zM12,5H13V6H12zM14,5H15V6H14zM15,5H16V6H15zM18,5H19V6H18zM19,5H20V6H19zM22,5H23V6H22zM23,5H24V6H23zM24,5H25V6H24zM25,5H26V6H25zM26,5H27V6H26zM27,5H28V6H27zM29,5H30V6H29zM30,5H31V6H30zM31,5H32V6H31zM33,5H34V6H33zM36,5H37V6H36zM38,5H39V6H38zM43,5H44V6H43zM45,5H46V6H45zM46,5H47V6H46zM47,5H48V6H47zM49,5H50V6H49zM1,6H2V7H1zM7,6H8V7H7zM9,6H10V7H9zM12,6H13V7H12zM13,6H14V7H13zM15,6H16V7H15zM16,6H17V7H16zM17,6H18V7H17zM18,6H19V7H18zM20,6H21V7H20zM23,6H24V7H23zM27,6H28V7H27zM28,6H29V7H28zM32,6H33V7H32zM35,6H36V7H35zM38,6H39V7H38zM39,6H40V7H39zM43,6H44V7H43zM49,6H50V7H49zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM25,7H26V8H25zM27,7H28V8H27zM29,7H30V8H29zM31,7H32V8H31zM33,7H34V8H33zM35,7H36V8H35zM37,7H38V8H37zM39,7H40V8H39zM41,7H42V8H41zM43,7H44V8H43zM44,7H45V8H44zM45,7H46V8H45zM46,7H47V8H46zM47,7H48V8H47zM48,7H49V8H48zM49,7H50V8H49zM9,8H10V9H9zM10,8H11V9H10zM12,8H13V9H12zM13,8H14V9H13zM17,8H18V9H17zM18,8H19V9H18zM19,8H20V9H19zM23,8H24V9H23zM27,8H28V9H27zM28,8H29V9H28zM29,8H30V9H29zM33,8H34V9H33zM38,8H39V9H38zM1,9H2V10H1zM3,9H4V10H3zM4,9H5V10H4zM5,9H6V10H5zM6,9H7V10H6zM7,9H8V10H7zM10,9H11V10H10zM13,9H14V10H13zM18,9H19V10H18zM21,9H22V10H21zM23,9H24V10H23zM24,9H25V10H24zM25,9H26V10H25zM26,9H27V10H26zM27,9H28V10H27zM30,9H31V10H30zM36,9H37V10H36zM37,9H38V10H37zM38,9H39V10H38zM40,9H41V10H40zM41,9H42V10H41zM43,9H44V10H43zM44,9H45V10H44zM45,9H46V10H45zM46,9H47V10H46zM47,9H48V10H47zM2,10H3V11H2zM3,10H4V11H3zM4,10H5V11H4zM10,10H11V11H10zM11,10H12V11H11zM12,10H13V11H12zM13,10H14V11H13zM16,10H17V11H16zM20,10H21V11H20zM22,10H23V11H22zM23,10H24V11H23zM24,10H25V11H24zM25,10H26V11H25zM26,10H27V11H26zM30,10H31V11H30zM31,10H32V11H31zM32,10H33V11H32zM36,10H37V11H36zM38,10H39V11H38zM40,10H41V11H40zM42,10H43V11H42zM43,10H44V11H43zM47,10H48V11H47zM48,10H49V11H48zM1,11H2V12H1zM2,11H3V12H2zM3,11H4V12H3zM4,11H5V12H4zM5,11H6V12H5zM6,11H7V12H6zM7,11H8V12H7zM10,11H11V12H10zM12,11H13V12H12zM13,11H14V12H13zM15,11H16V12H15zM18,11H19V12H18zM20,11H21V12H20zM21,11H22V12H21zM23,11H24V12H23zM25,11H26V12H25zM27,11H28V12H27zM28,11H29V12H28zM29,11H30V12H29zM32,11H33V12H32zM35,11H36V12H35zM36,11H37V12H36zM38,11H39V12H38zM39,11H40V12H39zM45,11H46V12H45zM47,11H48V12H47zM48,11H49V12H48zM49,11H50V12H49zM2,12H3V13H2zM3,12H4V13H3zM4,12H5V13H4zM5,12H6V13H5zM10,12H11V13H10zM13,12H14V13H13zM14,12H15V13H14zM15,12H16V13H15zM16,12H17V13H16zM18,12H19V13H18zM19,12H20V13H19zM20,12H21V13H20zM26,12H27V13H26zM27,12H28V13H27zM29,12H30V13H29zM33,12H34V13H33zM36,12H37V13H36zM39,12H40V13H39zM45,12H46V13H45zM46,12H47V13H46zM48,12H49V13H48zM2,13H3V14H2zM3,13H4V14H3zM6,13H7V14H6zM7,13H8V14H7zM8,13H9V14H8zM11,13H12V14H11zM15,13H16V14H15zM16,13H17V14H16zM17,13H18V14H17zM18,13H19V14H18zM22,13H23V14H22zM23,13H24V14H23zM25,13H26V14H25zM27,13H28V14H27zM30,13H31V14H30zM32,13H33V14H32zM36,13H37V14H36zM37,13H38V14H37zM40,13H41V14H40zM41,13H42V14H41zM46,13H47V14H46zM47,13H48V14H47zM48,13H49V14H48zM2,14H3V15H2zM3,14H4V15H3zM4,14H5V15H4zM6,14H7V15H6zM15,14H16V15H15zM16,14H17V15H16zM18,14H19V15H18zM20,14H21V15H20zM21,14H22V15H21zM23,14H24V15H23zM25,14H26V15H25zM26,14H27V15H26zM29,14H30V15H29zM30,14H31V15H30zM31,14H32V15H31zM32,14H33V15H32zM33,14H34V15H33zM36,14H37V15H36zM37,14H38V15H37zM38,14H39V15H38zM43,14H44V15H43zM44,14H45V15H44zM45,14H46V15H45zM46,14H47V15H46zM47,14H48V15H47zM48,14H49V15H48zM1,15H2V16H1zM5,15H6V16H5zM7,15H8V16H7zM8,15H9V16H8zM10,15H11V16H10zM11,15H12V16H11zM12,15H13V16H12zM18,15H19V16H18zM19,15H20V16H19zM21,15H22V16H21zM22,15H23V16H22zM23,15H24V16H23zM24,15H25V16H24zM25,15H26V16H25zM27,15H28V16H27zM28,15H29V16H28zM30,15H31V16H30zM31,15H32V16H31zM34,15H35V16H34zM35,15H36V16H35zM36,15H37V16H36zM37,15H38V16H37zM39,15H40V16H39zM41,15H42V16H41zM47,15H48V16H47zM48,15H49V16H48zM49,15H50V16H49zM3,16H4V17H3zM4,16H5V17H4zM9,16H10V17H9zM10,16H11V17H10zM12,16H13V17H12zM13,16H14V17H13zM18,16H19V17H18zM19,16H20V17H19zM20,16H21V17H20zM21,16H22V17H21zM23,16H24V17H23zM24,16H25V17H24zM28,16H29V17H28zM30,16H31V17H30zM35,16H36V17H35zM39,16H40V17H39zM40,16H41V17H40zM44,16H45V17H44zM45,16H46V17H45zM49,16H50V17H49zM3,17H4V18H3zM4,17H5V18H4zM6,17H7V18H6zM7,17H8V18H7zM9,17H10V18H9zM11,17H12V18H11zM12,17H13V18H12zM14,17H15V18H14zM15,17H16V18H15zM16,17H17V18H16zM18,17H19V18H18zM19,17H20V18H19zM21,17H22V18H21zM22,17H23V18H22zM24,17H25V18H24zM25,17H26V18H25zM29,17H30V18H29zM32,17H33V18H32zM33,17H34V18H33zM34,17H35V18H34zM35,17H36V18H35zM36,17H37V18H36zM37,17H38V18H37zM38,17H39V18H38zM39,17H40V18H39zM40,17H41V18H40zM41,17H42V18H41zM42,17H43V18H42zM43,17H44V18H43zM44,17H45V18H44zM46,17H47V18H46zM47,17H48V18H47zM1,18H2V19H1zM5,18H6V19H5zM9,18H10V19H9zM10,18H11V19H10zM11,18H12V19H11zM13,18H14V19H13zM14,18H15V19H14zM15,18H16V19H15zM16,18H17V19H16zM17,18H18V19H17zM20,18H21V19H20zM22,18H23V19H22zM24,18H25V19H24zM26,18H27V19H26zM28,18H29V19H28zM29,18H30V19H29zM30,18H31V19H30zM33,18H34V19H33zM35,18H36V19H35zM38,18H39V19H38zM43,18H44V19H43zM45,18H46V19H45zM2,19H3V20H2zM3,19H4V20H3zM4,19H5V20H4zM5,19H6V20H5zM6,19H7V20H6zM7,19H8V20H7zM8,19H9V20H8zM9,19H10V20H9zM10,19H11V20H10zM11,19H12V20H11zM13,19H14V20H13zM15,19H16V20H15zM19,19H20V20H19zM20,19H21V20H20zM21,19H22V20H21zM23,19H24V20H23zM24,19H25V20H24zM27,19H28V20H27zM29,19H30V20H29zM31,19H32V20H31zM32,19H33V20H32zM33,19H34V20H33zM34,19H35V20H34zM37,19H38V20H37zM39,19H40V20H39zM40,19H41V20H40zM42,19H43V20H42zM46,19H47V20H46zM49,19H50V20H49zM3,20H4V21H3zM5,20H6V21H5zM6,20H7V21H6zM8,20H9V21H8zM10,20H11V21H10zM12,20H13V21H12zM16,20H17V21H16zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM21,20H22V21H21zM24,20H25V21H24zM26,20H27V21H26zM27,20H28V21H27zM29,20H30V21H29zM30,20H31V21H30zM32,20H33V21H32zM33,20H34V21H33zM38,20H39V21H38zM40,20H41V21H40zM41,20H42V21H41zM44,20H45V21H44zM45,20H46V21H45zM48,20H49V21H48zM1,21H2V22H1zM2,21H3V22H2zM3,21H4V22H3zM4,21H5V22H4zM5,21H6V22H5zM7,21H8V22H7zM8,21H9V22H8zM10,21H11V22H10zM13,21H14V22H13zM14,21H15V22H14zM15,21H16V22H15zM16,21H17V22H16zM19,21H20V22H19zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM25,21H26V22H25zM27,21H28V22H27zM30,21H31V22H30zM31,21H32V22H31zM37,21H38V22H37zM38,21H39V22H38zM39,21H40V22H39zM41,21H42V22H41zM42,21H43V22H42zM47,21H48V22H47zM49,21H50V22H49zM4,22H5V23H4zM5,22H6V23H5zM10,22H11V23H10zM15,22H16V23H15zM17,22H18V23H17zM19,22H20V23H19zM22,22H23V23H22zM23,22H24V23H23zM24,22H25V23H24zM26,22H27V23H26zM27,22H28V23H27zM28,22H29V23H28zM29,22H30V23H29zM31,22H32V23H31zM32,22H33V23H32zM33,22H34V23H33zM36,22H37V23H36zM37,22H38V23H37zM42,22H43V23H42zM43,22H44V23H43zM44,22H45V23H44zM45,22H46V23H45zM46,22H47V23H46zM3,23H4V24H3zM4,23H5V24H4zM5,23H6V24H5zM6,23H7V24H6zM7,23H8V24H7zM8,23H9V24H8zM9,23H10V24H9zM10,23H11V24H10zM11,23H12V24H11zM12,23H13V24H12zM14,23H15V24H14zM15,23H16V24H15zM16,23H17V24H16zM17,23H18V24H17zM19,23H20V24H19zM21,23H22V24H21zM22,23H23V24H22zM23,23H24V24H23zM24,23H25V24H24zM25,23H26V24H25zM26,23H27V24H26zM27,23H28V24H27zM29,23H30V24H29zM33,23H34V24H33zM34,23H35V24H34zM35,23H36V24H35zM36,23H37V24H36zM37,23H38V24H37zM39,23H40V24H39zM41,23H42V24H41zM42,23H43V24H42zM43,23H44V24H43zM44,23H45V24H44zM45,23H46V24H45zM48,23H49V24H48zM49,23H50V24H49zM1,24H2V25H1zM5,24H6V25H5zM9,24H10V25H9zM12,24H13V25H12zM14,24H15V25H14zM16,24H17V25H16zM17,24H18V25H17zM18,24H19V25H18zM20,24H21V25H20zM21,24H22V25H21zM23,24H24V25H23zM27,24H28V25H27zM28,24H29V25H28zM29,24H30V25H29zM30,24H31V25H30zM33,24H34V25H33zM34,24H35V25H34zM41,24H42V25H41zM45,24H46V25H45zM48,24H49V25H48zM2,25H3V26H2zM3,25H4V26H3zM4,25H5V26H4zM5,25H6V26H5zM7,25H8V26H7zM9,25H10V26H9zM11,25H12V26H11zM13,25H14V26H13zM14,25H15V26H14zM17,25H18V26H17zM19,25H20V26H19zM21,25H22V26H21zM22,25H23V26H22zM23,25H24V26H23zM25,25H26V26H25zM27,25H28V26H27zM30,25H31V26H30zM31,25H32V26H31zM32,25H33V26H32zM35,25H36V26H35zM36,25H37V26H36zM37,25H38V26H37zM39,25H40V26H39zM41,25H42V26H41zM43,25H44V26H43zM45,25H46V26H45zM47,25H48V26H47zM48,25H49V26H48zM49,25H50V26H49zM1,26H2V27H1zM2,26H3V27H2zM3,26H4V27H3zM4,26H5V27H4zM5,26H6V27H5zM9,26H10V27H9zM12,26H13V27H12zM14,26H15V27H14zM15,26H16V27H15zM17,26H18V27H17zM19,26H20V27H19zM20,26H21V27H20zM23,26H24V27H23zM27,26H28V27H27zM29,26H30V27H29zM30,26H31V27H30zM31,26H32V27H31zM34,26H35V27H34zM37,26H38V27H37zM38,26H39V27H38zM40,26H41V27H40zM41,26H42V27H41zM45,26H46V27H45zM46,26H47V27H46zM47,26H48V27H47zM48,26H49V27H48zM49,26H50V27H49zM1,27H2V28H1zM2,27H3V28H2zM5,27H6V28H5zM6,27H7V28H6zM7,27H8V28H7zM8,27H9V28H8zM9,27H10V28H9zM11,27H12V28H11zM13,27H14V28H13zM15,27H16V28H15zM16,27H17V28H16zM18,27H19V28H18zM19,27H20V28H19zM21,27H22V28H21zM23,27H24V28H23zM24,27H25V28H24zM25,27H26V28H25zM26,27H27V28H26zM27,27H28V28H27zM28,27H29V28H28zM33,27H34V28H33zM34,27H35V28H34zM35,27H36V28H35zM36,27H37V28H36zM37,27H38V28H37zM39,27H40V28H39zM40,27H41V28H40zM41,27H42V28H41zM42,27H43V28H42zM43,27H44V28H43zM44,27H45V28H44zM45,27H46V28H45zM47,27H48V28H47zM48,27H49V28H48zM49,27H50V28H49zM1,28H2V29H1zM2,28H3V29H2zM3,28H4V29H3zM6,28H7V29H6zM15,28H16V29H15zM18,28H19V29H18zM22,28H23V29H22zM25,28H26V29H25zM29,28H30V29H29zM30,28H31V29H30zM31,28H32V29H31zM33,28H34V29H33zM35,28H36V29H35zM36,28H37V29H36zM41,28H42V29H41zM49,28H50V29H49zM1,29H2V30H1zM4,29H5V30H4zM6,29H7V30H6zM7,29H8V30H7zM8,29H9V30H8zM10,29H11V30H10zM11,29H12V30H11zM14,29H15V30H14zM16,29H17V30H16zM17,29H18V30H17zM18,29H19V30H18zM19,29H20V30H19zM20,29H21V30H20zM22,29H23V30H22zM25,29H26V30H25zM26,29H27V30H26zM27,29H28V30H27zM31,29H32V30H31zM32,29H33V30H32zM34,29H35V30H34zM35,29H36V30H35zM36,29H37V30H36zM37,29H38V30H37zM38,29H39V30H38zM40,29H41V30H40zM41,29H42V30H41zM43,29H44V30H43zM45,29H46V30H45zM46,29H47V30H46zM2,30H3V31H2zM3,30H4V31H3zM4,30H5V31H4zM5,30H6V31H5zM6,30H7V31H6zM8,30H9V31H8zM9,30H10V31H9zM10,30H11V31H10zM12,30H13V31H12zM15,30H16V31H15zM17,30H18V31H17zM19,30H20V31H19zM22,30H23V31H22zM23,30H24V31H23zM24,30H25V31H24zM30,30H31V31H30zM31,30H32V31H31zM33,30H34V31H33zM36,30H37V31H36zM38,30H39V31H38zM41,30H42V31H41zM42,30H43V31H42zM43,30H44V31H43zM44,30H45V31H44zM3,31H4V32H3zM5,31H6V32H5zM7,31H8V32H7zM9,31H10V32H9zM12,31H13V32H12zM16,31H17V32H16zM17,31H18V32H17zM19,31H20V32H19zM20,31H21V32H20zM23,31H24V32H23zM26,31H27V32H26zM30,31H31V32H30zM32,31H33V32H32zM33,31H34V32H33zM34,31H35V32H34zM35,31H36V32H35zM36,31H37V32H36zM39,31H40V32H39zM40,31H41V32H40zM42,31H43V32H42zM43,31H44V32H43zM44,31H45V32H44zM45,31H46V32H45zM48,31H49V32H48zM49,31H50V32H49zM2,32H3V33H2zM4,32H5V33H4zM5,32H6V33H5zM9,32H10V33H9zM12,32H13V33H12zM13,32H14V33H13zM15,32H16V33H15zM16,32H17V33H16zM22,32H23V33H22zM24,32H25V33H24zM26,32H27V33H26zM27,32H28V33H27zM31,32H32V33H31zM32,32H33V33H32zM34,32H35V33H34zM36,32H37V33H36zM38,32H39V33H38zM41,32H42V33H41zM3,33H4V34H3zM4,33H5V34H4zM6,33H7V34H6zM7,33H8V34H7zM13,33H14V34H13zM14,33H15V34H14zM15,33H16V34H15zM18,33H19V34H18zM21,33H22V34H21zM22,33H23V34H22zM24,33H25V34H24zM26,33H27V34H26zM28,33H29V34H28zM30,33H31V34H30zM31,33H32V34H31zM36,33H37V34H36zM37,33H38V34H37zM38,33H39V34H38zM40,33H41V34H40zM42,33H43V34H42zM44,33H45V34H44zM45,33H46V34H45zM47,33H48V34H47zM49,33H50V34H49zM2,34H3V35H2zM5,34H6V35H5zM6,34H7V35H6zM9,34H10V35H9zM10,34H11V35H10zM12,34H13V35H12zM16,34H17V35H16zM17,34H18V35H17zM22,34H23V35H22zM23,34H24V35H23zM24,34H25V35H24zM25,34H26V35H25zM26,34H27V35H26zM27,34H28V35H27zM31,34H32V35H31zM32,34H33V35H32zM34,34H35V35H34zM37,34H38V35H37zM38,34H39V35H38zM40,34H41V35H40zM42,34H43V35H42zM44,34H45V35H44zM48,34H49V35H48zM1,35H2V36H1zM3,35H4V36H3zM5,35H6V36H5zM7,35H8V36H7zM8,35H9V36H8zM10,35H11V36H10zM11,35H12V36H11zM14,35H15V36H14zM15,35H16V36H15zM19,35H20V36H19zM22,35H23V36H22zM28,35H29V36H28zM30,35H31V36H30zM31,35H32V36H31zM36,35H37V36H36zM37,35H38V36H37zM38,35H39V36H38zM39,35H40V36H39zM43,35H44V36H43zM44,35H45V36H44zM46,35H47V36H46zM48,35H49V36H48zM49,35H50V36H49zM3,36H4V37H3zM4,36H5V37H4zM8,36H9V37H8zM15,36H16V37H15zM17,36H18V37H17zM19,36H20V37H19zM20,36H21V37H20zM22,36H23V37H22zM23,36H24V37H23zM25,36H26V37H25zM27,36H28V37H27zM28,36H29V37H28zM29,36H30V37H29zM30,36H31V37H30zM33,36H34V37H33zM34,36H35V37H34zM38,36H39V37H38zM39,36H40V37H39zM41,36H42V37H41zM48,36H49V37H48zM49,36H50V37H49zM4,37H5V38H4zM7,37H8V38H7zM8,37H9V38H8zM12,37H13V38H12zM13,37H14V38H13zM14,37H15V38H14zM15,37H16V38H15zM16,37H17V38H16zM17,37H18V38H17zM19,37H20V38H19zM21,37H22V38H21zM22,37H23V38H22zM23,37H24V38H23zM26,37H27V38H26zM27,37H28V38H27zM30,37H31V38H30zM34,37H35V38H34zM35,37H36V38H35zM36,37H37V38H36zM37,37H38V38H37zM39,37H40V38H39zM40,37H41V38H40zM41,37H42V38H41zM42,37H43V38H42zM44,37H45V38H44zM45,37H46V38H45zM47,37H48V38H47zM49,37H50V38H49zM1,38H2V39H1zM4,38H5V39H4zM5,38H6V39H5zM6,38H7V39H6zM9,38H10V39H9zM10,38H11V39H10zM14,38H15V39H14zM16,38H17V39H16zM19,38H20V39H19zM20,38H21V39H20zM22,38H23V39H22zM23,38H24V39H23zM24,38H25V39H24zM25,38H26V39H25zM26,38H27V39H26zM27,38H28V39H27zM30,38H31V39H30zM31,38H32V39H31zM36,38H37V39H36zM38,38H39V39H38zM41,38H42V39H41zM42,38H43V39H42zM43,38H44V39H43zM44,38H45V39H44zM2,39H3V40H2zM6,39H7V40H6zM7,39H8V40H7zM9,39H10V40H9zM10,39H11V40H10zM14,39H15V40H14zM17,39H18V40H17zM20,39H21V40H20zM23,39H24V40H23zM24,39H25V40H24zM26,39H27V40H26zM28,39H29V40H28zM30,39H31V40H30zM32,39H33V40H32zM34,39H35V40H34zM35,39H36V40H35zM36,39H37V40H36zM37,39H38V40H37zM38,39H39V40H38zM39,39H40V40H39zM40,39H41V40H40zM41,39H42V40H41zM42,39H43V40H42zM43,39H44V40H43zM44,39H45V40H44zM48,39H49V40H48zM49,39H50V40H49zM2,40H3V41H2zM3,40H4V41H3zM4,40H5V41H4zM9,40H10V41H9zM10,40H11V41H10zM11,40H12V41H11zM12,40H13V41H12zM14,40H15V41H14zM17,40H18V41H17zM19,40H20V41H19zM20,40H21V41H20zM22,40H23V41H22zM26,40H27V41H26zM27,40H28V41H27zM29,40H30V41H29zM33,40H34V41H33zM34,40H35V41H34zM35,40H36V41H35zM38,40H39V41H38zM41,40H42V41H41zM42,40H43V41H42zM43,40H44V41H43zM44,40H45V41H44zM48,40H49V41H48zM1,41H2V42H1zM2,41H3V42H2zM3,41H4V42H3zM7,41H8V42H7zM8,41H9V42H8zM9,41H10V42H9zM11,41H12V42H11zM12,41H13V42H12zM14,41H15V42H14zM15,41H16V42H15zM18,41H19V42H18zM19,41H20V42H19zM20,41H21V42H20zM21,41H22V42H21zM23,41H24V42H23zM24,41H25V42H24zM25,41H26V42H25zM26,41H27V42H26zM27,41H28V42H27zM30,41H31V42H30zM31,41H32V42H31zM32,41H33V42H32zM35,41H36V42H35zM36,41H37V42H36zM37,41H38V42H37zM38,41H39V42H38zM40,41H41V42H40zM41,41H42V42H41zM42,41H43V42H42zM43,41H44V42H43zM44,41H45V42H44zM45,41H46V42H45zM46,41H47V42H46zM47,41H48V42H47zM9,42H10V43H9zM11,42H12V43H11zM12,42H13V43H12zM13,42H14V43H13zM17,42H18V43H17zM18,42H19V43H18zM19,42H20V43H19zM20,42H21V43H20zM23,42H24V43H23zM27,42H28V43H27zM29,42H30V43H29zM30,42H31V43H30zM31,42H32V43H31zM36,42H37V43H36zM41,42H42V43H41zM45,42H46V43H45zM1,43H2V44H1zM2,43H3V44H2zM3,43H4V44H3zM4,43H5V44H4zM5,43H6V44H5zM6,43H7V44H6zM7,43H8V44H7zM10,43H11V44H10zM11,43H12V44H11zM12,43H13V44H12zM13,43H14V44H13zM14,43H15V44H14zM15,43H16V44H15zM20,43H21V44H20zM23,43H24V44H23zM25,43H26V44H25zM27,43H28V44H27zM28,43H29V44H28zM30,43H31V44H30zM32,43H33V44H32zM35,43H36V44H35zM39,43H40V44H39zM41,43H42V44H41zM43,43H44V44H43zM45,43H46V44H45zM47,43H48V44H47zM48,43H49V44H48zM49,43H50V44H49zM1,44H2V45H1zM7,44H8V45H7zM9,44H10V45H9zM10,44H11V45H10zM12,44H13V45H12zM13,44H14V45H13zM16,44H17V45H16zM17,44H18V45H17zM18,44H19V45H18zM19,44H20V45H19zM22,44H23V45H22zM23,44H24V45H23zM27,44H28V45H27zM28,44H29V45H28zM29,44H30V45H29zM31,44H32V45H31zM33,44H34V45H33zM34,44H35V45H34zM35,44H36V45H35zM38,44H39V45H38zM39,44H40V45H39zM41,44H42V45H41zM45,44H46V45H45zM48,44H49V45H48zM1,45H2V46H1zM3,45H4V46H3zM4,45H5V46H4zM5,45H6V46H5zM7,45H8V46H7zM9,45H10V46H9zM11,45H12V46H11zM14,45H15V46H14zM16,45H17V46H16zM17,45H18V46H17zM18,45H19V46H18zM19,45H20V46H19zM23,45H24V46H23zM24,45H25V46H24zM25,45H26V46H25zM26,45H27V46H26zM27,45H28V46H27zM36,45H37V46H36zM37,45H38V46H37zM39,45H40V46H39zM41,45H42V46H41zM42,45H43V46H42zM43,45H44V46H43zM44,45H45V46H44zM45,45H46V46H45zM46,45H47V46H46zM47,45H48V46H47zM49,45H50V46H49zM1,46H2V47H1zM3,46H4V47H3zM4,46H5V47H4zM5,46H6V47H5zM7,46H8V47H7zM9,46H10V47H9zM10,46H11V47H10zM13,46H14V47H13zM14,46H15V47H14zM15,46H16V47H15zM16,46H17V47H16zM17,46H18V47H17zM18,46H19V47H18zM20,46H21V47H20zM21,46H22V47H21zM22,46H23V47H22zM23,46H24V47H23zM24,46H25V47H24zM28,46H29V47H28zM29,46H30V47H29zM30,46H31V47H30zM31,46H32V47H31zM32,46H33V47H32zM36,46H37V47H36zM37,46H38V47H37zM38,46H39V47H38zM40,46H41V47H40zM41,46H42V47H41zM42,46H43V47H42zM43,46H44V47H43zM44,46H45V47H44zM45,46H46V47H45zM46,46H47V47H46zM47,46H48V47H47zM49,46H50V47H49zM1,47H2V48H1zM3,47H4V48H3zM4,47H5V48H4zM5,47H6V48H5zM7,47H8V48H7zM9,47H10V48H9zM12,47H13V48H12zM15,47H16V48H15zM17,47H18V48H17zM21,47H22V48H21zM23,47H24V48H23zM24,47H25V48H24zM25,47H26V48H25zM26,47H27V48H26zM28,47H29V48H28zM32,47H33V48H32zM35,47H36V48H35zM39,47H40V48H39zM42,47H43V48H42zM43,47H44V48H43zM44,47H45V48H44zM46,47H47V48H46zM1,48H2V49H1zM7,48H8V49H7zM12,48H13V49H12zM14,48H15V49H14zM15,48H16V49H15zM17,48H18V49H17zM19,48H20V49H19zM20,48H21V49H20zM21,48H22V49H21zM22,48H23V49H22zM23,48H24V49H23zM25,48H26V49H25zM28,48H29V49H28zM30,48H31V49H30zM35,48H36V49H35zM36,48H37V49H36zM39,48H40V49H39zM40,48H41V49H40zM41,48H42V49H41zM42,48H43V49H42zM43,48H44V49H43zM49,48H50V49H49zM1,49H2V50H1zM2,49H3V50H2zM3,49H4V50H3zM4,49H5V50H4zM5,49H6V50H5zM6,49H7V50H6zM7,49H8V50H7zM9,49H10V50H9zM16,49H17V50H16zM17,49H18V50H17zM18,49H19V50H18zM21,49H22V50H21zM24,49H25V50H24zM25,49H26V50H25zM26,49H27V50H26zM29,49H30V50H29zM32,49H33V50H32zM33,49H34V50H33zM34,49H35V50H34zM35,49H36V50H35zM36,49H37V50H36zM37,49H38V50H37zM41,49H42V50H41zM42,49H43V50H42zM46,49H47V50H46zM47,49H48V50H47zM48,49H49V50H48zM49,49H50V50H49z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg><span class="small muted">Scan to watch on your phone.</span></div></div><style>.lv-vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}.lv-v{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 8px rgba(15,23,42,.06)}.lv-v>p{margin:0;padding:10px 12px 12px}.lv-v.on{grid-column:1/-1}.lv-frame{position:relative;padding-top:56.25%;background:#0f172a;overflow:hidden}.lv-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:radial-gradient(circle,#1e3a8a,#0f172a);color:#fff;font:700 1rem system-ui;cursor:pointer;padding:12px}.lv-slides{max-height:80vh;overflow:auto;margin-top:10px;padding:8px;background:#f8fafc;border-radius:10px}.lv-qr{display:inline-block;vertical-align:middle;margin-left:8px}</style><script src="/assets/media.js?v=91ade111" defer></script><main>
+
+<!-- ================= 1 QUESTION ================= -->
+<link rel="stylesheet" href="/assets/slides.css?v=91ade111"><div id="lv-deck" class="card"><p class="small muted">Loading the lesson slides…</p></div><script src="/assets/slides.js?v=91ade111" defer></script><section class="step" id="s1">
+ <div class="card"><span class="tag" style="background:var(--q)">STEP 1 • QUESTION</span>
+  <h2>The case of the missing oxygen</h2>
+  <div class="grid g2">
+   <div>
+    <p>Every breath you take in is about <b>21% oxygen</b>. Every breath you push out is only about <b>16% oxygen</b> — and it has about <b>100 times more carbon dioxide</b>.</p>
+    <svg viewBox="0 0 420 240" style="width:100%;max-width:440px" role="img" aria-label="Bar chart: oxygen 21% inhaled, 16% exhaled; carbon dioxide 0.04% inhaled, 4% exhaled">
+     <line x1="50" y1="200" x2="410" y2="200" stroke="#999"/>
+     <g font-size="12" fill="#444"><text x="10" y="205">0</text><text x="10" y="125">10</text><text x="10" y="45">20</text></g>
+     <line x1="45" y1="120" x2="410" y2="120" stroke="#eee"/><line x1="45" y1="40" x2="410" y2="40" stroke="#eee"/>
+     <rect x="80" y="32" width="50" height="168" fill="#90caf9"/><text x="105" y="26" text-anchor="middle" font-size="13">21</text>
+     <rect x="135" y="72" width="50" height="128" fill="#0b7a70"/><text x="160" y="66" text-anchor="middle" font-size="13">16</text>
+     <rect x="260" y="199.7" width="50" height="0.3" fill="#90caf9"/><text x="285" y="192" text-anchor="middle" font-size="13">0.04</text>
+     <rect x="315" y="168" width="50" height="32" fill="#0b7a70"/><text x="340" y="162" text-anchor="middle" font-size="13">4</text>
+     <g font-size="13" fill="#333"><text x="132" y="220" text-anchor="middle">Oxygen (%)</text><text x="312" y="220" text-anchor="middle">Carbon dioxide (%)</text></g>
+     <rect x="120" y="228" width="10" height="10" fill="#90caf9"/><text x="135" y="237" font-size="11">Inhaled</text><rect x="200" y="228" width="10" height="10" fill="#0b7a70"/><text x="215" y="237" font-size="11">Exhaled</text>
+    </svg>
+   </div>
+   <div>
+    <h3>Watch the limewater test</h3>
+    <p>Limewater turns <b>cloudy</b> when carbon dioxide bubbles through it. Press the buttons to bubble air through each tube.</p>
+    <canvas id="lime" class="sim" width="460" height="230" aria-label="Limewater animation"></canvas>
+    <div class="ctrl"><button class="btn" id="limeA">Bubble room air (A)</button><button class="btn" id="limeB">Bubble breathed-out air (B)</button><button class="btn small" id="limeR">Reset</button></div>
+   </div>
+  </div>
+  <div class="resp" data-id="hyp" data-q="Your hypothesis: Where do you think the missing oxygen goes, and where does the extra carbon dioxide come from?" data-starters="I think the oxygen goes into the|blood,cells,lungs,stomach|because|... The extra carbon dioxide comes from|respiration in cells,the air,the heart"></div>
+ </div>
+ <div class="card"><h2>What do you already know?</h2><p class="cap">Pick an answer. You get instant feedback — try again as many times as you like.</p>
+  <div class="grid g3">
+   <div class="mcq" data-id="d1" data-ans="2" data-fb="We breathe out nitrogen, some oxygen, carbon dioxide and water vapour." data-wrong="We breathe out much more than carbon dioxide — look at the chart.|Look at the chart: what else is in breathed-out air?||The chart shows exhaled air still has 16% oxygen."><p><b>D1.</b> Which gases are in the air we breathe out?</p><o>Only carbon dioxide</o><o>Carbon dioxide and water only</o><o>Nitrogen, oxygen, carbon dioxide and water vapour</o><o>Air with no oxygen</o></div>
+   <div class="mcq" data-id="d2" data-ans="1" data-fb="Particles spread out from where there are more of them to where there are fewer." data-wrong="Think of perfume spreading across a room — from where to where?||No pump is needed — particles move on their own.|It happens all the time, not only when breathing in."><p><b>D2.</b> Gas particles spread out…</p><o>from low to high concentration</o><o>from high to low concentration</o><o>only when pumped</o><o>only when we breathe in</o></div>
+   <div class="mcq" data-id="d3" data-ans="2" data-fb="The alveoli are tiny air sacs surrounded by capillaries." data-wrong="The trachea is an airway — its walls are too thick.|The bronchi are airways leading into each lung.||The heart pumps blood but does not take in oxygen from air."><p><b>D3.</b> Where does oxygen enter the blood?</p><o>Trachea</o><o>Bronchi</o><o>Alveoli</o><o>Heart</o></div>
+  </div>
+ </div>
+ <div class="card"><h2>Our big question</h2>
+  <p style="font-size:1.25em;font-family:Cambria,serif;color:var(--q)"><b>How does oxygen get from the air in your lungs into your blood — and why is it so fast?</b></p>
+  <div class="resp" data-id="wonder" data-modes="type,speak" data-q="Wonder Wall: write one question YOU want answered today."></div>
+  <button class="btn primary" data-next="s2">I'm ready to explore →</button>
+ </div>
+</section>
+
+<!-- ================= 2 EXPLORE ================= -->
+<section class="step" id="s2">
+ <div class="card"><span class="tag" style="background:var(--o2)">STEP 2 • EXPLORE</span>
+  <h2>Investigating gas exchange</h2>
+  <p>Zoom in: air travels down to millions of tiny air sacs called <span class="term" tabindex="0">alveoli<span class="tip">Alveolus (plural alveoli): a tiny air sac at the end of a bronchiole where gas exchange happens.</span></span>. Each one is wrapped in <span class="term" tabindex="0">capillaries<span class="tip">The narrowest blood vessels. Their walls are one cell thick.</span></span>.</p>
+  <div class="grid g2">
+   <div><img loading="lazy" decoding="async" class="fig" src="/assets/img/5e05cdad5596dd34e347.jpg" alt="Alveoli wrapped in capillaries"><div class="cap">OpenStax Anatomy &amp; Physiology 2e, CC BY 4.0</div></div>
+   <div>
+    <h3>Evidence B: the diffusion beaker</h3>
+    <p>Drop the dye and watch the particles. Then answer Q1.</p>
+    <canvas id="beaker" class="sim" width="440" height="260" aria-label="Diffusion of dye particles in water"></canvas>
+    <div class="ctrl"><button class="btn" id="dye">💧 Drop the dye</button><span class="cap">Each dot is a dye particle moving randomly.</span></div>
+   </div>
+  </div>
+  <div class="resp" data-id="q1" data-q="Q1. Where were the dye particles most concentrated at the start? Where did they move to?" data-model="They started concentrated where the dye was dropped and spread out into the rest of the water — from a higher concentration to a lower concentration."></div>
+ </div>
+ <div class="card"><h2>Evidence A: which way will each gas move?</h2>
+  <p>The numbers show the <b>relative concentration</b> of each gas. Use them to predict which way oxygen and carbon dioxide move across the wall.</p>
+  <img loading="lazy" decoding="async" class="fig" src="/assets/img/412f99e9d9f2d3e5ae02.png" alt="Concentration diagram: alveolus oxygen 100, carbon dioxide 40; arriving blood oxygen 40, carbon dioxide 46; leaving blood oxygen 100, carbon dioxide 40">
+  <div class="grid g2" style="margin-top:10px">
+   <div><b style="color:var(--o2)">Oxygen moves…</b><div class="choice" data-id="dirO2"><button data-v="in">alveolus → blood</button><button data-v="out">blood → alveolus</button><button data-v="none">it does not move</button></div><div class="fb" id="fbO2"></div></div>
+   <div><b style="color:var(--co2)">Carbon dioxide moves…</b><div class="choice" data-id="dirCO2"><button data-v="in">alveolus → blood</button><button data-v="out">blood → alveolus</button><button data-v="none">it does not move</button></div><div class="fb" id="fbCO2"></div></div>
+  </div>
+  <div class="resp" data-id="q4" data-q="Q4. Why does the blood LEAVING the capillary have 100 units of oxygen and only 40 units of carbon dioxide?" data-model="Oxygen diffused into the blood until the blood reached the same concentration as the alveolus air; carbon dioxide diffused out of the blood into the alveolus."></div>
+  <div class="resp" data-id="q5" data-q="Q5. Predict: what would happen if the blood stopped flowing — or you held your breath?" data-model="The concentrations on both sides would become equal. The concentration gradient would disappear, so diffusion would slow down and stop."></div>
+  <div class="resp" data-id="q6" data-q="Q6. Write a Claim–Evidence–Reasoning (CER) paragraph about oxygen." data-starters="Claim: Oxygen moves from the|alveolus,blood|into the|blood,alveolus|. Evidence: the oxygen concentration is|100,40|in the alveolus and|40,100|in the arriving blood. Reasoning: particles move from|higher to lower,lower to higher|concentration by|diffusion,active transport|" data-model="Claim: oxygen diffuses from the alveolus into the blood. Evidence: oxygen is 100 in the alveolus air but only 40 in the arriving blood. Reasoning: particles move by diffusion from a higher to a lower concentration, down a concentration gradient. Diffusion is passive, so no energy is needed."></div>
+  <div class="card" style="background:var(--pale)"><b>Challenge:</b> In hospital, a patient breathes 40% oxygen instead of 21%. Predict what happens to the oxygen gradient and the speed of diffusion.
+   <div class="resp" data-id="q2ch" data-modes="type,speak" data-q="My prediction:" data-model="The alveolar oxygen concentration rises, so the concentration gradient between alveolus and blood becomes steeper and oxygen diffuses into the blood faster."></div></div>
+  <button class="btn primary" data-next="s3">Test my ideas →</button>
+ </div>
+</section>
+
+<!-- ================= 3 TEST ================= -->
+<section class="step" id="s3">
+ <div class="card"><span class="tag" style="background:var(--co2)">STEP 3 • TEST</span>
+  <h2>Become an alveolus — the simulation</h2>
+  <p>This is the same model as the classroom role-play. Blue dots are <b style="color:var(--o2)">oxygen</b>, orange dots are <b style="color:var(--co2)">carbon dioxide</b>. They move randomly and can cross the thin wall.</p>
+  <canvas id="alv" class="sim" width="900" height="360" aria-label="Simulation of oxygen and carbon dioxide diffusing between alveolus and capillary"></canvas>
+  <div class="ctrl">
+   <button class="btn primary" id="alvRun">▶ Run</button><button class="btn" id="alvReset">↺ Reset</button>
+   <label><input type="checkbox" id="vent"> Breathing (ventilation) ON</label>
+   <label><input type="checkbox" id="flow"> Blood flow ON</label>
+  </div>
+  <div><span class="stat" id="sA">—</span><span class="stat" id="sB">—</span><span class="stat" id="sX">—</span></div>
+  <h3>Your test</h3>
+  <ol><li><b>Round 1:</b> leave breathing and blood flow OFF. Run for about 20 seconds. Watch the numbers.</li><li><b>Round 2:</b> press Reset, switch BOTH on, and run again.</li></ol>
+  <div class="resp" data-id="t1" data-q="Did molecules move only one way? What happened to the speed of exchange at the end of Round 1?" data-model="Molecules crossed in both directions, but more oxygen moved into the blood than out (net movement). As the numbers on each side became similar, the gradient disappeared and exchange slowed and almost stopped."></div>
+  <div class="resp" data-id="t2" data-q="What did breathing and blood flow do in Round 2? Why does this matter for your body?" data-model="Breathing brought in fresh oxygen and removed carbon dioxide; blood flow carried oxygen away and brought carbon dioxide. Together they kept a steep concentration gradient, so gas exchange carried on quickly."></div>
+  <div class="resp" data-id="t3" data-modes="type,speak,draw" data-q="Evaluate the model: what does it get wrong about real alveoli?" data-model="Real molecules are far smaller and faster; the real wall is two cells thick and moist (gases dissolve first); there are millions of alveoli; oxygen is picked up by haemoglobin in red blood cells."></div>
+  <button class="btn primary" data-next="s4">Explain it →</button>
+ </div>
+</section>
+
+<!-- ================= 4 EXPLAIN ================= -->
+<section class="step" id="s4">
+ <div class="card"><span class="tag" style="background:var(--teal)">STEP 4 • EXPLAIN</span>
+  <h2>The science</h2>
+  <div class="grid g2">
+   <div>
+    <p><b>Watch:</b> a 1-minute animation of gas exchange (MedlinePlus). Scan the code or click the link.</p>
+    <p><img loading="lazy" decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAADUUlEQVR4Xu1cXW6jQAy2C9I+grQH6FHIDfZIq94sHCUHqBQeIxF59dkeklZVBvpQOYu/B4rKKHX84d/xlIW2YHzZspqIcv1jpH5SP/f4xvswseOAO7sQER/o6neONu2xim/ofxO2fj44a2b9E4yLjD1+TL9nGfuzO+/haL9LfqvYqv+fWc+sxgkMAra7mWg4qTnjQbHpjKc1/Axf6/FBnk6ED9QIjdzCPxPR+GrGXRBa/hXYtfwTs7z1RKL+eHwVoeFUDNuwa/2sQDT9GHseZ7u5BaFmsUJ0bWXsG7hrLJiS3zqi8Usi5yL1cG7ky4ujETlGkz/leYzWjdOgqdWF1WoFoVdgtfctkNTnY0TTT6u1EI2aTFl9dBYezj0XVq8sWMJWR0WTP+WpQAQF0SCAemqURsr0sROBdfsDXZL++cnsF/FXo67K3YDQGflzY6xaJr08TX5riOZP3H5BrUK5NM6dblgtLDntdw0C8nvLms1Tz8a50w3O3Uln/lxHQH61IYmAaw652KoabInETnf65xoC8gu7NIe85FIWhAur7rMzv1qBgPyaB/as6lN/o5AMx53+eQUC8qu8IXX2+KteueRXnjprHpb1UR0B+bXS10nWgkit1t215dROd8bfGqLxW+TpLsx/l06044rBjRY7SRd2S44q/1rsTX7fX7DiVnf1bX+/2PRSE2f8XYVo789S6zqrTqN1stw1W5KFwin9cw0B+dX66K7/rLcLobormPnVWkTj1+UZe8TaHlzarBXS6ROzbhdqOu0jWkHlX429yW/zG0zU6sAGCH3H1AYuh2bmu/mcDunX3vTz7N/Xu5LLEIfdaS/DCl6zDG9xZfytIdr74H2LW/zV/QXbFVwK41v3Mvd/K4jG74sNNytsILZMQssbMxPG3e2BdbICyr8Je5P/8/kFR/fe8lAmdIQmBGbF3vTz7N93ya/0kEo5qYKsSqeuyHIuPBj7zK/qiP0+gEsMuSP+MpeupBy1SNKTKrHlr2Nv8n84ndCJHTJjTLrL+GdR1/RL3EHvTT//x/e1IUrFbcgdrNohFXfSGX/riPY+wH6X5GnqCQkzy8hEMpxxIHRqMfq8DLlHkz/leYxljH0d8v8zPF/9uwlpL48RTT//APnVMT+vO48fAAAAAElFTkSuQmCC" alt="QR code to the MedlinePlus gas exchange animation" style="width:120px"><br><a href="https://medlineplus.gov/ency/anatomyvideos/000059.htm" target="_blank" rel="noopener">MedlinePlus: Gas exchange animation</a></p>
+    <p>Tap each card to reveal the meaning.</p>
+    <div class="grid g2">
+     <div class="flip"><div class="in"><div class="f">Gas exchange</div><div class="b">Oxygen moves into the blood and carbon dioxide moves out of the blood, across the alveoli, by diffusion.</div></div></div>
+     <div class="flip"><div class="in"><div class="f">Diffusion</div><div class="b">The net movement of particles from a higher to a lower concentration. It is passive: no energy needed.</div></div></div>
+     <div class="flip"><div class="in"><div class="f">Concentration gradient</div><div class="b">The difference in concentration between two places. Steeper gradient = faster diffusion.</div></div></div>
+     <div class="flip"><div class="in"><div class="f">Ventilation</div><div class="b">Breathing: moving air in and out, keeping oxygen high and CO₂ low in the alveoli.</div></div></div>
+    </div>
+   </div>
+   <div><img loading="lazy" decoding="async" class="fig" src="/assets/img/e4d786b01405617bec47.png" alt="Completed concentration diagram with oxygen diffusing in and carbon dioxide diffusing out"><div class="cap">Diagram: BioScienceVista</div></div>
+  </div>
+  <h3>Complete the key sentences — drag (or tap, then tap a gap)</h3>
+  <div class="dd" data-id="gap1" data-fb="Great — that's the core explanation of gas exchange.">
+   <div class="drop bank" style="border-style:solid">
+    <span class="pill" id="w1" data-k="alv" style="background:var(--teal)">alveolus</span><span class="pill" id="w2" data-k="blood" style="background:var(--teal)">blood</span><span class="pill" id="w3" data-k="higher" style="background:var(--teal)">higher</span><span class="pill" id="w4" data-k="diff" style="background:var(--teal)">diffusion</span><span class="pill" id="w5" data-k="grad" style="background:var(--teal)">concentration gradient</span><span class="pill" id="w6" data-k="flow" style="background:var(--teal)">blood flow</span>
+   </div>
+   <p>Oxygen moves from the <span class="drop" data-accept="alv" style="display:inline-block;min-width:110px"></span> into the <span class="drop" data-accept="blood" style="display:inline-block;min-width:110px"></span> because its concentration is <span class="drop" data-accept="higher" style="display:inline-block;min-width:110px"></span> in the alveolus. This process is called <span class="drop" data-accept="diff" style="display:inline-block;min-width:110px"></span>. Breathing and <span class="drop" data-accept="flow" style="display:inline-block;min-width:110px"></span> keep the <span class="drop" data-accept="grad" style="display:inline-block;min-width:180px"></span> steep.</p>
+   <button class="btn check">Check</button><div class="fb"></div>
+  </div>
+  <div class="resp" data-id="def" data-q="In your own words (or a labelled sketch), define gas exchange." data-model="Gas exchange is the movement of oxygen from the alveoli into the blood and of carbon dioxide from the blood into the alveoli, by diffusion."></div>
+  <button class="btn primary" data-next="s5">Take on the challenge →</button>
+ </div>
+</section>
+
+<!-- ================= 5 CHALLENGE ================= -->
+<section class="step" id="s5">
+ <div class="card"><span class="tag" style="background:var(--ch)">STEP 5 • CHALLENGE</span>
+  <h2>Design an efficient alveolus</h2>
+  <p>A company wants to build an artificial lung. Switch on each design feature and watch the gas-exchange meter. For each feature, explain it as <b>feature → so that → which means</b>.</p>
+  <div class="grid g2">
+   <div>
+    <canvas id="design" class="sim" width="460" height="320" aria-label="Alveolus designer"></canvas>
+    <div style="margin-top:6px"><b>Gas exchange rate:</b> <span id="meterTxt">10%</span><div style="background:#eee;border-radius:8px;height:18px"><div id="meter" style="height:18px;border-radius:8px;background:linear-gradient(90deg,#f57c00,#43a047);width:10%;transition:width .4s"></div></div></div>
+   </div>
+   <div id="feats">
+    <label class="feat" style="display:block;margin:6px 0"><input type="checkbox" data-f="sa"> Folded into millions of tiny sacs (large surface area)</label>
+    <label class="feat" style="display:block;margin:6px 0"><input type="checkbox" data-f="thin"> Walls one cell thick</label>
+    <label class="feat" style="display:block;margin:6px 0"><input type="checkbox" data-f="moist"> Moist lining</label>
+    <label class="feat" style="display:block;margin:6px 0"><input type="checkbox" data-f="cap"> Dense capillary network</label>
+    <label class="feat" style="display:block;margin:6px 0"><input type="checkbox" data-f="vent"> Continuous breathing (ventilation)</label>
+    <div class="fb" id="featFb"></div>
+   </div>
+  </div>
+  <h3>Match each feature to its advantage</h3>
+  <div class="dd" data-id="match1" data-fb="You've linked every structure to its function.">
+   <div class="drop bank" style="border-style:solid">
+    <span class="pill" id="m1" data-k="sa" style="background:var(--ch)">more molecules cross at the same time</span>
+    <span class="pill" id="m2" data-k="thin" style="background:var(--ch)">short diffusion distance</span>
+    <span class="pill" id="m3" data-k="moist" style="background:var(--ch)">gases dissolve before diffusing</span>
+    <span class="pill" id="m4" data-k="cap" style="background:var(--ch)">oxygen carried away, gradient stays steep</span>
+    <span class="pill" id="m5" data-k="vent" style="background:var(--ch)">fresh air keeps O₂ high and CO₂ low</span>
+   </div>
+   <div class="match-row"><div class="feat">Large surface area</div><div class="drop" data-accept="sa"></div></div>
+   <div class="match-row"><div class="feat">Walls one cell thick</div><div class="drop" data-accept="thin"></div></div>
+   <div class="match-row"><div class="feat">Moist lining</div><div class="drop" data-accept="moist"></div></div>
+   <div class="match-row"><div class="feat">Dense capillary network</div><div class="drop" data-accept="cap"></div></div>
+   <div class="match-row"><div class="feat">Continuous ventilation</div><div class="drop" data-accept="vent"></div></div>
+   <button class="btn check">Check</button><div class="fb"></div>
+  </div>
+  <div class="resp" data-id="design" data-modes="draw,type,speak" data-q="Show your own efficient alveolus: draw and label it, OR describe it. Include at least four features, each linked to a function." data-model="Large surface area (millions of alveoli) → more molecules diffuse at once; walls one cell thick → short diffusion distance; moist lining → gases dissolve; rich capillary network → gradient maintained; ventilation → gradient maintained."></div>
+ </div>
+ <div class="card"><h2>Apply it: Amani's breathlessness</h2>
+  <div class="grid g2"><div><p>Amani is 58 and smoked for 35 years. She becomes breathless after climbing one flight of stairs. Her doctor diagnoses <b>emphysema</b>: the walls between her alveoli have broken down.</p></div>
+   <div><img loading="lazy" decoding="async" class="fig" src="/assets/img/66284d7bad1ccb9dd656.png" alt="A: many small healthy alveoli. B: a few large damaged air spaces"></div></div>
+  <p><b>Choose where to start.</b> You can move up at any time.</p>
+  <div class="choice" data-id="route">
+   <button data-v="base" style="border-color:#7cb342">⛺ <b>Base Camp</b><br><span class="cap">Labelled picture + starters</span></button>
+   <button data-v="ridge" style="border-color:#1e88e5">🧗 <b>Ridge</b><br><span class="cap">Explain using key words</span></button>
+   <button data-v="summit" style="border-color:#6a1b9a">🏔 <b>Summit</b><br><span class="cap">Predict and evaluate</span></button>
+  </div>
+  <div id="r-base" class="route-q hidden">
+   <div class="mcq" data-id="c1" data-ans="0" data-fb="Many small sacs give a much larger total surface." data-wrong="|Count the edges: lots of small circles have more total wall than a few big spaces."><p><b>1.</b> Which diagram has the larger total surface area?</p><o>A (healthy)</o><o>B (damaged)</o></div>
+   <div class="resp" data-id="c2" data-modes="build,type" data-starters="Less surface area means|more,less|oxygen can diffuse into the blood each second so Amani|gets enough,does not get enough|oxygen." data-q="2. Complete the sentence." data-model="Less surface area means less oxygen can diffuse into the blood each second, so Amani does not get enough oxygen."></div>
+  </div>
+  <div id="r-ridge" class="route-q hidden">
+   <div class="resp" data-id="c3" data-q="3. Explain why Amani becomes breathless when she climbs stairs." data-model="Broken-down walls give fewer, larger air spaces, so the surface area is smaller and less oxygen diffuses into the blood per second. Climbing stairs, her muscles need more oxygen for respiration, so she cannot get enough and breathes harder."></div>
+   <div class="resp" data-id="c4" data-q="4. Amani is given extra oxygen through a mask. Use the term 'concentration gradient' to explain how this helps." data-model="It raises the oxygen concentration in her alveoli, making the concentration gradient between alveoli and blood steeper, so oxygen diffuses into the blood faster."></div>
+  </div>
+  <div id="r-summit" class="route-q hidden">
+   <div class="resp" data-id="c5" data-q="5. Pneumonia fills some alveoli with fluid. Predict two ways this reduces gas exchange." data-model="Fluid-filled alveoli cannot fill with fresh air, so less surface area is available; the fluid increases the diffusion distance; the gradient falls in those alveoli."></div>
+   <div class="resp" data-id="c6" data-q="6. Evaluate: 'Breathing faster will completely solve Amani's problem.'" data-model="Partly true: faster breathing keeps the alveolar oxygen higher, so the gradient stays steeper. But it cannot replace the lost surface area, and the damage is permanent, so it will not completely solve the problem — and breathing faster takes extra effort."></div>
+  </div>
+  <button class="btn primary" data-next="s6" style="margin-top:12px">Check and reflect →</button>
+ </div>
+</section>
+
+<!-- ================= 6 REFLECT ================= -->
+<section class="step" id="s6">
+ <div class="card"><span class="tag" style="background:var(--rf)">STEP 6 • REFLECT</span>
+  <h2>Independent check</h2>
+  <p class="cap">Try every question first, then submit to see the model answer and mark yourself in green pen in your book.</p>
+  <div class="mcq" data-id="k1" data-ans="1" data-fb="Oxygen diffuses from the alveoli into the blood." data-wrong="Oxygen goes the other way.||Gas exchange is passive diffusion, not active transport.|The bronchi are airways; exchange happens in the alveoli."><p><b>1.</b> Which describes the movement of oxygen in the lungs? [1]</p><o>From the blood into the alveoli by diffusion</o><o>From the alveoli into the blood by diffusion</o><o>From the alveoli into the blood by active transport</o><o>From the bronchi into the blood by diffusion</o></div>
+  <div class="resp" data-id="k2" data-q="2. Define gas exchange. [2]" data-model="Movement of oxygen into the blood and carbon dioxide out of the blood (1) across the alveoli / a gas exchange surface by diffusion (1)."></div>
+  <div class="resp" data-id="k3" data-q="3. Describe what is meant by diffusion. [2]" data-model="The net movement of particles (1) from a higher concentration to a lower concentration / down a concentration gradient (1)."></div>
+  <div class="resp" data-id="k4" data-q="4. Using Evidence A, explain why carbon dioxide moves from the blood into the alveolus. [3]" data-model="CO₂ moves from the blood to the alveolus (1). Its concentration is 46 in the arriving blood but 40 in the alveolus (1), so it diffuses from higher to lower concentration (1)."></div>
+  <div class="resp" data-id="k5" data-q="5. Explain how two features of the alveoli make gas exchange efficient. [4]" data-model="Any two, feature (1) + explanation (1): large surface area → more molecules diffuse at once; walls one cell thick → short diffusion distance; moist lining → gases dissolve; good blood supply / ventilation → steep concentration gradient maintained."></div>
+  <div class="resp" data-id="k6" data-q="6. At the top of a high mountain, each breath has fewer oxygen molecules. (a) Explain why less oxygen diffuses into a climber's blood. (b) Suggest why the climber breathes faster. [3]" data-model="(a) Lower oxygen concentration in the alveoli (1) gives a less steep concentration gradient, so diffusion is slower (1). (b) Breathing faster brings in more fresh air and keeps the alveolar oxygen higher, maintaining the gradient (1)."></div>
+ </div>
+ <div class="card"><h2>Exit ticket: back to the puzzle</h2>
+  <div class="resp" data-id="exit" data-q="In two sentences (or a labelled sketch), explain why exhaled air has less oxygen and more carbon dioxide than inhaled air." data-model="Oxygen diffuses from the alveoli into the blood because it is more concentrated in the air, so less is breathed out. Carbon dioxide made by respiration diffuses from the blood into the alveoli, where it is less concentrated, and is breathed out."></div>
+  <h3>How confident are you? (tap a light)</h3>
+  <p>I can define gas exchange <span class="tl" data-id="tl1" data-label="Define gas exchange"><button data-v="red">🔴</button><button data-v="amber">🟠</button><button data-v="green">🟢</button></span></p>
+  <p>I can describe which way O₂ and CO₂ move, and why <span class="tl" data-id="tl2" data-label="Describe gas movement"><button data-v="red">🔴</button><button data-v="amber">🟠</button><button data-v="green">🟢</button></span></p>
+  <p>I can explain how alveoli are adapted <span class="tl" data-id="tl3" data-label="Explain adaptations"><button data-v="red">🔴</button><button data-v="amber">🟠</button><button data-v="green">🟢</button></span></p>
+  <div class="resp" data-id="still" data-modes="type,speak" data-q="One question I still have:"></div>
+  <h3>Your inquiry badges</h3><div id="badges"></div>
+  <button class="btn primary" data-next="s6">Finish ✓</button>
+  <p class="cap">When you finish, press <b>⬇ Download my work</b> at the top and hand the file in (or print it).</p>
+ </div>
+</section>
+<section class="card" id="cbe-labs" style="border-left:8px solid #0f766e;background:#f0fdfa;color:#1f2937"><h2 style="margin-top:0">🔬 Virtual lab for this lesson</h2><p>Do the practical online: plan it, collect results, draw the graph and write it up. Nothing to install: it runs in the browser, so it works on a shared school computer.</p><p style="display:flex;flex-wrap:wrap;gap:8px"></p><p class="small" style="margin:4px 0 0"><b>Quick simulators:</b> <a href="/simulations/play/?s=spirometer" style="color:#0f766e;font-weight:600">Spirometer: tidal volume, ventilation rate and exercise</a> · <a href="/simulations/play/?s=gasxsim" style="color:#0f766e;font-weight:600">Gas exchange in the alveoli: surface area, concentration gradient and wall thickness</a></p></section><div class="card sim" data-sim="spirometer"></div></main>
+<footer>Author: BioScienceVista • Images 2309 from OpenStax <i>Anatomy and Physiology 2e</i> (openstax.org), CC BY 4.0 • Other diagrams by BioScienceVista</footer>
+<script>window.PAGE_KEY='gasx-l1';</script>
+<script>// ===== shared student-page toolkit (BioScienceVista) =====
+const KEY = window.PAGE_KEY || 'page';
+const store = (() => { let mem = {}; try { mem = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  return { get: k => mem[k], set: (k, v) => { mem[k] = v; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} }, all: () => mem }; })();
+const $ = (s, r = document) => r.querySelector(s); const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => k === 'class' ? e.className = v : e.setAttribute(k, v)); e.innerHTML = html; return e; };
+
+// ---- toolbar ----
+function initToolbar() {
+  let fs = store.get('_fs') || 17; const setFs = () => document.documentElement.style.setProperty('--fs', fs + 'px'); setFs();
+  $('#tSmall').onclick = () => { fs = Math.max(14, fs - 1); setFs(); store.set('_fs', fs); };
+  $('#tBig').onclick = () => { fs = Math.min(24, fs + 1); setFs(); store.set('_fs', fs); };
+  $('#tDys').onclick = () => document.body.classList.toggle('dys');
+  $('#tHc').onclick = () => document.body.classList.toggle('hc');
+  $('#tRead').onclick = () => {
+    if (!('speechSynthesis' in window)) { alert('Read-aloud is not available in this browser.'); return; }
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+    const sel = String(window.getSelection()); const sec = $('section.step.on');
+    const u = new SpeechSynthesisUtterance(sel || (sec ? sec.innerText.slice(0, 3000) : ''));
+    u.rate = 0.95; speechSynthesis.speak(u);
+  };
+  $('#tSave').onclick = downloadWork;
+  $('#tPrint').onclick = () => window.print();
+}
+// ---- steps ----
+function initSteps() {
+  const btns = $$('nav.steps button');
+  const show = id => { btns.forEach(b => b.classList.toggle('on', b.dataset.go === id)); $$('section.step').forEach(s => s.classList.toggle('on', s.id === id)); store.set('_step', id); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  btns.forEach(b => b.onclick = () => show(b.dataset.go));
+  $$('[data-next]').forEach(b => b.onclick = () => { markDone(b.closest('section').id); show(b.dataset.next); });
+  show(store.get('_step') || btns[0].dataset.go);
+  (store.get('_done') || []).forEach(id => tick(id));
+}
+function tick(id) { const b = $(`nav.steps button[data-go="${id}"]`); if (b && !b.querySelector('.tick')) b.insertAdjacentHTML('beforeend', '<span class="tick">✓</span>'); }
+function markDone(id) { const d = store.get('_done') || []; if (!d.includes(id)) { d.push(id); store.set('_done', d); } tick(id); renderBadges(); }
+function renderBadges() { const box = $('#badges'); if (!box) return; const d = store.get('_done') || [];
+  box.innerHTML = d.length ? d.map(id => `<span class="badge">🏅 ${($(`nav.steps button[data-go="${id}"]`) || {}).dataset?.label || id}</span>`).join('') : '<span class="cap">Finish a step to earn your first badge.</span>'; }
+
+// ---- multi-mode response widget ----
+// <div class="resp" data-id="q1" data-q="Question" data-model="model answer" data-starters="Oxygen moves from the|alveolus,blood|into the|blood,alveolus|because...">
+function initResponses() {
+  $$('.resp').forEach(box => {
+    const id = box.dataset.id, saved = store.get(id) || {};
+    const modes = (box.dataset.modes || 'type,draw,speak' + (box.dataset.starters ? ',build' : '')).split(',');
+    const labels = { type: '✏️ Type', draw: '🎨 Draw / sketch', speak: '🎤 Speak', build: '🧩 Sentence builder' };
+    box.innerHTML = `<div class="q">${box.dataset.q}</div><div class="modes">${modes.map(m => `<button data-m="${m}">${labels[m]}</button>`).join('')}</div><div class="area"></div>
+      ${box.dataset.model ? '<button class="btn small primary sub">Submit &amp; see model answer</button><div class="model"></div>' : '<button class="btn small sub">Save</button>'} <span class="cap saved"></span>`;
+    const area = $('.area', box);
+    const render = m => {
+      $$('.modes button', box).forEach(b => b.classList.toggle('on', b.dataset.m === m)); area.innerHTML = '';
+      if (m === 'type' || m === 'speak') {
+        const ta = el('textarea', { 'aria-label': box.dataset.q, placeholder: m === 'speak' ? 'Press 🎙 Start and speak — your words appear here. You can edit them.' : 'Type your answer…' }); ta.value = saved.text || '';
+        ta.oninput = () => { saved.text = ta.value; store.set(id, saved); }; area.append(ta);
+        if (m === 'speak') {
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          const b = el('button', { class: 'btn small' }, SR ? '🎙 Start' : 'Speech-to-text is not available in this browser — try the Draw or Sentence builder options, or explain your answer to your teacher.');
+          if (SR) { let rec = null; b.onclick = () => { if (rec) { rec.stop(); return; } rec = new SR(); rec.lang = 'en-GB'; rec.interimResults = false; rec.continuous = true;
+            rec.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) ta.value += (ta.value ? ' ' : '') + e.results[i][0].transcript; ta.oninput(); };
+            rec.onend = () => { rec = null; b.textContent = '🎙 Start'; }; rec.start(); b.textContent = '⏹ Stop'; }; }
+          area.prepend(b);
+        }
+      } else if (m === 'draw') { area.append(drawPad(id, saved)); }
+      else if (m === 'build') {
+        const parts = box.dataset.starters.split('|'); const w = el('div', { class: 'builder' });
+        parts.forEach((p, i) => { if (p.includes(',')) { const s = el('select'); s.innerHTML = '<option>…</option>' + p.split(',').map(o => `<option>${o}</option>`).join(''); w.append(s); } else w.append(document.createTextNode(' ' + p + ' ')); });
+        const ta = el('textarea', { placeholder: 'Finish your sentence here…' }); ta.style.minHeight = '50px';
+        const go = el('button', { class: 'btn small' }, 'Add my sentence to my answer');
+        go.onclick = () => { saved.text = (saved.text ? saved.text + '\n' : '') + w.innerText.replace(/\s+/g, ' ').replace(/…/g, '___') + ' ' + ta.value; store.set(id, saved); $('.saved', box).textContent = 'Added ✓ (see the Type tab)'; };
+        // innerText of selects gives all options, so build manually
+        go.onclick = () => { let s = ''; w.childNodes.forEach(n => s += n.tagName === 'SELECT' ? ' ' + n.value + ' ' : n.textContent); saved.text = (saved.text ? saved.text + '\n' : '') + (s + ' ' + ta.value).replace(/\s+/g, ' ').trim(); store.set(id, saved); $('.saved', box).textContent = 'Added ✓ (see the Type tab)'; };
+        area.append(w, ta, go);
+      }
+    };
+    $$('.modes button', box).forEach(b => b.onclick = () => render(b.dataset.m)); render(modes[0]);
+    $('.sub', box).onclick = () => {
+      const has = (saved.text && saved.text.trim().length > 3) || saved.draw;
+      if (!has) { $('.saved', box).textContent = 'Have a go first — type, draw, speak or build an answer.'; return; }
+      saved.submitted = true; store.set(id, saved); $('.saved', box).textContent = 'Saved ✓';
+      const m = $('.model', box); if (m) { m.innerHTML = '<b>Model answer:</b> ' + box.dataset.model + '<br><span class="cap">Compare: what did you include? What could you add?</span>'; m.classList.add('show'); }
+    };
+    if (saved.submitted && $('.model', box)) $('.sub', box).click();
+  });
+}
+function drawPad(id, saved) {
+  const wrap = el('div'); const tools = el('div', { class: 'drawtools' });
+  const cols = ['#1f2a2a', '#1e88e5', '#f57c00', '#c2185b', '#43a047']; let col = cols[0], size = 4;
+  tools.innerHTML = 'Colour: ' + cols.map(c => `<span class="sw" style="background:${c}" data-c="${c}"></span>`).join('') +
+    ' <button class="btn small" data-t="thin">Thin</button><button class="btn small" data-t="thick">Thick</button><button class="btn small" data-t="arrowO">+ O₂ label</button><button class="btn small" data-t="arrowC">+ CO₂ label</button><button class="btn small" data-t="clear">Clear</button>';
+  const cv = el('canvas', { width: 640, height: 300, 'aria-label': 'Drawing area' }); const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  if (saved.draw) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0); im.src = saved.draw; }
+  let down = false, last = null, stamp = null;
+  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+  const save = () => { saved.draw = cv.toDataURL('image/png'); store.set(id, saved); };
+  cv.onpointerdown = e => { const p = pos(e); if (stamp) { ctx.font = 'bold 18px Arial'; ctx.fillStyle = stamp === 'O' ? '#1e88e5' : '#f57c00'; ctx.fillText(stamp === 'O' ? 'O₂' : 'CO₂', p[0], p[1]); stamp = null; save(); return; } down = true; last = p; cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = e => { if (!down) return; const p = pos(e); ctx.strokeStyle = col; ctx.lineWidth = size; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); last = p; };
+  cv.onpointerup = () => { if (down) { down = false; save(); } };
+  tools.onclick = e => { const t = e.target; if (t.dataset.c) col = t.dataset.c; if (t.dataset.t === 'thin') size = 3; if (t.dataset.t === 'thick') size = 9;
+    if (t.dataset.t === 'arrowO') stamp = 'O'; if (t.dataset.t === 'arrowC') stamp = 'C';
+    if (t.dataset.t === 'clear') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); delete saved.draw; store.set(id, saved); } };
+  wrap.append(tools, cv, el('div', { class: 'cap' }, 'Draw with a mouse, finger or stylus. Click a label button, then click the drawing to place it.'));
+  return wrap;
+}
+// ---- MCQ: <div class="mcq" data-id="x" data-ans="1" data-fb="..."><p>Q</p><o>opt</o>...</div>
+function initMCQ() {
+  $$('.mcq').forEach(box => {
+    const opts = $$('o', box).map(o => o.innerHTML); $$('o', box).forEach(o => o.remove());
+    const id = box.dataset.id, ans = +box.dataset.ans;
+    const fbs = (box.dataset.wrong || '').split('|');
+    opts.forEach((t, i) => { const l = el('label', {}, `<input type="radio" name="${id}" value="${i}"> ${t}`); box.append(l); });
+    const fb = el('div', { class: 'fb' }); box.append(fb);
+    const check = (i, silent) => { $$('label', box).forEach((l, j) => { l.classList.remove('right', 'wrong'); if (j === i) l.classList.add(i === ans ? 'right' : 'wrong'); });
+      fb.innerHTML = i === ans ? '✅ ' + (box.dataset.fb || 'Correct!') : '❌ ' + (fbs[i] || 'Not quite — think again.') + ' Try again.';
+      if (!silent) { const r = store.get('mcq') || {}; r[id] = i === ans; store.set('mcq', r); updateScore(); } };
+    $$('input', box).forEach(inp => inp.onchange = () => check(+inp.value));
+  });
+}
+function updateScore() { const s = $('#mcqScore'); if (!s) return; const r = store.get('mcq') || {}; s.textContent = Object.values(r).filter(Boolean).length + ' / ' + $$('.mcq').length + ' quick checks correct'; }
+// ---- drag & drop matching (works with click too) ----
+// <div class="dd" data-id="m1"><div class="bank">pills with data-k</div><div class="drop" data-accept="k">...</div></div>
+function initDD() {
+  $$('.dd').forEach(dd => {
+    let picked = null;
+    $$('.pill', dd).forEach(p => { p.draggable = true; p.tabIndex = 0;
+      p.ondragstart = e => { e.dataTransfer.setData('text', p.id); picked = p; };
+      p.onclick = () => { $$('.pill', dd).forEach(x => x.style.outline = ''); picked = p; p.style.outline = '3px solid #222'; }; });
+    $$('.drop', dd).forEach(d => {
+      d.ondragover = e => { e.preventDefault(); d.classList.add('over'); }; d.ondragleave = () => d.classList.remove('over');
+      const put = () => { if (!picked) return; d.append(picked); picked.style.outline = ''; picked = null; d.classList.remove('over'); };
+      d.ondrop = e => { e.preventDefault(); put(); }; d.onclick = e => { if (e.target === d) put(); };
+    });
+    const chk = $('.check', dd); if (chk) chk.onclick = () => {
+      let ok = 0, n = 0; $$('.drop[data-accept]', dd).forEach(d => { n++; const p = $('.pill', d); const good = p && d.dataset.accept.split(',').includes(p.dataset.k);
+        d.style.borderColor = good ? '#43a047' : '#e53935'; if (good) ok++; });
+      $('.fb', dd).innerHTML = ok === n ? '✅ All correct! ' + (dd.dataset.fb || '') : `${ok} / ${n} correct. Move the red ones and check again.`;
+      store.set(dd.dataset.id, ok + '/' + n);
+    };
+  });
+}
+// ---- generic choice buttons ----
+function initChoices() { $$('.choice').forEach(c => { const id = c.dataset.id; const cur = store.get(id);
+  $$('button', c).forEach(b => { if (b.dataset.v === cur) b.classList.add('on'); b.onclick = () => { $$('button', c).forEach(x => x.classList.remove('on')); b.classList.add('on'); store.set(id, b.dataset.v); c.dispatchEvent(new CustomEvent('pick', { detail: b.dataset.v })); }; }); }); }
+function initFlips() { $$('.flip').forEach(f => f.onclick = () => f.classList.toggle('on')); }
+function initTL() { $$('.tl').forEach(t => { const id = t.dataset.id; const cur = store.get(id);
+  $$('button', t).forEach(b => { if (b.dataset.v === cur) b.classList.add('on'); b.onclick = () => { $$('button', t).forEach(x => x.classList.remove('on')); b.classList.add('on'); store.set(id, b.dataset.v); }; }); }); }
+// ---- download all work as an HTML file ----
+function downloadWork() {
+  const name = prompt('Your name for the file:', store.get('_name') || '') || 'student'; store.set('_name', name);
+  let html = `<html><head><meta charset="utf-8"><title>${document.title} - ${name}</title></head><body style="font-family:Arial;max-width:800px;margin:auto"><h1>${document.title}</h1><p><b>Name:</b> ${name} &nbsp; <b>Date:</b> ${new Date().toLocaleDateString()}</p>`;
+  $$('.resp').forEach(b => { const v = store.get(b.dataset.id) || {}; html += `<h3>${b.dataset.q}</h3><p style="white-space:pre-wrap">${(v.text || '<i>no written answer</i>').replace(/</g, '&lt;')}</p>${v.draw ? `<img loading="lazy" decoding="async" src="${v.draw}" style="max-width:100%;border:1px solid #ccc">` : ''}`; });
+  if (window.extraReport) html += window.extraReport();
+  const r = store.get('mcq') || {}; html += `<h3>Quick checks</h3><p>${Object.values(r).filter(Boolean).length} correct out of ${$$('.mcq').length}</p>`;
+  $$('.tl').forEach(t => html += `<p>${t.dataset.label}: <b>${store.get(t.dataset.id) || '-'}</b></p>`);
+  html += '</body></html>';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = (document.title + ' - ' + name).replace(/[^\w -]/g, '') + '.html'; a.click();
+}
+function initAll() { initToolbar(); initResponses(); initMCQ(); initDD(); initChoices(); initFlips(); initTL(); initSteps(); renderBadges(); updateScore(); }
+</script>
+<script>
+// ---------- page-specific interactives ----------
+// limewater
+(function(){const c=$('#lime'),x=c.getContext('2d');let cloudA=0,cloudB=0,bub=[];
+ function draw(){x.clearRect(0,0,c.width,c.height);[[90,'A: room air',cloudA],[300,'B: breathed-out air',cloudB]].forEach(([cx,l,cl])=>{
+  x.fillStyle=`rgba(230,230,230,${cl})`;x.fillStyle=`rgb(${235-cl*20},${245-cl*25},${255-cl*35})`;x.fillRect(cx,70,80,130);x.strokeStyle='#555';x.lineWidth=2;x.strokeRect(cx,40,80,160);
+  x.fillStyle=`rgba(200,200,200,${cl})`;x.fillRect(cx,70,80,130);x.fillStyle='#333';x.font='14px Arial';x.fillText(l,cx-10,222);});
+  bub.forEach(b=>{x.beginPath();x.arc(b.x,b.y,4,0,7);x.strokeStyle='#4fc3f7';x.stroke();});}
+ function blow(which){let n=0;const t=setInterval(()=>{const cx=which==='A'?130:340;bub.push({x:cx+(Math.random()-.5)*40,y:195});n++;if(which==='A')cloudA=Math.min(.15,cloudA+.003);else cloudB=Math.min(.95,cloudB+.03);if(n>40)clearInterval(t);},80);}
+ setInterval(()=>{bub.forEach(b=>b.y-=3);bub=bub.filter(b=>b.y>72);draw();},40);
+ $('#limeA').onclick=()=>blow('A');$('#limeB').onclick=()=>blow('B');$('#limeR').onclick=()=>{cloudA=cloudB=0;};})();
+// beaker
+(function(){const c=$('#beaker'),x=c.getContext('2d');let P=[];
+ function frame(){x.fillStyle='#e3f2fd';x.fillRect(0,0,c.width,c.height);x.strokeStyle='#90a4ae';x.lineWidth=4;x.strokeRect(20,20,c.width-40,c.height-40);
+  P.forEach(p=>{p.x+=(Math.random()-.5)*5;p.y+=(Math.random()-.5)*5;p.x=Math.max(25,Math.min(c.width-25,p.x));p.y=Math.max(25,Math.min(c.height-25,p.y));x.fillStyle='#8e24aa';x.fillRect(p.x,p.y,3,3);});requestAnimationFrame(frame);}
+ frame();$('#dye').onclick=()=>{P=[];for(let i=0;i<350;i++)P.push({x:70+Math.random()*20,y:200+Math.random()*20});};})();
+// arrow choices
+$('[data-id=dirO2]').addEventListener('pick',e=>$('#fbO2').innerHTML=e.detail==='in'?'✅ Yes: 100 in the alveolus → 40 in the blood. Higher to lower.':'❌ Compare 100 (alveolus) and 40 (arriving blood). Where is it higher?');
+$('[data-id=dirCO2]').addEventListener('pick',e=>$('#fbCO2').innerHTML=e.detail==='out'?'✅ Yes: 46 in the blood → 40 in the alveolus. Opposite direction to oxygen!':'❌ Compare 46 (arriving blood) and 40 (alveolus). Where is it higher?');
+// alveolus simulation
+(function(){const c=$('#alv'),x=c.getContext('2d'),W=c.width,H=c.height,mid=W/2;let P=[],run=false,t=0;
+ function reset(){P=[];const add=(n,g,side)=>{for(let i=0;i<n;i++)P.push({g,x:side?mid+20+Math.random()*(mid-40):20+Math.random()*(mid-40),y:20+Math.random()*(H-40)});};
+  add(35,'O',0);add(10,'C',0);add(10,'O',1);add(35,'C',1);t=0;count();draw();}
+ function count(){const a=s=>P.filter(p=>(p.x<mid)===s);const A=a(true),B=a(false);
+  $('#sA').innerHTML=`Alveolus: <span style="color:#1e88e5">O₂ ${A.filter(p=>p.g=='O').length}</span> • <span style="color:#f57c00">CO₂ ${A.filter(p=>p.g=='C').length}</span>`;
+  $('#sB').innerHTML=`Capillary: <span style="color:#1e88e5">O₂ ${B.filter(p=>p.g=='O').length}</span> • <span style="color:#f57c00">CO₂ ${B.filter(p=>p.g=='C').length}</span>`;
+  $('#sX').textContent=`Time: ${Math.round(t/60)} s`;}
+ function draw(){x.fillStyle='#e3f2fd';x.fillRect(0,0,mid,H);x.fillStyle='#ffebee';x.fillRect(mid,0,mid,H);x.fillStyle='#f8bbd0';x.fillRect(mid-5,0,10,H);
+  x.fillStyle='#0d47a1';x.font='bold 16px Arial';x.fillText('ALVEOLUS (air)',14,22);x.fillStyle='#b71c1c';x.fillText('CAPILLARY (blood)',mid+14,22);
+  if($('#flow').checked){x.fillStyle='#777';x.font='13px Arial';x.fillText('blood flow →',W-100,H-10);}
+  P.forEach(p=>{x.beginPath();x.arc(p.x,p.y,6,0,7);x.fillStyle=p.g=='O'?'#1e88e5':'#f57c00';x.fill();});}
+ function step(){if(run){t++;P.forEach(p=>{const ox=p.x;p.x+=(Math.random()-.5)*9;p.y+=(Math.random()-.5)*9;p.y=Math.max(8,Math.min(H-8,p.y));p.x=Math.max(8,Math.min(W-8,p.x));
+   if((ox<mid)!==(p.x<mid)&&Math.random()<.5)p.x=ox;});
+   if(t%45===0){if($('#flow').checked){P.forEach(p=>{if(p.x>mid&&p.g=='O'&&Math.random()<.5){p.g='C';}});}
+    if($('#vent').checked){P.forEach(p=>{if(p.x<mid&&p.g=='C'&&Math.random()<.5){p.g='O';}});}}
+   if(t%10===0)count();}
+  draw();requestAnimationFrame(step);}
+ reset();step();$('#alvRun').onclick=()=>{run=!run;$('#alvRun').textContent=run?'⏸ Pause':'▶ Run';};$('#alvReset').onclick=reset;})();
+// designer
+(function(){const c=$('#design'),x=c.getContext('2d');const f={};const info={sa:'Large surface area → more molecules diffuse at the same time.',thin:'Thin walls → short diffusion distance, so gases cross quickly.',moist:'Moist lining → oxygen dissolves first, so it can diffuse across.',cap:'Capillary network → blood carries oxygen away, keeping the gradient steep.',vent:'Ventilation → fresh air keeps oxygen high and CO₂ low in the alveolus.'};
+ function draw(){x.clearRect(0,0,c.width,c.height);const n=f.sa?7:1;const r=f.sa?34:110;const cx=230,cy=165;
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,px=n==1?cx:cx+Math.cos(a)*75,py=n==1?cy:cy+Math.sin(a)*75;
+   if(f.moist){x.beginPath();x.arc(px,py,r,0,7);x.fillStyle='#b3e5fc';x.fill();}
+   x.beginPath();x.arc(px,py,r-(f.moist?4:0),0,7);x.fillStyle='#fff';x.fill();x.lineWidth=f.thin?2:12;x.strokeStyle='#c2185b';x.stroke();
+   if(f.cap){for(let k=0;k<8;k++){x.beginPath();x.arc(px,py,r+6,k*.8,k*.8+.5);x.lineWidth=4;x.strokeStyle=k%2?'#1565c0':'#c62828';x.stroke();}}}
+  if(f.vent){x.fillStyle='#0b7a70';x.font='bold 14px Arial';x.fillText('⇅ fresh air in / stale air out',130,20);}
+  const score=10+Object.values(f).filter(Boolean).length*18;$('#meter').style.width=score+'%';$('#meterTxt').textContent=score+'%';}
+ $$('#feats input').forEach(i=>i.onchange=()=>{f[i.dataset.f]=i.checked;$('#featFb').textContent=i.checked?info[i.dataset.f]:'';draw();});draw();})();
+// routes
+$('[data-id=route]').addEventListener('pick',e=>{const order=['base','ridge','summit'];order.forEach((r,i)=>$('#r-'+r).classList.toggle('hidden',i<order.indexOf(e.detail)));});
+initAll();
+(function(){const r=store.get('route');if(r)$('[data-id=route]').dispatchEvent(new CustomEvent('pick',{detail:r}));})();
+</script>
+<script>window.EV_LINK = { id: "G9-GASX-LESSON", skip: ["s1"] };</script>
+<script>
+/* BioScienceVista link-up for George's gas exchange pages (1 Dec 2026). The page itself is unchanged.
+   When a signed-in student finishes a step (the step's Next or Finish button), the step is sent to the teacher's Lesson work
+   and the marks go to the gradebook. Marked automatically: the quick checks (first answer counts) and the drag-and-drop
+   matching (first Check counts). Written, drawn and spoken answers go to the teacher with the step. */
+(function () {
+  var CFG = window.EV_LINK || {}, LESSON = CFG.id, SKIP = CFG.skip || [];
+  if (!LESSON) return;
+  var FK = (window.PAGE_KEY || 'page') + ':ev-first', first = {};
+  try { first = JSON.parse(localStorage.getItem(FK) || '{}'); } catch (e) {}
+  function keep() { try { localStorage.setItem(FK, JSON.stringify(first)); } catch (e) {} }
+  function steps() { return Array.prototype.slice.call(document.querySelectorAll('section.step')); }
+  function marked(sec) { return SKIP.indexOf(sec.id) < 0; }
+  // quick checks: the first answer chosen is the one that counts
+  document.addEventListener('change', function (e) {
+    var inp = e.target, box = inp && inp.closest && inp.closest('.mcq');
+    if (!box || inp.type !== 'radio') return;
+    var id = 'mcq:' + box.dataset.id;
+    if (!(id in first)) { first[id] = (+inp.value === +box.dataset.ans) ? 1 : 0; keep(); }
+  }, true);
+  // drag-and-drop matching: the first Check counts
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('.dd .check');
+    if (!b) return;
+    var dd = b.closest('.dd'), id = 'dd:' + dd.dataset.id;
+    if (id in first) return;
+    var ok = 0, n = 0;
+    dd.querySelectorAll('.drop[data-accept]').forEach(function (d) { n++; var p = d.querySelector('.pill'); if (p && d.dataset.accept.split(',').indexOf(p.dataset.k) >= 0) ok++; });
+    first[id] = ok; first[id + ':n'] = n; keep();
+  }, true);
+  function score(sec) {
+    var got = 0, max = 0, lines = [];
+    if (!marked(sec)) return { got: 0, max: 0, lines: lines };
+    sec.querySelectorAll('.mcq').forEach(function (box) {
+      var id = 'mcq:' + box.dataset.id; max += 1;
+      if (first[id]) got += 1;
+      lines.push(box.dataset.id + ': ' + (id in first ? (first[id] ? 'right first time' : 'wrong first time') : 'not answered'));
+    });
+    sec.querySelectorAll('.dd').forEach(function (dd) {
+      var id = 'dd:' + dd.dataset.id, n = dd.querySelectorAll('.drop[data-accept]').length; max += n;
+      if (id in first) got += first[id];
+      lines.push('Matching ' + dd.dataset.id + ': ' + (id in first ? first[id] + '/' + n + ' at first check' : 'not checked'));
+    });
+    return { got: got, max: max, lines: lines };
+  }
+  function totals() {
+    var g = 0, m = 0; steps().forEach(function (s) { var r = score(s); g += r.got; m += r.max; }); return { got: g, max: m };
+  }
+  function store() { try { return JSON.parse(localStorage.getItem(window.PAGE_KEY || 'page') || '{}'); } catch (e) { return {}; } }
+  function clean(t) { var d = document.createElement('div'); d.innerHTML = t || ''; return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function toast(t, bad) {
+    var x = document.getElementById('ev-toast');
+    if (!x) { x = document.createElement('div'); x.id = 'ev-toast'; x.setAttribute('role', 'status');
+      x.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;padding:10px 16px;border-radius:10px;font:600 14px/1.4 system-ui,Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2);max-width:90vw';
+      document.body.appendChild(x); }
+    x.style.background = bad ? '#fff7ed' : '#ecfdf5'; x.style.color = bad ? '#9a3412' : '#065f46'; x.textContent = t; x.hidden = false;
+    clearTimeout(x._t); x._t = setTimeout(function () { x.hidden = true; }, 5000);
+  }
+  function send(sec) {
+    var n = steps().indexOf(sec) + 1; if (n < 1) return;
+    var cfg = window.BV || {}, url = cfg.sbUrl, key = cfg.sbKey;
+    if (!url || !key) return;
+    if (!window.BV_STUDENT) { toast('Sign in to BioScienceVista to send this step to your teacher. Your work is still saved on this device.', true); return; }
+    var mem = store(), parts = [], r = score(sec), t = totals();
+    sec.querySelectorAll('.resp').forEach(function (b) {
+      var v = mem[b.dataset.id] || {}, q = clean(b.dataset.q).slice(0, 90);
+      parts.push(q + ': ' + ((v.text || '').trim().replace(/\s*\n\s*/g, ' / ') || '-') + (v.draw ? ' [drawing on the student\'s device]' : ''));
+    });
+    sec.querySelectorAll('.choice').forEach(function (c) { if (mem[c.dataset.id]) parts.push(c.dataset.id + ': ' + mem[c.dataset.id]); });
+    sec.querySelectorAll('.tl').forEach(function (c) { if (mem[c.dataset.id]) parts.push((c.dataset.label || c.dataset.id) + ': ' + mem[c.dataset.id]); });
+    parts = r.lines.concat(parts);
+    var line = '[AUTO A=' + t.got + ' TOTAL=' + t.got + '/' + t.max + (r.max ? ' THIS=' + r.got + '/' + r.max : '') + '] ' + parts.join('  ‖  ');
+    window.fetch(url + '/rest/v1/lesson_work', { method: 'POST', headers: { 'apikey': key, 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ lesson: LESSON, student_name: 'Student', class_name: null, step: n, answers: line.slice(0, 60000) }) })
+      .then(function (res) { if (!res.ok) throw new Error(res.status); toast('✓ Step ' + n + ' sent to your teacher' + (r.max ? ': ' + r.got + '/' + r.max + ' marked automatically' : '') + '.'); },
+            function () { toast('Step ' + n + ' was not sent. Check your internet and press the button again.', true); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('[data-next]');
+    if (!b) return;
+    var sec = b.closest('section.step'); if (sec) send(sec);
+  }, true);
+})();
+</script>
+<script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script><script src="/assets/sb-lesson.js?v=91ade111"></script><script src="/assets/tasktimer.js?v=91ade111" data-auto="lesson"></script>
+<script src="/kit/autosave.js"></script>
+<script src="/kit/download.js"></script>
+<script src="/assets/i18n.js?v=91ade111"></script>
+<script src="/assets/readopts.js?v=91ade111"></script>
+<script src="/assets/listen.js?v=91ade111" defer></script>
+<script src="/assets/toolsdock.js?v=91ade111" defer></script>
+<script src="/assets/helpdock.js?help=1&v=91ade111" defer></script>
+<script src="/assets/support-chat.js?v=91ade111" defer></script>
+<script>window.BV_LESSON = {"path": "g9-gas-exchange-lesson", "title": "Where does the missing oxygen go? Gas exchange", "course": "grade-9", "courseName": "Grade 9", "subject": "Biology", "curriculum": "IB MYP", "unit": "Unit 6: Transport and gas exchange (extra)", "topic": "Unit 6 Transport and gas exchange (extra)"};</script><script src="/assets/notebook.js?v=91ade111" defer></script>
+<script src="/assets/sim.js?v=91ade111" defer></script>
+<script>window.BV_MYP = 1; window.BV_SCALE = "MYP";</script>
+<script>window.BV_IBL = {"kind": "myp", "subj": "MYP 4 Biology", "plan": "/grade-9/", "planlabel": "Grade 9 Biology", "code": "Unit 6", "topic": "Transport and gas exchange (extra)", "n": 6, "of": 14, "minutes": null, "range": "Unit 6: Transport and gas exchange (extra) · Topic 21: Human transport and gas exchange", "crit": ""};</script><script src="/assets/ibbadge.js?v=91ade111" defer></script>
+<script src="/assets/qtools.js?v=91ade111" defer></script>
+<script src="/assets/lvideo.js?v=91ade111" defer></script>
+</body></html>

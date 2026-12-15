@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" class="vd-svg" role="img" aria-labelledby="cm2-title cm2-desc" font-family="system-ui,Segoe UI,Arial,sans-serif" data-interactive="1" data-vd-start="end" data-vd-play="cm2-play" data-vd-play-label="Play: react" data-vd-steps="[[0, &quot;Conservation of mass.&quot;], [1, &quot;Before: magnesium atoms and an oxygen molecule.&quot;], [4, &quot;The atoms are rearranged.&quot;], [7, &quot;After: the same atoms, so the same mass.&quot;]]" data-vd-dur="12">
+<title id="cm2-title">Conservation of mass</title><desc id="cm2-desc">Two magnesium atoms and one oxygen molecule rearrange into two units of magnesium oxide; the same atoms are present before and after, so the balance reads the same mass.</desc>
+<style>
+.vd-svg .part{cursor:pointer;transition:filter .15s}
+.vd-svg .part:hover,.vd-svg .part:focus{filter:brightness(1.06) drop-shadow(0 0 3px #2563eb)}
+.vd-svg .part.on{filter:drop-shadow(0 0 5px #2563eb) brightness(1.04)}
+.vd-svg .lbl text{font-size:17px;fill:#1f2937}
+.vd-svg .lbl line,.vd-svg .lbl polyline{stroke:#334155;stroke-width:1.3;fill:none}
+.vd-svg .lbl circle{fill:#334155}
+.vd-svg.hide-labels .lbl{opacity:0}
+.vd-svg.hide-labels .lbl.shown{opacity:1}
+.vd-svg .lbl.on text{fill:#1d4ed8;font-weight:600}
+.vd-svg .note{font-size:14px;fill:#475569;font-style:italic}
+.vd-svg .head{font-size:18px;font-weight:700;fill:#111827}
+@media (prefers-reduced-motion: reduce){.vd-svg .anim{display:none}}
+</style>
+<rect width="1100" height="560" fill="#ffffff"/>
+<g aria-hidden="true"><animate id="cm2-play" attributeName="opacity" from="1" to="1" dur="0.01s" begin="indefinite"/></g>
+<text class="head" x="30" y="38" style="font-size:22px">Atoms are rearranged, not lost</text><text class="note" x="30" y="62">2Mg + O₂ → 2MgO</text>
+<g><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.3333;0.5417;1.0000" values="260 260;260 260;660 250;660 250" dur="12s" begin="cm2-play.begin+0s" fill="freeze"/><circle r="30" fill="#cbd5e1" stroke="#334155" stroke-width="3"/><text x="0" y="7" text-anchor="middle" font-size="18" font-weight="800" fill="#111827">Mg</text></g></g>
+<g><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.3333;0.5417;1.0000" values="260 360;260 360;660 370;660 370" dur="12s" begin="cm2-play.begin+0s" fill="freeze"/><circle r="30" fill="#cbd5e1" stroke="#334155" stroke-width="3"/><text x="0" y="7" text-anchor="middle" font-size="18" font-weight="800" fill="#111827">Mg</text></g></g>
+<g><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.3333;0.5417;1.0000" values="420 290;420 290;730 250;730 250" dur="12s" begin="cm2-play.begin+0s" fill="freeze"/><circle r="24" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/><text x="0" y="7" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">O</text></g></g>
+<g><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.3333;0.5417;1.0000" values="468 290;468 290;730 370;730 370" dur="12s" begin="cm2-play.begin+0s" fill="freeze"/><circle r="24" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/><text x="0" y="7" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">O</text></g></g>
+<g class="part" data-part="before" data-name="Reactants" data-info="Magnesium and oxygen: 2 Mg atoms and 2 O atoms (one O₂ molecule)." tabindex="0" role="button" aria-label="Reactants"><text x="330" y="160" text-anchor="middle" font-size="20" font-weight="800" fill="#334155">before</text><text x="330" y="450" text-anchor="middle" font-size="20" font-weight="800" fill="#111827">2 Mg + O₂</text></g>
+<g class="part" data-part="after" data-name="Products" data-info="Magnesium oxide: still 2 Mg atoms and 2 O atoms, joined in a new way." tabindex="0" role="button" aria-label="Products"><g><animate attributeName="opacity" keyTimes="0.0000;0.5417;0.5667;1.0000" values="0;0;1;1" dur="12s" begin="cm2-play.begin+0s" fill="freeze"/><text x="700" y="160" text-anchor="middle" font-size="20" font-weight="800" fill="#334155">after</text><text x="700" y="450" text-anchor="middle" font-size="20" font-weight="800" fill="#111827">2 MgO</text></g></g>
+<g><animate attributeName="opacity" keyTimes="0.0000;0.3333;0.3583;1.0000" values="0;0;1;1" dur="12s" begin="cm2-play.begin+0s" fill="freeze"/><line x1="500" y1="320" x2="590" y2="320" stroke="#475569" stroke-width="5"/><path d="M 600 320 L 584 312 L 584 328 Z" fill="#475569"/></g>
+<g class="part" data-part="mass" data-name="Mass is conserved" data-info="No atoms are made or destroyed, so the total mass is the same before and after (in a closed container)." tabindex="0" role="button" aria-label="Mass is conserved"><g><animate attributeName="opacity" keyTimes="0.0000;0.5833;0.6083;1.0000" values="0;0;1;1" dur="12s" begin="cm2-play.begin+0s" fill="freeze"/><rect x="820" y="230" width="220" height="140" rx="16" fill="#111827"/><text x="930" y="300" text-anchor="middle" font-size="34" font-weight="800" fill="#4ade80">4.8 g</text><text x="930" y="340" text-anchor="middle" font-size="14" font-weight="800" fill="#e2e8f0">before and after</text><text x="550" y="520" text-anchor="middle" font-size="22" font-weight="800" fill="#15803d">same atoms → same total mass</text></g></g>
+</svg>

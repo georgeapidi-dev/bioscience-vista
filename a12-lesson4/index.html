@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en"><head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><style id="bv-mobile">img,video,iframe,canvas,svg{max-width:100%}img,video{height:auto}select,input,textarea{max-width:100%}h1,h2,h3,h4{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap;overflow-x:auto}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}html,body{overflow-x:clip}}html body .notes>.say,html body button.say{position:static!important;float:right;margin:0 0 6px 10px!important;padding:2px 7px!important;font-size:.85rem!important;line-height:1.3!important;box-shadow:none!important}.totalbar{padding:3px 12px!important;font-size:.8rem!important}body{padding-bottom:64px}html body #dlkit-btn,html body #dlkit-pdf,html body #bvdock-btn{font-size:0!important;max-width:38px!important;width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;left:auto!important;right:calc(10px + env(safe-area-inset-right,0px))!important;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)!important}#dlkit-btn:hover,#dlkit-pdf:hover,#bvdock-btn:hover,#dlkit-btn:focus-visible,#dlkit-pdf:focus-visible,#bvdock-btn:focus-visible{opacity:1}html body #dlkit-btn{bottom:calc(44px + env(safe-area-inset-bottom,0px))!important}html body #dlkit-pdf{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}html body #bvdock-btn{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}#dlkit-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-pdf::before{content:"PDF";font:700 11px/1 system-ui,Arial,sans-serif}#bvdock-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-toast{bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}html body nav.a11y{display:grid!important;grid-template-columns:max-content repeat(3,max-content);gap:8px;align-items:stretch;justify-content:start;margin:0 0 14px!important}html body nav.a11y>span{align-self:center}html body nav.a11y>span{margin:0 4px 0 0!important;font-size:.95rem}html body nav.a11y button{position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:0!important;padding:6px 14px!important;font-size:.9rem!important;line-height:1.2;text-align:center;white-space:nowrap;border-radius:10px!important;border:2px solid #1f2937!important}html body nav.a11y button::before{font:700 .85rem/1 system-ui,Arial,sans-serif;display:inline-block;min-width:1.4em}nav.a11y button[data-a11y=big]::before{content:"A+"}nav.a11y button[data-a11y=dys]::before{content:"Aa"}nav.a11y button[data-a11y=hc]::before{content:"";width:14px;height:14px;min-width:0!important;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}body.a11y-hc nav.a11y button,html.a11y-hc nav.a11y button{border-color:#fff!important}nav.a11y button[aria-pressed=true]{padding-right:24px!important}nav.a11y button[aria-pressed=true]::after{content:"✓";font-weight:700;position:absolute;top:3px;right:7px;font-size:.8rem}@media (max-width:640px){html body nav.a11y{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;width:100%}html body nav.a11y>span{grid-column:1/-1}html body nav.a11y button{width:100%}html body nav.a11y button{flex-direction:column;gap:2px;white-space:normal;padding:6px 4px!important;font-size:.8rem!important;min-height:56px}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A1.2.11–A1.2.13 Directionality, base chemistry and DNA packaging (HL) · BSV Science</title><style>
+
+:root{--bg:#f6f8f6;--card:#ffffff;--ink:#1f2a24;--muted:#5d6b62;--green:#1b6b3a;--green2:#2e8b57;--tint:#e8f3ec;--amber:#fff4d6;--amberline:#c98a00;--line:#d5e0d8;--red:#b03a2e;--focus:#2e86ab}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}}
+:root[data-theme="dark"]{--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header.hero{background:var(--green);color:#fff;border-radius:14px;padding:22px 22px 18px}
+:root[data-theme="dark"] header.hero{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) header.hero{color:#0d1510}}
+.hero h1{margin:0 0 4px;font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.2}
+.hero .meta{opacity:.9;font-size:.9rem}
+.hero .big{margin-top:12px;font-size:1.1rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.signin{display:grid;grid-template-columns:1fr 140px;gap:10px}
+@media(max-width:520px){.signin{grid-template-columns:1fr}}
+label.f{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+.dots{display:flex;gap:6px}
+.dot{flex:1;text-align:center;font-size:.72rem;color:var(--muted);text-decoration:none}
+.dot span{display:block;height:8px;border-radius:5px;background:var(--line);margin-bottom:4px}
+.dot.done span{background:var(--green2)}
+.dot.done{color:var(--green);font-weight:600}
+.step{scroll-margin-top:70px}
+.stephead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.8rem;letter-spacing:.04em}
+:root[data-theme="dark"] .chip{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .chip{color:#0d1510}}
+.stephead h2{margin:0;font-size:1.3rem}
+.mins{color:var(--muted);font-size:.85rem}
+.notes{background:var(--tint);border-color:transparent}
+.notes h3,.task h3{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:3px 0}
+.withqr{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.qr{text-align:center;font-size:.75rem;color:var(--muted);max-width:120px}
+.qr img{width:96px;height:96px;background:#fff;padding:4px;border-radius:6px}
+figure{margin:14px 0 0;text-align:center}
+figure img{max-width:100%;border-radius:8px}
+figcaption{font-size:.85rem;color:var(--muted);font-style:italic}
+.credit{font-size:.72rem;color:var(--muted)}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.choices label{border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--card)}
+.choices input{accent-color:var(--green)}
+ol.method{padding-left:22px;margin:6px 0}
+.safety{border-left:0;background:color-mix(in srgb,var(--red) 10%,var(--card));border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.safety b{color:var(--red)}
+.task{border:2px solid var(--green)}
+.q{margin:12px 0}
+.q .ql{font-weight:600;margin-bottom:4px}
+.q .ql em{font-style:normal;color:var(--muted);font-weight:400;font-size:.8rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:var(--tint)}
+td input{min-width:52px;text-align:center;padding:6px 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;background:var(--green);color:#fff;font-weight:600}
+:root[data-theme="dark"] button{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) button{color:#0d1510}}
+button.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+button[disabled]{opacity:.6;cursor:wait}
+.status{font-size:.88rem;color:var(--muted)}
+.status.ok{color:var(--green);font-weight:600}
+.status.err{color:var(--red);font-weight:600}
+canvas{width:100%;max-width:640px;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:10px}
+footer{color:var(--muted);font-size:.78rem;margin:30px 0 40px}
+footer a{color:var(--green)}
+.banner{background:var(--amber);border:1px solid var(--amberline);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+.hidden{display:none}
+.simcard h3{margin:0 0 2px;font-size:1.05rem;color:var(--green)}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:10px}
+@media(max-width:700px){.simgrid{grid-template-columns:1fr}}
+.ctrl{margin:8px 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--green)}
+.ctrl select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.readout div{background:var(--tint);border-radius:8px;padding:8px;text-align:center}
+.readout b{display:block;font-size:1.35rem;color:var(--green);font-variant-numeric:tabular-nums}
+.readout span{font-size:.75rem;color:var(--muted)}
+#simcanvas{width:100%;margin-top:0;aspect-ratio:4/3}
+#simgraph{width:100%;max-width:none}
+.simtable td,.simtable th{font-variant-numeric:tabular-nums}
+.simtable td.mean{font-weight:700;color:var(--green)}
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .tip{color:var(--ink)}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.x{background:none;color:var(--muted);padding:2px 8px;border:1px solid var(--line);font-weight:400}
+
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.cards{display:grid;gap:8px;margin-top:8px}
+.cardrow{display:grid;grid-template-columns:44px 1fr 110px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.cardrow b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;align-items:center;justify-content:center}
+:root[data-theme="dark"] .cardrow b{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .cardrow b{color:#0d1510}}
+.cardrow select,.sel{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.9rem}
+.chain span.link{background:var(--tint);border-radius:8px;padding:4px 8px}
+.quiz{display:grid;gap:12px}
+.qq{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qq .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+@media(max-width:560px){.qq .opts{grid-template-columns:1fr}}
+.qq label{border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;background:var(--card)}
+.qq input{accent-color:var(--green)}
+.tl{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.tl .btns{display:flex;gap:4px}
+.tl label{padding:4px 10px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.85rem}
+.tl input{display:none}
+.tl input:checked+span{font-weight:700}
+.tl .g input:checked+span{color:#2e7d32}.tl .a input:checked+span{color:#b7791f}.tl .r input:checked+span{color:#c0392b}
+.figs2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.figs2{grid-template-columns:1fr}}
+.totalbar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px;font-size:.9rem;text-align:center;z-index:5}
+
+.small{font-size:.82rem}figure img{height:auto}.muted{color:var(--muted)}
+details.card summary{cursor:pointer}
+table.left td,table.left th{text-align:left}
+.udl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.udl>div{background:var(--tint);border-radius:10px;padding:10px 12px}
+.udl b{color:var(--green)}.udl ul{margin:4px 0 0;padding-left:18px;font-size:.9rem}
+@media(max-width:640px){.udl{grid-template-columns:1fr}}
+.notes{position:relative}
+.say{position:absolute;top:8px;right:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:4px 9px;font-size:1rem}
+:root[data-theme="dark"] .say{color:var(--ink)}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .say{color:var(--ink)}}
+.notes ul,.notes ol{padding-right:40px}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:14px}
+.vid{display:grid;gap:2px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);text-decoration:none;color:var(--ink)}
+.vid b{color:var(--green)}.vid span{font-size:.8rem;color:var(--muted)}
+.vid:hover{border-color:var(--green)}
+.matchlist{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:1fr minmax(0,220px);gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+@media(max-width:560px){.mrow{grid-template-columns:1fr}}
+.order{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.order{grid-template-columns:1fr 1fr}}
+.order label{display:grid;gap:4px}.order label span{font-weight:700;color:var(--green)}
+.tick{display:inline-flex;gap:8px;align-items:center}
+.hint{font-weight:400;font-size:.8rem;color:var(--muted)}
+#sim{width:100%;max-width:none;margin-top:0;aspect-ratio:4/3;background:#f4f7f5}
+.ctrl select{width:100%}
+
+.withlink{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btnlink{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:600;border-radius:9px;padding:9px 16px}
+:root[data-theme="dark"] .btnlink{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .btnlink{color:#0d1510}}
+.notes h3{padding-right:40px}
+details.hint{margin-top:4px;font-size:.88rem;color:var(--muted)}
+details.hint summary{cursor:pointer;color:var(--green)}
+.chal{border-top:1px dashed var(--line);padding-top:10px}
+table.sort td.lbl{text-align:left}
+table.sort select{min-width:136px}
+.model{margin-top:10px}
+.model summary{cursor:pointer}
+.model ul{margin:6px 0 0;padding-left:20px}
+.model li{margin:4px 0}
+details.card>.model{background:var(--tint);border-radius:8px;padding:8px 12px}
+.tl .btns label{min-width:34px;text-align:center}
+
+h3.nh{margin:18px 0 0;font-size:1.02rem;color:var(--green)}
+figure.wide img{background:#fff;padding:6px}
+textarea.cell{min-height:60px;min-width:200px}
+.savecard{border-style:dashed}
+.where{display:grid;gap:6px;margin:0}.where div{display:grid;grid-template-columns:150px 1fr;gap:10px}
+@media(max-width:560px){.where div{grid-template-columns:1fr;gap:0}}
+.linkrow{display:flex;flex-wrap:wrap;gap:8px}
+.tl .btns label{min-width:38px;text-align:center}
+.skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:12px;top:12px;background:#fff;color:#111;padding:8px 12px;border-radius:8px;z-index:50}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.a11y{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.a11y span{font-weight:700;margin-right:4px}
+.a11y button{border:2px solid currentColor;background:#fff;color:#1f2937;border-radius:9px;padding:8px 12px;font-weight:600;font-size:.95rem;cursor:pointer}
+.a11y button[aria-pressed="true"]{background:#1f2937;color:#fff}
+body.a11y-big{font-size:118%}
+body.a11y-dys{font-family:Verdana,Arial,sans-serif;letter-spacing:.04em;word-spacing:.12em;line-height:1.8}
+body.a11y-hc{background:#000!important;color:#fff!important}
+body.a11y-hc .card,body.a11y-hc .hero{background:#111!important;color:#fff!important;border:2px solid #fff!important}
+body.a11y-hc a,body.a11y-hc .btnlink{color:#ffe600!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header.hero{background:linear-gradient(135deg,#1e3a8a 0%,#6d28d9 55%,#be185d 100%)!important;color:#fff;border-radius:16px;padding:22px 24px;border:0}
+header.hero h1{color:#fff}header.hero .meta{color:#e0e7ff}header.hero .big{color:#fff;font-weight:700}
+header.hero a{color:#fff}header.hero .linkrow a{background:#fff;color:#1e3a8a;border-radius:999px;padding:4px 12px;text-decoration:none;font-weight:700}
+.hook{background:#fef08a;color:#1f2937;border-radius:14px;padding:16px 18px;border-left:8px solid #f59e0b;margin:12px 0}
+.hook b{display:block;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;color:#78350f}
+.hook p{margin:6px 0 0;font-size:1.1rem}
+#step1 .chip{background:#fcd34d;color:#111827}#step2 .chip{background:#6ee7b7;color:#111827}#step3 .chip{background:#93c5fd;color:#111827}
+#step4 .chip{background:#c4b5fd;color:#111827}#step5 .chip{background:#f9a8d4;color:#111827}#step6 .chip{background:#5eead4;color:#111827}
+#step1,#step2,#step3,#step4,#step5,#step6{border-top:6px solid #cbd5e1}
+#step1{border-top-color:#f59e0b}#step2{border-top-color:#10b981}#step3{border-top-color:#3b82f6}#step4{border-top-color:#8b5cf6}#step5{border-top-color:#ec4899}#step6{border-top-color:#14b8a6}
+body.a11y-hc header.hero{background:#000!important;color:#fff;border:3px solid #fff}body.a11y-hc header.hero .linkrow a{background:#fff;color:#000}
+body.a11y-hc .hook{background:#fff;color:#000;border:3px solid #000;border-left-width:12px}body.a11y-hc .hook b{color:#000}
+body.a11y-hc .step .chip{background:#fff;color:#000;border:2px solid #000}
+body.a11y-hc .step{border-top-color:#000}
+.card.notes{background:#ede9fe;border-color:#c4b5fd}
+body.a11y-hc .card.notes{background:#fff;border:2px solid #000}
+</style><script src="/assets/wordbank.js?v=91ade111" defer></script><script src="/assets/icons.js?v=91ade111" defer></script><script src="/assets/search.js?v=91ade111" defer></script><script src="/assets/guard.js?v=91ade111" defer></script></head>
+<body><div id="ev-subj" data-s="s" hidden></div><div style="font:600 14px/1.4 system-ui,Arial,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;max-width:100%;overflow-wrap:anywhere"><a href="/bio/" style="color:#2d6a4f;text-decoration:none">← IB Biology lessons</a> · <a href="/lessons/" style="color:#2d6a4f;text-decoration:none">All classes</a> · <a href="/dashboard/" style="color:#be185d;text-decoration:none">My dashboard</a> · <a href="/" style="color:#2d6a4f;text-decoration:none">BioScienceVista home</a><span style="display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle"><a href="/international-baccalaureate/" style="padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">IB</a><a href="/cambridge-international/" style="padding:2px 10px;border-radius:999px;background:#0369a1;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Cambridge</a><a href="/cbe/" style="padding:2px 10px;border-radius:999px;background:#15803d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Kenya CBE</a><a href="/edexcel/" style="padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Edexcel</a></span></div><a class="skip" href="#lessonmain">Skip to the lesson</a><div class="wrap" id="lessonmain">
+<header class="hero"><h1>A1.2.11–A1.2.13 Directionality, base chemistry and DNA packaging (HL)</h1>
+<div class="meta">IB Diploma Biology (HL) · IB DP Biology · HL · HL only · IB-style questions, auto-marked with instant feedback, plus written answers · 60 minutes · Prepared by BioScienceVista</div>
+<div class="big">Guiding question: How do the chemical properties and organisation of DNA support its function?</div><div class="linkrow"><a class="btnlink" href="/simulations/" target="_blank" rel="noopener">Virtual labs</a><a class="btnlink" href="/tools/" target="_blank" rel="noopener">Graph and drawing tools</a></div></header>
+<section class="hook" aria-labelledby="hookh"><b id="hookh">🎯 Start here</b><p>Two metres of DNA fit into a nucleus a few micrometres across, and yet the cell can still find and read any gene it needs. How?</p><button type="button" class="say" aria-label="Read the hook aloud">🔊 Read aloud</button></section>
+<nav class="a11y" aria-label="Reading options"><span>Make it easier to read:</span>
+<button type="button" data-a11y="big">Bigger text</button><button type="button" data-a11y="dys">Easy-read font</button><button type="button" data-a11y="hc">High contrast</button></nav>
+<div class="card"><div class="signin">
+<div><label class="f" for="sname">Your full name</label><input id="sname" type="text" autocomplete="name" placeholder="e.g. Amina Otieno"></div>
+<div><label class="f" for="scls">Class</label><input id="scls" type="text" placeholder="DP1"></div></div>
+<div class="status" style="margin-top:8px">Write your answers in your exercise book as usual, then type them here. Answer every question in a step and press <b>Save step</b>: it marks your work, shows the model answers and sends your mark to your teacher. <b>Your first save of each step is the mark that counts.</b></div></div>
+<link rel="stylesheet" href="/assets/slides.css?v=91ade111"><div id="lv-deck" class="card"><p class="small muted">Loading the lesson slides…</p></div><script src="/assets/slides.js?v=91ade111" defer></script><div class="progress"><div class="dots" id="dots"></div></div>
+<div class="card notes"><h3>By the end of this lesson I will be able to</h3><ul><li>Explain 5′ and 3′ directionality in DNA and RNA.</li><li>Explain why nucleic acid synthesis occurs in the 5′ to 3′ direction.</li><li>Distinguish between purines and pyrimidines.</li><li>Explain how base pairing keeps the width of the double helix constant.</li><li>Describe nucleosome structure and DNA packaging.</li></ul></div>
+<div class="card"><div class="where"><div><b>The big idea</b><span>Direction, shape and packing: the chemistry of DNA explains how it is copied, why the helix is regular and how 2 m fits in a nucleus.</span></div><div><b>Your book</b><span>Head the page with the syllabus code and title. Answer IB-style: use the command term (state, outline, describe, explain, compare, distinguish).</span></div><div><b>Assessment</b><span>Additional higher level (HL only): A1.2.11–A1.2.15. SL students use this time for consolidation and exam practice.</span></div></div></div>
+<div class="card"><h3 style="margin:0 0 6px;font-size:1rem">Choose how you learn and show it</h3>
+<div class="udl"><div><b>Engage</b><ul><li>Start from a real question</li><li>Videos chosen by your teacher</li><li>Exam-style challenge at the end</li></ul></div>
+<div><b>Learn</b><ul><li>Notes plus labelled diagrams</li><li>Press 🔊 to hear the notes read aloud</li><li>Support hint under every question</li></ul></div>
+<div><b>Show</b><ul><li>Write in your book, type here</li><li>Drawings and flow charts go in your book</li><li>Model answers appear after you save</li></ul></div></div>
+<div class="small muted" style="margin-top:8px"><b>Word bank</b> <span class="bv-wbhint">click a word to see what it means</span><br><span class="bv-wb"><button type="button" class="bv-term" aria-expanded="false">5′ end</button> <button type="button" class="bv-term" aria-expanded="false">3′ end</button> <button type="button" class="bv-term" aria-expanded="false">DNA polymerase</button> <button type="button" class="bv-term" aria-expanded="false">purine</button> <button type="button" class="bv-term" aria-expanded="false">pyrimidine</button> <button type="button" class="bv-term" aria-expanded="false">histone</button> <button type="button" class="bv-term" aria-expanded="false">nucleosome</button> <button type="button" class="bv-term" aria-expanded="false">chromatin</button> <button type="button" class="bv-term" aria-expanded="false">histone octamer</button> <button type="button" class="bv-term" aria-expanded="false">linker DNA</button></span></div></div>
+<div class="card lv-media"><h3>🎬 Watch: A1.2 video lessons</h3><div class="lv-vids"><div class="lv-v"><div class="lv-frame"><button type="button" class="lv-play" data-play="14asFyQG70hiXwyG9W3536ZNxLzEOw-dA" data-title="Chargaff&#x27;s Rule [Nucleic Acids]">▶ Chargaff&#x27;s Rule [Nucleic Acids]</button></div><p class="small"><b>Chargaff&#x27;s Rule [Nucleic Acids]</b></p></div><div class="lv-v"><div class="lv-frame"><button type="button" class="lv-play" data-play="1YIAfUGSHE64VGCPTvm2xyPBq5CA1M3qw" data-title="DNA [Nucleic Acids]">▶ DNA [Nucleic Acids]</button></div><p class="small"><b>DNA [Nucleic Acids]</b></p></div><div class="lv-v"><div class="lv-frame"><button type="button" class="lv-play" data-play="1M1_5EfsGpJrhdXSD327iPFkSrchZWpDn" data-title="DNA Packaging [Nucleic Acids]">▶ DNA Packaging [Nucleic Acids]</button></div><p class="small"><b>DNA Packaging [Nucleic Acids]</b></p></div><div class="lv-v"><div class="lv-frame"><button type="button" class="lv-play" data-play="1ak45p54Q7f3_9OICfT43bnCpL7_j9PNA" data-title="Hershey &amp; Chase Experiment [Nucleic Acids]">▶ Hershey &amp; Chase Experiment [Nucleic Acids]</button></div><p class="small"><b>Hershey &amp; Chase Experiment [Nucleic Acids]</b></p></div></div><p class="small muted">Videos by <b>Teach Me Biology</b>, used with permission.</p></div><style>.lv-vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}.lv-v{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 8px rgba(15,23,42,.06)}.lv-v>p{margin:0;padding:10px 12px 12px}.lv-v.on{grid-column:1/-1}.lv-frame{position:relative;padding-top:56.25%;background:#0f172a;overflow:hidden}.lv-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:radial-gradient(circle,#1e3a8a,#0f172a);color:#fff;font:700 1rem system-ui;cursor:pointer;padding:12px}.lv-slides{max-height:80vh;overflow:auto;margin-top:10px;padding:8px;background:#f8fafc;border-radius:10px}.lv-qr{display:inline-block;vertical-align:middle;margin-left:8px}</style><script src="/assets/media.js?v=91ade111" defer></script><main><section class="step" id="step1"><div class="stephead"><span class="chip">STEP 1 · QUESTION</span><h2>Two directions</h2><span class="mins">0 – 5 min · Curiosity starter</span></div><div class="card task"><h3>In your book, then here</h3><div class="q"><div class="ql">Q1. Why are the two strands of DNA described as antiparallel? What could &quot;direction&quot; mean for a chain of nucleotides? <em>not marked</em></div><textarea data-save="q1_0" data-label="Q1"></textarea></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="1">Save step 1</button><span class="status" id="st1"></span><span class="muted small">Not marked</span></div><div class="feedback hidden" id="fb1"></div></div></section><section class="step" id="step2"><div class="stephead"><span class="chip">STEP 2 · EXPLORE</span><h2>5′ and 3′</h2><span class="mins">5 – 20 min · A1.2.11</span></div><div class="card bv-videos"><h3>📺 Watch and learn</h3><p class="small">Watch before you answer, or afterwards to check your understanding. Plays here, inside the lesson.</p><div class="bvv-list"><a class="bvv" href="https://www.youtube.com/watch?v=gbSIBhFwQ4s" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/gbSIBhFwQ4s/mqdefault.jpg" alt="" loading="lazy" width="160" height="90"><span><b>How DNA is packaged</b><small>DNA Learning Center · 1:43 · plays here</small></span></a></div></div><style>.bv-videos .bvv-list{display:grid;gap:8px}.bvv{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line,#e2e8f0);border-radius:10px;padding:6px;background:var(--card,#fff)}.bvv img{width:120px;height:68px;object-fit:cover;border-radius:6px;flex:none}.bvv b{display:block}.bvv small{color:#64748b}.bvv:hover{border-color:#2563eb}</style><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>The carbons of the pentose sugar are numbered 1′ to 5′. The base is on 1′, the phosphate on 5′, and the OH group on 3′ is where the next nucleotide joins.</li><li>So each strand has a 5′ END (free phosphate) and a 3′ END (free OH on the sugar).</li><li>DNA POLYMERASE (and RNA polymerase) can only add a new nucleotide to the free 3′ OH of the growing chain, so new strands are built in the 5′ → 3′ DIRECTION.</li><li>Because the strands are antiparallel, the template is read 3′ → 5′ while the new strand grows 5′ → 3′. This is why replication is continuous on one strand and in fragments on the other.</li><li>Ribosomes also read mRNA 5′ → 3′.</li></ul></div><figure class="wide" data-vd data-vd-src="/assets/figs/dpbio/interactive/nucleotide.svg" data-vd-orig="https://commons.wikimedia.org/wiki/Special:FilePath/DNA_chemical_structure.svg?width=700" data-vd-orig-alt="Figure 1 · Find the 5′ and 3′ ends of each strand." data-vd-orig-credit="Original image: Image: Chemical structure of DNA: antiparallel strands and hydrogen-bonded base pairs · Madprime, CC BY-SA 3.0, via Wikimedia Commons"><img class="vd-ph" src="/assets/figs/dpbio/interactive/nucleotide.svg" alt="Nucleotides and the phosphodiester bond" loading="lazy" width="1200" height="760" style="width:100%;height:auto;background:#fff;border-radius:10px"><figcaption>Figure 1 · Find the 5′ and 3′ ends of each strand. <span class="vd-tip">Click any structure to read about it; use Test yourself to practise the labels.</span></figcaption><div class="credit">Diagram drawn for BSV Science</div></figure><div class="card sim" data-sim="basepair" data-caption="Type a 5′→3′ strand and read the complementary strand. Write it 5′→3′ correctly."></div><div class="card task"><h3>In your book, then here</h3><div class="q"><div class="ql">Q2. A strand reads 5′-GATTC-3′. Write the complementary strand in the 5′ → 3′ direction. <em>[1]</em></div><div class="matchlist"><div class="mrow"><span>Answer</span><select class="sel" data-save="q2_0_0" aria-label="Answer"><option value="">choose…</option><option>5′-GATTC-3′</option><option>5′-GAATC-3′</option><option>5′-CUAAG-3′</option><option>5′-CTAAG-3′</option></select></div></div></div><div class="q"><div class="ql">Q3. Explain why DNA synthesis can only occur in the 5′ to 3′ direction. [2] <em>[2]</em></div><textarea data-save="q2_1" data-label="Q3"></textarea><details class="hint"><summary>Support hint</summary>Which enzyme, and which end can it add to?</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="2">Save step 2</button><span class="status" id="st2"></span><span class="muted small">This step: 3 marks</span></div><div class="feedback hidden" id="fb2"></div></div></section><section class="step" id="step3"><div class="stephead"><span class="chip">STEP 3 · TEST</span><h2>Purines and pyrimidines</h2><span class="mins">20 – 30 min · A1.2.12</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>PURINES have two rings: ADENINE and GUANINE.</li><li>PYRIMIDINES have one ring: CYTOSINE, THYMINE and (in RNA) URACIL.</li><li>Every base pair is one purine + one pyrimidine (A–T, G–C), so every rung of the ladder is the same width: about 2 nm. The helix is regular and stable.</li><li>A purine–purine pair would be too wide; a pyrimidine–pyrimidine pair too narrow. A–T and G–C also have matching hydrogen-bond positions.</li></ul></div><figure class="wide" data-vd data-vd-src="/assets/figs/dpbio/interactive/dna-structure.svg" data-vd-orig="https://commons.wikimedia.org/wiki/Special:FilePath/DNA-structure-and-bases.png?width=400" data-vd-orig-alt="Figure 2 · Purines (two rings) always pair with pyrimidines (one ring)." data-vd-orig-credit="Original image: Image: DNA structure: purines and pyrimidines paired across the helix · public domain, via Wikimedia Commons"><img class="vd-ph" src="/assets/figs/dpbio/interactive/dna-structure.svg" alt="DNA structure and base pairing" loading="lazy" width="1220" height="720" style="width:100%;height:auto;background:#fff;border-radius:10px"><figcaption>Figure 2 · Purines (two rings) always pair with pyrimidines (one ring). <span class="vd-tip">Click any structure to read about it; use Test yourself to practise the labels.</span></figcaption><div class="credit">Diagram drawn for BSV Science</div></figure><div class="card task"><h3>In your book, then here</h3><div class="q"><div class="ql">Q4. Purine or pyrimidine? <em>[5]</em></div><div class="matchlist"><div class="mrow"><span>Adenine</span><select class="sel" data-save="q3_0_0" aria-label="Adenine"><option value="">choose…</option><option>Pyrimidine</option><option>Purine</option></select></div><div class="mrow"><span>Cytosine</span><select class="sel" data-save="q3_0_1" aria-label="Cytosine"><option value="">choose…</option><option>Pyrimidine</option><option>Purine</option></select></div><div class="mrow"><span>Guanine</span><select class="sel" data-save="q3_0_2" aria-label="Guanine"><option value="">choose…</option><option>Pyrimidine</option><option>Purine</option></select></div><div class="mrow"><span>Thymine</span><select class="sel" data-save="q3_0_3" aria-label="Thymine"><option value="">choose…</option><option>Pyrimidine</option><option>Purine</option></select></div><div class="mrow"><span>Uracil</span><select class="sel" data-save="q3_0_4" aria-label="Uracil"><option value="">choose…</option><option>Pyrimidine</option><option>Purine</option></select></div></div></div><div class="q"><div class="ql">Q5. Explain how complementary base pairing keeps the width of the DNA double helix constant. [2] <em>[2]</em></div><textarea data-save="q3_1" data-label="Q5"></textarea><details class="hint"><summary>Support hint</summary>Ring sizes in each pair.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="3">Save step 3</button><span class="status" id="st3"></span><span class="muted small">This step: 7 marks</span></div><div class="feedback hidden" id="fb3"></div></div></section><section class="step" id="step4"><div class="stephead"><span class="chip">STEP 4 · EXPLAIN</span><h2>Packing DNA: nucleosomes</h2><span class="mins">30 – 55 min · A1.2.13</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>In eukaryotes DNA is wrapped around HISTONE proteins. Eight histones form a HISTONE OCTAMER (two each of H2A, H2B, H3, H4).</li><li>About 147 base pairs of DNA wrap around the octamer almost twice: this is a NUCLEOSOME (it looks like &quot;beads on a string&quot;).</li><li>LINKER DNA joins one nucleosome to the next. HISTONE H1 binds where the DNA enters and leaves, holding it in place and helping nucleosomes pack into a tighter fibre.</li><li>Histones are positively charged; DNA is negatively charged (phosphates), so they attract.</li><li>Nucleosomes help SUPERCOIL DNA into chromatin and chromosomes, and control access: tightly packed genes are not transcribed.</li><li>Nucleosome structure was confirmed by molecular visualisation (cryo-EM and X-ray crystallography).</li></ul></div><figure class="wide" data-vd data-vd-src="/assets/figs/dpbio/interactive/nucleosome.svg" data-vd-orig="https://commons.wikimedia.org/wiki/Special:FilePath/Nucleosome_structure.png?width=900" data-vd-orig-alt="Figure 3 · A nucleosome: DNA wrapped around a histone octamer." data-vd-orig-credit="Original image: Image: Nucleosome: DNA wound around a histone octamer · Richard Wheeler (Zephyris), CC BY-SA 3.0, via Wikimedia Commons"><img class="vd-ph" src="/assets/figs/dpbio/interactive/nucleosome.svg" alt="DNA packing: nucleosomes to chromosomes" loading="lazy" width="1200" height="660" style="width:100%;height:auto;background:#fff;border-radius:10px"><figcaption>Figure 3 · A nucleosome: DNA wrapped around a histone octamer. <span class="vd-tip">Click any structure to read about it; use Test yourself to practise the labels.</span></figcaption><div class="credit">Diagram drawn for BSV Science</div></figure><figure class="wide"><img alt="Figure 4 · Levels of packing, from the double helix to a chromosome." src="https://commons.wikimedia.org/wiki/Special:FilePath/Chromatin_Structures.png?width=900" loading="lazy" style="max-height:460px;object-fit:contain"><figcaption>Figure 4 · Levels of packing, from the double helix to a chromosome.</figcaption><div class="credit">Image: Levels of DNA packaging, from double helix to chromosome · Richard Wheeler (Zephyris), CC BY-SA 3.0, via Wikimedia Commons</div></figure><div class="card"><b>Show it your way.</b> Annotate a nucleosome diagram in your book: histone octamer, DNA, linker DNA and H1. Add one sentence on the function of each.</div><div class="card task"><h3>In your book, then here</h3><div class="q"><div class="ql">Q6. Match each part to its description. <em>[4]</em></div><div class="matchlist"><div class="mrow"><span>Histone octamer</span><select class="sel" data-save="q4_0_0" aria-label="Histone octamer"><option value="">choose…</option><option>holds the DNA where it enters and leaves</option><option>eight histone proteins forming a core</option><option>DNA wrapped around a histone core</option><option>DNA between two nucleosomes</option></select></div><div class="mrow"><span>Linker DNA</span><select class="sel" data-save="q4_0_1" aria-label="Linker DNA"><option value="">choose…</option><option>holds the DNA where it enters and leaves</option><option>eight histone proteins forming a core</option><option>DNA wrapped around a histone core</option><option>DNA between two nucleosomes</option></select></div><div class="mrow"><span>Histone H1</span><select class="sel" data-save="q4_0_2" aria-label="Histone H1"><option value="">choose…</option><option>holds the DNA where it enters and leaves</option><option>eight histone proteins forming a core</option><option>DNA wrapped around a histone core</option><option>DNA between two nucleosomes</option></select></div><div class="mrow"><span>Nucleosome</span><select class="sel" data-save="q4_0_3" aria-label="Nucleosome"><option value="">choose…</option><option>holds the DNA where it enters and leaves</option><option>eight histone proteins forming a core</option><option>DNA wrapped around a histone core</option><option>DNA between two nucleosomes</option></select></div></div></div><div class="q"><div class="ql">Q7. Describe the structure of a nucleosome. [3] <em>[3]</em></div><textarea data-save="q4_1" data-label="Q7"></textarea><details class="hint"><summary>Support hint</summary>Core, DNA, extras.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="4">Save step 4</button><span class="status" id="st4"></span><span class="muted small">This step: 7 marks</span></div><div class="feedback hidden" id="fb4"></div></div></section><section class="step" id="step5"><div class="stephead"><span class="chip">STEP 5 · CHALLENGE</span><h2>HL exam-style questions</h2><span class="mins">55 – 60 min · Assessment</span></div><div class="card task"><h3>In your book, then here</h3><div class="q"><div class="ql">Q8. Explain the role of nucleosomes in packaging DNA in eukaryotic cells. [3] <em>[3]</em></div><textarea data-save="q5_0" data-label="Q8"></textarea><details class="hint"><summary>Support hint</summary>Wrapping, compaction, control.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="5">Save step 5</button><span class="status" id="st5"></span><span class="muted small">This step: 3 marks</span></div><div class="feedback hidden" id="fb5"></div></div></section><section class="step" id="step6"><div class="stephead"><span class="chip">STEP 6 · REFLECT</span><h2>Content check</h2><span class="mins">5 min</span></div><div class="card task"><h3>In your book, then here</h3><div class="q"><div class="ql">Exit ticket. Sketch two antiparallel strands with their 5′ and 3′ ends, and label one purine–pyrimidine pair. <em>not marked</em></div><textarea data-save="q6_0" data-label="Exit ticket"></textarea></div><h3>Tick, half-tick or cross each statement (not marked)</h3><div class="tl"><span>I can label the 5′ and 3′ ends of a strand.</span><span class="btns"><label class="g"><input type="radio" name="cc0" value="tick" data-save="cc0"><span>✓</span></label><label class="a"><input type="radio" name="cc0" value="half" data-save="cc0"><span>½</span></label><label class="r"><input type="radio" name="cc0" value="cross" data-save="cc0"><span>✗</span></label></span></div><div class="tl"><span>I can explain why synthesis is 5′ → 3′.</span><span class="btns"><label class="g"><input type="radio" name="cc1" value="tick" data-save="cc1"><span>✓</span></label><label class="a"><input type="radio" name="cc1" value="half" data-save="cc1"><span>½</span></label><label class="r"><input type="radio" name="cc1" value="cross" data-save="cc1"><span>✗</span></label></span></div><div class="tl"><span><b class="tl-code">A1.2.12</b> I can sort bases into purines and pyrimidines.</span><span class="btns"><label class="g"><input type="radio" name="cc2" value="tick" data-save="cc2"><span>✓</span></label><label class="a"><input type="radio" name="cc2" value="half" data-save="cc2"><span>½</span></label><label class="r"><input type="radio" name="cc2" value="cross" data-save="cc2"><span>✗</span></label></span></div><div class="tl"><span><b class="tl-code">A1.2.12</b> I can explain the constant width of the helix.</span><span class="btns"><label class="g"><input type="radio" name="cc3" value="tick" data-save="cc3"><span>✓</span></label><label class="a"><input type="radio" name="cc3" value="half" data-save="cc3"><span>½</span></label><label class="r"><input type="radio" name="cc3" value="cross" data-save="cc3"><span>✗</span></label></span></div><div class="tl"><span><b class="tl-code">A1.2.13</b> I can describe a nucleosome.</span><span class="btns"><label class="g"><input type="radio" name="cc4" value="tick" data-save="cc4"><span>✓</span></label><label class="a"><input type="radio" name="cc4" value="half" data-save="cc4"><span>½</span></label><label class="r"><input type="radio" name="cc4" value="cross" data-save="cc4"><span>✗</span></label></span></div><div class="q"><div class="ql">Anything not ticked is your revision list. Which will you revise first, and how?</div><textarea data-save="s6rev" data-label="Revision plan"></textarea></div><div class="q"><div class="ql">One question you still have</div><textarea data-save="s6q" data-label="Question"></textarea></div><div class="row"><button type="button" data-step="6">Save step 6</button><span class="status" id="st6"></span><span class="muted small"></span></div><div class="feedback hidden" id="fb6"></div></div></section><section class="card" id="lv-dpexam" data-marks="34" style="border-left:8px solid #7c3aed;background:#f5f3ff;color:#1f2937"><h3 style="margin:0 0 6px">📝 Exam-style questions · Paper 1A, 1B, 2A and 2B</h3><p style="margin:0 0 10px">17 questions, 34 marks, about 50 minutes, in the style of the IB Biology papers: multiple choice (1A), a data-based question (1B), data analysis and short answers (2A) and an extended response (2B). Answer them after the six steps. You get detailed feedback when you submit, and your result as an IB grade 1–7.</p><a class="btnlink" style="background:#7c3aed;color:#fff" href="/quizzes/#dbee55c0-f9f8-59b8-9b3a-ac742299c590">Open the exam-style questions</a></section></main>
+<footer>Notes from BioScienceVista task sheet; images from Wikimedia Commons (credited under each image). Videos open on YouTube.<br>Prepared by BioScienceVista • IB Diploma Biology (HL)</footer>
+</div>
+<div class="totalbar" id="totalbar">Marked so far: 0 / 20</div>
+<script>var SB_URL = 'https://syfwkraeylsvkavfmiha.supabase.co', SB_KEY = 'sb_publishable_Tm8gdqIuBo1DvcGcpZ8P1Q_L6jyh8y9';
+(function(){
+  var K='bv-reading';
+  function load(){try{return JSON.parse(localStorage.getItem(K))||{};}catch(e){return {};}}
+  function save(o){try{localStorage.setItem(K,JSON.stringify(o));}catch(e){}}
+  var st=load();
+  function apply(){
+    var b=document.body;
+    b.classList.toggle('a11y-big',!!st.big); b.classList.toggle('a11y-dys',!!st.dys); b.classList.toggle('a11y-hc',!!st.hc);
+    document.querySelectorAll('[data-a11y]').forEach(function(x){x.setAttribute('aria-pressed',String(!!st[x.getAttribute('data-a11y')]));});
+  }
+  document.querySelectorAll('[data-a11y]').forEach(function(x){
+    x.addEventListener('click',function(){var k=x.getAttribute('data-a11y'); st[k]=!st[k]; save(st); apply();});
+  });
+  document.querySelectorAll('textarea[data-label]').forEach(function(t){ if(!t.getAttribute('aria-label')) t.setAttribute('aria-label', t.getAttribute('data-label')); });
+  document.querySelectorAll('.stepnotes').forEach(function(c){
+    var b=document.createElement('button'); b.type='button'; b.className='say'; b.setAttribute('aria-label','Read these notes aloud'); b.textContent='🔊';
+    c.insertBefore(b, c.firstChild);
+  });
+  apply();
+})();
+
+var SPEC = {"id": "DP1-A12-L4", "total": 20, "marks": {"2": [{"kind": "choice", "id": "q2_0", "q": "Q2", "max": 1, "n": 1, "ans": ["5′-GAATC-3′"], "tip": "Write the complement (3′-CTAAG-5′), then reverse it."}, {"kind": "text", "id": "q2_1", "q": "Q3", "max": 2, "pts": [["polymerase"], ["3'", "3′", "oh", "hydroxyl", "carbon 3"]], "tips": ["Which enzyme, and which end can it add to?"]}], "3": [{"kind": "choice", "id": "q3_0", "q": "Q4", "max": 5, "n": 5, "ans": ["Purine", "Pyrimidine", "Purine", "Pyrimidine", "Pyrimidine"], "tip": "Purines: \"Pure As Gold\"."}, {"kind": "text", "id": "q3_1", "q": "Q5", "max": 2, "pts": [["purine", "two ring", "double ring"], ["pyrimidine", "one ring", "single ring", "same width", "constant"]], "tips": ["Ring sizes in each pair."]}], "4": [{"kind": "choice", "id": "q4_0", "q": "Q6", "max": 4, "n": 4, "ans": ["eight histone proteins forming a core", "DNA between two nucleosomes", "holds the DNA where it enters and leaves", "DNA wrapped around a histone core"], "tip": "Core, joiner, clip, whole bead."}, {"kind": "text", "id": "q4_1", "q": "Q7", "max": 3, "pts": [["eight", "octamer", "8"], ["wrap", "wound", "coil", "147", "twice"], ["h1", "linker"]], "tips": ["Core, DNA, extras."]}], "5": [{"kind": "text", "id": "q5_0", "q": "Q8", "max": 3, "pts": [["wrap", "wound", "histone"], ["supercoil", "condense", "compact", "fit"], ["access", "transcri", "gene expression", "control"]], "tips": ["Wrapping, compaction, control."]}]}, "models": {"1": [["Q1", "They run in opposite directions. Each strand has a 5′ end (phosphate on carbon 5) and a 3′ end (OH on carbon 3); the 5′ end of one strand lies opposite the 3′ end of the other."]], "2": [["Q2", "Complement 3′-CTAAG-5′; read 5′→3′ it is GAATC."], ["Q3", "DNA polymerase can only add nucleotides to the free 3′ OH (hydroxyl) group of the growing strand [1]; so the new strand extends from its 5′ end towards its 3′ end [1]."]], "3": [["Q4", "Purines: adenine, guanine. Pyrimidines: cytosine, thymine, uracil."], ["Q5", "Each base pair contains one purine (two rings) and one pyrimidine (one ring) [1], so every pair is the same size and the helix has the same width all along [1]."]], "4": [["Q6", "Octamer: core of eight histones. Linker DNA: between beads. H1: holds DNA at entry and exit. Nucleosome: DNA wrapped round the core."], ["Q7", "A core of eight histone proteins (an octamer) [1]; with about 147 base pairs of DNA wrapped around it about twice [1]; held by histone H1 and joined to the next nucleosome by linker DNA [1]."]], "5": [["Q8", "DNA wraps around histones to form nucleosomes [1]; nucleosomes coil further (supercoiling) to condense the long DNA so it fits in the nucleus and into chromosomes for division [1]; packing also controls access to genes, regulating transcription [1]."]], "6": [["Exit ticket", "Top strand 5′→3′, bottom 3′→5′. For example, A (purine) pairs with T (pyrimidine)."]]}};
+var LESSON_ID = SPEC.id, TOTAL_MAX = SPEC.total;
+var FORM = { url: '',
+  lesson: 'entry.278587299', name: 'entry.1904342126', cls: 'entry.386386694', step: 'entry.221444120', answers: 'entry.1787489026' };
+var KEY = LESSON_ID + ':';
+var store = { get: function (k) { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} } };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function norm(s) { return ' ' + String(s || '').toLowerCase().replace(/α/g, ' alpha ').replace(/β/g, ' beta ').replace(/δ\s*[−–-]/g, ' partial negative ').replace(/δ\s*\+/g, ' partial positive ').replace(/₂/g, '2').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+function hit(t, alt) { return alt.split('+').every(function (p) { var core = norm(p).trim(); return t.indexOf(' ' + core + (/\s$/.test(p) ? ' ' : '')) >= 0; }); }
+
+/* read-aloud for notes (UDL) */
+document.querySelectorAll('button.say').forEach(function (b) {
+  if (!('speechSynthesis' in window)) { b.remove(); return; }
+  b.addEventListener('click', function () {
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+    var t = b.parentNode.cloneNode(true); t.querySelectorAll('button').forEach(function (x) { x.remove(); });
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/\s+/g, ' ')); u.rate = 0.95; speechSynthesis.speak(u);
+  });
+});
+
+/* drafts */
+var draft = store.get('draft') || {};
+document.querySelectorAll('[data-save]').forEach(function (inp) {
+  var k = inp.getAttribute('data-save');
+  if (inp.type === 'radio') { if (draft[k] === inp.value) inp.checked = true; } else if (draft[k] != null) inp.value = draft[k];
+  function keep() { if (inp.type !== 'radio' || inp.checked) { draft[k] = inp.value; store.set('draft', draft); } }
+  inp.addEventListener('change', keep); inp.addEventListener('input', keep);
+});
+var who = store.get('who') || {}, nameEl = document.getElementById('sname'), clsEl = document.getElementById('scls');
+nameEl.value = who.name || ''; clsEl.value = who.cls || "DP1";
+[nameEl, clsEl].forEach(function (x) { x.addEventListener('input', function () { store.set('who', { name: nameEl.value, cls: clsEl.value }); }); });
+function val(k) { var e = document.querySelector('[data-save="' + k + '"]:not([type=radio])') || document.querySelector('[data-save="' + k + '"]:checked'); return e ? e.value : ''; }
+
+/* marking */
+function mark(n) {
+  var items = SPEC.marks[n]; if (!items) return null;
+  var out = [], missing = 0;
+  items.forEach(function (it) {
+    if (it.kind === 'text') {
+      var raw = val(it.id); if (raw.trim().length < 3) missing++;
+      var t = norm(raw), got = 0, tips = [];
+      it.pts.forEach(function (alts, i) {
+        if (alts.some(function (a) { return hit(t, a); })) got++; else if (it.tips[i] && !it.ms) tips.push(it.tips[i]);
+      });
+      got = Math.min(got, it.max); if (got >= it.max) tips = [];
+      if (it.ms && got < it.max) tips.push('Compare your answer with the mark scheme below.');
+      out.push({ q: it.q, got: got, max: it.max, tip: tips.join(' ') });
+    } else if (it.kind === 'mcq') {
+      var v = val(it.id); if (!v) missing++;
+      out.push({ q: it.q, got: v === it.ans ? 1 : 0, max: 1, tip: v === it.ans ? '' : 'Check the model answer below and why the other options are wrong.' });
+    } else if (it.kind === 'choice') {
+      var right = 0;
+      for (var ci = 0; ci < it.n; ci++) { var cv = val(it.id + '_' + ci); if (!cv) missing++; if (cv === it.ans[ci]) right++; }
+      var g = right === it.n ? it.max : Math.min(it.max - 1, Math.floor(right * it.max / it.n));
+      out.push({ q: it.q, got: g, max: it.max, tip: g < it.max ? it.tip + ' (' + right + ' of ' + it.n + ' right)' : '' });
+    } else if (it.kind === 'rows') {
+      var okr = 0, bad = [];
+      it.rows.forEach(function (row, ri) {
+        var good = true;
+        (row.sel || []).forEach(function (ans, si) { var x = val(it.id + '_r' + ri + '_s' + si); if (!x) missing++; if (x !== ans) good = false; });
+        if (row.pts && row.pts.length) { var raw = val(it.id + '_r' + ri + '_t'); if (raw.trim().length < 3) missing++;
+          var tt = norm(raw); row.pts.forEach(function (alts) { if (!alts.some(function (a) { return hit(tt, a); })) good = false; }); }
+        if (good) okr++; else bad.push(row.label);
+      });
+      out.push({ q: it.q, got: okr, max: it.rows.length, tip: bad.length ? it.tip + ' Check: ' + bad.join(', ') + '.' : '' });
+    } else if (it.kind === 'sort') {
+      var ok = 0, wrong = [];
+      for (var r = 0; r < it.rows; r++) {
+        var all = true;
+        for (var c = 0; c < it.cols; c++) { var x = val('sort' + r + '_' + c); if (!x) missing++; if (it.ans[r][c].indexOf(x) < 0) all = false; }
+        if (all) ok++; else wrong.push(r + 1);
+      }
+      out.push({ q: 'Table', got: ok, max: it.rows, tip: wrong.length ? 'Check row' + (wrong.length > 1 ? 's ' : ' ') + wrong.join(', ') + ' against the notes, then correct it in your book.' : '' });
+    }
+  });
+  var m = { score: 0, max: 0, items: out, missing: missing };
+  out.forEach(function (i) { m.score += i.got; m.max += i.max; });
+  return m;
+}
+var marks = store.get('marks') || {};
+function total() { var s = 0; Object.keys(marks).forEach(function (k) { s += marks[k].score; }); return s; }
+function lead(m) { var p = m.max ? m.score / m.max : 0; return p === 1 ? 'Excellent: full marks.' : p >= 0.6 ? 'Good work. To reach full marks:' : p > 0 ? 'A start. To improve:' : 'Not there yet. Use these to improve:'; }
+function tipsOf(m) { var t = []; m.items.forEach(function (it) { if (it.tip) t.push(it.q + ': ' + it.tip); }); return t; }
+function modelsHtml(n) {
+  var md = SPEC.models[n]; if (!md || !md.length) return '';
+  return '<details class="model" open><summary><b>Model answers: check your work and correct it in your book</b></summary><ul>' +
+    md.map(function (x) { return '<li><b>' + esc(x[0]) + '</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ul></details>';
+}
+function show(n, m) {
+  var box = document.getElementById('fb' + n);
+  if (!m) { box.innerHTML = '<h4>Saved</h4><div>This step is not marked. Well done for completing it.</div>' + modelsHtml(n); box.classList.remove('hidden'); return; }
+  var tips = tipsOf(m);
+  box.innerHTML = '<h4>Marked: ' + m.score + ' / ' + m.max + '</h4><div>' + esc(lead(m)) + '</div>' +
+    (tips.length ? '<ul>' + tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    '<div class="small">' + m.items.map(function (it) { return it.q + ': ' + it.got + '/' + it.max; }).join(' · ') + '</div>' +
+    modelsHtml(n) + '<div class="small">This mark is locked. Your teacher checks every mark and may adjust it.</div>';
+  box.classList.remove('hidden');
+}
+function bar() { document.getElementById('totalbar').textContent = 'Marked so far: ' + total() + ' / ' + TOTAL_MAX; }
+Object.keys(marks).forEach(function (n) { show(Number(n), marks[n]); }); bar();
+
+/* progress dots */
+var saved = store.get('saved') || {};
+['Question', 'Explore', 'Test', 'Explain', 'Challenge', 'Reflect'].forEach(function (s, i) {
+  document.getElementById('dots').insertAdjacentHTML('beforeend', '<a class="dot" id="dot' + (i + 1) + '" href="#step' + (i + 1) + '"><span></span>' + (i + 1) + ' ' + s + '</a>'); });
+function paint() { for (var i = 1; i <= 6; i++) document.getElementById('dot' + i).classList.toggle('done', !!saved[i]); }
+paint();
+
+/* save and send */
+document.querySelectorAll('button[data-step]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var n = Number(btn.getAttribute('data-step')), st = document.getElementById('st' + n);
+    var name = nameEl.value.trim(), cls = clsEl.value.trim();
+    if (!name || !cls) { st.className = 'status err'; st.textContent = 'Type your name and class at the top first.'; nameEl.focus(); return; }
+    var m = mark(n);
+    if (m && !marks[n] && m.missing) { st.className = 'status err'; st.textContent = 'Answer every question in this step first (' + m.missing + ' still empty). Your first save is the mark that counts.'; return; }
+    if (m && !marks[n]) { delete m.missing; marks[n] = m; store.set('marks', marks); }
+    show(n, m ? marks[n] : null); bar();
+    var parts = [], sec = document.getElementById('step' + n);
+    sec.querySelectorAll('select[data-save]').length && parts.push('Table: ' + Array.prototype.map.call(sec.querySelectorAll('tr'), function (tr) {
+      var s = tr.querySelectorAll('select'); return s.length ? Array.prototype.map.call(s, function (x) { return x.value || '-'; }).join('/') : null; }).filter(Boolean).join('; '));
+    sec.querySelectorAll('.opts').forEach(function (o, i) { var c = o.querySelector('input:checked'); parts.push(o.parentNode.querySelector('b').textContent.split(' ')[0] + ': ' + (c ? c.value : '-')); });
+    var fmt = sec.querySelector('[name^=fmt]:checked'); if (fmt) parts.push('Format: ' + fmt.value);
+    if (n === 6) parts.push('Confidence: ' + Array.prototype.map.call(sec.querySelectorAll('.tl'), function (r, i) { return 'O' + (i + 1) + '=' + (val('ob' + i) || '-'); }).join(', '));
+    sec.querySelectorAll('textarea').forEach(function (t) { parts.push(t.getAttribute('data-label') + ': ' + (t.value.trim() || '-').replace(/\s*\n\s*/g, ' / ')); });
+    var fb = Object.keys(marks).sort().map(function (s) { var t = tipsOf(marks[s]); return 'Step ' + s + ' (' + marks[s].score + '/' + marks[s].max + '): ' + lead(marks[s]) + (t.length ? ' ' + t.join(' ') : ''); });
+    var line = '[AUTO A=' + total() + ' TOTAL=' + total() + '/' + TOTAL_MAX + (marks[n] ? ' THIS=' + marks[n].score + '/' + marks[n].max : '') + '] ' + parts.join('  ‖  ') + '  ‖  Feedback: ' + (fb.length ? fb.join(' | ') : 'no marked steps yet.');
+    var body = new URLSearchParams();
+    body.append(FORM.lesson, LESSON_ID); body.append(FORM.name, name); body.append(FORM.cls, cls); body.append(FORM.step, String(n)); body.append(FORM.answers, line);
+    btn.disabled = true; st.className = 'status'; st.textContent = 'Saving...';
+    var time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    fetch(SB_URL + '/rest/v1/lesson_work', { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify({ lesson: LESSON_ID, student_name: name, class_name: cls, step: n, answers: line }) }).then(function (r) { if (!r.ok) throw new Error('save failed'); })
+      .then(function () { btn.disabled = false; st.className = 'status ok'; st.textContent = (marks[n] ? 'Marked and sent' : 'Sent') + ' to your teacher at ' + time; saved[n] = 1; store.set('saved', saved); paint(); })
+      .catch(function () { btn.disabled = false; st.className = 'status err'; st.textContent = 'Not sent. Check your internet and press Save again.'; });
+  });
+});
+</script>
+<script type="application/json" id="sx-data">{"dqm": {"hint": "Look at the two strands: do they run the same way? How are the bases paired, and what holds the two strands together?", "model": "DNA strands are antiparallel (5′→3′ and 3′→5′), held by hydrogen bonds between complementary bases (A–T with two, C–G with three), with a sugar–phosphate backbone outside. Complementary pairing allows accurate replication and transcription; in eukaryotes DNA is wound round histones as nucleosomes to pack it into the nucleus."}}</script><script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script><script src="/assets/sb-lesson.js?v=91ade111"></script><script src="/assets/tasktimer.js?v=91ade111" data-auto="lesson"></script>
+<script src="/kit/autosave.js"></script>
+<script src="/kit/download.js"></script>
+<script src="/assets/i18n.js?v=91ade111"></script>
+<script src="/assets/readopts.js?v=91ade111"></script>
+<script src="/assets/listen.js?v=91ade111" defer></script>
+<script src="/assets/toolsdock.js?v=91ade111" defer></script>
+<script src="/assets/helpdock.js?help=1&v=91ade111" defer></script>
+<script src="/assets/support-chat.js?v=91ade111" defer></script>
+<script>window.BV_LESSON = {"path": "a12-lesson4", "title": "A1.2.11–A1.2.13 Directionality, base chemistry and DNA packaging (HL)", "course": "dp1", "courseName": "DP1", "subject": "Biology", "curriculum": "IB Diploma", "unit": "Lesson 4 · A1.2.11–A1.2.13 (HL)", "topic": "A1.2 Nucleic acids"};</script><script src="/assets/notebook.js?v=91ade111" defer></script>
+<script src="/assets/lesson-feedback.js?v=91ade111" defer></script>
+<script src="/assets/stuck.js?v=91ade111" defer></script>
+<link rel="stylesheet" href="/assets/sixstep.css?v=91ade111"><script src="/assets/sixstep.js?v=91ade111" defer></script>
+<script src="/assets/sim.js?v=91ade111" defer></script>
+<script src="/assets/diagram.js?v=91ade111" defer></script>
+<script src="/assets/shade.js?v=91ade111" defer></script>
+<script>window.BV_SCALE = "DP";</script>
+<script>window.BV_IBL = {"code": "A1.2", "topic": "Nucleic acids", "n": 4, "of": 5, "minutes": 70, "level": "HL", "hour": "Hours 4–5", "range": "A1.2.11 – A1.2.13", "sl_h": 3, "hl_h": 5, "hl_only": false, "subj": "IB Biology", "plan": "/ib-biology-plan/"};</script><script src="/assets/ibbadge.js?v=91ade111" defer></script>
+<script src="/assets/qtools.js?v=91ade111" defer></script>
+<script src="/assets/lessonplus.js?v=91ade111" defer></script>
+<script src="/assets/imgsim.js?v=91ade111" defer></script>
+<script src="/assets/lvideo.js?v=91ade111" defer></script>
+<script src="/assets/lesson-tools.js?v=91ade111"></script>
+<script type="application/json" id="bv-defs">{"5′ end": {"d": "So each strand has a 5′ END (free phosphate) and a 3′ END (free OH on the sugar).", "l": 1}, "3′ end": {"d": "So each strand has a 5′ END (free phosphate) and a 3′ END (free OH on the sugar).", "l": 1}, "dna polymerase": {"d": "An enzyme that builds a new DNA strand during replication."}, "purine": {"d": "A double-ring DNA base: adenine or guanine."}, "pyrimidine": {"d": "A single-ring DNA base: cytosine, thymine or uracil."}, "histone": {"d": "A protein that DNA wraps around in the nucleus."}, "nucleosome": {"d": "Nucleosome structure was confirmed by molecular visualisation (cryo-EM and X-ray crystallography).", "l": 1}, "chromatin": {"d": "Nucleosomes help SUPERCOIL DNA into chromatin and chromosomes, and control access: tightly packed genes are not transcribed.", "l": 1}, "histone octamer": {"d": "Eight histones form a HISTONE OCTAMER (two each of H2A, H2B, H3, H4).", "l": 1}, "linker dna": {"d": "LINKER DNA joins one nucleosome to the next.", "l": 1}}</script></body></html>

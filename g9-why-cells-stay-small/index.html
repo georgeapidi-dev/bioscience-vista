@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en"><head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><style id="bv-mobile">img,video,iframe,canvas,svg{max-width:100%}img,video{height:auto}select,input,textarea{max-width:100%}h1,h2,h3,h4{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap;overflow-x:auto}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}html,body{overflow-x:clip}}html body .notes>.say,html body button.say{position:static!important;float:right;margin:0 0 6px 10px!important;padding:2px 7px!important;font-size:.85rem!important;line-height:1.3!important;box-shadow:none!important}.totalbar{padding:3px 12px!important;font-size:.8rem!important}body{padding-bottom:64px}html body #dlkit-btn,html body #dlkit-pdf,html body #bvdock-btn{font-size:0!important;max-width:38px!important;width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;left:auto!important;right:calc(10px + env(safe-area-inset-right,0px))!important;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)!important}#dlkit-btn:hover,#dlkit-pdf:hover,#bvdock-btn:hover,#dlkit-btn:focus-visible,#dlkit-pdf:focus-visible,#bvdock-btn:focus-visible{opacity:1}html body #dlkit-btn{bottom:calc(44px + env(safe-area-inset-bottom,0px))!important}html body #dlkit-pdf{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}html body #bvdock-btn{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}#dlkit-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-pdf::before{content:"PDF";font:700 11px/1 system-ui,Arial,sans-serif}#bvdock-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-toast{bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}html body nav.a11y{display:grid!important;grid-template-columns:max-content repeat(3,max-content);gap:8px;align-items:stretch;justify-content:start;margin:0 0 14px!important}html body nav.a11y>span{align-self:center}html body nav.a11y>span{margin:0 4px 0 0!important;font-size:.95rem}html body nav.a11y button{position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:0!important;padding:6px 14px!important;font-size:.9rem!important;line-height:1.2;text-align:center;white-space:nowrap;border-radius:10px!important;border:2px solid #1f2937!important}html body nav.a11y button::before{font:700 .85rem/1 system-ui,Arial,sans-serif;display:inline-block;min-width:1.4em}nav.a11y button[data-a11y=big]::before{content:"A+"}nav.a11y button[data-a11y=dys]::before{content:"Aa"}nav.a11y button[data-a11y=hc]::before{content:"";width:14px;height:14px;min-width:0!important;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}body.a11y-hc nav.a11y button,html.a11y-hc nav.a11y button{border-color:#fff!important}nav.a11y button[aria-pressed=true]{padding-right:24px!important}nav.a11y button[aria-pressed=true]::after{content:"✓";font-weight:700;position:absolute;top:3px;right:7px;font-size:.8rem}@media (max-width:640px){html body nav.a11y{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;width:100%}html body nav.a11y>span{grid-column:1/-1}html body nav.a11y button{width:100%}html body nav.a11y button{flex-direction:column;gap:2px;white-space:normal;padding:6px 4px!important;font-size:.8rem!important;min-height:56px}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Can't Cells Get Any Bigger? · BSV Science</title><style>
+
+:root{--bg:#f6f8f6;--card:#ffffff;--ink:#1f2a24;--muted:#5d6b62;--green:#1b6b3a;--green2:#2e8b57;--tint:#e8f3ec;--amber:#fff4d6;--amberline:#c98a00;--line:#d5e0d8;--red:#b03a2e;--focus:#2e86ab}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}}
+:root[data-theme="dark"]{--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header.hero{background:var(--green);color:#fff;border-radius:14px;padding:22px 22px 18px}
+:root[data-theme="dark"] header.hero{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) header.hero{color:#0d1510}}
+.hero h1{margin:0 0 4px;font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.2}
+.hero .meta{opacity:.9;font-size:.9rem}
+.hero .big{margin-top:12px;font-size:1.1rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.signin{display:grid;grid-template-columns:1fr 140px;gap:10px}
+@media(max-width:520px){.signin{grid-template-columns:1fr}}
+label.f{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+.dots{display:flex;gap:6px}
+.dot{flex:1;text-align:center;font-size:.72rem;color:var(--muted);text-decoration:none}
+.dot span{display:block;height:8px;border-radius:5px;background:var(--line);margin-bottom:4px}
+.dot.done span{background:var(--green2)}
+.dot.done{color:var(--green);font-weight:600}
+.step{scroll-margin-top:70px}
+.stephead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.8rem;letter-spacing:.04em}
+:root[data-theme="dark"] .chip{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .chip{color:#0d1510}}
+.stephead h2{margin:0;font-size:1.3rem}
+.mins{color:var(--muted);font-size:.85rem}
+.notes{background:var(--tint);border-color:transparent}
+.notes h3,.task h3{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:3px 0}
+.withqr{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.qr{text-align:center;font-size:.75rem;color:var(--muted);max-width:120px}
+.qr img{width:96px;height:96px;background:#fff;padding:4px;border-radius:6px}
+figure{margin:14px 0 0;text-align:center}
+figure img{max-width:100%;border-radius:8px}
+figcaption{font-size:.85rem;color:var(--muted);font-style:italic}
+.credit{font-size:.72rem;color:var(--muted)}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.choices label{border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--card)}
+.choices input{accent-color:var(--green)}
+ol.method{padding-left:22px;margin:6px 0}
+.safety{border-left:0;background:color-mix(in srgb,var(--red) 10%,var(--card));border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.safety b{color:var(--red)}
+.task{border:2px solid var(--green)}
+.q{margin:12px 0}
+.q .ql{font-weight:600;margin-bottom:4px}
+.q .ql em{font-style:normal;color:var(--muted);font-weight:400;font-size:.8rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:var(--tint)}
+td input{min-width:52px;text-align:center;padding:6px 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;background:var(--green);color:#fff;font-weight:600}
+:root[data-theme="dark"] button{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) button{color:#0d1510}}
+button.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+button[disabled]{opacity:.6;cursor:wait}
+.status{font-size:.88rem;color:var(--muted)}
+.status.ok{color:var(--green);font-weight:600}
+.status.err{color:var(--red);font-weight:600}
+canvas{width:100%;max-width:640px;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:10px}
+footer{color:var(--muted);font-size:.78rem;margin:30px 0 40px}
+footer a{color:var(--green)}
+.banner{background:var(--amber);border:1px solid var(--amberline);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+.hidden{display:none}
+.simcard h3{margin:0 0 2px;font-size:1.05rem;color:var(--green)}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:10px}
+@media(max-width:700px){.simgrid{grid-template-columns:1fr}}
+.ctrl{margin:8px 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--green)}
+.ctrl select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.readout div{background:var(--tint);border-radius:8px;padding:8px;text-align:center}
+.readout b{display:block;font-size:1.35rem;color:var(--green);font-variant-numeric:tabular-nums}
+.readout span{font-size:.75rem;color:var(--muted)}
+#simcanvas{width:100%;margin-top:0;aspect-ratio:4/3}
+#simgraph{width:100%;max-width:none}
+.simtable td,.simtable th{font-variant-numeric:tabular-nums}
+.simtable td.mean{font-weight:700;color:var(--green)}
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .tip{color:var(--ink)}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.x{background:none;color:var(--muted);padding:2px 8px;border:1px solid var(--line);font-weight:400}
+
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.cards{display:grid;gap:8px;margin-top:8px}
+.cardrow{display:grid;grid-template-columns:44px 1fr 110px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.cardrow b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;align-items:center;justify-content:center}
+:root[data-theme="dark"] .cardrow b{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .cardrow b{color:#0d1510}}
+.cardrow select,.sel{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.9rem}
+.chain span.link{background:var(--tint);border-radius:8px;padding:4px 8px}
+.quiz{display:grid;gap:12px}
+.qq{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qq .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+@media(max-width:560px){.qq .opts{grid-template-columns:1fr}}
+.qq label{border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;background:var(--card)}
+.qq input{accent-color:var(--green)}
+.tl{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.tl .btns{display:flex;gap:4px}
+.tl label{padding:4px 10px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.85rem}
+.tl input{display:none}
+.tl input:checked+span{font-weight:700}
+.tl .g input:checked+span{color:#2e7d32}.tl .a input:checked+span{color:#b7791f}.tl .r input:checked+span{color:#c0392b}
+.figs2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.figs2{grid-template-columns:1fr}}
+.totalbar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px;font-size:.9rem;text-align:center;z-index:5}
+
+.small{font-size:.82rem}figure img{height:auto}.muted{color:var(--muted)}
+details.card summary{cursor:pointer}
+table.left td,table.left th{text-align:left}
+.udl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.udl>div{background:var(--tint);border-radius:10px;padding:10px 12px}
+.udl b{color:var(--green)}.udl ul{margin:4px 0 0;padding-left:18px;font-size:.9rem}
+@media(max-width:640px){.udl{grid-template-columns:1fr}}
+.notes{position:relative}
+.say{position:absolute;top:8px;right:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:4px 9px;font-size:1rem}
+:root[data-theme="dark"] .say{color:var(--ink)}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .say{color:var(--ink)}}
+.notes ul,.notes ol{padding-right:40px}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:14px}
+.vid{display:grid;gap:2px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);text-decoration:none;color:var(--ink)}
+.vid b{color:var(--green)}.vid span{font-size:.8rem;color:var(--muted)}
+.vid:hover{border-color:var(--green)}
+.matchlist{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:1fr minmax(0,220px);gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+@media(max-width:560px){.mrow{grid-template-columns:1fr}}
+.order{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.order{grid-template-columns:1fr 1fr}}
+.order label{display:grid;gap:4px}.order label span{font-weight:700;color:var(--green)}
+.tick{display:inline-flex;gap:8px;align-items:center}
+.hint{font-weight:400;font-size:.8rem;color:var(--muted)}
+#sim{width:100%;max-width:none;margin-top:0;aspect-ratio:4/3;background:#f4f7f5}
+.ctrl select{width:100%}
+
+.withlink{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btnlink{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:600;border-radius:9px;padding:9px 16px}
+:root[data-theme="dark"] .btnlink{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .btnlink{color:#0d1510}}
+.notes h3{padding-right:40px}
+details.hint{margin-top:4px;font-size:.88rem;color:var(--muted)}
+details.hint summary{cursor:pointer;color:var(--green)}
+.chal{border-top:1px dashed var(--line);padding-top:10px}
+table.sort td.lbl{text-align:left}
+table.sort select{min-width:136px}
+.model{margin-top:10px}
+.model summary{cursor:pointer}
+.model ul{margin:6px 0 0;padding-left:20px}
+.model li{margin:4px 0}
+details.card>.model{background:var(--tint);border-radius:8px;padding:8px 12px}
+.tl .btns label{min-width:34px;text-align:center}
+
+h3.nh{margin:18px 0 0;font-size:1.02rem;color:var(--green)}
+figure.wide img{background:#fff;padding:6px}
+textarea.cell{min-height:60px;min-width:200px}
+.savecard{border-style:dashed}
+.where{display:grid;gap:6px;margin:0}.where div{display:grid;grid-template-columns:150px 1fr;gap:10px}
+@media(max-width:560px){.where div{grid-template-columns:1fr;gap:0}}
+.linkrow{display:flex;flex-wrap:wrap;gap:8px}
+.tl .btns label{min-width:38px;text-align:center}
+.skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:12px;top:12px;background:#fff;color:#111;padding:8px 12px;border-radius:8px;z-index:50}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.a11y{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.a11y span{font-weight:700;margin-right:4px}
+.a11y button{border:2px solid currentColor;background:#fff;color:#1f2937;border-radius:9px;padding:8px 12px;font-weight:600;font-size:.95rem;cursor:pointer}
+.a11y button[aria-pressed="true"]{background:#1f2937;color:#fff}
+body.a11y-big{font-size:118%}
+body.a11y-dys{font-family:Verdana,Arial,sans-serif;letter-spacing:.04em;word-spacing:.12em;line-height:1.8}
+body.a11y-hc{background:#000!important;color:#fff!important}
+body.a11y-hc .card,body.a11y-hc .hero{background:#111!important;color:#fff!important;border:2px solid #fff!important}
+body.a11y-hc a,body.a11y-hc .btnlink{color:#ffe600!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header.hero{background:linear-gradient(135deg,#1e3a8a 0%,#6d28d9 55%,#be185d 100%)!important;color:#fff;border-radius:16px;padding:22px 24px;border:0}
+header.hero h1{color:#fff}header.hero .meta{color:#e0e7ff}header.hero .big{color:#fff;font-weight:700}
+header.hero a{color:#fff}header.hero .linkrow a{background:#fff;color:#1e3a8a;border-radius:999px;padding:4px 12px;text-decoration:none;font-weight:700}
+.hook{background:#fef08a;color:#1f2937;border-radius:14px;padding:16px 18px;border-left:8px solid #f59e0b;margin:12px 0}
+.hook b{display:block;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;color:#78350f}
+.hook p{margin:6px 0 0;font-size:1.1rem}
+#step1 .chip{background:#fcd34d;color:#111827}#step2 .chip{background:#6ee7b7;color:#111827}#step3 .chip{background:#93c5fd;color:#111827}
+#step4 .chip{background:#c4b5fd;color:#111827}#step5 .chip{background:#f9a8d4;color:#111827}#step6 .chip{background:#5eead4;color:#111827}
+#step1,#step2,#step3,#step4,#step5,#step6{border-top:6px solid #cbd5e1}
+#step1{border-top-color:#f59e0b}#step2{border-top-color:#10b981}#step3{border-top-color:#3b82f6}#step4{border-top-color:#8b5cf6}#step5{border-top-color:#ec4899}#step6{border-top-color:#14b8a6}
+body.a11y-hc header.hero{background:#000!important;color:#fff;border:3px solid #fff}body.a11y-hc header.hero .linkrow a{background:#fff;color:#000}
+body.a11y-hc .hook{background:#fff;color:#000;border:3px solid #000;border-left-width:12px}body.a11y-hc .hook b{color:#000}
+body.a11y-hc .step .chip{background:#fff;color:#000;border:2px solid #000}
+body.a11y-hc .step{border-top-color:#000}
+.card.notes{background:#ede9fe;border-color:#c4b5fd}
+body.a11y-hc .card.notes{background:#fff;border:2px solid #000}
+</style><script src="/assets/wordbank.js?v=91ade111" defer></script><script src="/assets/icons.js?v=91ade111" defer></script><script src="/assets/search.js?v=91ade111" defer></script><script src="/assets/guard.js?v=91ade111" defer></script></head>
+<body><div id="ev-subj" data-s="b" hidden></div><div style="font:600 14px/1.4 system-ui,Arial,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;max-width:100%;overflow-wrap:anywhere"><a href="/grade-9/#biology" style="color:#15803d;text-decoration:none">← Grade 9 Biology lessons</a> · <a href="/lessons/" style="color:#2d6a4f;text-decoration:none">All classes</a> · <a href="/dashboard/" style="color:#be185d;text-decoration:none">My dashboard</a> · <a href="/" style="color:#2d6a4f;text-decoration:none">BioScienceVista home</a><span style="display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle"><a href="/international-baccalaureate/" style="padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">IB</a><a href="/cambridge-international/" style="padding:2px 10px;border-radius:999px;background:#0369a1;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Cambridge</a><a href="/cbe/" style="padding:2px 10px;border-radius:999px;background:#15803d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Kenya CBE</a><a href="/edexcel/" style="padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Edexcel</a></span></div><a class="skip" href="#lessonmain">Skip to the lesson</a><div class="wrap" id="lessonmain">
+<header class="hero"><h1>Why Can&#x27;t Cells Get Any Bigger?</h1>
+<div class="meta">MYP 4 Science · MYP 4 / Grade 9 Biology · Criteria B and C · 26 marks · 45 minutes · Prepared by BioScienceVista</div>
+<div class="big">Guiding question: How does the surface area to volume ratio of an agar cube affect the time it takes for acid to turn it completely colourless?</div><div class="linkrow"><a class="btnlink" href="/tools/" target="_blank" rel="noopener">Graph tool</a></div></header>
+<section class="hook" aria-labelledby="hookh"><b id="hookh">🎯 Start here</b><p>Put the same acid onto a small agar cube and a big one. Which cube turns colourless all the way through first, and why?</p><button type="button" class="say" aria-label="Read the hook aloud">🔊 Read aloud</button></section>
+<nav class="a11y" aria-label="Reading options"><span>Make it easier to read:</span>
+<button type="button" data-a11y="big">Bigger text</button><button type="button" data-a11y="dys">Easy-read font</button><button type="button" data-a11y="hc">High contrast</button></nav>
+<div class="card"><div class="signin">
+<div><label class="f" for="sname">Your full name</label><input id="sname" type="text" autocomplete="name" placeholder="e.g. Amina Otieno"></div>
+<div><label class="f" for="scls">Class</label><input id="scls" type="text" placeholder="Grade 9"></div></div>
+<div class="status" style="margin-top:8px">Write your answers in your exercise book as usual, then type them here. Answer every question in a step and press <b>Save step</b>: it marks your work, shows the model answers and sends your mark to your teacher. <b>Your first save of each step is the mark that counts.</b></div></div>
+<link rel="stylesheet" href="/assets/slides.css?v=91ade111"><div id="lv-deck" class="card"><p class="small muted">Loading the lesson slides…</p></div><script src="/assets/slides.js?v=91ade111" defer></script><div class="progress"><div class="dots" id="dots"></div></div>
+<div class="card notes"><h3>By the end of this lesson I will be able to</h3><ul><li>Explain why the surface area to volume ratio, not size alone, limits how big a cell can be.</li><li>Plan an investigation yourself: hypothesis, variables and a method another class could follow (Criterion B).</li><li>Calculate surface area to volume ratios, draw a graph and describe the pattern (Criterion C).</li><li>Write a conclusion, link it to real cells, and evaluate the evidence and the model (Criterion C).</li></ul></div>
+<div class="card"><div class="where"><div><b>Assessed today</b><span>Criterion B: you write the hypothesis, choose the variables and design the method (Q2). Criterion C: ratios, graph, conclusion and evaluation (Q4 and Q5).</span></div><div><b>Your book</b><span>Date in the margin, title &quot;Surface Area, Volume and Cell Size&quot;, underlined. Number every answer 1 to 5. You need a calculator, a ruler and graph paper.</span></div><div><b>No method given</b><span>The method is NOT printed here. Writing it is your job, and it is where the Criterion B marks are.</span></div><div><b>Concepts</b><span>Key concept: Relationships. Related concepts: Form and function, Models, Evidence. Global context: Scientific and technical innovation.</span></div></div></div>
+<div class="card"><h3 style="margin:0 0 6px;font-size:1rem">Choose how you learn and show it</h3>
+<div class="udl"><div><b>Engage</b><ul><li>Start from a real question</li><li>Videos chosen by your teacher</li><li>Exam-style challenge at the end</li></ul></div>
+<div><b>Learn</b><ul><li>Notes plus labelled diagrams</li><li>Press 🔊 to hear the notes read aloud</li><li>Support hint under every question</li></ul></div>
+<div><b>Show</b><ul><li>Write in your book, type here</li><li>Drawings and flow charts go in your book</li><li>Model answers appear after you save</li></ul></div></div>
+<div class="small muted" style="margin-top:8px"><b>Word bank</b> <span class="bv-wbhint">click a word to see what it means</span><br><span class="bv-wb"><button type="button" class="bv-term" aria-expanded="false">diffusion</button> <button type="button" class="bv-term" aria-expanded="false">cell surface membrane</button> <button type="button" class="bv-term" aria-expanded="false">surface area</button> <button type="button" class="bv-term" aria-expanded="false">volume</button> <button type="button" class="bv-term" aria-expanded="false">surface area to volume ratio</button> <button type="button" class="bv-term" aria-expanded="false">model</button> <button type="button" class="bv-term" aria-expanded="false">hypothesis</button> <button type="button" class="bv-term" aria-expanded="false">independent variable</button> <button type="button" class="bv-term" aria-expanded="false">dependent variable</button> <button type="button" class="bv-term" aria-expanded="false">controlled variable</button> <button type="button" class="bv-term" aria-expanded="false">curve of best fit</button> <button type="button" class="bv-term" aria-expanded="false">conclusion</button> <button type="button" class="bv-term" aria-expanded="false">evaluation</button></span></div></div>
+<main><section class="step" id="step1"><div class="stephead"><span class="chip">STEP 1 · QUESTION</span><h2>The problem: why cells stay small</h2><span class="mins">0 – 6 min · Criterion A warm-up</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Everything a cell needs (oxygen, glucose, water, mineral ions) enters through the CELL SURFACE MEMBRANE, mostly by DIFFUSION. Waste such as carbon dioxide leaves the same way.</li><li>The rate at which materials get in and out depends on the SURFACE AREA of the membrane. The amount the cell needs depends on its VOLUME, because that is where all the reactions happen.</li><li>The problem: if a cell doubles in width, its surface area goes up 4 times, but its volume goes up 8 times. Demand grows faster than supply.</li><li>What matters is the SURFACE AREA TO VOLUME RATIO: how much membrane there is for every unit of cytoplasm. Small cells have a large ratio; large cells have a small ratio.</li><li>Today a cube of pink agar jelly models a cell. When it sits in acid, the acid diffuses inwards and turns the agar colourless, so you can see how far into the &quot;cell&quot; a substance has got.</li></ul></div><div class="card task"><h3>In your book, then here</h3><div class="q"><div class="ql">1(a). Define diffusion. <em>[1]</em></div><textarea data-save="q1_0" data-label="1(a)"></textarea><details class="hint"><summary>Support hint</summary>From where to where?</details></div><div class="q"><div class="ql">1(b). Name one substance that enters a cell by diffusion and one that leaves it by diffusion. <em>[1]</em></div><textarea data-save="q1_1" data-label="1(b)"></textarea><details class="hint"><summary>Support hint</summary>One in AND one out.</details></div><div class="q"><div class="ql">1(c). A cube of side 2 cm has a surface area of 24 cm² and a volume of 8 cm³. Calculate its surface area to volume ratio. <em>[1]</em></div><textarea data-save="q1_2" data-label="1(c)"></textarea><details class="hint"><summary>Support hint</summary>Divide, then write it against 1. &quot;24 : 8&quot; scores 0.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="1">Save step 1</button><span class="status" id="st1"></span><span class="muted small">This step: 3 marks</span></div><div class="feedback hidden" id="fb1"></div></div></section><section class="card" id="cbe-labs" style="border-left:8px solid #0f766e;background:#f0fdfa;color:#1f2937"><h2 style="margin-top:0">🔬 Virtual lab for this lesson</h2><p>Do the practical online: plan it, collect results, draw the graph and write it up. Nothing to install: it runs in the browser, so it works on a shared school computer.</p><p style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn" href="/simulations/agarcubes/" style="display:inline-block;padding:8px 14px;border-radius:10px;background:#0f766e;color:#fff;text-decoration:none;font-weight:600">Diffusion laboratory</a></p><p class="small" style="margin:4px 0 0"><b>Quick simulators:</b> <a href="/simulations/play/?s=cellsize" style="color:#0f766e;font-weight:600">Surface area to volume in a cube-shaped cell</a></p></section><section class="step" id="step2"><div class="stephead"><span class="chip">STEP 2 · EXPLORE</span><h2>Planning the investigation yourself</h2><span class="mins">6 – 18 min · Criterion B</span></div><div class="cbox"><b>Your research question</b><div>How does the surface area to volume ratio of an agar cube affect the time it takes for the acid to turn it completely colourless?<br>In the video, three pink agar cubes of side 1 cm, 2 cm and 3 cm are placed in a beaker of dilute acid and timed until each turns completely colourless. <b>Plan it yourself first.</b> Do not check your method against the video until you have finished.</div></div><div class="cbox"><b>Figure 1 · The three agar cubes in the video</b><div style="display:flex;gap:26px;align-items:flex-end;flex-wrap:wrap;margin-top:8px"><div style="text-align:center"><div style="width:34px;height:34px;background:radial-gradient(circle at 35% 30%,#fbcfe8,#ec4899);border:2px solid #be185d;border-radius:5px;margin:0 auto"></div><b>1 cm</b></div><div style="text-align:center"><div style="width:68px;height:68px;background:radial-gradient(circle at 35% 30%,#fbcfe8,#ec4899);border:2px solid #be185d;border-radius:5px;margin:0 auto"></div><b>2 cm</b></div><div style="text-align:center"><div style="width:102px;height:102px;background:radial-gradient(circle at 35% 30%,#fbcfe8,#ec4899);border:2px solid #be185d;border-radius:5px;margin:0 auto"></div><b>3 cm</b></div></div><div class="key">All the same pink jelly; only the size differs. Acid diffuses in and turns the agar colourless.</div></div><div class="card task"><h3>In your book, then here</h3><div class="q"><div class="ql">2(a). Write a hypothesis. Predict which cube will take the longest to turn completely colourless, and give a reason using the words surface area and volume. <em>[2]</em></div><textarea data-save="q2_0" data-label="2(a)"></textarea><details class="hint"><summary>Support hint</summary>Which cube, AND… …a reason using BOTH &quot;surface area&quot; and &quot;volume&quot;.</details></div><div class="q"><div class="ql">2(b) IV. State the independent variable. <em>[1]</em></div><textarea data-save="q2_1" data-label="2(b) IV"></textarea><details class="hint"><summary>Support hint</summary>What changes between the cubes?</details></div><div class="q"><div class="ql">2(b) DV. State the dependent variable. <em>[1]</em></div><textarea data-save="q2_2" data-label="2(b) DV"></textarea><details class="hint"><summary>Support hint</summary>What do you measure, and in what unit?</details></div><div class="q"><div class="ql">2(b) controls. State two controlled variables. <em>[2]</em></div><textarea data-save="q2_3" data-label="2(b) controls"></textarea><details class="hint"><summary>Support hint</summary>One mark each. Think about the acid, the agar and who judges the colour.</details></div></div><div class="cbox"><b>Check your method</b><div>Do all three cubes go into the acid at the SAME MOMENT? · Do you start timing each cube when it goes in, and stop when it is fully colourless? · Does the acid cover all three cubes completely? · Have you said exactly what counts as "completely colourless"? · Could someone follow your steps without looking at your bench?</div></div><div class="card task"><h3>In your book, then here</h3><div class="q"><div class="ql">2(c). Write a method of 5 numbered steps that another Grade 9 class could follow exactly. <em>[3]</em></div><textarea data-save="q2_4" data-label="2(c)"></textarea><details class="hint"><summary>Support hint</summary>How do the cubes go in? When does timing start? When does it stop, and what do you record?</details></div></div><div <div class="card sim" data-sim="cellsize" data-caption="Explain from the ratio why a large cell cannot take in enough food and oxygen."></div>
+<div class="card sim" data-sim="diffusion" data-caption="Change the concentration difference and the molecule size. Which particles reach the middle of a large cell fastest?"></div>
+class="card task savecard"><div class="row"><button type="button" data-step="2">Save step 2</button><span class="status" id="st2"></span><span class="muted small">This step: 9 marks</span></div><div class="feedback hidden" id="fb2"></div></div></section><section class="step" id="step3"><div class="stephead"><span class="chip">STEP 3 · TEST</span><h2>Watch the practical and record the results</h2><span class="mins">18 – 28 min · Data collection</span></div><style>.vhead{margin:18px 0 8px;font-size:1.05rem}.videos{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr))!important;gap:14px!important;margin-top:6px!important}.vwrap{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 8px rgba(15,23,42,.06);transition:transform .15s,box-shadow .15s}.vwrap:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.12)}.vwrap .vid{display:block!important;position:relative;border:0!important;border-radius:0!important;padding:0!important;background:none!important;flex:1}.vwrap .vid img{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:cover;border-radius:0!important;background:#0f172a}.vwrap .vid:has(img)::after{content:"\25B6";position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;display:grid;place-items:center;color:#fff;font-size:2rem;text-shadow:0 2px 10px rgba(0,0,0,.6);background:linear-gradient(transparent 55%,rgba(0,0,0,.25))}.vwrap .vid>div{padding:10px 12px 4px}.vwrap .vid:not(:has(img)){padding:14px 12px 4px!important}.vwrap .vid b{color:var(--ink)!important;font-size:.95rem;line-height:1.3}.vwrap .vid span{display:block;margin-top:4px;font-size:.78rem;color:var(--green)}.vwrap .lv-qr{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:6px 12px 12px;font-size:.74rem;color:var(--muted)}.vwrap .lv-qr svg{width:44px!important;height:44px!important;border:1px solid var(--line)}.vwrap .lv-qr i{font-style:normal}@media print{.vwrap .lv-qr svg{width:72px!important;height:72px!important}}</style><h3 class="vhead">🎬 Videos for this lesson</h3><div class="videos"><a class="vid" target="_blank" rel="noopener" href="http://youtube.com/watch?v=wGwMH037YrI"><b>▶ Surface area to volume ratio: diffusion practical with agar</b><span>Five minutes. Note the time each cube takes to turn completely colourless.</span></a></div><div class="tbl card" style="padding:10px"><table class="left"><tr><th>Side of cube (cm)</th><th>Time acid added (video time)</th><th>Time turned colourless (video time)</th><th>Time taken (min:s)</th></tr><tr><th>1</th><td></td><td></td><td></td></tr><tr><th>2</th><td></td><td></td><td></td></tr><tr><th>3</th><td></td><td></td><td></td></tr></table></div><div class="banner"><b>Copy the table into your book.</b> Use a ruler and full headings, and fill it in as you watch. Your teacher may give the class one shared set of times</div><div class="card task"><h3>In your book, then here</h3><div class="q"><div class="ql">3(a). The class&#x27;s shared times: how long did each cube take to turn completely colourless? <em>[1]</em></div><div class="matchlist"><div class="mrow"><span>1 cm cube</span><select class="sel" data-save="q3_0_0" aria-label="1 cm cube"><option value="">choose…</option><option>27 min</option><option>12 min</option><option>3 min</option></select></div><div class="mrow"><span>2 cm cube</span><select class="sel" data-save="q3_0_1" aria-label="2 cm cube"><option value="">choose…</option><option>27 min</option><option>12 min</option><option>3 min</option></select></div><div class="mrow"><span>3 cm cube</span><select class="sel" data-save="q3_0_2" aria-label="3 cm cube"><option value="">choose…</option><option>27 min</option><option>12 min</option><option>3 min</option></select></div></div></div><div class="q"><div class="ql">3(b). State one reason why the times in the video might not be exactly reproduced if you ran this practical yourselves. <em>[1]</em></div><textarea data-save="q3_1" data-label="3(b)"></textarea><details class="hint"><summary>Support hint</summary>Name the thing that could be different.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="3">Save step 3</button><span class="status" id="st3"></span><span class="muted small">This step: 2 marks</span></div><div class="feedback hidden" id="fb3"></div></div></section><section class="step" id="step4"><div class="stephead"><span class="chip">STEP 4 · EXPLAIN</span><h2>Ratios, the graph and the pattern</h2><span class="mins">28 – 40 min · Criterion C</span></div><div class="cbox"><b>How to work out a surface area to volume ratio</b><div>SURFACE AREA of a cube = 6 × side × side. VOLUME = side × side × side. Divide surface area by volume and write it against 1.<br>Example, 2 cm cube: SA = 6 × 2 × 2 = 24 cm²; V = 8 cm³; 24 ÷ 8 = 3, so <b>3 : 1</b>.</div></div><div class="card task"><h3>In your book, then here</h3><div class="q"><div class="ql">4(a). Complete the table: surface area, volume and ratio for each cube. <em>[3]</em></div><div class="tbl"><table class="sort"><tr><th>Side (cm)</th><th>Surface area (cm²)</th><th>Volume (cm³)</th><th>SA : V ratio</th></tr><tr><td class="lbl"><b>1</b></td><td><select class="sel" data-save="q4_0_r0_s0" aria-label="1: Surface area (cm²)"><option value="">…</option><option>1</option><option>6</option><option>8</option><option>24</option><option>27</option><option>54</option><option>2 : 1</option><option>3 : 1</option><option>6 : 1</option></select></td><td><select class="sel" data-save="q4_0_r0_s1" aria-label="1: Volume (cm³)"><option value="">…</option><option>1</option><option>6</option><option>8</option><option>24</option><option>27</option><option>54</option><option>2 : 1</option><option>3 : 1</option><option>6 : 1</option></select></td><td><select class="sel" data-save="q4_0_r0_s2" aria-label="1: SA : V ratio"><option value="">…</option><option>1</option><option>6</option><option>8</option><option>24</option><option>27</option><option>54</option><option>2 : 1</option><option>3 : 1</option><option>6 : 1</option></select></td></tr><tr><td class="lbl"><b>2</b></td><td><select class="sel" data-save="q4_0_r1_s0" aria-label="2: Surface area (cm²)"><option value="">…</option><option>1</option><option>6</option><option>8</option><option>24</option><option>27</option><option>54</option><option>2 : 1</option><option>3 : 1</option><option>6 : 1</option></select></td><td><select class="sel" data-save="q4_0_r1_s1" aria-label="2: Volume (cm³)"><option value="">…</option><option>1</option><option>6</option><option>8</option><option>24</option><option>27</option><option>54</option><option>2 : 1</option><option>3 : 1</option><option>6 : 1</option></select></td><td><select class="sel" data-save="q4_0_r1_s2" aria-label="2: SA : V ratio"><option value="">…</option><option>1</option><option>6</option><option>8</option><option>24</option><option>27</option><option>54</option><option>2 : 1</option><option>3 : 1</option><option>6 : 1</option></select></td></tr><tr><td class="lbl"><b>3</b></td><td><select class="sel" data-save="q4_0_r2_s0" aria-label="3: Surface area (cm²)"><option value="">…</option><option>1</option><option>6</option><option>8</option><option>24</option><option>27</option><option>54</option><option>2 : 1</option><option>3 : 1</option><option>6 : 1</option></select></td><td><select class="sel" data-save="q4_0_r2_s1" aria-label="3: Volume (cm³)"><option value="">…</option><option>1</option><option>6</option><option>8</option><option>24</option><option>27</option><option>54</option><option>2 : 1</option><option>3 : 1</option><option>6 : 1</option></select></td><td><select class="sel" data-save="q4_0_r2_s2" aria-label="3: SA : V ratio"><option value="">…</option><option>1</option><option>6</option><option>8</option><option>24</option><option>27</option><option>54</option><option>2 : 1</option><option>3 : 1</option><option>6 : 1</option></select></td></tr></table></div><div class="small muted">1 mark per fully correct row.</div></div></div><div class="cbox"><b>Getting full marks on your graph</b><div>SA : V ratio on the horizontal axis; time to turn colourless on the vertical axis. Label both axes with the quantity AND the unit. Use more than half the paper. Plot each point as a small neat cross, and draw ONE smooth curve of best fit: not a straight line. Title: Surface Area to Volume Ratio and Time to Turn Colourless.</div></div><div class="banner"><b>Draw it.</b> Draw the graph on graph paper (or with the Graph tool from the links at the top), then answer here</div><div class="card task"><h3>In your book, then here</h3><div class="q"><div class="ql">4(b). Your graph: check it against the four marking points. <em>[4]</em></div><div class="matchlist"><div class="mrow"><span>Horizontal (x) axis</span><select class="sel" data-save="q4_1_0" aria-label="Horizontal (x) axis"><option value="">choose…</option><option>time to turn colourless (min)</option><option>dot-to-dot lines</option><option>more than half</option><option>side length (cm)</option><option>a straight line</option><option>one smooth curve of best fit</option><option>SA : V ratio</option><option>about a quarter</option></select></div><div class="mrow"><span>Vertical (y) axis</span><select class="sel" data-save="q4_1_1" aria-label="Vertical (y) axis"><option value="">choose…</option><option>time to turn colourless (min)</option><option>dot-to-dot lines</option><option>more than half</option><option>side length (cm)</option><option>a straight line</option><option>one smooth curve of best fit</option><option>SA : V ratio</option><option>about a quarter</option></select></div><div class="mrow"><span>The line</span><select class="sel" data-save="q4_1_2" aria-label="The line"><option value="">choose…</option><option>time to turn colourless (min)</option><option>dot-to-dot lines</option><option>more than half</option><option>side length (cm)</option><option>a straight line</option><option>one smooth curve of best fit</option><option>SA : V ratio</option><option>about a quarter</option></select></div><div class="mrow"><span>How much of the paper</span><select class="sel" data-save="q4_1_3" aria-label="How much of the paper"><option value="">choose…</option><option>time to turn colourless (min)</option><option>dot-to-dot lines</option><option>more than half</option><option>side length (cm)</option><option>a straight line</option><option>one smooth curve of best fit</option><option>SA : V ratio</option><option>about a quarter</option></select></div></div></div><div class="q"><div class="ql">4(c). Describe the pattern your graph shows. <em>[1]</em></div><textarea data-save="q4_2" data-label="4(c)"></textarea><details class="hint"><summary>Support hint</summary>Talk about the RATIO, not &quot;the small one&quot;.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="4">Save step 4</button><span class="status" id="st4"></span><span class="muted small">This step: 8 marks</span></div><div class="feedback hidden" id="fb4"></div></div></section><section class="step" id="step5"><div class="stephead"><span class="chip">STEP 5 · CHALLENGE</span><h2>Conclusion and evaluation</h2><span class="mins">40 – 45 min · Criterion C</span></div><div class="banner"><b>Four sentences that lose marks.</b> &quot;The small cube is faster.&quot; (the acid moves in at about the same rate; what changes is the DISTANCE to the centre) · &quot;Cells are small so they can fit inside you.&quot; · &quot;The results were not accurate.&quot; (name what caused it) · &quot;The model was fine.&quot; (every model leaves something out: find it)</div><div class="card task"><h3>In your book, then here</h3><div class="q"><div class="ql">5(a). Write a conclusion that answers the research question, and use it to explain why real cells stay small. <em>[2]</em></div><textarea data-save="q5_0" data-label="5(a)"></textarea><details class="hint"><summary>Support hint</summary>Answer the research question using the word ratio. Link it to a real cell growing.</details></div><div class="q"><div class="ql">5(b). You only watched three cubes. State one reason why this weakens the conclusion. <em>[1]</em></div><textarea data-save="q5_1" data-label="5(b)"></textarea><details class="hint"><summary>Support hint</summary>How many points, and were there repeats?</details></div><div class="q"><div class="ql">5(c). An agar cube is a model of a cell, not a real cell. State one important way a real cell is different. <em>[1]</em></div><textarea data-save="q5_2" data-label="5(c)"></textarea><details class="hint"><summary>Support hint</summary>Shape, membrane, being alive, or size.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="5">Save step 5</button><span class="status" id="st5"></span><span class="muted small">This step: 4 marks</span></div><div class="feedback hidden" id="fb5"></div></div></section><section class="step" id="step6"><div class="stephead"><span class="chip">STEP 6 · REFLECT</span><h2>Content check</h2><span class="mins">5 min</span></div><div class="card task"><div class="q"><div class="ql">Look back at your hypothesis in 2(a). Did the results support it? Explain in one sentence.</div><textarea data-save="s6revisit" data-label="Predictions revisited"></textarea></div><h3>Tick, half-tick or cross each statement (not marked)</h3><div class="tl"><span>I can explain why a small cell can supply itself by diffusion and a large one cannot.</span><span class="btns"><label class="g"><input type="radio" name="cc0" value="tick" data-save="cc0"><span>✓</span></label><label class="a"><input type="radio" name="cc0" value="half" data-save="cc0"><span>½</span></label><label class="r"><input type="radio" name="cc0" value="cross" data-save="cc0"><span>✗</span></label></span></div><div class="tl"><span>I can write a hypothesis with a reason using surface area and volume.</span><span class="btns"><label class="g"><input type="radio" name="cc1" value="tick" data-save="cc1"><span>✓</span></label><label class="a"><input type="radio" name="cc1" value="half" data-save="cc1"><span>½</span></label><label class="r"><input type="radio" name="cc1" value="cross" data-save="cc1"><span>✗</span></label></span></div><div class="tl"><span>I can name the independent, dependent and controlled variables.</span><span class="btns"><label class="g"><input type="radio" name="cc2" value="tick" data-save="cc2"><span>✓</span></label><label class="a"><input type="radio" name="cc2" value="half" data-save="cc2"><span>½</span></label><label class="r"><input type="radio" name="cc2" value="cross" data-save="cc2"><span>✗</span></label></span></div><div class="tl"><span>I can write a method another class could follow exactly.</span><span class="btns"><label class="g"><input type="radio" name="cc3" value="tick" data-save="cc3"><span>✓</span></label><label class="a"><input type="radio" name="cc3" value="half" data-save="cc3"><span>½</span></label><label class="r"><input type="radio" name="cc3" value="cross" data-save="cc3"><span>✗</span></label></span></div><div class="tl"><span>I can calculate and simplify a surface area to volume ratio.</span><span class="btns"><label class="g"><input type="radio" name="cc4" value="tick" data-save="cc4"><span>✓</span></label><label class="a"><input type="radio" name="cc4" value="half" data-save="cc4"><span>½</span></label><label class="r"><input type="radio" name="cc4" value="cross" data-save="cc4"><span>✗</span></label></span></div><div class="tl"><span>I can draw a graph with labelled axes and a smooth curve of best fit.</span><span class="btns"><label class="g"><input type="radio" name="cc5" value="tick" data-save="cc5"><span>✓</span></label><label class="a"><input type="radio" name="cc5" value="half" data-save="cc5"><span>½</span></label><label class="r"><input type="radio" name="cc5" value="cross" data-save="cc5"><span>✗</span></label></span></div><div class="tl"><span>I can name a way a model is different from a real cell.</span><span class="btns"><label class="g"><input type="radio" name="cc6" value="tick" data-save="cc6"><span>✓</span></label><label class="a"><input type="radio" name="cc6" value="half" data-save="cc6"><span>½</span></label><label class="r"><input type="radio" name="cc6" value="cross" data-save="cc6"><span>✗</span></label></span></div><div class="q"><div class="ql">Anything not ticked is your revision list. Which will you revise first, and how?</div><textarea data-save="s6rev" data-label="Revision plan"></textarea></div><div class="q"><div class="ql">One question you still have</div><textarea data-save="s6q" data-label="Question"></textarea></div><div class="row"><button type="button" data-step="6">Save step 6</button><span class="status" id="st6"></span><span class="muted small"></span></div><div class="feedback hidden" id="fb6"></div></div></section></main>
+<footer>Notes from BioScienceVista task sheet; images from Wikimedia Commons (credited under each image). Videos open on YouTube.<br>Prepared by BioScienceVista • MYP 4 Science</footer>
+</div>
+<div class="totalbar" id="totalbar">Marked so far: 0 / 26</div>
+<script>var SB_URL = 'https://syfwkraeylsvkavfmiha.supabase.co', SB_KEY = 'sb_publishable_Tm8gdqIuBo1DvcGcpZ8P1Q_L6jyh8y9';
+(function(){
+  var K='bv-reading';
+  function load(){try{return JSON.parse(localStorage.getItem(K))||{};}catch(e){return {};}}
+  function save(o){try{localStorage.setItem(K,JSON.stringify(o));}catch(e){}}
+  var st=load();
+  function apply(){
+    var b=document.body;
+    b.classList.toggle('a11y-big',!!st.big); b.classList.toggle('a11y-dys',!!st.dys); b.classList.toggle('a11y-hc',!!st.hc);
+    document.querySelectorAll('[data-a11y]').forEach(function(x){x.setAttribute('aria-pressed',String(!!st[x.getAttribute('data-a11y')]));});
+  }
+  document.querySelectorAll('[data-a11y]').forEach(function(x){
+    x.addEventListener('click',function(){var k=x.getAttribute('data-a11y'); st[k]=!st[k]; save(st); apply();});
+  });
+  document.querySelectorAll('textarea[data-label]').forEach(function(t){ if(!t.getAttribute('aria-label')) t.setAttribute('aria-label', t.getAttribute('data-label')); });
+  document.querySelectorAll('.stepnotes').forEach(function(c){
+    var b=document.createElement('button'); b.type='button'; b.className='say'; b.setAttribute('aria-label','Read these notes aloud'); b.textContent='🔊';
+    c.insertBefore(b, c.firstChild);
+  });
+  apply();
+})();
+
+var SPEC = {"id": "G9-CELL-SIZE-AGAR", "total": 26, "marks": {"1": [{"kind": "text", "id": "q1_0", "q": "1(a)", "max": 1, "pts": [["high+low", "higher+lower", "concentration gradient"]], "tips": ["From where to where?"]}, {"kind": "text", "id": "q1_1", "q": "1(b)", "max": 1, "pts": [["oxygen+carbon dioxide", "glucose+carbon dioxide", "oxygen+urea", "glucose+urea", "water+carbon dioxide", "mineral+carbon dioxide"]], "tips": ["One in AND one out."]}, {"kind": "text", "id": "q1_2", "q": "1(c)", "max": 1, "pts": [["3 "]], "tips": ["Divide, then write it against 1. \"24 : 8\" scores 0."]}], "2": [{"kind": "text", "id": "q2_0", "q": "2(a)", "max": 2, "pts": [["3 cm+longest", "3cm+longest", "biggest+longest", "largest+longest", "3 cm+most time", "3 cm+slowest", "largest+slowest", "biggest+slowest"], ["surface area+volume"]], "tips": ["Which cube, AND…", "…a reason using BOTH \"surface area\" and \"volume\"."]}, {"kind": "text", "id": "q2_1", "q": "2(b) IV", "max": 1, "pts": [["side", "size", "ratio"]], "tips": ["What changes between the cubes?"]}, {"kind": "text", "id": "q2_2", "q": "2(b) DV", "max": 1, "pts": [["time+colourless", "time+colorless", "time taken"]], "tips": ["What do you measure, and in what unit?"]}, {"kind": "text", "id": "q2_3", "q": "2(b) controls", "max": 2, "pts": [["concentration", "volume of acid", "amount of acid", "temperature", "batch", "same agar", "submerged", "covered", "same person", "same acid", "type of acid"], ["concentration+volume of acid", "concentration+amount of acid", "concentration+temperature", "concentration+batch", "concentration+same agar", "concentration+submerged", "concentration+covered", "concentration+same person", "concentration+same acid", "concentration+type of acid", "volume of acid+amount of acid", "volume of acid+temperature", "volume of acid+batch", "volume of acid+same agar", "volume of acid+submerged", "volume of acid+covered", "volume of acid+same person", "volume of acid+same acid", "volume of acid+type of acid", "amount of acid+temperature", "amount of acid+batch", "amount of acid+same agar", "amount of acid+submerged", "amount of acid+covered", "amount of acid+same person", "amount of acid+same acid", "amount of acid+type of acid", "temperature+batch", "temperature+same agar", "temperature+submerged", "temperature+covered", "temperature+same person", "temperature+same acid", "temperature+type of acid", "batch+same agar", "batch+submerged", "batch+covered", "batch+same person", "batch+same acid", "batch+type of acid", "same agar+submerged", "same agar+covered", "same agar+same person", "same agar+same acid", "same agar+type of acid", "submerged+covered", "submerged+same person", "submerged+same acid", "submerged+type of acid", "covered+same person", "covered+same acid", "covered+type of acid", "same person+same acid", "same person+type of acid", "same acid+type of acid"]], "tips": ["One mark each. Think about the acid, the agar and who judges the colour."]}, {"kind": "text", "id": "q2_4", "q": "2(c)", "max": 3, "pts": [["same time", "same moment", "at once", "together", "simultaneous"], ["start+stopwatch", "start+timer", "start timing", "start the clock"], ["stop+colourless", "stop+colorless", "record+colourless", "record+colorless"]], "tips": ["How do the cubes go in?", "When does timing start?", "When does it stop, and what do you record?"]}], "3": [{"kind": "choice", "id": "q3_0", "q": "3(a)", "max": 1, "n": 3, "ans": ["3 min", "12 min", "27 min"], "tip": "Smallest cube first. (If your teacher gives different times, use theirs in your book.)"}, {"kind": "text", "id": "q3_1", "q": "3(b)", "max": 1, "pts": [["light", "concentration", "batch", "dye", "screen", "temperature", "judg", "camera"]], "tips": ["Name the thing that could be different."]}], "4": [{"kind": "rows", "id": "q4_0", "q": "4(a)", "tip": "Six faces for the surface area. Simplify the ratio against 1.", "rows": [{"label": "1", "sel": ["6", "1", "6 : 1"], "pts": []}, {"label": "2", "sel": ["24", "8", "3 : 1"], "pts": []}, {"label": "3", "sel": ["54", "27", "2 : 1"], "pts": []}]}, {"kind": "choice", "id": "q4_1", "q": "4(b)", "max": 4, "n": 4, "ans": ["SA : V ratio", "time to turn colourless (min)", "one smooth curve of best fit", "more than half"], "tip": "Time is plotted against the RATIO, not the side length."}, {"kind": "text", "id": "q4_2", "q": "4(c)", "max": 1, "pts": [["ratio+increase+time+decrease", "ratio+increase+less time", "higher ratio+less time", "larger ratio+less time", "bigger ratio+less time", "ratio+increase+shorter", "ratio+decrease+time+increase", "ratio+decrease+longer"]], "tips": ["Talk about the RATIO, not \"the small one\"."]}], "5": [{"kind": "text", "id": "q5_0", "q": "5(a)", "max": 2, "pts": [["ratio+less time", "ratio+shorter", "ratio+faster", "ratio+quicker", "ratio+longer"], ["volume+faster", "divide", "stay small", "centre", "center", "supplied"]], "tips": ["Answer the research question using the word ratio.", "Link it to a real cell growing."]}, {"kind": "text", "id": "q5_1", "q": "5(b)", "max": 1, "pts": [["three point", "3 point", "only three", "repeat", "few", "not enough"]], "tips": ["How many points, and were there repeats?"]}, {"kind": "text", "id": "q5_2", "q": "5(c)", "max": 1, "pts": [["not a cube", "shape", "corner", "partially permeable", "permeable", "alive", "living", "uses up", "microvilli", "folded", "much smaller", "far smaller"]], "tips": ["Shape, membrane, being alive, or size."]}]}, "models": {"1": [["1(a)", "The net movement of particles from a region of higher concentration to a region of lower concentration, down a concentration gradient."], ["1(b)", "In: oxygen. Out: carbon dioxide."], ["1(c)", "24 ÷ 8 = 3, so the ratio is 3 : 1."]], "2": [["2(a)", "The 3 cm cube will take the longest and the 1 cm cube will be first [1], because the 3 cm cube has the smallest surface area to volume ratio, so there is less surface for each unit of volume and the acid has further to travel to the centre [1]."], ["2(b) IV", "The side length of the cube, and therefore its surface area to volume ratio."], ["2(b) DV", "The time taken for the cube to turn completely colourless, in minutes and seconds."], ["2(b) controls", "The concentration of the acid and the temperature (also: volume of acid, same batch of agar, all cubes fully submerged, same person judging \"colourless\")."], ["2(c)", "1. Cut agar cubes of side 1 cm, 2 cm and 3 cm from the same batch. 2. Pour enough dilute acid into a beaker to cover all three cubes completely. 3. Place all three cubes in the acid at the same moment [1]. 4. Start a stopwatch for each cube as it goes in [1]. 5. Stop the stopwatch and record the time when each cube is completely colourless, with no pink left in the centre [1]."]], "3": [["3(a)", "1 cm: 3 min; 2 cm: 12 min; 3 cm: 27 min (or the times your teacher gave)."], ["3(b)", "The acid concentration or the temperature may be different in our classroom, and judging \"completely colourless\" from a screen is harder than looking at the real cube."]], "4": [["4(a)", "1 cm: 6, 1, 6 : 1 (3 min). 2 cm: 24, 8, 3 : 1 (12 min). 3 cm: 54, 27, 2 : 1 (27 min)."], ["4(b)", "x-axis: SA : V ratio; y-axis: time to turn colourless (min); one smooth curve of best fit; a scale using more than half the paper, with points as neat crosses."], ["4(c)", "As the surface area to volume ratio increases, the time taken to turn completely colourless decreases."]], "5": [["5(a)", "The greater the surface area to volume ratio, the less time it takes for a substance to reach the centre [1]. A real cell supplies its whole volume by diffusion through its membrane; as it grows, its volume increases faster than its surface area, so beyond a certain size the centre cannot be supplied quickly enough, and cells stay small or divide [1]."], ["5(b)", "Three cubes give only three points, which is not enough to be confident of the pattern, and there were no repeats to spot an unusual result."], ["5(c)", "A real cell membrane is partially permeable and controls what enters, whereas agar lets everything through (also: a cell is alive and uses up what enters; it is not a cube; it is far smaller)."]]}};
+var LESSON_ID = SPEC.id, TOTAL_MAX = SPEC.total;
+var FORM = { url: '',
+  lesson: 'entry.278587299', name: 'entry.1904342126', cls: 'entry.386386694', step: 'entry.221444120', answers: 'entry.1787489026' };
+var KEY = LESSON_ID + ':';
+var store = { get: function (k) { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} } };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function norm(s) { return ' ' + String(s || '').toLowerCase().replace(/α/g, ' alpha ').replace(/β/g, ' beta ').replace(/δ\s*[−–-]/g, ' partial negative ').replace(/δ\s*\+/g, ' partial positive ').replace(/₂/g, '2').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+function hit(t, alt) { return alt.split('+').every(function (p) { var core = norm(p).trim(); return t.indexOf(' ' + core + (/\s$/.test(p) ? ' ' : '')) >= 0; }); }
+
+/* read-aloud for notes (UDL) */
+document.querySelectorAll('button.say').forEach(function (b) {
+  if (!('speechSynthesis' in window)) { b.remove(); return; }
+  b.addEventListener('click', function () {
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+    var t = b.parentNode.cloneNode(true); t.querySelectorAll('button').forEach(function (x) { x.remove(); });
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/\s+/g, ' ')); u.rate = 0.95; speechSynthesis.speak(u);
+  });
+});
+
+/* drafts */
+var draft = store.get('draft') || {};
+document.querySelectorAll('[data-save]').forEach(function (inp) {
+  var k = inp.getAttribute('data-save');
+  if (inp.type === 'radio') { if (draft[k] === inp.value) inp.checked = true; } else if (draft[k] != null) inp.value = draft[k];
+  function keep() { if (inp.type !== 'radio' || inp.checked) { draft[k] = inp.value; store.set('draft', draft); } }
+  inp.addEventListener('change', keep); inp.addEventListener('input', keep);
+});
+var who = store.get('who') || {}, nameEl = document.getElementById('sname'), clsEl = document.getElementById('scls');
+nameEl.value = who.name || ''; clsEl.value = who.cls || "Grade 9";
+[nameEl, clsEl].forEach(function (x) { x.addEventListener('input', function () { store.set('who', { name: nameEl.value, cls: clsEl.value }); }); });
+function val(k) { var e = document.querySelector('[data-save="' + k + '"]:not([type=radio])') || document.querySelector('[data-save="' + k + '"]:checked'); return e ? e.value : ''; }
+
+/* marking */
+function mark(n) {
+  var items = SPEC.marks[n]; if (!items) return null;
+  var out = [], missing = 0;
+  items.forEach(function (it) {
+    if (it.kind === 'text') {
+      var raw = val(it.id); if (raw.trim().length < 3) missing++;
+      var t = norm(raw), got = 0, tips = [];
+      it.pts.forEach(function (alts, i) {
+        if (alts.some(function (a) { return hit(t, a); })) got++; else if (it.tips[i] && !it.ms) tips.push(it.tips[i]);
+      });
+      got = Math.min(got, it.max); if (got >= it.max) tips = [];
+      if (it.ms && got < it.max) tips.push('Compare your answer with the mark scheme below.');
+      out.push({ q: it.q, got: got, max: it.max, tip: tips.join(' ') });
+    } else if (it.kind === 'mcq') {
+      var v = val(it.id); if (!v) missing++;
+      out.push({ q: it.q, got: v === it.ans ? 1 : 0, max: 1, tip: v === it.ans ? '' : 'Check the model answer below and why the other options are wrong.' });
+    } else if (it.kind === 'choice') {
+      var right = 0;
+      for (var ci = 0; ci < it.n; ci++) { var cv = val(it.id + '_' + ci); if (!cv) missing++; if (cv === it.ans[ci]) right++; }
+      var g = right === it.n ? it.max : Math.min(it.max - 1, Math.floor(right * it.max / it.n));
+      out.push({ q: it.q, got: g, max: it.max, tip: g < it.max ? it.tip + ' (' + right + ' of ' + it.n + ' right)' : '' });
+    } else if (it.kind === 'rows') {
+      var okr = 0, bad = [];
+      it.rows.forEach(function (row, ri) {
+        var good = true;
+        (row.sel || []).forEach(function (ans, si) { var x = val(it.id + '_r' + ri + '_s' + si); if (!x) missing++; if (x !== ans) good = false; });
+        if (row.pts && row.pts.length) { var raw = val(it.id + '_r' + ri + '_t'); if (raw.trim().length < 3) missing++;
+          var tt = norm(raw); row.pts.forEach(function (alts) { if (!alts.some(function (a) { return hit(tt, a); })) good = false; }); }
+        if (good) okr++; else bad.push(row.label);
+      });
+      out.push({ q: it.q, got: okr, max: it.rows.length, tip: bad.length ? it.tip + ' Check: ' + bad.join(', ') + '.' : '' });
+    } else if (it.kind === 'sort') {
+      var ok = 0, wrong = [];
+      for (var r = 0; r < it.rows; r++) {
+        var all = true;
+        for (var c = 0; c < it.cols; c++) { var x = val('sort' + r + '_' + c); if (!x) missing++; if (it.ans[r][c].indexOf(x) < 0) all = false; }
+        if (all) ok++; else wrong.push(r + 1);
+      }
+      out.push({ q: 'Table', got: ok, max: it.rows, tip: wrong.length ? 'Check row' + (wrong.length > 1 ? 's ' : ' ') + wrong.join(', ') + ' against the notes, then correct it in your book.' : '' });
+    }
+  });
+  var m = { score: 0, max: 0, items: out, missing: missing };
+  out.forEach(function (i) { m.score += i.got; m.max += i.max; });
+  return m;
+}
+var marks = store.get('marks') || {};
+function total() { var s = 0; Object.keys(marks).forEach(function (k) { s += marks[k].score; }); return s; }
+function lead(m) { var p = m.max ? m.score / m.max : 0; return p === 1 ? 'Excellent: full marks.' : p >= 0.6 ? 'Good work. To reach full marks:' : p > 0 ? 'A start. To improve:' : 'Not there yet. Use these to improve:'; }
+function tipsOf(m) { var t = []; m.items.forEach(function (it) { if (it.tip) t.push(it.q + ': ' + it.tip); }); return t; }
+function modelsHtml(n) {
+  var md = SPEC.models[n]; if (!md || !md.length) return '';
+  return '<details class="model" open><summary><b>Model answers: check your work and correct it in your book</b></summary><ul>' +
+    md.map(function (x) { return '<li><b>' + esc(x[0]) + '</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ul></details>';
+}
+function show(n, m) {
+  var box = document.getElementById('fb' + n);
+  if (!m) { box.innerHTML = '<h4>Saved</h4><div>This step is not marked. Well done for completing it.</div>' + modelsHtml(n); box.classList.remove('hidden'); return; }
+  var tips = tipsOf(m);
+  box.innerHTML = '<h4>Marked: ' + m.score + ' / ' + m.max + '</h4><div>' + esc(lead(m)) + '</div>' +
+    (tips.length ? '<ul>' + tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    '<div class="small">' + m.items.map(function (it) { return it.q + ': ' + it.got + '/' + it.max; }).join(' · ') + '</div>' +
+    modelsHtml(n) + '<div class="small">This mark is locked. Your teacher checks every mark and may adjust it.</div>';
+  box.classList.remove('hidden');
+}
+function bar() { document.getElementById('totalbar').textContent = 'Marked so far: ' + total() + ' / ' + TOTAL_MAX; }
+Object.keys(marks).forEach(function (n) { show(Number(n), marks[n]); }); bar();
+
+/* progress dots */
+var saved = store.get('saved') || {};
+['Question', 'Explore', 'Test', 'Explain', 'Challenge', 'Reflect'].forEach(function (s, i) {
+  document.getElementById('dots').insertAdjacentHTML('beforeend', '<a class="dot" id="dot' + (i + 1) + '" href="#step' + (i + 1) + '"><span></span>' + (i + 1) + ' ' + s + '</a>'); });
+function paint() { for (var i = 1; i <= 6; i++) document.getElementById('dot' + i).classList.toggle('done', !!saved[i]); }
+paint();
+
+/* save and send */
+document.querySelectorAll('button[data-step]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var n = Number(btn.getAttribute('data-step')), st = document.getElementById('st' + n);
+    var name = nameEl.value.trim(), cls = clsEl.value.trim();
+    if (!name || !cls) { st.className = 'status err'; st.textContent = 'Type your name and class at the top first.'; nameEl.focus(); return; }
+    var m = mark(n);
+    if (m && !marks[n] && m.missing) { st.className = 'status err'; st.textContent = 'Answer every question in this step first (' + m.missing + ' still empty). Your first save is the mark that counts.'; return; }
+    if (m && !marks[n]) { delete m.missing; marks[n] = m; store.set('marks', marks); }
+    show(n, m ? marks[n] : null); bar();
+    var parts = [], sec = document.getElementById('step' + n);
+    sec.querySelectorAll('select[data-save]').length && parts.push('Table: ' + Array.prototype.map.call(sec.querySelectorAll('tr'), function (tr) {
+      var s = tr.querySelectorAll('select'); return s.length ? Array.prototype.map.call(s, function (x) { return x.value || '-'; }).join('/') : null; }).filter(Boolean).join('; '));
+    sec.querySelectorAll('.opts').forEach(function (o, i) { var c = o.querySelector('input:checked'); parts.push(o.parentNode.querySelector('b').textContent.split(' ')[0] + ': ' + (c ? c.value : '-')); });
+    var fmt = sec.querySelector('[name^=fmt]:checked'); if (fmt) parts.push('Format: ' + fmt.value);
+    if (n === 6) parts.push('Confidence: ' + Array.prototype.map.call(sec.querySelectorAll('.tl'), function (r, i) { return 'O' + (i + 1) + '=' + (val('ob' + i) || '-'); }).join(', '));
+    sec.querySelectorAll('textarea').forEach(function (t) { parts.push(t.getAttribute('data-label') + ': ' + (t.value.trim() || '-').replace(/\s*\n\s*/g, ' / ')); });
+    var fb = Object.keys(marks).sort().map(function (s) { var t = tipsOf(marks[s]); return 'Step ' + s + ' (' + marks[s].score + '/' + marks[s].max + '): ' + lead(marks[s]) + (t.length ? ' ' + t.join(' ') : ''); });
+    var line = '[AUTO A=' + total() + ' TOTAL=' + total() + '/' + TOTAL_MAX + (marks[n] ? ' THIS=' + marks[n].score + '/' + marks[n].max : '') + '] ' + parts.join('  ‖  ') + '  ‖  Feedback: ' + (fb.length ? fb.join(' | ') : 'no marked steps yet.');
+    var body = new URLSearchParams();
+    body.append(FORM.lesson, LESSON_ID); body.append(FORM.name, name); body.append(FORM.cls, cls); body.append(FORM.step, String(n)); body.append(FORM.answers, line);
+    btn.disabled = true; st.className = 'status'; st.textContent = 'Saving...';
+    var time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    fetch(SB_URL + '/rest/v1/lesson_work', { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify({ lesson: LESSON_ID, student_name: name, class_name: cls, step: n, answers: line }) }).then(function (r) { if (!r.ok) throw new Error('save failed'); })
+      .then(function () { btn.disabled = false; st.className = 'status ok'; st.textContent = (marks[n] ? 'Marked and sent' : 'Sent') + ' to your teacher at ' + time; saved[n] = 1; store.set('saved', saved); paint(); })
+      .catch(function () { btn.disabled = false; st.className = 'status err'; st.textContent = 'Not sent. Check your internet and press Save again.'; });
+  });
+});
+</script>
+<script type="application/json" id="sx-data">{"dqm": {"hint": "Cut agar cubes of different sizes and put them in acid. Which loses its colour first? Compare each cube’s surface area with its volume.", "model": "Smaller cubes have a larger surface area to volume ratio, so the acid diffuses to the centre faster and they turn colourless sooner (a 1 cm cube has ratio 6 : 1; a 3 cm cube only 2 : 1). This models why cells stay small: diffusion is efficient only over short distances."}}</script><script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script><script src="/assets/sb-lesson.js?v=91ade111"></script><script src="/assets/tasktimer.js?v=91ade111" data-auto="lesson"></script>
+<script src="/kit/autosave.js"></script>
+<script src="/kit/download.js"></script>
+<script src="/assets/i18n.js?v=91ade111"></script>
+<script src="/assets/readopts.js?v=91ade111"></script>
+<script src="/assets/listen.js?v=91ade111" defer></script>
+<script src="/assets/toolsdock.js?v=91ade111" defer></script>
+<script src="/assets/helpdock.js?help=1&v=91ade111" defer></script>
+<script src="/assets/support-chat.js?v=91ade111" defer></script>
+<script>window.BV_LESSON = {"path": "g9-why-cells-stay-small", "title": "Why Can't Cells Get Any Bigger?", "course": "grade-9", "courseName": "Grade 9", "subject": "Biology", "curriculum": "IB MYP", "unit": "Unit 1: Cells and cell structure (extra)", "topic": "Unit 1 Cells and cell structure (extra)"};</script><script src="/assets/notebook.js?v=91ade111" defer></script>
+<script src="/assets/lesson-feedback.js?v=91ade111" defer></script>
+<script src="/assets/stuck.js?v=91ade111" defer></script>
+<link rel="stylesheet" href="/assets/sixstep.css?v=91ade111"><script src="/assets/sixstep.js?v=91ade111" defer></script>
+<script src="/assets/sim.js?v=91ade111" defer></script>
+<script>window.BV_MYP = 1; window.BV_SCALE = "MYP";</script>
+<script>window.BV_IBL = {"kind": "myp", "subj": "MYP 4 Biology", "plan": "/grade-9/", "planlabel": "Grade 9 Biology", "code": "Unit 1", "topic": "Cells and cell structure (extra)", "n": 11, "of": 13, "minutes": null, "range": "Unit 1: Cells and cell structure (extra) · Topic 1: Cell theory and cell ultrastructure", "crit": ""};</script><script src="/assets/ibbadge.js?v=91ade111" defer></script>
+<script src="/assets/qtools.js?v=91ade111" defer></script>
+<script src="/assets/lessonplus.js?v=91ade111" defer></script>
+<script src="/assets/lvideo.js?v=91ade111" defer></script>
+<script src="/assets/lesson-tools.js?v=91ade111"></script>
+<script type="application/json" id="bv-defs">{"diffusion": {"d": "The net movement of particles from a higher to a lower concentration."}, "cell surface membrane": {"d": "The membrane around the outside of a cell that controls what enters and leaves."}, "surface area": {"d": "The total area of all the outside surfaces of an object."}, "volume": {"d": "The amount of space something takes up, measured in cm³, m³ or litres."}, "surface area to volume ratio": {"d": "Surface area ÷ volume; small objects have a bigger ratio."}, "model": {"d": "A simple picture, equation or object that helps explain or predict something real."}, "hypothesis": {"d": "A testable idea that explains something and predicts what will happen."}, "independent variable": {"d": "The thing you change on purpose in an experiment."}, "dependent variable": {"d": "The variable you measure in an experiment."}, "controlled variable": {"d": "A variable kept the same so the test is fair."}, "curve of best fit": {"d": "A smooth curve drawn through the general pattern of plotted points."}, "conclusion": {"d": "A statement of what the results show, linked to the question or hypothesis."}, "evaluation": {"d": "Judging how good a method or result is and suggesting improvements."}}</script></body></html>

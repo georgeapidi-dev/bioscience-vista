@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><style id="bv-mobile">img,video,iframe,canvas,svg{max-width:100%}img,video{height:auto}select,input,textarea{max-width:100%}h1,h2,h3,h4{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap;overflow-x:auto}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}html,body{overflow-x:clip}}html body .notes>.say,html body button.say{position:static!important;float:right;margin:0 0 6px 10px!important;padding:2px 7px!important;font-size:.85rem!important;line-height:1.3!important;box-shadow:none!important}.totalbar{padding:3px 12px!important;font-size:.8rem!important}body{padding-bottom:64px}html body #dlkit-btn,html body #dlkit-pdf,html body #bvdock-btn{font-size:0!important;max-width:38px!important;width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;left:auto!important;right:calc(10px + env(safe-area-inset-right,0px))!important;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)!important}#dlkit-btn:hover,#dlkit-pdf:hover,#bvdock-btn:hover,#dlkit-btn:focus-visible,#dlkit-pdf:focus-visible,#bvdock-btn:focus-visible{opacity:1}html body #dlkit-btn{bottom:calc(44px + env(safe-area-inset-bottom,0px))!important}html body #dlkit-pdf{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}html body #bvdock-btn{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}#dlkit-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-pdf::before{content:"PDF";font:700 11px/1 system-ui,Arial,sans-serif}#bvdock-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-toast{bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}html body nav.a11y{display:grid!important;grid-template-columns:max-content repeat(3,max-content);gap:8px;align-items:stretch;justify-content:start;margin:0 0 14px!important}html body nav.a11y>span{align-self:center}html body nav.a11y>span{margin:0 4px 0 0!important;font-size:.95rem}html body nav.a11y button{position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:0!important;padding:6px 14px!important;font-size:.9rem!important;line-height:1.2;text-align:center;white-space:nowrap;border-radius:10px!important;border:2px solid #1f2937!important}html body nav.a11y button::before{font:700 .85rem/1 system-ui,Arial,sans-serif;display:inline-block;min-width:1.4em}nav.a11y button[data-a11y=big]::before{content:"A+"}nav.a11y button[data-a11y=dys]::before{content:"Aa"}nav.a11y button[data-a11y=hc]::before{content:"";width:14px;height:14px;min-width:0!important;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}body.a11y-hc nav.a11y button,html.a11y-hc nav.a11y button{border-color:#fff!important}nav.a11y button[aria-pressed=true]{padding-right:24px!important}nav.a11y button[aria-pressed=true]::after{content:"✓";font-weight:700;position:absolute;top:3px;right:7px;font-size:.8rem}@media (max-width:640px){html body nav.a11y{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;width:100%}html body nav.a11y>span{grid-column:1/-1}html body nav.a11y button{width:100%}html body nav.a11y button{flex-direction:column;gap:2px;white-space:normal;padding:6px 4px!important;font-size:.8rem!important;min-height:56px}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Floating Leaf Disc Investigation · BSV Science</title>
+<style>
+:root{--bg:#f6f8f6;--card:#ffffff;--ink:#1f2a24;--muted:#5d6b62;--green:#1b6b3a;--green2:#2e8b57;--tint:#e8f3ec;--amber:#fff4d6;--amberline:#c98a00;--line:#d5e0d8;--red:#b03a2e;--focus:#2e86ab}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}}
+:root[data-theme="dark"]{--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header.hero{background:var(--green);color:#fff;border-radius:14px;padding:22px 22px 18px}
+:root[data-theme="dark"] header.hero{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) header.hero{color:#0d1510}}
+.hero h1{margin:0 0 4px;font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.2}
+.hero .meta{opacity:.9;font-size:.9rem}
+.hero .big{margin-top:12px;font-size:1.1rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.signin{display:grid;grid-template-columns:1fr 140px;gap:10px}
+@media(max-width:520px){.signin{grid-template-columns:1fr}}
+label.f{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+.dots{display:flex;gap:6px}
+.dot{flex:1;text-align:center;font-size:.72rem;color:var(--muted);text-decoration:none}
+.dot span{display:block;height:8px;border-radius:5px;background:var(--line);margin-bottom:4px}
+.dot.done span{background:var(--green2)}
+.dot.done{color:var(--green);font-weight:600}
+.step{scroll-margin-top:70px}
+.stephead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.8rem;letter-spacing:.04em}
+:root[data-theme="dark"] .chip{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .chip{color:#0d1510}}
+.stephead h2{margin:0;font-size:1.3rem}
+.mins{color:var(--muted);font-size:.85rem}
+.notes{background:var(--tint);border-color:transparent}
+.notes h3,.task h3{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:3px 0}
+.withqr{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.qr{text-align:center;font-size:.75rem;color:var(--muted);max-width:120px}
+.qr img{width:96px;height:96px;background:#fff;padding:4px;border-radius:6px}
+figure{margin:14px 0 0;text-align:center}
+figure img{max-width:100%;border-radius:8px}
+figcaption{font-size:.85rem;color:var(--muted);font-style:italic}
+.credit{font-size:.72rem;color:var(--muted)}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.choices label{border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--card)}
+.choices input{accent-color:var(--green)}
+ol.method{padding-left:22px;margin:6px 0}
+.safety{border-left:0;background:color-mix(in srgb,var(--red) 10%,var(--card));border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.safety b{color:var(--red)}
+.task{border:2px solid var(--green)}
+.q{margin:12px 0}
+.q .ql{font-weight:600;margin-bottom:4px}
+.q .ql em{font-style:normal;color:var(--muted);font-weight:400;font-size:.8rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:var(--tint)}
+td input{min-width:52px;text-align:center;padding:6px 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;background:var(--green);color:#fff;font-weight:600}
+:root[data-theme="dark"] button{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) button{color:#0d1510}}
+button.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+button[disabled]{opacity:.6;cursor:wait}
+.status{font-size:.88rem;color:var(--muted)}
+.status.ok{color:var(--green);font-weight:600}
+.status.err{color:var(--red);font-weight:600}
+canvas{width:100%;max-width:640px;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:10px}
+footer{color:var(--muted);font-size:.78rem;margin:30px 0 40px}
+footer a{color:var(--green)}
+.banner{background:var(--amber);border:1px solid var(--amberline);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+.hidden{display:none}
+.simcard h3{margin:0 0 2px;font-size:1.05rem;color:var(--green)}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:10px}
+@media(max-width:700px){.simgrid{grid-template-columns:1fr}}
+.ctrl{margin:8px 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--green)}
+.ctrl select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.readout div{background:var(--tint);border-radius:8px;padding:8px;text-align:center}
+.readout b{display:block;font-size:1.35rem;color:var(--green);font-variant-numeric:tabular-nums}
+.readout span{font-size:.75rem;color:var(--muted)}
+#simcanvas{width:100%;margin-top:0;aspect-ratio:4/3}
+#simgraph{width:100%;max-width:none}
+.simtable td,.simtable th{font-variant-numeric:tabular-nums}
+.simtable td.mean{font-weight:700;color:var(--green)}
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .tip{color:var(--ink)}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.x{background:none;color:var(--muted);padding:2px 8px;border:1px solid var(--line);font-weight:400}
+</style>
+<script src="/assets/icons.js?v=91ade111" defer></script><script src="/assets/search.js?v=91ade111" defer></script><script src="/assets/guard.js?v=91ade111" defer></script></head>
+<body><div id="ev-subj" data-s="b" hidden></div><div style="font:600 14px/1.4 system-ui,Arial,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;max-width:100%;overflow-wrap:anywhere"><a href="/grade-8/#biology" style="color:#15803d;text-decoration:none">← Grade 8 Biology lessons</a> · <a href="/lessons/" style="color:#2d6a4f;text-decoration:none">All classes</a> · <a href="/dashboard/" style="color:#be185d;text-decoration:none">My dashboard</a> · <a href="/" style="color:#2d6a4f;text-decoration:none">BioScienceVista home</a><span style="display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle"><a href="/international-baccalaureate/" style="padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">IB</a><a href="/cambridge-international/" style="padding:2px 10px;border-radius:999px;background:#0369a1;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Cambridge</a><a href="/cbe/" style="padding:2px 10px;border-radius:999px;background:#15803d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Kenya CBE</a><a href="/edexcel/" style="padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Edexcel</a></span></div>
+<div class="wrap">
+<header class="hero">
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+  <div class="big" id="big"></div>
+</header>
+
+<div class="card">
+  <div class="signin">
+    <div><label class="f" for="sname">Your full name</label><input id="sname" type="text" autocomplete="name" placeholder="e.g. Amina Otieno"></div>
+    <div><label class="f" for="scls">Class</label><input id="scls" type="text" placeholder="e.g. 8A"></div>
+  </div>
+  <div class="status" style="margin-top:8px">Type your name and class first. Each time you finish a step, press <b>Save step</b>; your teacher sees your progress.</div>
+  <div id="offline" class="banner hidden">This page is not connected to your teacher's tracker yet. Your work is kept on this device only.</div>
+</div>
+
+<div class="progress"><div class="dots" id="dots"></div></div>
+<div class="card notes"><h3>By the end you can</h3><ul id="objectives"></ul></div>
+<main id="steps"><div class="card bv-videos"><h3>📺 Watch and learn</h3><p class="small">Watch before you answer, or afterwards to check your understanding. Plays here, inside the lesson.</p><div class="bvv-list"><a class="bvv" href="https://www.youtube.com/watch?v=XV9FOWleErA" rel="noopener"><img src="https://i.ytimg.com/vi/XV9FOWleErA/mqdefault.jpg" alt="" loading="lazy" width="160" height="90"><span><b>Photosynthesis in Leaf Disks Experiment</b><small>plays here</small></span></a><a class="bvv" href="https://www.youtube.com/watch?v=CgEDTQ3h9rs" rel="noopener"><img src="https://i.ytimg.com/vi/CgEDTQ3h9rs/mqdefault.jpg" alt="" loading="lazy" width="160" height="90"><span><b>Floating Leaf Disc Lab</b><small>plays here</small></span></a></div></div><style>.bv-videos .bvv-list{display:grid;gap:8px}.bvv{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line,#e2e8f0);border-radius:10px;padding:6px;background:var(--card,#fff)}.bvv img{width:120px;height:68px;object-fit:cover;border-radius:6px;flex:none}.bvv b{display:block}.bvv small{color:#64748b}.bvv:hover{border-color:#2563eb}</style></main>
+<footer id="footer"></footer>
+</div>
+
+<script>
+/* ===== settings ===== */
+var LESSON_ID = 'G8-L2-LEAFDISC';
+var LESSON_TITLE = 'Floating leaf disc investigation (photosynthesis)';
+var WEB_APP_URL = '';   // optional Apps Script route (not used)
+/* Saves go to the tracker through a Google Form (MYP Sciences Tracker). */
+var FORM = {
+  url: 'https://docs.google.com/forms/d/e/1FAIpQLSdahyIFQvZcX7PbPoRwMbYdu33sHu__MjxLlMjrolvArqnIdQ/formResponse',
+  lesson: 'entry.278587299', name: 'entry.1904342126', cls: 'entry.386386694', step: 'entry.221444120', answers: 'entry.1787489026'
+};
+/* ==================== */
+var DATA = {"num": 2, "file": "Lesson2_Leaf_Disc_Investigation", "title": "The Floating Leaf Disc Investigation", "short": "Leaf disc investigation", "mins": 60, "objectives": ["Plan an investigation into light intensity and photosynthesis (Criterion B)", "Collect, present and interpret data (Criterion C)", "Evaluate the hypothesis and the method (Criterion C)"], "big": "Does more light mean more photosynthesis?", "steps": [{"name": "QUESTION", "mins": 5, "head": "Why do the discs float?", "notes": ["Small discs are cut from a leaf. The air is sucked out of them, so they **sink** in bicarbonate solution (which gives them **carbon dioxide**).", "In light, the discs photosynthesise. **Oxygen** fills the air spaces and the discs **float up**.", "**Faster floating = faster photosynthesis.**"], "figs": [{"f": "img/leaf.jpg", "w": 330, "cap": "Inside a leaf: the spongy layer has air spaces where oxygen collects.", "credit": "Image: Zephyris, Wikimedia Commons, CC BY-SA 3.0"}], "video": {"t": "LabXchange — \"Measuring photosynthesis: leaf disk assay\"", "u": "https://www.labxchange.org/library/items/lb:LabXchange:60ad53b8:video:1", "qr": "img/qr2.png"}, "choice": {"title": "Choose your leaf (engagement)", "opts": [["Spinach", ""], ["Sukuma wiki", ""], ["Any soft green leaf", "ask the teacher"]]}}, {"name": "EXPLORE", "mins": 12, "head": "Plan it — Criterion B", "crit": "B", "notes": ["The method is below. Your job is to PLAN the science around it.", "Your group will put the lamp at ONE distance. The class shares results."], "method": ["Cut 10 discs with a straw or hole punch.", "Put the discs in a syringe with 0.2% sodium bicarbonate solution. Cover the end and pull the plunger to suck the air out. Repeat until the discs sink.", "Tip the discs into a cup of bicarbonate solution.", "Put the lamp at your distance: 10, 20, 30 or 40 cm.", "Start the timer. Count the floating discs every minute for 10 minutes."], "starters": ["Research question: How does … affect …?", "Hypothesis: If the lamp is closer, then … because …", "Independent variable: …  Dependent variable: …  Controlled variables: …"], "task": {"label": "Task 1", "marks": 8, "crit": "B", "qs": [{"t": "Write a research question.", "m": "B i", "a": "Names IV and DV, e.g. \"How does the distance of the lamp (light intensity) affect the time taken for leaf discs to float?\""}, {"t": "Write a hypothesis and explain it using science.", "m": "B ii", "a": "If the lamp is closer, the discs will float faster, because more light energy → faster photosynthesis → oxygen made faster, filling the air spaces."}, {"t": "State the independent, dependent and TWO controlled variables. Say how you will control each one.", "m": "B iii", "a": "IV: lamp distance (10–40 cm). DV: time for 5 discs to float / number floating each minute. CVs: same leaf type and disc size; same bicarbonate concentration and volume; same water temperature; same lamp; same number of discs."}, {"t": "Give ONE safety point and say how much data you will collect.", "m": "B iv", "a": "e.g. keep water away from the lamp plug; hot lamp — do not touch. Data: count every minute for 10 minutes; repeat or use class repeats."}]}}, {"name": "TEST", "mins": 20, "head": "Do it", "notes": ["Timekeeper calls each minute. Scribe records. Everyone counts."], "table": [["Minute", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], ["Discs floating", "", "", "", "", "", "", "", "", "", ""]], "table2": {"cap": "Class results — time for 5 discs to float (minutes)", "rows": [["Lamp distance (cm)", "10", "20", "30", "40"], ["Time (min)", "", "", "", ""]]}, "backup": {"cap": "Back-up data — use only if your experiment did not work", "rows": [["Lamp distance (cm)", "10", "20", "30", "40"], ["Time for 5 discs to float (min)", "4", "6", "9", "14"]]}, "safety": "Lamps get hot. Keep water and wet hands away from plugs and cables."}, {"name": "EXPLAIN", "mins": 10, "head": "Process it — Criterion C", "crit": "C", "choice": {"title": "Draw your graph your way (expression)", "opts": [["On paper", "graph paper in your book"], ["On a device", "Google Sheets or Excel, then sketch it in your book"]]}, "notes": ["Plot **lamp distance** on the x-axis and **time for 5 discs to float** on the y-axis.", "Use the class results."], "task": {"label": "Task 2", "marks": "", "crit": "C", "qs": [{"t": "Draw a line graph of the class results. Label both axes with units and give it a title.", "m": "C i", "a": "Correct axes (distance on x, time on y), units, sensible scale, points plotted accurately, line drawn, title."}, {"t": "Describe the trend. Use numbers from your graph.", "m": "C ii", "a": "As distance increases, time to float increases, e.g. 4 min at 10 cm → 14 min at 40 cm."}, {"t": "Explain the trend using science.", "m": "C ii", "a": "Further lamp → lower light intensity → less light energy → slower photosynthesis → oxygen builds up more slowly → discs take longer to float."}]}}, {"name": "CHALLENGE", "mins": 8, "head": "Evaluate it — Criterion C", "crit": "C", "task": {"label": "Task 3", "marks": "", "crit": "C", "qs": [{"t": "Was your hypothesis supported? Use your results.", "m": "C iii", "a": "Supported if discs floated faster when the lamp was closer — must quote data."}, {"t": "Give ONE weakness of the method and how it affected the results.", "m": "C iv", "a": "e.g. lamp heats the water when close (temperature not controlled); light from windows; discs damaged or different sizes; counting floating discs is subjective."}, {"t": "Suggest ONE improvement and say how it helps.", "m": "C v", "a": "e.g. put a beaker of water between lamp and cup as a heat shield; use an LED lamp; repeat 3 times and average; use a light meter; dark room."}]}}, {"name": "REFLECT", "mins": 5, "head": "Think back", "task": {"label": "Reflection (not marked)", "qs": [{"t": "Which part was hardest — planning, doing, graphing or evaluating? Why?", "m": 0, "a": "—"}, {"t": "One thing your group would do differently next time.", "m": 0, "a": "—"}]}}], "teacher": ["Per group: fresh spinach or sukuma wiki, a straw or hole punch, 10 cm³ plastic syringe, 0.2% sodium bicarbonate solution (about 1 g in 500 cm³ water) with one drop of washing-up liquid, plastic cup, lamp, ruler, timer.", "Assign distances 10, 20, 30, 40 cm across groups so the class covers the range; put the class results table on the board.", "Air removal is the step that fails. Model it once at the front.", "If the practical fails or there is no electricity, students use the back-up data."]};
+var IMG = { leaf: '/assets/img/f846080db0bff872b60f.jpg', qr: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUgAAAFIAQAAAAAab1qeAAACc0lEQVR4Xu1ay04DMRDboP7/Lw8ae5wEOGBOSJVNu1Wzq0pYnvesekx8mM89edJC+LRQEmjVU8/9qjkCqsKng1dz1Q8uvOuptfr1PLUKh7obPh2ApbXA5jDXOu2D/tpv3g2fFlqfAmgrSnXUSY6B6NPBF5ZalyPMVeup7VvDpwvoc0TYFC5IsomFUGXz0aeLE9/hOH/+EYnvHi4H2WpETO+PMfsL8Z8OmsAmj4GooxAiPc+UMsHsw6eDLUhGoAnuQy34nSfCpwcG8amMuiTCRcUR7/Xd1EcWLn0q8sDmO9Qj3jP2r4o+LbyQHE2tSUq3keOraA6fFl7ymJ15Npf9fXiVTMlq4pED6PPokD2QvijG0/QT303IWapqp/Xvyy6Sok8PR5DS6Q5BtH7EpeSfNqbeZJ6E7Am5kxIonvZ5/KeDD5IHj9mW3i/k8K3LjlEL3CYemaDqyCC7x+onk1O50vhPE2PQXQHJ5q/JEc0e92LvDia+sxuiGp49ph3cGZDCp4NpGzOQj6c8ReZuPaXeNAE+NSQ640wV8WI5/tNEWzHiN7ic0nLTOWTjbuzdgfrJpyfPoZE+TpM5fDrgPE4p5zWFn0P1R9Kv88B9BnbhmdTj0nsidKzKoqJPD2dtiZVnX3m2B8k8ir07uOebmsWRyj2AH4caPh3M0tfW4hl1KsFnEhr/6eHar0PfGJn9lEe0f/Ia/+kB8X0v07H/cXictBQWH3t38IUlrS1iiWlxoMRKPvo0cfOJCIRsaXYb1FrO/Mhkc6xYOw3dO2aqRG0Ovzz6429aeL/f/L5fpwU7rTBqrJT808OVf/6C99NS/iMH/8vSJ8xFeQ7bDDpVAAAAAElFTkSuQmCC' };
+
+var store = {
+  get: function (k) { try { return JSON.parse(localStorage.getItem('ld:' + LESSON_ID + ':' + k)); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem('ld:' + LESSON_ID + ':' + k, JSON.stringify(v)); } catch (e) {} }
+};
+var hasGAS = typeof google !== 'undefined' && google.script && google.script.run;
+if (!hasGAS && !WEB_APP_URL && !FORM.url) document.getElementById('offline').classList.remove('hidden');
+
+function md(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+document.getElementById('title').textContent = DATA.title;
+document.getElementById('meta').textContent = 'MYP 3 / Grade 8 Biology  •  ' + DATA.mins + ' minutes  •  Prepared by BioScienceVista';
+document.getElementById('big').textContent = 'Big question: ' + DATA.big;
+DATA.objectives.forEach(function (o) { document.getElementById('objectives').appendChild(el('li', '', esc(o))); });
+
+/* extra prompts so every step has something to save */
+var EXTRA = {
+  0: [{ t: 'Predict: will discs float faster or slower when the lamp is closer? Why?', m: 'not marked' }],
+  2: [{ t: 'One thing you noticed while the discs were floating (bubbles, timing, problems).', m: 'not marked' }]
+};
+
+var saved = store.get('saved') || {};
+var dots = document.getElementById('dots');
+DATA.steps.forEach(function (s, i) {
+  var a = el('a', 'dot', '<span></span>' + (i + 1) + ' ' + s.name.charAt(0) + s.name.slice(1).toLowerCase());
+  a.href = '#step' + (i + 1); a.id = 'dot' + (i + 1); dots.appendChild(a);
+});
+function paintDots() { for (var i = 1; i <= 6; i++) document.getElementById('dot' + i).classList.toggle('done', !!saved[i]); }
+
+var main = document.getElementById('steps');
+DATA.steps.forEach(function (s, i) {
+  var n = i + 1, sec = el('section', 'step'); sec.id = 'step' + n;
+  sec.appendChild(el('div', 'stephead', '<span class="chip">STEP ' + n + ' · ' + s.name + '</span><h2>' + esc(s.head) + '</h2><span class="mins">about ' + s.mins + ' min</span>'));
+
+  if (s.notes) {
+    var box = el('div', 'card notes' + (s.video ? ' withqr' : ''));
+    var inner = el('div', '', '<ul>' + s.notes.map(function (x) { return '<li>' + md(x) + '</li>'; }).join('') + '</ul>');
+    box.appendChild(inner);
+    if (s.video) box.appendChild(el('div', 'qr', '<img loading="lazy" decoding="async" alt="QR code for the video" src="' + IMG.qr + '"><div><a href="' + s.video.u + '" target="_blank" rel="noopener">Watch the video</a></div>'));
+    sec.appendChild(box);
+  }
+  (s.figs || []).forEach(function (f) {
+    sec.appendChild(el('figure', '', '<img loading="lazy" decoding="async" alt="' + esc(f.cap) + '" src="' + IMG.leaf + '"><figcaption>' + esc(f.cap) + '</figcaption><div class="credit">' + esc(f.credit) + '</div>'));
+  });
+  if (s.choice) {
+    var c = el('div', 'card', '<h3 style="margin:0 0 4px;font-size:1rem">' + esc(s.choice.title) + '</h3>');
+    var ch = el('div', 'choices');
+    s.choice.opts.forEach(function (o, k) {
+      ch.innerHTML += '<label><input type="radio" name="choice' + n + '" value="' + esc(o[0]) + '" data-save="choice' + n + '"> ' + esc(o[0]) + (o[1] ? ' <span class="status">(' + esc(o[1]) + ')</span>' : '') + '</label>';
+    });
+    c.appendChild(ch); sec.appendChild(c);
+  }
+  if (s.method) sec.appendChild(el('div', 'card', '<h3 style="margin:0;font-size:1rem">Method</h3><ol class="method">' + s.method.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol>'));
+  if (s.safety) sec.appendChild(el('div', 'card safety', '<b>Safety:</b> ' + esc(s.safety)));
+  if (s.starters) sec.appendChild(el('div', 'card', '<h3 style="margin:0;font-size:1rem">Sentence starters</h3><ul>' + s.starters.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>'));
+
+  if (s.table) { // minute-by-minute results
+    var t = '<h3 style="margin:0 0 6px;font-size:1rem">My group\'s results: discs floating each minute</h3><div class="tbl"><table><tr><th>Minute</th>';
+    for (var m = 1; m <= 10; m++) t += '<th>' + m + '</th>';
+    t += '</tr><tr><th>Floating</th>';
+    for (m = 1; m <= 10; m++) t += '<td><input type="number" min="0" max="10" data-save="min' + m + '" aria-label="Discs floating at minute ' + m + '"></td>';
+    t += '</tr></table></div><div class="row"><label class="f" for="mydist" style="margin:0">Our lamp distance (cm)</label><input id="mydist" type="number" style="max-width:100px" data-save="mydist"></div>';
+    sec.appendChild(el('div', 'card', t));
+  }
+  if (s.table2) {
+    var sim = el('div', 'card simcard'); sim.id = 'simbox'; sec.appendChild(sim);
+    var t2 = '<h3 style="margin:0 0 6px;font-size:1rem">' + esc(s.table2.cap) + '</h3><div class="tbl"><table><tr>' + s.table2.rows[0].map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr><tr><th>Time (min)</th>';
+    for (var d = 1; d < s.table2.rows[0].length; d++) t2 += '<td><input type="number" min="0" step="0.5" data-save="class' + d + '" aria-label="Time at ' + s.table2.rows[0][d] + ' cm"></td>';
+    t2 += '</tr></table></div>';
+    if (s.backup) t2 += '<div class="row"><button class="ghost" type="button" id="usebackup">Use the back-up data</button><span class="status">Only if your experiment did not work: ' + s.backup.rows[1].slice(1).join(', ') + ' min.</span></div>';
+    sec.appendChild(el('div', 'card', t2));
+  }
+
+  var qs = (EXTRA[i] || []).concat(s.task ? s.task.qs : []);
+  var tk = el('div', 'card task');
+  tk.appendChild(el('h3', '', s.task ? esc(s.task.label) + (s.task.crit ? ' · Criterion ' + s.task.crit : '') : 'Your turn'));
+  qs.forEach(function (q, k) {
+    var lab = (qs.length > 1 ? '(' + 'abcdef'[k] + ') ' : '') + q.t;
+    var strand = typeof q.m === 'string' ? q.m : (q.m ? q.m + ' mark' + (q.m > 1 ? 's' : '') : 'not marked');
+    tk.appendChild(el('div', 'q', '<div class="ql">' + md(lab) + ' <em>' + esc(strand) + '</em></div><textarea data-save="s' + n + 'q' + k + '" data-label="' + esc(lab.replace(/\*\*/g, '')) + '"></textarea>'));
+  });
+  if (n === 4) {
+    tk.appendChild(el('div', 'row', '<button class="ghost" type="button" id="plot">Check my graph</button><span class="status">Draw yours first, then compare.</span>'));
+    tk.appendChild(el('canvas', 'hidden', null)); tk.lastChild.id = 'graph'; tk.lastChild.width = 640; tk.lastChild.height = 380;
+  }
+  var row = el('div', 'row', '<button type="button" data-step="' + n + '">Save step ' + n + '</button><span class="status" id="st' + n + '"></span>');
+  tk.appendChild(row);
+  var fb = el('div', 'feedback hidden'); fb.id = 'fb' + n; tk.appendChild(fb);
+  sec.appendChild(tk);
+  main.appendChild(sec);
+});
+
+/* ===== Virtual lab: simulator, automatic table and graph ===== */
+var SIM = (function () {
+  var box = document.getElementById('simbox');
+  box.innerHTML =
+    '<h3>Virtual lab: floating leaf discs</h3>' +
+    '<div class="status">No lab, or want more data? Set the lamp, press <b>Run</b>, and watch. Each run is one trial and goes straight into the table and graph.</div>' +
+    '<div class="simgrid"><div><canvas id="simcanvas" width="480" height="360" aria-label="Animation of leaf discs in a cup under a lamp"></canvas>' +
+    '<div class="readout"><div><b id="rTime">0.0</b><span>lab time (min)</span></div><div><b id="rFloat">0</b><span>discs floating</span></div><div><b id="rT5">-</b><span>time for 5 to float (min)</span></div></div></div>' +
+    '<div><div class="ctrl"><label for="sDist">Lamp distance <span id="sDistV">20 cm</span></label><input id="sDist" type="range" min="5" max="50" step="5" value="20"></div>' +
+    '<div class="ctrl"><label for="sBic">Sodium bicarbonate (gives CO₂)</label><select id="sBic"><option value="0.2">0.2% (normal)</option><option value="0.1">0.1% (less CO₂)</option><option value="0">0% (no CO₂)</option></select></div>' +
+    '<div class="ctrl"><label for="sSpeed">Speed</label><select id="sSpeed"><option value="1.5">Normal (1 lab minute = 1.5 s)</option><option value="0.3">Fast</option></select></div>' +
+    '<div class="row"><button type="button" id="sRun">Run</button><button type="button" class="ghost" id="sStop" disabled>Stop</button></div>' +
+    '<div class="status" style="margin-top:10px">Tip: run each distance 3 times. A fair test changes only the lamp distance.</div></div></div>' +
+    '<h3 style="margin-top:16px">Results table (fills itself)</h3><div class="tbl"><table class="simtable"><thead><tr><th>Trial</th><th>Lamp (cm)</th><th>Bicarbonate</th><th>Floating at 5 min</th><th>Floating at 10 min</th><th>Time for 5 discs (min)</th><th></th></tr></thead><tbody id="sBody"></tbody></table></div>' +
+    '<h3 style="margin-top:16px">Averages</h3><div class="tbl"><table class="simtable"><thead><tr><th>Lamp (cm)</th><th>Bicarbonate</th><th>Trials</th><th>Mean time for 5 discs (min)</th></tr></thead><tbody id="sMeans"></tbody></table></div>' +
+    '<h3 style="margin-top:16px">Graph (draws itself)</h3><canvas id="simgraph" width="760" height="420" aria-label="Graph of lamp distance against time for 5 discs to float"></canvas>' +
+    '<div class="row"><button type="button" class="ghost" id="sCopy">Copy averages into class results</button><button type="button" class="ghost" id="sClear">Clear all trials</button><span class="status" id="sMsg"></span></div>';
+
+  var runs = store.get('simruns') || [];
+  var cv = document.getElementById('simcanvas'), g = cv.getContext('2d');
+  var dist = document.getElementById('sDist'), bic = document.getElementById('sBic'), speed = document.getElementById('sSpeed');
+  var bRun = document.getElementById('sRun'), bStop = document.getElementById('sStop');
+  var state = null, raf = null;
+  function col(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+  // model: time for half the discs to float rises with distance (light intensity falls with distance squared)
+  function median(d, b) { var f = b >= 0.2 ? 1 : b > 0 ? 1.6 : Infinity; return (2.6 + 0.0072 * d * d) * f; }
+  function gauss() { var u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+  function newState() {
+    var d = Number(dist.value), b = Number(bic.value), m = median(d, b);
+    var discs = []; for (var i = 0; i < 10; i++) discs.push({ t: isFinite(m) ? m * Math.exp(0.22 * gauss()) : Infinity, x: 318 + i * 13 + (i % 2) * 2, wob: Math.random() * 6 });
+    return { d: d, b: b, t: 0, discs: discs, bubbles: [], running: false };
+  }
+  function draw(s) {
+    var W = cv.width, H = cv.height, ink = col('--ink'), green = col('--green'), line = col('--line'), card = col('--card');
+    g.clearRect(0, 0, W, H); g.fillStyle = card; g.fillRect(0, 0, W, H);
+    var I = Math.min(1, Math.pow(10 / s.d, 2)); // relative light intensity
+    var lx = 300 - (s.d / 50) * 250, ly = 205;
+    // light beam
+    var grd = g.createLinearGradient(lx, 0, 300, 0); grd.addColorStop(0, 'rgba(255,214,90,' + (0.15 + 0.5 * I) + ')'); grd.addColorStop(1, 'rgba(255,214,90,' + (0.05 + 0.3 * I) + ')');
+    g.fillStyle = grd; g.beginPath(); g.moveTo(lx + 10, ly - 14); g.lineTo(300, 110); g.lineTo(300, 320); g.lineTo(lx + 10, ly + 14); g.fill();
+    // lamp
+    g.fillStyle = '#e9a93b'; g.beginPath(); g.arc(lx, ly, 15, 0, 7); g.fill();
+    g.fillStyle = ink; g.fillRect(lx - 6, ly + 14, 12, 40); g.fillRect(lx - 22, ly + 52, 44, 6);
+    // ruler
+    g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(lx, 340); g.lineTo(300, 340); g.stroke();
+    g.fillStyle = ink; g.font = '600 13px system-ui, Arial'; g.fillText(s.d + ' cm', (lx + 300) / 2 - 16, 334);
+    // cup and solution
+    g.fillStyle = 'rgba(120,190,220,0.28)'; g.fillRect(302, 100, 146, 220);
+    g.strokeStyle = ink; g.lineWidth = 2.5; g.beginPath(); g.moveTo(300, 60); g.lineTo(300, 322); g.lineTo(450, 322); g.lineTo(450, 60); g.stroke();
+    // bubbles
+    g.fillStyle = 'rgba(255,255,255,0.85)';
+    s.bubbles.forEach(function (bb) { g.beginPath(); g.arc(bb.x, bb.y, 1.8, 0, 7); g.fill(); });
+    // discs
+    s.discs.forEach(function (dk) {
+      var p = s.t >= dk.t ? Math.min(1, (s.t - dk.t) / 0.5) : 0;
+      var y = 314 - p * (314 - 104);
+      g.fillStyle = p >= 1 ? '#3f9a54' : '#2e6b3a'; g.beginPath(); g.ellipse(dk.x, y, 6, 3, 0, 0, 7); g.fill();
+    });
+    g.fillStyle = ink; g.font = '12px system-ui, Arial'; g.fillText('Bicarbonate ' + s.b + '%', 330, 52);
+    g.fillText('Light intensity: ' + Math.round(I * 100) + '%', 18, 24);
+  }
+  function stats(s, upto) {
+    var ts = s.discs.map(function (d) { return d.t; }).sort(function (a, b) { return a - b; });
+    var n = function (m) { return ts.filter(function (t) { return t <= m; }).length; };
+    return { at5: n(5), at10: n(10), t5: ts[4] <= upto ? Math.round(ts[4] * 10) / 10 : null, now: n(upto) };
+  }
+  function tick(prev) {
+    return function (now) {
+      if (!state || !state.running) return;
+      var dt = Math.min(0.1, (now - prev) / 1000); prev = now;
+      state.t = Math.min(20, state.t + dt / Number(speed.value));
+      // bubbles appear on sunk discs, more in bright light
+      var rate = isFinite(median(state.d, state.b)) ? Math.pow(10 / state.d, 2) * 4 : 0;
+      state.discs.forEach(function (dk) { if (state.t < dk.t && Math.random() < rate * dt) state.bubbles.push({ x: dk.x + (Math.random() * 8 - 4), y: 310 }); });
+      state.bubbles.forEach(function (bb) { bb.y -= 60 * dt; }); state.bubbles = state.bubbles.filter(function (bb) { return bb.y > 104; });
+      var st = stats(state, state.t);
+      document.getElementById('rTime').textContent = state.t.toFixed(1);
+      document.getElementById('rFloat').textContent = st.now;
+      document.getElementById('rT5').textContent = st.t5 == null ? '-' : st.t5.toFixed(1);
+      draw(state);
+      var done = state.t >= 20 || st.now === 10;
+      if (done) finish(); else raf = requestAnimationFrame(tick(now));
+    };
+  }
+  function finish() {
+    state.running = false; bRun.disabled = false; bStop.disabled = true; dist.disabled = bic.disabled = false;
+    var st = stats(state, 20);
+    var trial = runs.filter(function (r) { return r.d === state.d && r.b === state.b; }).length + 1;
+    runs.push({ d: state.d, b: state.b, trial: trial, at5: st.at5, at10: st.at10, t5: st.t5 });
+    store.set('simruns', runs); render();
+  }
+  bRun.addEventListener('click', function () {
+    state = newState(); state.running = true; bRun.disabled = true; bStop.disabled = false; dist.disabled = bic.disabled = true;
+    raf = requestAnimationFrame(function (t) { tick(t)(t); });
+  });
+  bStop.addEventListener('click', function () { if (state) { state.running = false; cancelAnimationFrame(raf); } bRun.disabled = false; bStop.disabled = true; dist.disabled = bic.disabled = false; document.getElementById('sMsg').textContent = 'Stopped. That trial was not recorded.'; });
+  [dist, bic].forEach(function (x) { x.addEventListener('input', function () { document.getElementById('sDistV').textContent = dist.value + ' cm'; state = newState(); draw(state); }); });
+
+  function means() {
+    var m = {};
+    runs.forEach(function (r) { var k = r.b + '|' + r.d; (m[k] = m[k] || { d: r.d, b: r.b, ts: [], n: 0 }).n++; if (r.t5 != null) m[k].ts.push(r.t5); });
+    return Object.keys(m).map(function (k) { var x = m[k]; x.mean = x.ts.length === x.n ? Math.round(x.ts.reduce(function (a, b) { return a + b; }, 0) / x.n * 10) / 10 : null; return x; })
+      .sort(function (a, b) { return b.b - a.b || a.d - b.d; });
+  }
+  function render() {
+    var body = document.getElementById('sBody');
+    body.innerHTML = runs.length ? runs.map(function (r, i) {
+      return '<tr><td>' + r.trial + '</td><td>' + r.d + '</td><td>' + r.b + '%</td><td>' + r.at5 + '</td><td>' + r.at10 + '</td><td>' + (r.t5 == null ? 'more than 20' : r.t5.toFixed(1)) + '</td><td><button type="button" class="x" data-del="' + i + '" aria-label="Delete this trial">✕</button></td></tr>';
+    }).join('') : '<tr><td colspan="7" class="status">No trials yet. Press Run.</td></tr>';
+    var ms = means();
+    document.getElementById('sMeans').innerHTML = ms.length ? ms.map(function (x) {
+      return '<tr><td>' + x.d + '</td><td>' + x.b + '%</td><td>' + x.n + '</td><td class="mean">' + (x.mean == null ? 'did not float' : x.mean.toFixed(1)) + '</td></tr>';
+    }).join('') : '<tr><td colspan="4" class="status">Averages appear after your first trial.</td></tr>';
+    body.querySelectorAll('[data-del]').forEach(function (b) { b.addEventListener('click', function () { runs.splice(Number(b.getAttribute('data-del')), 1); store.set('simruns', runs); render(); }); });
+    graph(ms);
+  }
+  function graph(ms) {
+    var cvg = document.getElementById('simgraph'), q = cvg.getContext('2d'), W = cvg.width, H = cvg.height, L = 70, B = 58, T = 40, R = 150;
+    var ink = col('--ink'), line = col('--line'), muted = col('--muted');
+    q.clearRect(0, 0, W, H); q.fillStyle = col('--card'); q.fillRect(0, 0, W, H);
+    var pts = runs.filter(function (r) { return r.t5 != null; });
+    var ymax = Math.max(16, Math.ceil(Math.max.apply(null, pts.map(function (r) { return r.t5; }).concat([0])) / 4) * 4);
+    var X = function (x) { return L + x / 50 * (W - L - R); }, Y = function (y) { return H - B - y / ymax * (H - B - T); };
+    q.font = '13px system-ui, Arial'; q.strokeStyle = line; q.fillStyle = muted; q.lineWidth = 1;
+    for (var y = 0; y <= ymax; y += ymax > 24 ? 4 : 2) { q.beginPath(); q.moveTo(L, Y(y)); q.lineTo(W - R, Y(y)); q.stroke(); q.fillText(y, L - 28, Y(y) + 4); }
+    for (var x = 0; x <= 50; x += 10) q.fillText(x, X(x) - 7, H - B + 20);
+    q.fillStyle = ink; q.fillText('Lamp distance (cm)', L + (W - L - R) / 2 - 60, H - 14);
+    q.save(); q.translate(20, H / 2 + 95); q.rotate(-Math.PI / 2); q.fillText('Time for 5 discs to float (min)', 0, 0); q.restore();
+    q.font = '600 15px system-ui, Arial'; q.fillText('Effect of lamp distance on the time for leaf discs to float', L, 24);
+    if (!pts.length) { q.font = '14px system-ui, Arial'; q.fillStyle = muted; q.fillText('Run a trial to start the graph.', L + 30, H / 2); return; }
+    var colors = { '0.2': col('--green'), '0.1': '#c98a00', '0': col('--red') }, legend = [];
+    ['0.2', '0.1'].forEach(function (b) {
+      var c = colors[b], series = ms.filter(function (m) { return String(m.b) === b && m.mean != null; });
+      var raw = pts.filter(function (r) { return String(r.b) === b; });
+      if (!raw.length) return; legend.push([b, c]);
+      q.fillStyle = c; q.globalAlpha = 0.35; raw.forEach(function (r) { q.beginPath(); q.arc(X(r.d), Y(r.t5), 4, 0, 7); q.fill(); }); q.globalAlpha = 1;
+      q.strokeStyle = c; q.lineWidth = 2.5; q.beginPath(); series.forEach(function (m, k) { k ? q.lineTo(X(m.d), Y(m.mean)) : q.moveTo(X(m.d), Y(m.mean)); }); q.stroke();
+      series.forEach(function (m) { q.beginPath(); q.arc(X(m.d), Y(m.mean), 5.5, 0, 7); q.fill(); });
+    });
+    q.font = '13px system-ui, Arial';
+    legend.forEach(function (l, k) { q.fillStyle = l[1]; q.fillRect(W - R + 18, T + 10 + k * 24, 14, 14); q.fillStyle = ink; q.fillText(l[0] + '% bicarbonate', W - R + 38, T + 22 + k * 24); });
+    q.fillStyle = muted; q.fillText('faint dots = trials', W - R + 18, T + 22 + legend.length * 24); q.fillText('solid = averages', W - R + 18, T + 40 + legend.length * 24);
+  }
+  document.getElementById('sClear').addEventListener('click', function () { if (!runs.length) return; runs = []; store.set('simruns', runs); render(); document.getElementById('sMsg').textContent = 'All trials cleared.'; });
+  document.getElementById('sCopy').addEventListener('click', function () {
+    var ms = means().filter(function (m) { return m.b === 0.2 && m.mean != null; }), n = 0;
+    DATA.steps[2].table2.rows[0].slice(1).forEach(function (d, k) {
+      var hit = ms.filter(function (m) { return m.d === Number(d); })[0], inp = document.querySelector('[data-save="class' + (k + 1) + '"]');
+      if (hit && inp) { inp.value = hit.mean; inp.dispatchEvent(new Event('input')); n++; }
+    });
+    document.getElementById('sMsg').textContent = n ? 'Copied ' + n + ' average(s) at 0.2% bicarbonate into the class results.' : 'Run trials at 10, 20, 30 or 40 cm with 0.2% bicarbonate first.';
+  });
+  state = newState(); draw(state); render();
+  return { runs: function () { return runs; }, redraw: function () { draw(state); render(); } };
+})();
+try { window.matchMedia('(prefers-color-scheme:dark) and (max-width:0px)').addEventListener('change', SIM.redraw); } catch (e) {}
+
+/* drafts: keep typing on this device */
+var draft = store.get('draft') || {};
+document.querySelectorAll('[data-save]').forEach(function (inp) {
+  var k = inp.getAttribute('data-save');
+  if (inp.type === 'radio') { if (draft[k] === inp.value) inp.checked = true; }
+  else if (draft[k] != null) inp.value = draft[k];
+  inp.addEventListener('input', function () { draft[k] = inp.type === 'radio' ? (inp.checked ? inp.value : draft[k]) : inp.value; store.set('draft', draft); });
+  inp.addEventListener('change', function () { if (inp.type === 'radio' && inp.checked) { draft[k] = inp.value; store.set('draft', draft); } });
+});
+var who = store.get('who') || {};
+var nameEl = document.getElementById('sname'), clsEl = document.getElementById('scls');
+nameEl.value = who.name || ''; clsEl.value = who.cls || '';
+[nameEl, clsEl].forEach(function (x) { x.addEventListener('input', function () { store.set('who', { name: nameEl.value, cls: clsEl.value }); }); });
+
+var bk = document.getElementById('usebackup');
+if (bk) bk.addEventListener('click', function () {
+  var b = DATA.steps[2].backup.rows[1].slice(1);
+  b.forEach(function (v, k) { var x = document.querySelector('[data-save="class' + (k + 1) + '"]'); x.value = v; x.dispatchEvent(new Event('input')); });
+  draft.usedBackup = true; store.set('draft', draft);
+});
+
+/* graph check */
+document.getElementById('plot').addEventListener('click', function () {
+  var xs = DATA.steps[2].table2.rows[0].slice(1).map(Number), pts = [];
+  xs.forEach(function (x, k) { var v = parseFloat((document.querySelector('[data-save="class' + (k + 1) + '"]') || {}).value); if (!isNaN(v)) pts.push([x, v]); });
+  var cv = document.getElementById('graph'); cv.classList.remove('hidden');
+  var g = cv.getContext('2d'), W = cv.width, H = cv.height, L = 60, B = 50, T = 30, R = 20;
+  var css = getComputedStyle(document.documentElement), ink = css.getPropertyValue('--ink').trim(), green = css.getPropertyValue('--green').trim(), line = css.getPropertyValue('--line').trim();
+  g.clearRect(0, 0, W, H); g.font = '13px system-ui, Arial'; g.fillStyle = ink; g.strokeStyle = line;
+  if (pts.length < 2) { g.fillText('Enter the class results in Step 3 first (at least two distances).', 20, H / 2); return; }
+  var ymax = Math.ceil(Math.max.apply(null, pts.map(function (p) { return p[1]; })) / 2) * 2 + 2, xmax = 45;
+  var X = function (x) { return L + x / xmax * (W - L - R); }, Y = function (y) { return H - B - y / ymax * (H - B - T); };
+  for (var y = 0; y <= ymax; y += 2) { g.beginPath(); g.moveTo(L, Y(y)); g.lineTo(W - R, Y(y)); g.stroke(); g.fillText(y, L - 26, Y(y) + 4); }
+  [0, 10, 20, 30, 40].forEach(function (x) { g.fillText(x, X(x) - 6, H - B + 18); });
+  g.fillText('Lamp distance (cm)', W / 2 - 60, H - 10);
+  g.save(); g.translate(16, H / 2 + 70); g.rotate(-Math.PI / 2); g.fillText('Time for 5 discs to float (min)', 0, 0); g.restore();
+  g.font = '600 14px system-ui, Arial'; g.fillText('Time for leaf discs to float at different lamp distances', L, 18);
+  g.strokeStyle = green; g.fillStyle = green; g.lineWidth = 2.5; g.beginPath();
+  pts.forEach(function (p, k) { k ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])); }); g.stroke();
+  pts.forEach(function (p) { g.beginPath(); g.arc(X(p[0]), Y(p[1]), 4.5, 0, 7); g.fill(); });
+});
+
+/* ===== Automatic marking (from the Lesson 2 mark scheme) =====
+   Each mark point lists word groups; the point is met when every group has at least one match.
+   Marks are a first check: the teacher confirms the final level. */
+var any = function (words) { return words; };
+var NUM = /\d/;
+var MARKING = {
+  2: { crit: 'B', qs: [
+    { max: 2, points: [
+      { need: [['distance', 'light intensity', 'brightness', 'lamp', 'amount of light', 'light']], ok: 'names what you change', tip: 'Say what you will change in the experiment.' },
+      { need: [['float', 'time', 'rate', 'oxygen', 'photosynthesis']], ok: 'names what you measure', tip: 'Say what you will measure.' }] },
+    { max: 2, points: [
+      { need: [['closer', 'nearer', 'more light', 'brighter', 'higher light', 'increase', 'if']], also: [['faster', 'quicker', 'sooner', 'less time', 'shorter', 'more quickly']], ok: 'clear prediction', tip: 'Predict what will happen to the floating time when the lamp moves (use "If... then...").' },
+      { need: [['because', 'since', ' as ', 'due to']], also: [['photosynth', 'light energy', 'oxygen', 'chlorophyll']], ok: 'scientific reason', tip: 'Add a scientific reason with "because" that links light to photosynthesis.' }] },
+    { max: 2, points: [
+      { need: [['independent', ' iv']], also: [['dependent', ' dv']], ok: 'independent and dependent variables named', tip: 'Label your independent and dependent variables by name.' },
+      { need: [['control', ' cv', 'same', 'constant', 'kept', 'keep']], also: [['temperature', 'bicarbonate', 'concentration', 'leaf', 'size', 'volume', 'number of discs', 'type of', 'lamp', 'water']], ok: 'controlled variables with how', tip: 'Give two controlled variables and say how you will keep each one the same.' }] },
+    { max: 2, points: [
+      { need: [['hot', 'burn', 'electric', 'plug', 'cable', 'shock', 'glass', 'sharp', 'goggle', 'eye', 'spill', 'wet']], ok: 'safety point', tip: 'Give a safety point linked to a real hazard in this practical.' },
+      { need: [['every minute', 'each minute', '10 min', 'ten min', 'repeat', 'three times', '3 times', 'average', 'trials', 'class results']], ok: 'enough data planned', tip: 'Say how often you will record and how many times you will repeat.' }] }] },
+  4: { crit: 'C', qs: [
+    null, // the graph itself is checked by the teacher
+    { max: 2, points: [
+      { need: [['increase', 'longer', 'more time', 'slower', 'rises', 'goes up', 'decrease', 'less time', 'faster', 'quicker']], also: [['distance', 'further', 'farther', 'away', 'closer', 'nearer']], ok: 'trend described', tip: 'Describe the pattern: what happens to the time as the distance changes?' },
+      { re: NUM, ok: 'data quoted', tip: 'Quote at least two numbers (with units) from your graph.' }] },
+    { max: 2, points: [
+      { need: [['light intensity', 'less light', 'light energy', 'dimmer', 'less intense', 'lower intensity', 'weaker light']], ok: 'links distance to light intensity', tip: 'Explain what moving the lamp does to the light the leaf receives.' },
+      { need: [['photosynth']], also: [['oxygen', 'slower', 'rate', 'less']], ok: 'links to photosynthesis and oxygen', tip: 'Link this to the rate of photosynthesis and the gas produced.' }] }] },
+  5: { crit: 'C', qs: [
+    { max: 1, points: [
+      { need: [['support', 'correct', 'agree', 'yes', 'right', 'confirm', 'not support', 'wrong', 'disagree']], re: NUM, ok: 'judgement backed by data', tip: 'Say whether your hypothesis was supported, and back it with numbers from your results.' }] },
+    { max: 1, points: [
+      { need: [['heat', 'temperature', 'window', 'daylight', 'room light', 'size', 'damaged', 'counting', 'count', 'human error', 'only one', 'one trial', 'not repeated', 'air', 'bubbles', 'timing']], ok: 'weakness identified', tip: 'Name one specific weakness in the method that could affect the results.' }] },
+    { max: 2, points: [
+      { need: [['heat shield', 'beaker of water', 'led', 'repeat', 'average', 'light meter', 'dark room', 'thermometer', 'water bath', 'same size', 'hole punch', 'more discs', 'more distances', 'timer']], ok: 'improvement suggested', tip: 'Suggest a specific, practical improvement to the method.' },
+      { need: [['so that', 'so the', 'to keep', 'to make', 'because', 'reduce', 'more reliable', 'more accurate', 'fair', 'which']], ok: 'says how it helps', tip: 'Say how your improvement makes the results more reliable or the test fairer.' }] }] }
+};
+function hits(text, groups) { return groups.every(function (g) { return g.some(function (w) { return (' ' + text + ' ').indexOf(w) >= 0; }); }); }
+function markStep(n) {
+  var spec = MARKING[n]; if (!spec) return null;
+  var boxes = document.querySelectorAll('#step' + n + ' textarea'), offset = (EXTRA[n - 1] || []).length;
+  var out = { crit: spec.crit, score: 0, max: 0, items: [] };
+  spec.qs.forEach(function (q, k) {
+    if (!q) return;
+    var t = ((boxes[k + offset] || {}).value || '').toLowerCase().replace(/\s+/g, ' ');
+    var got = 0, ok = [], tips = [];
+    q.points.forEach(function (pt) {
+      var met = t.length > 3 && (!pt.need || hits(t, pt.need)) && (!pt.also || hits(t, pt.also)) && (!pt.re || pt.re.test(t));
+      if (met) { got++; ok.push(pt.ok); } else tips.push(pt.tip);
+    });
+    got = Math.min(got, q.max);
+    out.score += got; out.max += q.max;
+    out.items.push({ q: 'abcdef'[k], got: got, max: q.max, ok: ok, tips: tips, blank: t.length <= 3 });
+  });
+  return out;
+}
+var marks = store.get('marks') || {};   // best mark per step on this device
+function totals() {
+  var t = { B: [0, 8], C: [0, 8] };
+  Object.keys(marks).forEach(function (n) { var m = marks[n]; if (m && t[m.crit]) t[m.crit][0] += m.score; });
+  return t;
+}
+function comment(m) {
+  var pct = m.max ? m.score / m.max : 0;
+  var lead = pct === 1 ? 'Excellent: every mark point met.' : pct >= 0.6 ? 'Good work. To reach full marks:' : pct > 0 ? 'A start. To improve:' : 'Not there yet. Use these to improve:';
+  var tips = []; m.items.forEach(function (it) { it.tips.forEach(function (tp) { tips.push('(' + it.q + ') ' + tp); }); });
+  return { lead: lead, tips: tips };
+}
+function showFeedback(n, m) {
+  var box = document.getElementById('fb' + n); if (!box) return;
+  if (!m) { box.classList.add('hidden'); return; }
+  var c = comment(m), t = totals();
+  box.innerHTML = '<h4>Marked: ' + m.score + ' / ' + m.max + ' (Criterion ' + m.crit + ')</h4>' +
+    '<div>' + esc(c.lead) + '</div>' +
+    (c.tips.length ? '<ul>' + c.tips.map(function (x) { return '<li class="tip">' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    '<ul>' + m.items.map(function (it) { return '<li><span class="got">(' + it.q + ') ' + it.got + '/' + it.max + '</span> ' + esc(it.ok.join('; ') || (it.blank ? 'no answer yet' : 'mark points not found yet')) + '</li>'; }).join('') + '</ul>' +
+    '<div class="small">Running total: Criterion B ' + t.B[0] + '/8, Criterion C ' + t.C[0] + '/8. Improve your answer and save again: your best mark counts. Your teacher checks every mark.</div>';
+  box.classList.remove('hidden');
+}
+Object.keys(marks).forEach(function (n) { showFeedback(Number(n), marks[n]); });
+
+/* save a step */
+document.querySelectorAll('button[data-step]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var n = Number(btn.getAttribute('data-step')), st = document.getElementById('st' + n);
+    var name = nameEl.value.trim(), cls = clsEl.value.trim();
+    if (!name || !cls) { st.className = 'status err'; st.textContent = 'Type your name and class at the top first.'; nameEl.focus(); return; }
+    var answers = [];
+    var ch = document.querySelector('input[name="choice' + n + '"]:checked');
+    if (ch) answers.push({ label: 'Choice', value: ch.value });
+    document.querySelectorAll('#step' + n + ' textarea').forEach(function (t) { answers.push({ label: t.getAttribute('data-label'), value: t.value.trim() }); });
+    var results = null;
+    if (n === 3) {
+      results = { lampDistance: (document.getElementById('mydist') || {}).value || '', floatingEachMinute: [], classTimes: {}, usedBackup: !!draft.usedBackup };
+      for (var m = 1; m <= 10; m++) results.floatingEachMinute.push((document.querySelector('[data-save="min' + m + '"]') || {}).value || '');
+      DATA.steps[2].table2.rows[0].slice(1).forEach(function (d, k) { results.classTimes[d + ' cm'] = (document.querySelector('[data-save="class' + (k + 1) + '"]') || {}).value || ''; });
+      results.simulatorTrials = SIM.runs().map(function (r) { return r.d + ' cm, ' + r.b + '%, trial ' + r.trial + ': ' + (r.t5 == null ? '>20' : r.t5) + ' min'; });
+    }
+    var empty = answers.filter(function (a) { return !a.value; }).length;
+    var mk = markStep(n);
+    if (mk && (!marks[n] || mk.score >= marks[n].score)) { marks[n] = mk; store.set('marks', marks); }
+    showFeedback(n, marks[n] || mk);
+    var tot = totals(), allTips = [];
+    Object.keys(marks).sort().forEach(function (s) { var c = comment(marks[s]); allTips.push('Step ' + s + ' (' + marks[s].score + '/' + marks[s].max + '): ' + c.lead + (c.tips.length ? ' ' + c.tips.join(' ') : '')); });
+    var autoLine = '[AUTO B=' + tot.B[0] + ' C=' + tot.C[0] + ' TOTAL=' + (tot.B[0] + tot.C[0]) + '/' + (tot.B[1] + tot.C[1]) + (mk ? ' THIS=' + mk.score + '/' + mk.max : '') + '] ';
+    var feedbackText = allTips.length ? 'Feedback: ' + allTips.join(' | ') : 'Feedback: no marked steps yet.';
+    var payload = { lesson: LESSON_ID, lessonTitle: LESSON_TITLE, name: name, cls: cls, step: n, answers: answers, results: results };
+    var done = function (msg, ok) {
+      btn.disabled = false; st.className = 'status ' + (ok ? 'ok' : 'err'); st.textContent = msg;
+      if (ok) { saved[n] = new Date().toISOString(); store.set('saved', saved); paintDots(); }
+    };
+    var time = function () { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
+    var note = empty ? ' (' + empty + ' answer' + (empty > 1 ? 's' : '') + ' still blank; you can save again later)' : '';
+    btn.disabled = true; st.className = 'status'; st.textContent = 'Saving...';
+    if (hasGAS) {
+      google.script.run.withSuccessHandler(function (r) {
+        r && r.ok ? done('Saved and sent to your teacher at ' + time() + note, true) : done('Not saved: ' + ((r && r.error) || 'unknown problem') + '. Try again.', false);
+      }).withFailureHandler(function (e) { done('Not saved (' + e.message + '). Check your connection and try again.', false); }).saveStep(payload);
+    } else if (FORM.url) {
+      var flat = answers.map(function (a) { return a.label + ': ' + (a.value || '-').replace(/\s*\n\s*/g, ' / '); });
+      if (results) flat.push('Results: ' + JSON.stringify(results));
+      var body = new URLSearchParams();
+      body.append(FORM.lesson, LESSON_ID); body.append(FORM.name, name); body.append(FORM.cls, cls);
+      body.append(FORM.step, String(n)); body.append(FORM.answers, autoLine + flat.join('  \u2016  ') + '  \u2016  ' + feedbackText);
+      fetch(FORM.url, { method: 'POST', mode: 'no-cors', body: body })
+        .then(function () { done('Sent to your teacher at ' + time() + note, true); })
+        .catch(function () { done('Not sent. Check your internet connection and press Save again.', false); });
+    } else if (WEB_APP_URL) {
+      fetch(WEB_APP_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+        .then(function () { done('Sent to your teacher at ' + time() + note, true); })
+        .catch(function () { done('Not sent. Check your internet connection and press Save again.', false); });
+    } else {
+      done('Saved on this device at ' + time() + '. Not sent: the tracker is not connected.' + note, true);
+    }
+  });
+});
+paintDots();
+
+document.getElementById('footer').innerHTML = 'Images: ' + esc(DATA.steps[0].figs[0].credit) + '. Video: <a target="_blank" rel="noopener" href="' + DATA.steps[0].video.u + '">' + esc(DATA.steps[0].video.t) + '</a>.<br>Prepared by BioScienceVista • MYP Sciences';
+</script>
+<script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script><script src="/assets/sb-lesson.js?v=91ade111"></script><script src="/assets/tasktimer.js?v=91ade111" data-auto="lesson"></script>
+<script src="/kit/autosave.js"></script>
+<script src="/kit/download.js"></script>
+<script src="/assets/i18n.js?v=91ade111"></script>
+<script src="/assets/readopts.js?v=91ade111"></script>
+<script src="/assets/listen.js?v=91ade111" defer></script>
+<script src="/assets/toolsdock.js?v=91ade111" defer></script>
+<script src="/assets/helpdock.js?help=1&v=91ade111" defer></script>
+<script src="/assets/support-chat.js?v=91ade111" defer></script>
+<script>window.BV_LESSON = {"path": "leafdisc", "title": "The Floating Leaf Disc Investigation", "course": "grade-8", "courseName": "Grade 8", "subject": "Biology", "curriculum": "IB MYP", "unit": "Unit 3: Photosynthesis and respiration", "topic": "Unit 3 Photosynthesis and respiration"};</script><script src="/assets/notebook.js?v=91ade111" defer></script>
+<script type="application/json" id="sx-data">{"myp": {"gc": "Scientific and technical innovation", "key": "Relationships", "related": ["Evidence", "Energy"], "soi": "A simple leaf disc investigation gives real data on how fast plants photosynthesise.", "atl": ["Research: process and interpret data", "Thinking: evaluate evidence and methods"], "iq": {"f": "What gas makes the leaf discs float?", "c": "Why does more light make the discs float sooner?", "d": "Should farmers use artificial lighting to grow more food?"}}, "misc": [["The discs float because they absorb water.", false, "They float because oxygen from photosynthesis collects in the air spaces."], ["Brighter light makes discs float faster.", true, "Up to a limit."], ["Plants photosynthesise only in sunlight, not in lamp light.", false, "Any suitable light works."], ["Sodium hydrogencarbonate supplies carbon dioxide.", true, "Needed for photosynthesis."]], "ext": {"2": "Plot time-to-float against lamp distance.", "4": "Explain why the rate levels off at high light intensity (limiting factors).", "5": "Design an experiment to test the effect of light colour."}, "worked": [["Processing leaf disc data", ["Times for 5 discs to float at 10 cm: 6, 7, 6, 8, 7 min.", "Mean = 34 ÷ 5 = 6.8 min.", "Rate ≈ 1 ÷ 6.8 = 0.15 per min.", "Compare rates at other distances to find the pattern."]]], "figs": [["Simple photosynthesis overview.svg", "Photosynthesis releases oxygen.", "Daniel Mayer (mav), Yerpo, CC BY-SA 4.0"], ["Leaf in the sun.jpg", "Leaves capture light.", "mingzi zhongqiu, CC BY-SA 2.0"], ["Photosynthesis en.svg", "Photosynthesis.", "At09kg, Wattcle, Nefronus, CC BY-SA 4.0"]]}</script>
+<script>window.BV_MYP = 1; window.BV_SCALE = "MYP";</script>
+<script>window.BV_IBL = {"kind": "myp", "subj": "MYP 3 Biology", "plan": "/grade-8/", "planlabel": "Grade 8 Biology", "code": "Unit 3", "topic": "Photosynthesis and respiration", "n": 2, "of": 6, "minutes": null, "range": "Unit 3: Photosynthesis and respiration · Topic 5: Photosynthesis and limiting factors", "crit": ""};</script><script src="/assets/ibbadge.js?v=91ade111" defer></script>
+<script src="/assets/qtools.js?v=91ade111" defer></script>
+<script src="/assets/lvideo.js?v=91ade111" defer></script>
+<script>window.BV_MODELS = {
+ "1": [
+  [
+   "Prediction (not marked)",
+   "The discs will float faster when the lamp is closer, because more light energy means faster photosynthesis, so oxygen is made faster and fills the air spaces in the discs."
+  ]
+ ],
+ "3": [
+  [
+   "Observation (not marked)",
+   "For example: tiny oxygen bubbles appear on the discs before they rise; discs nearest the lamp float first; the water may warm up when the lamp is very close."
+  ]
+ ],
+ "2": [
+  [
+   "B i: Write a research question.",
+   "Names IV and DV, e.g. \"How does the distance of the lamp (light intensity) affect the time taken for leaf discs to float?\""
+  ],
+  [
+   "B ii: Write a hypothesis and explain it using science.",
+   "If the lamp is closer, the discs will float faster, because more light energy → faster photosynthesis → oxygen made faster, filling the air spaces."
+  ],
+  [
+   "B iii: State the independent, dependent and TWO controlled variables. Say how you will control each one.",
+   "IV: lamp distance (10–40 cm). DV: time for 5 discs to float / number floating each minute. CVs: same leaf type and disc size; same bicarbonate concentration and volume; same water temperature; same lamp; same number of discs."
+  ],
+  [
+   "B iv: Give ONE safety point and say how much data you will collect.",
+   "e.g. keep water away from the lamp plug; hot lamp — do not touch. Data: count every minute for 10 minutes; repeat or use class repeats."
+  ]
+ ],
+ "4": [
+  [
+   "C i: Draw a line graph of the class results. Label both axes with units and give it a title.",
+   "Correct axes (distance on x, time on y), units, sensible scale, points plotted accurately, line drawn, title."
+  ],
+  [
+   "C ii: Describe the trend. Use numbers from your graph.",
+   "As the distance from the lamp increases, the time for the discs to float increases, e.g. about 4 min at 10 cm rising to about 14 min at 40 cm."
+  ],
+  [
+   "C ii: Explain the trend using science.",
+   "The further the lamp, the lower the light intensity, so the leaf gets less light energy; photosynthesis is slower, so oxygen builds up in the air spaces more slowly and the discs take longer to float."
+  ]
+ ],
+ "5": [
+  [
+   "C iii: Was your hypothesis supported? Use your results.",
+   "Yes, supported: in our class results the discs at 10 cm took about 4 min to float but at 40 cm they took about 14 min, so a closer lamp (more light) made them float faster. Quote numbers from your own results."
+  ],
+  [
+   "C iv: Give ONE weakness of the method and how it affected the results.",
+   "The lamp heats the water when it is close, so temperature was not controlled and may have sped up photosynthesis. Other weaknesses: light from windows, discs of different sizes or damaged, counting floating discs by eye."
+  ],
+  [
+   "C v: Suggest ONE improvement and say how it helps.",
+   "Put a beaker of water between the lamp and the cup as a heat shield (or use an LED lamp), so that the temperature stays the same and only the light intensity changes; repeating 3 times and averaging makes the results more reliable."
+  ]
+ ]
+};</script>
+<script src="/assets/lesson-tools.js?v=91ade111"></script>
+</body>
+</html>

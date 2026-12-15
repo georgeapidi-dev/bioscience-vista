@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><style id="bv-mobile">img,video,iframe,canvas,svg{max-width:100%}img,video{height:auto}select,input,textarea{max-width:100%}h1,h2,h3,h4{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap;overflow-x:auto}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}html,body{overflow-x:clip}}html body .notes>.say,html body button.say{position:static!important;float:right;margin:0 0 6px 10px!important;padding:2px 7px!important;font-size:.85rem!important;line-height:1.3!important;box-shadow:none!important}.totalbar{padding:3px 12px!important;font-size:.8rem!important}body{padding-bottom:64px}html body #dlkit-btn,html body #dlkit-pdf,html body #bvdock-btn{font-size:0!important;max-width:38px!important;width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;left:auto!important;right:calc(10px + env(safe-area-inset-right,0px))!important;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)!important}#dlkit-btn:hover,#dlkit-pdf:hover,#bvdock-btn:hover,#dlkit-btn:focus-visible,#dlkit-pdf:focus-visible,#bvdock-btn:focus-visible{opacity:1}html body #dlkit-btn{bottom:calc(44px + env(safe-area-inset-bottom,0px))!important}html body #dlkit-pdf{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}html body #bvdock-btn{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}#dlkit-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-pdf::before{content:"PDF";font:700 11px/1 system-ui,Arial,sans-serif}#bvdock-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-toast{bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}html body nav.a11y{display:grid!important;grid-template-columns:max-content repeat(3,max-content);gap:8px;align-items:stretch;justify-content:start;margin:0 0 14px!important}html body nav.a11y>span{align-self:center}html body nav.a11y>span{margin:0 4px 0 0!important;font-size:.95rem}html body nav.a11y button{position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:0!important;padding:6px 14px!important;font-size:.9rem!important;line-height:1.2;text-align:center;white-space:nowrap;border-radius:10px!important;border:2px solid #1f2937!important}html body nav.a11y button::before{font:700 .85rem/1 system-ui,Arial,sans-serif;display:inline-block;min-width:1.4em}nav.a11y button[data-a11y=big]::before{content:"A+"}nav.a11y button[data-a11y=dys]::before{content:"Aa"}nav.a11y button[data-a11y=hc]::before{content:"";width:14px;height:14px;min-width:0!important;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}body.a11y-hc nav.a11y button,html.a11y-hc nav.a11y button{border-color:#fff!important}nav.a11y button[aria-pressed=true]{padding-right:24px!important}nav.a11y button[aria-pressed=true]::after{content:"✓";font-weight:700;position:absolute;top:3px;right:7px;font-size:.8rem}@media (max-width:640px){html body nav.a11y{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;width:100%}html body nav.a11y>span{grid-column:1/-1}html body nav.a11y button{width:100%}html body nav.a11y button{flex-direction:column;gap:2px;white-space:normal;padding:6px 4px!important;font-size:.8rem!important;min-height:56px}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separating Mixtures (Part 2) · BSV Science</title>
+<style>
+
+:root{--bg:#f6f8f6;--card:#ffffff;--ink:#1f2a24;--muted:#5d6b62;--green:#1b6b3a;--green2:#2e8b57;--tint:#e8f3ec;--amber:#fff4d6;--amberline:#c98a00;--line:#d5e0d8;--red:#b03a2e;--focus:#2e86ab}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}}
+:root[data-theme="dark"]{--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header.hero{background:var(--green);color:#fff;border-radius:14px;padding:22px 22px 18px}
+:root[data-theme="dark"] header.hero{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) header.hero{color:#0d1510}}
+.hero h1{margin:0 0 4px;font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.2}
+.hero .meta{opacity:.9;font-size:.9rem}
+.hero .big{margin-top:12px;font-size:1.1rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.signin{display:grid;grid-template-columns:1fr 140px;gap:10px}
+@media(max-width:520px){.signin{grid-template-columns:1fr}}
+label.f{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+.dots{display:flex;gap:6px}
+.dot{flex:1;text-align:center;font-size:.72rem;color:var(--muted);text-decoration:none}
+.dot span{display:block;height:8px;border-radius:5px;background:var(--line);margin-bottom:4px}
+.dot.done span{background:var(--green2)}
+.dot.done{color:var(--green);font-weight:600}
+.step{scroll-margin-top:70px}
+.stephead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.8rem;letter-spacing:.04em}
+:root[data-theme="dark"] .chip{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .chip{color:#0d1510}}
+.stephead h2{margin:0;font-size:1.3rem}
+.mins{color:var(--muted);font-size:.85rem}
+.notes{background:var(--tint);border-color:transparent}
+.notes h3,.task h3{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:3px 0}
+.withqr{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.qr{text-align:center;font-size:.75rem;color:var(--muted);max-width:120px}
+.qr img{width:96px;height:96px;background:#fff;padding:4px;border-radius:6px}
+figure{margin:14px 0 0;text-align:center}
+figure img{max-width:100%;border-radius:8px}
+figcaption{font-size:.85rem;color:var(--muted);font-style:italic}
+.credit{font-size:.72rem;color:var(--muted)}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.choices label{border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--card)}
+.choices input{accent-color:var(--green)}
+ol.method{padding-left:22px;margin:6px 0}
+.safety{border-left:0;background:color-mix(in srgb,var(--red) 10%,var(--card));border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.safety b{color:var(--red)}
+.task{border:2px solid var(--green)}
+.q{margin:12px 0}
+.q .ql{font-weight:600;margin-bottom:4px}
+.q .ql em{font-style:normal;color:var(--muted);font-weight:400;font-size:.8rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:var(--tint)}
+td input{min-width:52px;text-align:center;padding:6px 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;background:var(--green);color:#fff;font-weight:600}
+:root[data-theme="dark"] button{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) button{color:#0d1510}}
+button.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+button[disabled]{opacity:.6;cursor:wait}
+.status{font-size:.88rem;color:var(--muted)}
+.status.ok{color:var(--green);font-weight:600}
+.status.err{color:var(--red);font-weight:600}
+canvas{width:100%;max-width:640px;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:10px}
+footer{color:var(--muted);font-size:.78rem;margin:30px 0 40px}
+footer a{color:var(--green)}
+.banner{background:var(--amber);border:1px solid var(--amberline);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+.hidden{display:none}
+.simcard h3{margin:0 0 2px;font-size:1.05rem;color:var(--green)}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:10px}
+@media(max-width:700px){.simgrid{grid-template-columns:1fr}}
+.ctrl{margin:8px 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--green)}
+.ctrl select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.readout div{background:var(--tint);border-radius:8px;padding:8px;text-align:center}
+.readout b{display:block;font-size:1.35rem;color:var(--green);font-variant-numeric:tabular-nums}
+.readout span{font-size:.75rem;color:var(--muted)}
+#simcanvas{width:100%;margin-top:0;aspect-ratio:4/3}
+#simgraph{width:100%;max-width:none}
+.simtable td,.simtable th{font-variant-numeric:tabular-nums}
+.simtable td.mean{font-weight:700;color:var(--green)}
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .tip{color:var(--ink)}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.x{background:none;color:var(--muted);padding:2px 8px;border:1px solid var(--line);font-weight:400}
+
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.cards{display:grid;gap:8px;margin-top:8px}
+.cardrow{display:grid;grid-template-columns:44px 1fr 110px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.cardrow b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;align-items:center;justify-content:center}
+:root[data-theme="dark"] .cardrow b{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .cardrow b{color:#0d1510}}
+.cardrow select,.sel{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.9rem}
+.chain span.link{background:var(--tint);border-radius:8px;padding:4px 8px}
+.quiz{display:grid;gap:12px}
+.qq{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qq .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+@media(max-width:560px){.qq .opts{grid-template-columns:1fr}}
+.qq label{border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;background:var(--card)}
+.qq input{accent-color:var(--green)}
+.tl{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.tl .btns{display:flex;gap:4px}
+.tl label{padding:4px 10px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.85rem}
+.tl input{display:none}
+.tl input:checked+span{font-weight:700}
+.tl .g input:checked+span{color:#2e7d32}.tl .a input:checked+span{color:#b7791f}.tl .r input:checked+span{color:#c0392b}
+.figs2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.figs2{grid-template-columns:1fr}}
+.totalbar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px;font-size:.9rem;text-align:center;z-index:5}
+
+.small{font-size:.82rem}figure img{height:auto}.muted{color:var(--muted)}
+details.card summary{cursor:pointer}
+table.left td,table.left th{text-align:left}
+.udl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.udl>div{background:var(--tint);border-radius:10px;padding:10px 12px}
+.udl b{color:var(--green)}.udl ul{margin:4px 0 0;padding-left:18px;font-size:.9rem}
+@media(max-width:640px){.udl{grid-template-columns:1fr}}
+.notes{position:relative}
+.say{position:absolute;top:8px;right:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:4px 9px;font-size:1rem}
+:root[data-theme="dark"] .say{color:var(--ink)}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .say{color:var(--ink)}}
+.notes ul,.notes ol{padding-right:40px}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:14px}
+.vid{display:grid;gap:2px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);text-decoration:none;color:var(--ink)}
+.vid b{color:var(--green)}.vid span{font-size:.8rem;color:var(--muted)}
+.vid:hover{border-color:var(--green)}
+.matchlist{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:1fr minmax(0,220px);gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+@media(max-width:560px){.mrow{grid-template-columns:1fr}}
+.order{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.order{grid-template-columns:1fr 1fr}}
+.order label{display:grid;gap:4px}.order label span{font-weight:700;color:var(--green)}
+.tick{display:inline-flex;gap:8px;align-items:center}
+.hint{font-weight:400;font-size:.8rem;color:var(--muted)}
+#sim{width:100%;max-width:none;margin-top:0;aspect-ratio:4/3;background:#f4f7f5}
+.ctrl select{width:100%}
+</style>
+<script src="/assets/icons.js?v=91ade111" defer></script><script src="/assets/search.js?v=91ade111" defer></script><script src="/assets/guard.js?v=91ade111" defer></script></head>
+<body><div id="ev-subj" data-s="c" hidden></div><div style="font:600 14px/1.4 system-ui,Arial,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;max-width:100%;overflow-wrap:anywhere"><a href="/grade-6/#chemistry" style="color:#c2410c;text-decoration:none">← Grade 6 Chemistry lessons</a> · <a href="/lessons/" style="color:#2d6a4f;text-decoration:none">All classes</a> · <a href="/dashboard/" style="color:#be185d;text-decoration:none">My dashboard</a> · <a href="/" style="color:#2d6a4f;text-decoration:none">BioScienceVista home</a><span style="display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle"><a href="/international-baccalaureate/" style="padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">IB</a><a href="/cambridge-international/" style="padding:2px 10px;border-radius:999px;background:#0369a1;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Cambridge</a><a href="/cbe/" style="padding:2px 10px;border-radius:999px;background:#15803d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Kenya CBE</a><a href="/edexcel/" style="padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Edexcel</a></span></div>
+<div class="wrap">
+<header class="hero">
+  <h1>Separating Mixtures (Part 2)</h1>
+  <div class="meta">MYP 1 / Grade 6 Science  •  Unit: Matter  •  Lesson 6  •  60 minutes  •  Prepared by BioScienceVista</div>
+  <div class="big">Inquiry question: How can we get the salt, and the water, back from sea water?</div>
+</header>
+
+<div class="card">
+  <div class="signin">
+    <div><label class="f" for="sname">Your full name</label><input id="sname" type="text" autocomplete="name" placeholder="e.g. Amina Otieno"></div>
+    <div><label class="f" for="scls">Class</label><input id="scls" type="text" placeholder="e.g. 6A"></div>
+  </div>
+  <div class="status" style="margin-top:8px">Type your name and class first. Press <b>Save step</b> after each step: it marks your work, gives you feedback and sends it to your teacher.</div>
+</div>
+
+<link rel="stylesheet" href="/assets/slides.css?v=91ade111"><div id="lv-deck" class="card"><p class="small muted">Loading the lesson slides…</p></div><script src="/assets/slides.js?v=91ade111" defer></script><div class="progress"><div class="dots" id="dots"></div></div>
+
+<div class="card notes"><h3>By the end of this lesson I can</h3><ul>
+  <li>separate a solute from a solution by evaporation and crystallization</li>
+  <li>describe how sublimation separates some solids</li>
+  <li>use paper chromatography to separate the dyes in ink</li>
+  <li>explain how simple distillation collects pure water</li></ul>
+  <div class="small muted" style="margin-top:6px">MYP criteria: A Knowing and understanding · B Inquiring and designing · C Processing and evaluating · D Reflecting on the impacts of science</div></div>
+
+<details class="card"><summary><b>Key words</b> (tap to open)</summary>
+  <div class="tbl" style="margin-top:8px"><table class="left">
+    <tr><th>Word</th><th>Meaning</th></tr>
+    <tr><td><b>Evaporation</b></td><td>Heating a solution so the solvent turns to gas and leaves the solid behind.</td></tr>
+    <tr><td><b>Crystallization</b></td><td>Making crystals form as a saturated solution cools slowly.</td></tr>
+    <tr><td><b>Sublimation</b></td><td>When a solid turns straight into a gas without becoming a liquid.</td></tr>
+    <tr><td><b>Chromatography</b></td><td>Separating the colours (dyes) in a mixture as a solvent moves up paper.</td></tr>
+    <tr><td><b>Chromatogram</b></td><td>The paper showing the separated dyes.</td></tr>
+    <tr><td><b>Simple distillation</b></td><td>Boiling a solution and cooling the steam to collect the pure solvent.</td></tr>
+    <tr><td><b>Condenser</b></td><td>The part that cools gas back into a liquid.</td></tr>
+    <tr><td><b>Distillate</b></td><td>The pure liquid collected after distillation.</td></tr>
+  </table></div></details>
+
+<div class="card"><h3 style="margin:0 0 6px;font-size:1rem">Choose how you learn</h3>
+  <div class="udl">
+    <div><b>Engage</b><ul><li>Run the virtual chromatography lab</li><li>Kenyan link: salt pans at the coast</li><li>Watch sublimation demos</li></ul></div>
+    <div><b>Learn</b><ul><li>Labelled photos and diagrams</li><li>Four short videos: choose the ones you need</li><li>Press 🔊 to hear the notes read aloud</li></ul></div>
+    <div><b>Show</b><ul><li>Type your answers here</li><li>Explain a method as a flow chart or comic strip</li><li>Stick your real chromatogram in your book</li></ul></div>
+  </div></div>
+
+<main>
+<!-- STEP 1 -->
+<section class="step" id="step1">
+  <div class="stephead"><span class="chip">STEP 1 · QUESTION</span><h2>Salt from the sea</h2><span class="mins">about 5 min</span></div>
+  <div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul>
+    <li>Sea water is a <b>solution</b>: salt (<b>solute</b>) dissolved in water (<b>solvent</b>).</li>
+    <li>Filtration cannot separate salt from water, because the salt is <b>dissolved</b>.</li>
+    <li>Along the Kenyan coast, people make salt in shallow <b>salt pans</b>. How do you think this works?</li></ul></div>
+  <figure><img loading="lazy" decoding="async" alt="Shallow salt pans with white salt left on the ground" src="/assets/img/f364d2e8dcae9420ee68.jpg" width="900" height="598"><figcaption>Salt pans: the sun evaporates sea water and salt is left behind.</figcaption><div class="credit">Image: Dey.sandip, Wikimedia Commons, CC BY 3.0</div></figure>
+  <div class="card task"><h3>Task 1 · Think · Criterion A · 2 marks</h3>
+    <div class="q"><div class="ql">1.1 Why can't filtration remove salt from sea water? <em>1 mark</em></div><textarea data-save="s1q1" data-label="1.1"></textarea></div>
+    <div class="q"><div class="ql">1.2 Suggest how the sun helps to make salt in a salt pan. <em>1 mark</em></div><textarea data-save="s1q2" data-label="1.2"></textarea></div>
+    <div class="row"><button type="button" data-step="1">Save step 1</button><span class="status" id="st1"></span></div><div class="feedback hidden" id="fb1"></div></div>
+</section>
+
+<!-- STEP 2 -->
+<section class="card" id="cbe-labs" style="border-left:8px solid #0f766e;background:#f0fdfa;color:#1f2937"><h2 style="margin-top:0">🔬 Virtual lab for this lesson</h2><p>Do the practical online: plan it, collect results, draw the graph and write it up. Nothing to install: it runs in the browser, so it works on a shared school computer.</p><p style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn" href="/simulations/chromatography/" style="display:inline-block;padding:8px 14px;border-radius:10px;background:#0f766e;color:#fff;text-decoration:none;font-weight:600">Paper chromatography laboratory</a></p><p class="small" style="margin:4px 0 0"><b>Quick simulators:</b> <a href="/simulations/play/?s=particles" style="color:#0f766e;font-weight:600">Particles: element, compound or mixture?</a> · <a href="/simulations/play/?s=separate" style="color:#0f766e;font-weight:600">Separating mixtures: choose a method</a></p></section><div class="card sim" data-sim="particles"></div><section class="step" id="step2">
+  <div class="stephead"><span class="chip">STEP 2 · EXPLORE</span><h2>Five more methods</h2><span class="mins">about 12 min</span></div>
+  <div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul>
+    <li><b>Evaporation</b>: heat a solution. The solvent evaporates and the solid solute is left. Gets back the <b>solute</b> (e.g. salt from salt water). Quick, but the crystals are small.</li>
+    <li><b>Crystallization</b>: heat the solution until it is saturated, then let it cool slowly. Crystals grow and are filtered off. Gives <b>bigger, purer crystals</b> (e.g. copper sulfate, sugar).</li>
+    <li><b>Sublimation</b>: some solids turn straight into a gas when heated (iodine, ammonium chloride, naphthalene, dry ice). The gas cools on a cold surface and turns back to solid. Separates these solids from ones that do not sublime (e.g. ammonium chloride from salt).</li>
+    <li><b>Chromatography</b>: separates the dyes in ink or food colouring. A solvent moves up the paper and carries each dye a different distance.</li>
+    <li><b>Simple distillation</b>: boil the solution; the steam goes into a condenser where it cools and turns back to liquid. Gets back the <b>pure solvent</b> (e.g. pure water from sea water).</li></ul></div>
+  <div class="tbl card" style="padding:10px"><table class="left">
+    <tr><th>Method</th><th>What it separates</th><th>What you get back</th></tr>
+    <tr><td>Evaporation</td><td>Solid dissolved in liquid</td><td>The solid</td></tr>
+    <tr><td>Crystallization</td><td>Solid dissolved in liquid</td><td>Pure crystals of the solid</td></tr>
+    <tr><td>Sublimation</td><td>A subliming solid from other solids</td><td>The subliming solid</td></tr>
+    <tr><td>Chromatography</td><td>Different dyes</td><td>Separate colours on paper</td></tr>
+    <tr><td>Simple distillation</td><td>Liquid from a dissolved solid</td><td>The pure liquid (and the solid)</td></tr></table></div>
+  <div class="figs2">
+    <figure><img loading="lazy" decoding="async" alt="Large blue copper sulfate crystals" src="/assets/img/7741f7882a0f41d42a79.jpg" width="900" height="824"><figcaption>Copper sulfate crystals grown by crystallization.</figcaption><div class="credit">Image: Дарья Могилевцева, Wikimedia Commons, CC BY 4.0</div></figure>
+    <figure><img loading="lazy" decoding="async" alt="Purple iodine gas rising from solid iodine in a flask" src="/assets/img/b6917a2951bab3c2d3cb.jpg" width="596" height="900"><figcaption>Sublimation of iodine: purple gas forms and turns back to crystals on the cold surface.</figcaption><div class="credit">Image: Kate7234, Wikimedia Commons, CC0</div></figure>
+  </div>
+  <style>.vhead{margin:18px 0 8px;font-size:1.05rem}.videos{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr))!important;gap:14px!important;margin-top:6px!important}.vwrap{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 8px rgba(15,23,42,.06);transition:transform .15s,box-shadow .15s}.vwrap:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.12)}.vwrap .vid{display:block!important;position:relative;border:0!important;border-radius:0!important;padding:0!important;background:none!important;flex:1}.vwrap .vid img{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:cover;border-radius:0!important;background:#0f172a}.vwrap .vid:has(img)::after{content:"\25B6";position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;display:grid;place-items:center;color:#fff;font-size:2rem;text-shadow:0 2px 10px rgba(0,0,0,.6);background:linear-gradient(transparent 55%,rgba(0,0,0,.25))}.vwrap .vid>div{padding:10px 12px 4px}.vwrap .vid:not(:has(img)){padding:14px 12px 4px!important}.vwrap .vid b{color:var(--ink)!important;font-size:.95rem;line-height:1.3}.vwrap .vid span{display:block;margin-top:4px;font-size:.78rem;color:var(--green)}.vwrap .lv-qr{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:6px 12px 12px;font-size:.74rem;color:var(--muted)}.vwrap .lv-qr svg{width:44px!important;height:44px!important;border:1px solid var(--line)}.vwrap .lv-qr i{font-style:normal}@media print{.vwrap .lv-qr svg{width:72px!important;height:72px!important}}</style><h3 class="vhead">🎬 Videos for this lesson</h3><div class="videos">
+    <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=YgdrzYaG91A"><b>▶ Separating Mixtures: Evaporation</b><span>Next Generation Science · 3:53</span></a>
+    <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=QdwKhbtzsug"><b>▶ Copper sulphate crystallization</b><span>KClassScienceChannel · 2:08</span></a>
+    <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6YYrcHLckMw"><b>▶ Separating mixtures using sublimation</b><span>KClassScienceChannel · 1:18</span></a>
+  </div>
+  <div class="card task"><h3>Task 2 · Match · Criterion A · 4 marks</h3>
+    <div class="q"><div class="ql">2.1 Copy the summary table into your exercise book. <em>not marked here</em></div>
+      <label class="tick"><input type="checkbox" data-save="s2copied"> I have copied the table</label></div>
+    <div class="q"><div class="ql">2.2 Which method would you use to… <em>4 marks</em></div>
+      <div class="matchlist" id="match"></div></div>
+    <div class="row"><button type="button" data-step="2">Save step 2</button><span class="status" id="st2"></span></div><div class="feedback hidden" id="fb2"></div></div>
+</section>
+
+<!-- STEP 3 -->
+<section class="step" id="step3">
+  <div class="stephead"><span class="chip">STEP 3 · TEST</span><h2>Practical: Chromatography of black pens</h2><span class="mins">about 18 min</span></div>
+  <div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul>
+    <li>Black ink is often a <b>mixture</b> of several coloured dyes.</li>
+    <li>Different dyes are carried different distances by the water. The dye that dissolves best moves the furthest.</li>
+    <li>The start line is drawn in <b>pencil</b> because pencil does not dissolve and run.</li></ul></div>
+  <div class="card task"><h3>3.1 Predict first · 2 marks</h3>
+    <div class="q"><div class="ql">Before you start: predict whether both black pens will show the same colours. Give a reason. <em>2 marks</em></div><textarea data-save="s3q1" data-label="3.1 Prediction"></textarea></div></div>
+
+  <div class="card simcard">
+    <h3>Virtual lab: What colours are in black ink?</h3>
+    <div class="muted small">Aim: to separate the dyes in black felt-tip pens using paper chromatography. Do the real practical too if your teacher has the equipment.</div>
+    <div class="simgrid">
+      <div><canvas id="sim" width="640" height="480" aria-label="Chromatography strip hanging in a cup of water"></canvas>
+        <div class="status" id="simmsg" role="status" style="margin-top:6px">Choose your pens, then press Start.</div></div>
+      <div>
+        <div class="ctrl"><label for="pen1">Pen 1 (left dot)</label><select id="pen1"></select></div>
+        <div class="ctrl"><label for="pen2">Pen 2 (right dot)</label><select id="pen2"></select></div>
+        <div class="ctrl"><label for="line">Start line drawn in</label><select id="line"><option value="pencil">Pencil</option><option value="pen">Blue ballpoint pen</option></select></div>
+        <div class="ctrl"><label for="dotpos">Ink dots placed</label><select id="dotpos"><option value="above">Above the water</option><option value="below">Below the water</option></select></div>
+        <div class="row"><button type="button" id="go">▶ Start</button><button type="button" class="ghost" id="reset">New strip</button></div>
+        <div class="readout"><div><b id="tmin">0</b><span>minutes</span></div><div><b id="front">0</b><span>water front (cm)</span></div><div><b id="runs">0</b><span>strips run</span></div></div>
+        <details style="margin-top:10px"><summary>You will need (real lab)</summary><ul class="small">
+          <li>Strip of filter paper or coffee filter (2 cm × 12 cm)</li><li>2 different water-based black felt-tip pens</li><li>Pencil and ruler</li><li>Clear cup with 1 cm of water</li><li>Paper clip or tape and a pencil to hang the strip</li></ul></details>
+      </div>
+    </div>
+  </div>
+  <div class="card safety"><b>⚠ Stay safe</b><ul><li>Use water only as the solvent.</li><li>Do not put pens or ink near your mouth.</li></ul></div>
+  <details class="card"><summary><b>Method</b> (real lab)</summary><ol class="method">
+    <li>Draw a pencil line 2 cm from the bottom of the strip.</li>
+    <li>Put a small, strong dot of pen 1 on the left and pen 2 on the right of the line. Label them in pencil.</li>
+    <li>Hang the strip so the bottom just touches the water. The dots must be ABOVE the water.</li>
+    <li>Wait 10 minutes. Watch the water rise and the colours separate.</li>
+    <li>Take out the strip when the water is near the top. Let it dry.</li>
+    <li>Record the colours you see for each pen. Stick the chromatogram in your book.</li></ol></details>
+  <figure><img loading="lazy" decoding="async" alt="A black ink spot on filter paper separated into several colours" src="/assets/img/a90c71ca4ebfffc58345.jpg" width="900" height="675"><figcaption>A black ink spot separating into colours.</figcaption><div class="credit">Image: Oscar, Wikimedia Commons, CC BY-SA 3.0</div></figure>
+  <div class="card notes"><h3>Watch your teacher</h3><ul>
+    <li><b>Evaporation</b>: heat 20 mL of salt water in an evaporating dish until most of the water has gone. White salt is left.</li>
+    <li><b>Simple distillation</b>: distil inky or salty water and test the clear distillate.</li>
+    <li><b>Sublimation</b> (fume cupboard): heat a mixture of ammonium chloride and salt under an inverted funnel; white solid collects on the cool funnel.</li></ul></div>
+  <div class="card task"><h3>Task 3 · Record and evaluate · Criteria B and C · 6 more marks</h3>
+    <div class="q"><div class="ql">3.2 Complete the results table from your strip (pencil line, dots above water). <em>2 marks</em></div>
+      <div class="tbl"><table><tr><th>Pen</th><th>Number of colours</th><th>Colours seen (lowest to highest)</th></tr>
+        <tr><td>Pen 1</td><td><input type="number" min="0" max="9" data-save="r1n" aria-label="Pen 1 number of colours"></td><td><input type="text" data-save="r1c" aria-label="Pen 1 colours" placeholder="e.g. yellow, pink, blue"></td></tr>
+        <tr><td>Pen 2</td><td><input type="number" min="0" max="9" data-save="r2n" aria-label="Pen 2 number of colours"></td><td><input type="text" data-save="r2c" aria-label="Pen 2 colours"></td></tr></table></div></div>
+    <div class="q"><div class="ql">3.3 Was black ink a pure substance or a mixture? Use your results. <em>2 marks</em></div><textarea data-save="s3q3" data-label="3.3"></textarea></div>
+    <div class="q"><div class="ql">3.4 Why must the ink dots be above the water level at the start? <em>1 mark</em> <span class="hint">Try "Below the water" in the virtual lab.</span></div><textarea data-save="s3q4" data-label="3.4"></textarea></div>
+    <div class="q"><div class="ql">3.5 Suggest ONE way to improve the experiment. <em>1 mark</em></div><textarea data-save="s3q5" data-label="3.5"></textarea></div>
+    <div class="row"><button type="button" data-step="3">Save step 3</button><span class="status" id="st3"></span></div><div class="feedback hidden" id="fb3"></div></div>
+</section>
+
+<!-- STEP 4 -->
+<section class="step" id="step4">
+  <div class="stephead"><span class="chip">STEP 4 · EXPLAIN</span><h2>How distillation works</h2><span class="mins">about 10 min</span></div>
+  <div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ol>
+    <li>The solution is heated in a flask. The water <b>boils</b> and turns into steam (gas).</li>
+    <li>The salt does NOT boil (its boiling point is very high), so it stays in the flask.</li>
+    <li>The steam passes into the <b>condenser</b>. Cold water flows around the outside and cools the steam.</li>
+    <li>The steam <b>condenses</b> back into liquid water, the <b>distillate</b>, which drips into the collecting flask.</li></ol>
+    <p style="margin:6px 0 0">Distillation gets back BOTH parts: the pure solvent (distillate) and the solute left in the flask.</p></div>
+  <figure><img loading="lazy" decoding="async" alt="Labelled simple distillation apparatus with numbered parts" src="/assets/img/9f64bef4db50df17be38.jpg" width="883" height="900" style="width:min(100%,520px);height:auto"><figcaption>Simple distillation. Part 2 = still pot (flask being heated), part 4 = thermometer, part 5 = condenser, part 8 = receiving flask with distillate.</figcaption><div class="credit">Image: Fadingblitz, Wikimedia Commons, CC0</div></figure>
+  <div class="videos"><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=RMiGiSzAqKs"><b>▶ Separating Solutions: Distillation</b><span>Next Generation Science · 3:38</span></a></div>
+  <div class="card"><h3 style="margin:0 0 4px;font-size:1rem">Show it your way for 4.3</h3><div class="choices">
+    <label><input type="radio" name="choice4" value="Sentences" data-save="choice4"> Sentences</label>
+    <label><input type="radio" name="choice4" value="Flow chart" data-save="choice4"> Flow chart (use →)</label>
+    <label><input type="radio" name="choice4" value="Comic strip" data-save="choice4"> Comic strip captions</label></div></div>
+  <div class="card task"><h3>Task 4 · Explain · Criterion A · 5 marks</h3>
+    <div class="q"><div class="ql">4.1 In the distillation diagram, what is the job of the condenser (part 5)? <em>1 mark</em></div><textarea data-save="s4q1" data-label="4.1"></textarea></div>
+    <div class="q"><div class="ql">4.2 Put these in the correct order: condensing, boiling, collecting, heating. <em>2 marks</em></div><div class="order" id="order"></div></div>
+    <div class="q"><div class="ql">4.3 Explain the difference between evaporation and simple distillation. <em>2 marks</em></div><textarea data-save="s4q3" data-label="4.3"></textarea></div>
+    <div class="row"><button type="button" data-step="4">Save step 4</button><span class="status" id="st4"></span></div><div class="feedback hidden" id="fb4"></div></div>
+</section>
+
+<!-- STEP 5 -->
+<section class="step" id="step5">
+  <div class="stephead"><span class="chip">STEP 5 · CHALLENGE</span><h2>Mystery mixture</h2><span class="mins">about 8 min</span></div>
+  <div class="card notes"><ul><li>Use methods from BOTH lessons (Part 1 and Part 2). <b>The order matters.</b></li>
+    <li><i>A beaker contains a mixture of sand, salt and iron filings.</i></li></ul></div>
+  <div class="card task"><h3>Task 5 · Plan · Criterion A · 4 marks</h3>
+    <div class="q"><div class="ql">5.1 Write numbered steps to get back dry sand, dry salt and iron filings. Name each method. <em>4 marks</em></div><textarea data-save="s5q1" data-label="5.1 Plan" style="min-height:130px" placeholder="1. &#10;2. &#10;3. &#10;4. "></textarea></div>
+    <div class="row"><button type="button" data-step="5">Save step 5</button><span class="status" id="st5"></span></div><div class="feedback hidden" id="fb5"></div></div>
+</section>
+
+<!-- STEP 6 -->
+<section class="step" id="step6">
+  <div class="stephead"><span class="chip">STEP 6 · REFLECT</span><h2>Fresh water from the sea</h2><span class="mins">about 7 min</span></div>
+  <div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul>
+    <li>Many dry coastal places, such as the Middle East and some island and coastal towns in East Africa, turn sea water into drinking water. This is called <b>desalination</b>.</li>
+    <li>Some desalination plants use distillation. Others push water through very fine filters.</li>
+    <li>Desalination gives clean water, but it needs a lot of <b>energy and money</b>, and the very salty waste water must be returned to the sea carefully.</li></ul></div>
+  <div class="card task"><h3>Task 6 · Reflect · Criterion D · 4 marks</h3>
+    <div class="q"><div class="ql">6.1 Describe how distillation can give people drinking water from sea water. <em>2 marks</em></div><textarea data-save="s6q1" data-label="6.1"></textarea></div>
+    <div class="q"><div class="ql">6.2 Give ONE benefit and ONE problem of desalination for a town. <em>2 marks</em></div><textarea data-save="s6q2" data-label="6.2"></textarea></div>
+    <div class="q"><div class="ql">How sure do you feel about today's methods? <em>not marked</em></div><div id="lights"></div></div>
+    <div class="row"><button type="button" data-step="6">Save step 6</button><span class="status" id="st6"></span></div><div class="feedback hidden" id="fb6"></div></div>
+</section>
+<section class="card" id="lv-exam" data-marks="9" style="border-left:8px solid #7c3aed;background:#f5f3ff;color:#1f2937"><h3 style="margin:0 0 6px">📝 Exam-style questions · Criteria A, C and D</h3><p style="margin:0 0 10px">4 questions, 9 marks, written in the style of the MYP assessment for this lesson. Answer them after the six steps. You get detailed feedback on every answer when you submit.</p><a class="btnlink" style="background:#7c3aed;color:#fff" href="/quizzes/#b75123c5-23e8-51eb-b915-c0ab2b567123">Open the exam-style questions</a></section></main>
+<footer>Images (Wikimedia Commons): Marakkanam Salt Pans, Dey.sandip, CC BY 3.0; Copper sulfate crystals, Дарья Могилевцева, CC BY 4.0; Iodine sublimation, Kate7234, CC0; BlackInkChromatography, Oscar, CC BY-SA 3.0; Simple distillation apparatus labelled, Fadingblitz, CC0.<br>Videos (YouTube): Next Generation Science; KClassScienceChannel.<br>Prepared by BioScienceVista • MYP Sciences</footer>
+</div>
+<div class="totalbar" id="totalbar">Marked so far: 0 / 27</div>
+
+<script>
+var LESSON_ID = 'G6-L6-SEPARATING2', TOTAL_MAX = 27;
+var FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSdahyIFQvZcX7PbPoRwMbYdu33sHu__MjxLlMjrolvArqnIdQ/formResponse',
+  lesson: 'entry.278587299', name: 'entry.1904342126', cls: 'entry.386386694', step: 'entry.221444120', answers: 'entry.1787489026' };
+var store = { get: function (k) { try { return JSON.parse(localStorage.getItem('g6l6:' + k)); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem('g6l6:' + k, JSON.stringify(v)); } catch (e) {} } };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function norm(s) { return ' ' + String(s || '').toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').replace(/\s+/g, ' ') + ' '; }
+function has(t, words) { return words.some(function (w) { return t.indexOf(w) >= 0; }); }
+
+/* ---------- content ---------- */
+var METHODS = ['Filtration', 'Evaporation', 'Crystallization', 'Sublimation', 'Chromatography', 'Simple distillation', 'Magnet'];
+var MATCH = [['(a) get sugar crystals from sugar solution', 'Crystallization', 'Crystals that are big and pure come from cooling a saturated solution slowly.'],
+  ['(b) get pure water from sea water', 'Simple distillation', 'You need to collect the solvent (water), not lose it to the air.'],
+  ['(c) separate the colours in a green sweet\'s coating', 'Chromatography', 'Which method separates dyes?'],
+  ['(d) separate ammonium chloride from salt', 'Sublimation', 'Ammonium chloride turns straight from solid to gas when heated; salt does not.']];
+var ORDER = ['heating', 'boiling', 'condensing', 'collecting'];
+var LIGHTS = ['Evaporation and crystallization', 'Sublimation', 'Chromatography', 'Simple distillation'];
+var PENS = {
+  A: [{ n: 'yellow', c: '#f2c200', rf: 0.22 }, { n: 'pink', c: '#e5398d', rf: 0.52 }, { n: 'blue', c: '#2b55d6', rf: 0.86 }],
+  B: [{ n: 'purple', c: '#7a3db8', rf: 0.35 }, { n: 'blue', c: '#2b72d6', rf: 0.74 }],
+  C: [{ n: 'yellow', c: '#f2c200', rf: 0.18 }, { n: 'green', c: '#2e9e4a', rf: 0.44 }, { n: 'purple', c: '#8a3fb0', rf: 0.63 }, { n: 'blue', c: '#2b55d6', rf: 0.9 }],
+  D: [{ n: 'orange', c: '#f07d12', rf: 0.3 }, { n: 'blue', c: '#2b55d6', rf: 0.8 }] };
+var SYN = { yellow: ['yellow'], pink: ['pink', 'red', 'magenta'], blue: ['blue', 'turquoise', 'cyan'], purple: ['purple', 'violet'], green: ['green'], orange: ['orange'] };
+
+/* ---------- build interactive parts ---------- */
+var matchBox = document.getElementById('match');
+MATCH.forEach(function (m, i) {
+  matchBox.insertAdjacentHTML('beforeend', '<div class="mrow"><span>' + esc(m[0]) + '</span><select class="sel" data-save="m' + i + '" aria-label="' + esc(m[0]) + '"><option value="">choose a method…</option>' +
+    METHODS.map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></div>');
+});
+var orderBox = document.getElementById('order');
+[1, 2, 3, 4].forEach(function (n) {
+  orderBox.insertAdjacentHTML('beforeend', '<label><span>' + n + '</span><select class="sel" data-save="o' + n + '" aria-label="Stage ' + n + '"><option value="">…</option>' +
+    ['boiling', 'collecting', 'condensing', 'heating'].map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></label>');
+});
+var lights = document.getElementById('lights');
+LIGHTS.forEach(function (t, i) {
+  lights.insertAdjacentHTML('beforeend', '<div class="tl"><span>' + esc(t) + '</span><span class="btns">' +
+    [['g', 'Green'], ['a', 'Amber'], ['r', 'Red']].map(function (c) { return '<label class="' + c[0] + '"><input type="radio" name="tl' + i + '" value="' + c[1] + '" data-save="tl' + i + '"><span>' + c[1] + '</span></label>'; }).join('') + '</span></div>');
+});
+['pen1', 'pen2'].forEach(function (id, j) {
+  var s = document.getElementById(id);
+  'ABCD'.split('').forEach(function (k) { s.insertAdjacentHTML('beforeend', '<option value="' + k + '">Black pen ' + k + '</option>'); });
+  s.value = j ? 'B' : 'A';
+});
+
+/* read-aloud for notes (UDL) */
+document.querySelectorAll('button.say').forEach(function (b) {
+  if (!('speechSynthesis' in window)) { b.remove(); return; }
+  b.addEventListener('click', function () {
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+    var t = b.parentNode.cloneNode(true); t.querySelectorAll('button').forEach(function (x) { x.remove(); });
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/\s+/g, ' ')); u.rate = 0.95; speechSynthesis.speak(u);
+  });
+});
+
+/* ---------- drafts ---------- */
+var draft = store.get('draft') || {};
+document.querySelectorAll('[data-save]').forEach(function (inp) {
+  var k = inp.getAttribute('data-save');
+  if (inp.type === 'radio') { if (draft[k] === inp.value) inp.checked = true; }
+  else if (inp.type === 'checkbox') inp.checked = !!draft[k];
+  else if (draft[k] != null) inp.value = draft[k];
+  function keep() { if (inp.type === 'checkbox') draft[k] = inp.checked; else if (inp.type !== 'radio' || inp.checked) draft[k] = inp.value; store.set('draft', draft); }
+  inp.addEventListener('change', keep); inp.addEventListener('input', keep);
+});
+var who = store.get('who') || {}, nameEl = document.getElementById('sname'), clsEl = document.getElementById('scls');
+nameEl.value = who.name || ''; clsEl.value = who.cls || '';
+[nameEl, clsEl].forEach(function (x) { x.addEventListener('input', function () { store.set('who', { name: nameEl.value, cls: clsEl.value }); }); });
+var val = function (k) { var e = document.querySelector('[data-save="' + k + '"]:not([type=radio])') || document.querySelector('[data-save="' + k + '"]:checked'); return e ? e.value : ''; };
+
+/* ---------- virtual chromatography lab ---------- */
+var cv = document.getElementById('sim'), ctx = cv.getContext('2d');
+var S = { x0: 230, x1: 410, top: 40, bot: 432, line: 367, water: 422, cup: [160, 300, 480, 460] };
+var sim = { t: 0, running: false, cfg: null, raf: 0 };
+var lastRun = store.get('run');
+document.getElementById('runs').textContent = (store.get('runs') || 0);
+function cfgNow() { return { p1: document.getElementById('pen1').value, p2: document.getElementById('pen2').value, line: document.getElementById('line').value, dot: document.getElementById('dotpos').value }; }
+function waterY(c) { return c.dot === 'below' ? S.line - 16 : S.water; }
+function blob(x, y, r, col, a, stretch) {
+  var g = ctx.createRadialGradient(x, y, 1, x, y, r);
+  g.addColorStop(0, hexA(col, a)); g.addColorStop(1, hexA(col, 0));
+  ctx.save(); ctx.translate(x, y); ctx.scale(1, stretch || 1); ctx.translate(-x, -y);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.restore();
+}
+function hexA(h, a) { var n = parseInt(h.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
+function draw() {
+  var c = sim.cfg || cfgNow(), p = sim.t, wy = waterY(c);
+  var front = wy - p * (wy - (S.top + 30));
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = '#f4f7f5'; ctx.fillRect(0, 0, cv.width, cv.height);
+  /* support rod and clip */
+  ctx.fillStyle = '#c8a46a'; ctx.fillRect(130, 24, 380, 10);
+  ctx.fillStyle = '#7d8b84'; ctx.fillRect(305, 28, 30, 18);
+  /* cup back + water */
+  var cx0 = S.cup[0], cy0 = S.cup[1], cx1 = S.cup[2], cy1 = S.cup[3];
+  var tint = c.dot === 'below' ? Math.min(0.55, p * 1.4) : 0;
+  ctx.fillStyle = 'rgba(120,180,230,.35)'; ctx.fillRect(cx0 + 4, wy, cx1 - cx0 - 8, cy1 - wy - 4);
+  if (tint) { ctx.fillStyle = 'rgba(60,40,70,' + tint + ')'; ctx.fillRect(cx0 + 4, wy, cx1 - cx0 - 8, cy1 - wy - 4); }
+  /* paper strip */
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(S.x0, S.top, S.x1 - S.x0, S.bot - S.top);
+  ctx.strokeStyle = '#c9d3cd'; ctx.strokeRect(S.x0, S.top, S.x1 - S.x0, S.bot - S.top);
+  /* wet paper */
+  if (p > 0) { ctx.fillStyle = 'rgba(150,190,220,.18)'; ctx.fillRect(S.x0 + 1, front, S.x1 - S.x0 - 2, S.bot - front); }
+  /* start line */
+  ctx.save(); ctx.globalCompositeOperation = 'multiply';
+  var travel = Math.max(0, S.line - front);
+  if (c.line === 'pencil') { ctx.strokeStyle = '#6b6b6b'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(S.x0 + 6, S.line); ctx.lineTo(S.x1 - 6, S.line); ctx.stroke(); }
+  else {
+    PENS.D.forEach(function (d) { var y = S.line - d.rf * travel; ctx.fillStyle = hexA(d.c, travel > 2 ? 0.35 : 0.0); ctx.fillRect(S.x0 + 2, y - 5, S.x1 - S.x0 - 4, 10); });
+    ctx.strokeStyle = 'rgba(20,20,20,' + (1 - Math.min(0.8, p * 2)) + ')'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(S.x0 + 4, S.line); ctx.lineTo(S.x1 - 4, S.line); ctx.stroke();
+  }
+  /* ink dots */
+  [[c.p1, S.x0 + 50], [c.p2, S.x1 - 50]].forEach(function (pd) {
+    var dyes = PENS[pd[0]], x = pd[1];
+    if (c.dot === 'below') { var a = Math.max(0, 1 - p * 3); dyes.forEach(function (d) { blob(x, S.line, 13, d.c, 0.95 * a, 1); }); return; }
+    if (p === 0) { ctx.fillStyle = '#151515'; ctx.beginPath(); ctx.arc(x, S.line, 6, 0, 7); ctx.fill(); return; }
+    dyes.forEach(function (d) { var y = S.line - d.rf * travel; blob(x, y, 13 + d.rf * 9 * Math.min(1, travel / 200), d.c, 0.95, 1.25); });
+  });
+  ctx.restore();
+  /* labels in pencil */
+  ctx.fillStyle = '#555'; ctx.font = '13px system-ui, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('1', S.x0 + 50, S.line + 20); ctx.fillText('2', S.x1 - 50, S.line + 20);
+  /* water front marker */
+  if (p > 0 && p < 1) { ctx.strokeStyle = 'rgba(40,110,190,.6)'; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(S.x0, front); ctx.lineTo(S.x1, front); ctx.stroke(); ctx.setLineDash([]); }
+  /* cup front glass */
+  ctx.strokeStyle = '#8fa39a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx0, cy0); ctx.lineTo(cx0 + 8, cy1); ctx.lineTo(cx1 - 8, cy1); ctx.lineTo(cx1, cy0); ctx.stroke();
+  ctx.fillStyle = '#4b5a52'; ctx.textAlign = 'left'; ctx.fillText('water (solvent)', cx1 + 6, wy + 4);
+  ctx.fillText(c.line === 'pencil' ? 'pencil line' : 'felt-tip line', S.x1 + 8, S.line + 4);
+  document.getElementById('tmin').textContent = Math.round(p * 10);
+  document.getElementById('front').textContent = (Math.max(0, (S.water - front)) / 32.5).toFixed(1);
+}
+function finish() {
+  var c = sim.cfg, msg;
+  if (c.dot === 'below') msg = 'The ink dots were under the water, so the dyes dissolved into the water in the cup. Nothing separated on the paper.';
+  else if (c.line === 'pen') msg = 'The felt-tip start line dissolved and ran up the paper too, mixing extra colours into your results. That is why we use pencil.';
+  else { msg = 'Done! Look closely at the colours above each dot, then fill in the results table below.';
+    lastRun = { p1: c.p1, p2: c.p2 }; store.set('run', lastRun); }
+  var n = (store.get('runs') || 0) + 1; store.set('runs', n); document.getElementById('runs').textContent = n;
+  document.getElementById('simmsg').textContent = msg;
+  document.getElementById('go').disabled = false;
+}
+document.getElementById('go').addEventListener('click', function () {
+  cancelAnimationFrame(sim.raf); sim.cfg = cfgNow(); sim.t = 0; sim.running = true; this.disabled = true;
+  document.getElementById('simmsg').textContent = 'Water is rising up the paper…';
+  var start = null, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, dur = reduce ? 1200 : 8000;
+  function tick(ts) { if (!start) start = ts; sim.t = Math.min(1, (ts - start) / dur); draw();
+    if (sim.t < 1) sim.raf = requestAnimationFrame(tick); else { sim.running = false; finish(); } }
+  sim.raf = requestAnimationFrame(tick);
+});
+document.getElementById('reset').addEventListener('click', function () {
+  cancelAnimationFrame(sim.raf); sim.t = 0; sim.cfg = null; sim.running = false; document.getElementById('go').disabled = false;
+  document.getElementById('simmsg').textContent = 'New strip ready. Choose your pens, then press Start.'; draw();
+});
+['pen1', 'pen2', 'line', 'dotpos'].forEach(function (id) { document.getElementById(id).addEventListener('change', function () { if (!sim.running) { sim.t = 0; sim.cfg = null; draw(); } }); });
+draw();
+
+/* ---------- automatic marking ---------- */
+function colourCheck(text, pen) {
+  var t = norm(text), dyes = PENS[pen], named = dyes.filter(function (d) { return has(t, SYN[d.n]); });
+  var pos = dyes.map(function (d) { var best = -1; SYN[d.n].forEach(function (w) { var i = t.indexOf(w); if (i >= 0 && (best < 0 || i < best)) best = i; }); return best; });
+  var inOrder = pos.every(function (v, i) { return v >= 0 && (i === 0 || v > pos[i - 1]); });
+  return { all: named.length === dyes.length, inOrder: inOrder, list: dyes.map(function (d) { return d.n; }) };
+}
+function mark(n) {
+  var items = [];
+  if (n === 1) {
+    var a = norm(val('s1q1'));
+    var a1 = has(a, ['dissolv', 'solution', 'too small', 'tiny', 'pass through', 'goes through', 'go through', 'particles']) ? 1 : 0;
+    items.push({ q: '1.1', got: a1, max: 1, ok: a1 ? 'salt is dissolved' : 'reason not given yet', tip: a1 ? '' : 'Think about what happens to salt when it is in water: can its particles be caught by filter paper?' });
+    var b = norm(val('s1q2'));
+    var b1 = has(b, ['evapor', 'heat', 'dries', 'dry up', 'water goes', 'water leaves', 'turns to gas', 'vapour', 'vapor']) && has(b, ['salt', 'water', 'left', 'behind']) ? 1 : 0;
+    items.push({ q: '1.2', got: b1, max: 1, ok: b1 ? 'sun evaporates the water' : 'link to evaporation not made yet', tip: b1 ? '' : 'Use the word evaporate: what does the sun\'s heat do to the water, and what is left?' });
+  }
+  if (n === 2) {
+    MATCH.forEach(function (m, i) { var v = val('m' + i), ok = v === m[1];
+      items.push({ q: String.fromCharCode(97 + i), got: ok ? 1 : 0, max: 1, ok: ok ? 'correct' : (v ? 'not this one' : 'no answer'), tip: ok ? '' : m[2] }); });
+  }
+  if (n === 3) {
+    var p = norm(val('s3q1'));
+    var p1 = has(p, ['same', 'different', 'not the same', 'differ']) ? 1 : 0;
+    var p2 = has(p, ['because', 'since', 'as ']) && has(p, ['dye', 'colour', 'color', 'ink', 'mixture', 'brand', 'make', 'compan', 'made']) ? 1 : 0;
+    items.push({ q: '3.1', got: p1 + p2, max: 2, ok: [p1 ? 'clear prediction' : '', p2 ? 'reason given' : ''].filter(String).join('; ') || 'no prediction yet',
+      tip: [p1 ? '' : 'Say clearly: same colours or different colours.', p2 ? '' : 'Add a reason with "because…", e.g. about the dyes different makers use.'].filter(String).join(' ') });
+    var r = 0, msgs = [], tips = [];
+    if (!lastRun) tips.push('Run the virtual lab with a pencil line and the dots above the water, then record what you see.');
+    else [[lastRun.p1, 'r1'], [lastRun.p2, 'r2']].forEach(function (pp, i) {
+      var chk = colourCheck(val(pp[1] + 'c'), pp[0]), num = Number(val(pp[1] + 'n')) === PENS[pp[0]].length;
+      if (num && chk.all) { r++; msgs.push('pen ' + (i + 1) + ' ✓'); if (!chk.inOrder) tips.push('Pen ' + (i + 1) + ': list the colours from the lowest on the paper to the highest.'); }
+      else { msgs.push('pen ' + (i + 1) + ' not yet'); tips.push('Pen ' + (i + 1) + ': look again at your strip. Count every separate colour above the dot and name each one.'); }
+    });
+    items.push({ q: '3.2', got: r, max: 2, ok: msgs.join(', ') || 'no run recorded', tip: tips.join(' ') });
+    var m3 = norm(val('s3q3'));
+    var m31 = has(m3, ['mixture']) && !has(m3, [' pure substance ', ' is pure ', ' it is pure ']) ? 1 : 0, m32 = has(m3, ['colour', 'color', 'dye', 'separat', 'more than one', 'several', 'different']) ? 1 : 0;
+    items.push({ q: '3.3', got: m31 + m32, max: 2, ok: [m31 ? 'mixture' : '', m32 ? 'evidence used' : ''].filter(String).join('; ') || 'not answered yet',
+      tip: [m31 ? '' : 'Decide: pure substance or mixture? A pure substance gives only ONE spot.', m32 ? '' : 'Use your results as evidence: how many colours did the black ink split into?'].filter(String).join(' ') });
+    var w = norm(val('s3q4'));
+    var w1 = has(w, ['dissolve', 'wash', 'run into', 'go into the water', 'into the water', 'mix with the water', 'spread into', 'colour the water', 'color the water', 'not move up', 'not separate', 'won t separate', 'wont separate']) ? 1 : 0;
+    items.push({ q: '3.4', got: w1, max: 1, ok: w1 ? 'ink would dissolve into the water' : 'not explained yet', tip: w1 ? '' : 'Try "Below the water" in the virtual lab. Where does the ink go?' });
+    var im = norm(val('s3q5'));
+    var i1 = has(im, ['repeat', 'again', 'more pens', 'more strips', 'longer', 'smaller dot', 'small dot', 'lid', 'cover', 'chromatography paper', 'filter paper', 'measure', 'same size', 'same time', 'ruler', 'rf', 'different solvent', 'ethanol', 'alcohol', 'wait longer', 'more time', 'dry', 'straight']) ? 1 : 0;
+    items.push({ q: '3.5', got: i1, max: 1, ok: i1 ? 'sensible improvement' : 'no clear improvement yet', tip: i1 ? '' : 'Suggest something specific, e.g. repeat with more strips, use a smaller dot, or cover the cup.' });
+  }
+  if (n === 4) {
+    var c = norm(val('s4q1'));
+    var c1 = has(c, ['cool', 'condens', 'cold']) && has(c, ['steam', 'gas', 'vapour', 'vapor', 'liquid', 'water']) ? 1 : 0;
+    items.push({ q: '4.1', got: c1, max: 1, ok: c1 ? 'cools steam back to liquid' : 'job not described yet', tip: c1 ? '' : 'Say what the condenser does to the steam, and what the steam turns into.' });
+    var right = 0; ORDER.forEach(function (w, i) { if (val('o' + (i + 1)) === w) right++; });
+    var o = right === 4 ? 2 : right >= 2 ? 1 : 0;
+    items.push({ q: '4.2', got: o, max: 2, ok: right + ' of 4 in the right place', tip: o === 2 ? '' : 'Follow the water: it is heated, then it boils into steam, then the steam is cooled, then the liquid drips into the flask.' });
+    var e = norm(val('s4q3'));
+    var e1 = has(e, ['evaporation']) && has(e, ['lost', 'escape', 'air', 'not collect', 'only the solid', 'only the salt', 'solid is left', 'salt is left', 'leaves the solid', 'leaves the salt', 'goes away', 'wasted']) ? 1 : 0;
+    var e2 = has(e, ['distillation']) && has(e, ['collect', 'keep', 'condens', 'both', 'pure water', 'get the water', 'gets the water', 'distillate', 'solvent back', 'water back']) ? 1 : 0;
+    items.push({ q: '4.3', got: e1 + e2, max: 2, ok: [e1 ? 'evaporation explained' : '', e2 ? 'distillation explained' : ''].filter(String).join('; ') || 'difference not explained yet',
+      tip: [e1 ? '' : 'Evaporation: what happens to the water, and what do you get back?', e2 ? '' : 'Distillation: what extra part do you get back, and how?'].filter(String).join(' ') });
+  }
+  if (n === 5) {
+    var s = norm(val('s5q1'));
+    var k1 = has(s, ['magnet']), k2 = has(s, ['dissolv', 'add water', 'water to', 'stir']), k3 = has(s, ['filter', 'filtration']), k4 = has(s, ['evapor', 'crystal', 'heat']);
+    var got = [k1, k2, k3, k4].filter(Boolean).length;
+    var tips5 = []; if (!k1) tips5.push('Which property of iron lets you pull it out first?'); if (!k2) tips5.push('Salt dissolves but sand does not: what should you add?');
+    if (!k3) tips5.push('How do you separate an insoluble solid (sand) from a liquid?'); if (!k4) tips5.push('How do you get dry salt back from salt water?');
+    var fi = s.indexOf('filt'), ev = Math.max(s.indexOf('evapor'), s.indexOf('crystal'));
+    if (k3 && k4 && ev >= 0 && ev < fi) tips5.push('Check your order: filter out the sand BEFORE you evaporate.');
+    items.push({ q: '5.1', got: got, max: 4, ok: got + ' of 4 methods used', tip: tips5.join(' ') });
+  }
+  if (n === 6) {
+    var d = norm(val('s6q1'));
+    var d1 = has(d, ['boil', 'heat', 'evapor', 'steam', 'vapour', 'vapor']) ? 1 : 0, d2 = has(d, ['condens', 'cool', 'collect']) ? 1 : 0;
+    items.push({ q: '6.1', got: d1 + d2, max: 2, ok: [d1 ? 'boiling sea water' : '', d2 ? 'condensing the steam' : ''].filter(String).join('; ') || 'not described yet',
+      tip: [d1 ? '' : 'Start with what happens when sea water is heated.', d2 ? '' : 'Then say how the steam is turned back into drinking water and collected.'].filter(String).join(' ') });
+    var g = norm(val('s6q2'));
+    var g1 = has(g, ['drink', 'clean water', 'fresh water', 'water for', 'drought', 'dry', 'farm', 'crops', 'health', 'safe water', 'more water']) ? 1 : 0;
+    var g2 = has(g, ['energy', 'expens', 'cost', 'money', 'fuel', 'electric', 'brine', 'salty waste', 'waste', 'pollut', 'sea life', 'fish', 'harm', 'carbon', 'emission']) ? 1 : 0;
+    items.push({ q: '6.2', got: g1 + g2, max: 2, ok: [g1 ? 'benefit' : '', g2 ? 'problem' : ''].filter(String).join('; ') || 'not given yet',
+      tip: [g1 ? '' : 'Give a benefit for the people in the town.', g2 ? '' : 'Give a problem: think about energy, money or the salty waste.'].filter(String).join(' ') });
+  }
+  if (!items.length) return null;
+  var m = { score: 0, max: 0, items: items };
+  items.forEach(function (it) { m.score += it.got; m.max += it.max; });
+  return m;
+}
+var marks = store.get('marks') || {};
+function total() { var s = 0; Object.keys(marks).forEach(function (k) { s += marks[k].score; }); return s; }
+function lead(m) { var p = m.max ? m.score / m.max : 0; return p === 1 ? 'Excellent: full marks.' : p >= 0.6 ? 'Good work. To reach full marks:' : p > 0 ? 'A start. To improve:' : 'Not there yet. Use these to improve:'; }
+function tipsOf(m) { var t = []; m.items.forEach(function (it) { if (it.tip) t.push('(' + it.q + ') ' + it.tip); }); return t; }
+function show(n, m) {
+  var box = document.getElementById('fb' + n), tips = tipsOf(m);
+  box.innerHTML = '<h4>Marked: ' + m.score + ' / ' + m.max + '</h4><div>' + esc(lead(m)) + '</div>' +
+    (tips.length ? '<ul>' + tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    '<ul>' + m.items.map(function (it) { return '<li><span class="got">' + it.q + ': ' + it.got + '/' + it.max + '</span> ' + esc(it.ok) + '</li>'; }).join('') + '</ul>' +
+    '<div class="small">Improve your answers and save again: your best mark counts. Your teacher checks every mark.</div>';
+  box.classList.remove('hidden');
+}
+function bar() { document.getElementById('totalbar').textContent = 'Marked so far: ' + total() + ' / ' + TOTAL_MAX; }
+Object.keys(marks).forEach(function (n) { show(Number(n), marks[n]); }); bar();
+
+/* ---------- progress dots ---------- */
+var saved = store.get('saved') || {};
+['Question', 'Explore', 'Test', 'Explain', 'Challenge', 'Reflect'].forEach(function (s, i) {
+  document.getElementById('dots').insertAdjacentHTML('beforeend', '<a class="dot" id="dot' + (i + 1) + '" href="#step' + (i + 1) + '"><span></span>' + (i + 1) + ' ' + s + '</a>'); });
+function paint() { for (var i = 1; i <= 6; i++) document.getElementById('dot' + i).classList.toggle('done', !!saved[i]); }
+paint();
+
+/* ---------- save and send ---------- */
+document.querySelectorAll('button[data-step]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var n = Number(btn.getAttribute('data-step')), st = document.getElementById('st' + n);
+    var name = nameEl.value.trim(), cls = clsEl.value.trim();
+    if (!name || !cls) { st.className = 'status err'; st.textContent = 'Type your name and class at the top first.'; nameEl.focus(); return; }
+    var m = mark(n);
+    if (m && (!marks[n] || m.score >= marks[n].score)) { marks[n] = m; store.set('marks', marks); }
+    show(n, marks[n]); bar();
+    var parts = [], sec = document.getElementById('step' + n);
+    if (n === 2) parts.push('2.2: ' + MATCH.map(function (x, i) { return String.fromCharCode(97 + i) + '=' + (val('m' + i) || '-'); }).join(', ') + '; table copied: ' + (draft.s2copied ? 'yes' : 'no'));
+    if (n === 3) parts.push('Virtual lab pens: ' + (lastRun ? lastRun.p1 + ' & ' + lastRun.p2 : 'not run') + '; strips run: ' + (store.get('runs') || 0) +
+      '; 3.2 Pen 1: ' + (val('r1n') || '-') + ' (' + (val('r1c') || '-') + '), Pen 2: ' + (val('r2n') || '-') + ' (' + (val('r2c') || '-') + ')');
+    if (n === 4) parts.push('4.2 order: ' + [1, 2, 3, 4].map(function (i) { return val('o' + i) || '-'; }).join(' → ') + '; format: ' + (val('choice4') || '-'));
+    if (n === 6) parts.push('Confidence: ' + LIGHTS.map(function (t, i) { return t + '=' + (val('tl' + i) || '-'); }).join(', '));
+    sec.querySelectorAll('textarea').forEach(function (t) { parts.push(t.getAttribute('data-label') + ': ' + (t.value.trim() || '-').replace(/\s*\n\s*/g, ' / ')); });
+    var fb = Object.keys(marks).sort().map(function (s) { var t = tipsOf(marks[s]); return 'Step ' + s + ' (' + marks[s].score + '/' + marks[s].max + '): ' + lead(marks[s]) + (t.length ? ' ' + t.join(' ') : ''); });
+    var line = '[AUTO A=' + total() + ' TOTAL=' + total() + '/' + TOTAL_MAX + ' THIS=' + marks[n].score + '/' + marks[n].max + '] ' + parts.join('  ‖  ') + '  ‖  Feedback: ' + fb.join(' | ');
+    var body = new URLSearchParams();
+    body.append(FORM.lesson, LESSON_ID); body.append(FORM.name, name); body.append(FORM.cls, cls); body.append(FORM.step, String(n)); body.append(FORM.answers, line);
+    btn.disabled = true; st.className = 'status'; st.textContent = 'Saving...';
+    var time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    fetch(FORM.url, { method: 'POST', mode: 'no-cors', body: body })
+      .then(function () { btn.disabled = false; st.className = 'status ok'; st.textContent = 'Marked and sent to your teacher at ' + time; saved[n] = 1; store.set('saved', saved); paint(); })
+      .catch(function () { btn.disabled = false; st.className = 'status err'; st.textContent = 'Not sent. Check your internet and press Save again.'; });
+  });
+});
+
+</script>
+<script type="application/json" id="sx-data">{"dqm": {"hint": "If you heat sea water, which part leaves and which stays behind? How could you catch the part that leaves?", "model": "Evaporation or crystallisation gets the salt: heat the sea water until the water evaporates, leaving salt crystals. Distillation gets the water too: the water evaporates, the vapour is cooled in a condenser and collected as pure liquid water, while the salt stays in the flask."}}</script><script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script><script src="/assets/sb-lesson.js?v=91ade111"></script><script src="/assets/tasktimer.js?v=91ade111" data-auto="lesson"></script>
+<script src="/kit/autosave.js"></script>
+<script src="/kit/download.js"></script>
+<script src="/assets/i18n.js?v=91ade111"></script>
+<script src="/assets/readopts.js?v=91ade111"></script>
+<script src="/assets/listen.js?v=91ade111" defer></script>
+<script src="/assets/toolsdock.js?v=91ade111" defer></script>
+<script src="/assets/helpdock.js?help=1&v=91ade111" defer></script>
+<script src="/assets/support-chat.js?v=91ade111" defer></script>
+<script>window.BV_LESSON = {"path": "separating-mixtures-2", "title": "Separating Mixtures (Part 2)", "course": "grade-6", "courseName": "Grade 6", "subject": "Chemistry", "curriculum": "IB MYP", "unit": "Unit 5: Mixtures and separation", "topic": "Unit 5 Mixtures and separation"};</script><script src="/assets/notebook.js?v=91ade111" defer></script>
+<link rel="stylesheet" href="/assets/sixstep.css?v=91ade111"><script src="/assets/sixstep.js?v=91ade111" defer></script>
+<script src="/assets/sim.js?v=91ade111" defer></script>
+<script>window.BV_MYP = 1; window.BV_SCALE = "MYP";</script>
+<script>window.BV_IBL = {"kind": "myp", "subj": "MYP 1 Chemistry", "plan": "/grade-6/", "planlabel": "Grade 6 Chemistry", "code": "Unit 5", "topic": "Mixtures and separation", "n": 5, "of": 5, "minutes": null, "range": "Unit 5: Mixtures and separation · Topic 9: Introduction to separation techniques", "crit": ""};</script><script src="/assets/ibbadge.js?v=91ade111" defer></script>
+<script src="/assets/qtools.js?v=91ade111" defer></script>
+<script src="/assets/lessonplus.js?v=91ade111" defer></script>
+<script src="/assets/lvideo.js?v=91ade111" defer></script>
+<script>window.BV_MODELS = {
+ "1": [
+  [
+   "1.1",
+   "The salt is dissolved: its particles are spread between the water particles and are small enough to pass straight through the filter paper with the water."
+  ],
+  [
+   "1.2",
+   "The sun's heat makes the water evaporate from the shallow pans, leaving the salt behind as crystals."
+  ]
+ ],
+ "2": [
+  [
+   "2.2",
+   "(a) Crystallization · (b) Simple distillation · (c) Chromatography · (d) Sublimation."
+  ]
+ ],
+ "3": [
+  [
+   "3.1",
+   "For example: the two black pens will show different colours, because each company mixes different dyes to make its black ink. (A prediction of 'the same' with a reason also scores.)"
+  ],
+  [
+   "3.2",
+   "Count every separate colour above the pencil line for each pen and list them from the lowest on the paper to the highest, exactly as they appear on your strip."
+  ],
+  [
+   "3.3",
+   "Black ink is a mixture [1], because it separated into several different coloured dyes on the paper; a single dye on its own would give only one spot [1]."
+  ],
+  [
+   "3.4",
+   "If the dots were below the water, the ink would dissolve into the water in the cup instead of moving up the paper, so the dyes would not separate."
+  ],
+  [
+   "3.5",
+   "For example: repeat with more strips and average; use a smaller, stronger dot; cover the cup so the water does not evaporate; use chromatography paper; measure how far each dye moved (Rf values)."
+  ]
+ ],
+ "4": [
+  [
+   "4.1",
+   "The condenser cools the steam (water vapour) so that it condenses back into liquid water."
+  ],
+  [
+   "4.2",
+   "Heating → boiling → condensing → collecting."
+  ],
+  [
+   "4.3",
+   "In evaporation the water escapes into the air and is lost; only the solid (salt) is left [1]. In simple distillation the steam is cooled in a condenser and collected as pure water (the distillate), so you get back both the water and the salt [1]."
+  ]
+ ],
+ "5": [
+  [
+   "5.1",
+   "1 Use a magnet to pull out the iron filings. 2 Add water to the sand and salt and stir, so the salt dissolves. 3 Filter: the sand stays on the filter paper; the salt solution passes through. Rinse and dry the sand. 4 Evaporate (or crystallize) the salt solution to get dry salt."
+  ]
+ ],
+ "6": [
+  [
+   "6.1",
+   "Sea water is heated until the water boils and turns into steam, leaving the salt behind [1]; the steam is cooled in a condenser so it condenses into pure liquid water, which is collected as drinking water [1]."
+  ],
+  [
+   "6.2",
+   "Benefit: a reliable supply of clean drinking water for people, farms and hospitals in a dry place [1]. Problem: it needs a lot of energy (fuel or electricity) and money, and the very salty waste (brine) can harm sea life [1]."
+  ]
+ ]
+};</script>
+<script src="/assets/lesson-tools.js?v=91ade111"></script>
+</body>
+</html>

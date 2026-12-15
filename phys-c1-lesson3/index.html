@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en"><head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><style id="bv-mobile">img,video,iframe,canvas,svg{max-width:100%}img,video{height:auto}select,input,textarea{max-width:100%}h1,h2,h3,h4{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap;overflow-x:auto}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}html,body{overflow-x:clip}}html body .notes>.say,html body button.say{position:static!important;float:right;margin:0 0 6px 10px!important;padding:2px 7px!important;font-size:.85rem!important;line-height:1.3!important;box-shadow:none!important}.totalbar{padding:3px 12px!important;font-size:.8rem!important}body{padding-bottom:64px}html body #dlkit-btn,html body #dlkit-pdf,html body #bvdock-btn{font-size:0!important;max-width:38px!important;width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;left:auto!important;right:calc(10px + env(safe-area-inset-right,0px))!important;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)!important}#dlkit-btn:hover,#dlkit-pdf:hover,#bvdock-btn:hover,#dlkit-btn:focus-visible,#dlkit-pdf:focus-visible,#bvdock-btn:focus-visible{opacity:1}html body #dlkit-btn{bottom:calc(44px + env(safe-area-inset-bottom,0px))!important}html body #dlkit-pdf{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}html body #bvdock-btn{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}#dlkit-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-pdf::before{content:"PDF";font:700 11px/1 system-ui,Arial,sans-serif}#bvdock-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-toast{bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}html body nav.a11y{display:grid!important;grid-template-columns:max-content repeat(3,max-content);gap:8px;align-items:stretch;justify-content:start;margin:0 0 14px!important}html body nav.a11y>span{align-self:center}html body nav.a11y>span{margin:0 4px 0 0!important;font-size:.95rem}html body nav.a11y button{position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:0!important;padding:6px 14px!important;font-size:.9rem!important;line-height:1.2;text-align:center;white-space:nowrap;border-radius:10px!important;border:2px solid #1f2937!important}html body nav.a11y button::before{font:700 .85rem/1 system-ui,Arial,sans-serif;display:inline-block;min-width:1.4em}nav.a11y button[data-a11y=big]::before{content:"A+"}nav.a11y button[data-a11y=dys]::before{content:"Aa"}nav.a11y button[data-a11y=hc]::before{content:"";width:14px;height:14px;min-width:0!important;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}body.a11y-hc nav.a11y button,html.a11y-hc nav.a11y button{border-color:#fff!important}nav.a11y button[aria-pressed=true]{padding-right:24px!important}nav.a11y button[aria-pressed=true]::after{content:"✓";font-weight:700;position:absolute;top:3px;right:7px;font-size:.8rem}@media (max-width:640px){html body nav.a11y{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;width:100%}html body nav.a11y>span{grid-column:1/-1}html body nav.a11y button{width:100%}html body nav.a11y button{flex-direction:column;gap:2px;white-space:normal;padding:6px 4px!important;font-size:.8rem!important;min-height:56px}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C.1 The mass–spring system · BSV Science</title><script>/* low-data mode (28 Nov 2026): smaller pictures on this device */
+(function(){try{if(localStorage.getItem('bv-lowdata')!=='1')return;}catch(e){return;}document.documentElement.classList.add('bv-lowdata');
+function small(i){var s=i.getAttribute('src')||'';if(/[?&]width=\d+/.test(s)){var n=s.replace(/([?&]width=)\d+/,'$1420');if(n!==s)i.setAttribute('src',n);}i.setAttribute('loading','lazy');i.setAttribute('decoding','async');}
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==='IMG')small(n);else if(n.querySelectorAll)n.querySelectorAll('img').forEach(small);});});}).observe(document.documentElement,{childList:true,subtree:true});})();</script><style>
+
+:root{--bg:#f6f8f6;--card:#ffffff;--ink:#1f2a24;--muted:#5d6b62;--green:#1b6b3a;--green2:#2e8b57;--tint:#e8f3ec;--amber:#fff4d6;--amberline:#c98a00;--line:#d5e0d8;--red:#b03a2e;--focus:#2e86ab}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}}
+:root[data-theme="dark"]{--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header.hero{background:var(--green);color:#fff;border-radius:14px;padding:22px 22px 18px}
+:root[data-theme="dark"] header.hero{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) header.hero{color:#0d1510}}
+.hero h1{margin:0 0 4px;font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.2}
+.hero .meta{opacity:.9;font-size:.9rem}
+.hero .big{margin-top:12px;font-size:1.1rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.signin{display:grid;grid-template-columns:1fr 140px;gap:10px}
+@media(max-width:520px){.signin{grid-template-columns:1fr}}
+label.f{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+.dots{display:flex;gap:6px}
+.dot{flex:1;text-align:center;font-size:.72rem;color:var(--muted);text-decoration:none}
+.dot span{display:block;height:8px;border-radius:5px;background:var(--line);margin-bottom:4px}
+.dot.done span{background:var(--green2)}
+.dot.done{color:var(--green);font-weight:600}
+.step{scroll-margin-top:70px}
+.stephead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.8rem;letter-spacing:.04em}
+:root[data-theme="dark"] .chip{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .chip{color:#0d1510}}
+.stephead h2{margin:0;font-size:1.3rem}
+.mins{color:var(--muted);font-size:.85rem}
+.notes{background:var(--tint);border-color:transparent}
+.notes h3,.task h3{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:3px 0}
+.withqr{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.qr{text-align:center;font-size:.75rem;color:var(--muted);max-width:120px}
+.qr img{width:96px;height:96px;background:#fff;padding:4px;border-radius:6px}
+figure{margin:14px 0 0;text-align:center}
+figure img{max-width:100%;border-radius:8px}
+figcaption{font-size:.85rem;color:var(--muted);font-style:italic}
+.credit{font-size:.72rem;color:var(--muted)}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.choices label{border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--card)}
+.choices input{accent-color:var(--green)}
+ol.method{padding-left:22px;margin:6px 0}
+.safety{border-left:0;background:color-mix(in srgb,var(--red) 10%,var(--card));border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.safety b{color:var(--red)}
+.task{border:2px solid var(--green)}
+.q{margin:12px 0}
+.q .ql{font-weight:600;margin-bottom:4px}
+.q .ql em{font-style:normal;color:var(--muted);font-weight:400;font-size:.8rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:var(--tint)}
+td input{min-width:52px;text-align:center;padding:6px 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;background:var(--green);color:#fff;font-weight:600}
+:root[data-theme="dark"] button{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) button{color:#0d1510}}
+button.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+button[disabled]{opacity:.6;cursor:wait}
+.status{font-size:.88rem;color:var(--muted)}
+.status.ok{color:var(--green);font-weight:600}
+.status.err{color:var(--red);font-weight:600}
+canvas{width:100%;max-width:640px;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:10px}
+footer{color:var(--muted);font-size:.78rem;margin:30px 0 40px}
+footer a{color:var(--green)}
+.banner{background:var(--amber);border:1px solid var(--amberline);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+.hidden{display:none}
+.simcard h3{margin:0 0 2px;font-size:1.05rem;color:var(--green)}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:10px}
+@media(max-width:700px){.simgrid{grid-template-columns:1fr}}
+.ctrl{margin:8px 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--green)}
+.ctrl select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.readout div{background:var(--tint);border-radius:8px;padding:8px;text-align:center}
+.readout b{display:block;font-size:1.35rem;color:var(--green);font-variant-numeric:tabular-nums}
+.readout span{font-size:.75rem;color:var(--muted)}
+#simcanvas{width:100%;margin-top:0;aspect-ratio:4/3}
+#simgraph{width:100%;max-width:none}
+.simtable td,.simtable th{font-variant-numeric:tabular-nums}
+.simtable td.mean{font-weight:700;color:var(--green)}
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .tip{color:var(--ink)}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.x{background:none;color:var(--muted);padding:2px 8px;border:1px solid var(--line);font-weight:400}
+
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.cards{display:grid;gap:8px;margin-top:8px}
+.cardrow{display:grid;grid-template-columns:44px 1fr 110px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.cardrow b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;align-items:center;justify-content:center}
+:root[data-theme="dark"] .cardrow b{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .cardrow b{color:#0d1510}}
+.cardrow select,.sel{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.9rem}
+.chain span.link{background:var(--tint);border-radius:8px;padding:4px 8px}
+.quiz{display:grid;gap:12px}
+.qq{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qq .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+@media(max-width:560px){.qq .opts{grid-template-columns:1fr}}
+.qq label{border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;background:var(--card)}
+.qq input{accent-color:var(--green)}
+.tl{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.tl .btns{display:flex;gap:4px}
+.tl label{padding:4px 10px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.85rem}
+.tl input{display:none}
+.tl input:checked+span{font-weight:700}
+.tl .g input:checked+span{color:#2e7d32}.tl .a input:checked+span{color:#b7791f}.tl .r input:checked+span{color:#c0392b}
+.figs2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.figs2{grid-template-columns:1fr}}
+.totalbar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px;font-size:.9rem;text-align:center;z-index:5}
+
+.small{font-size:.82rem}figure img{height:auto}.muted{color:var(--muted)}
+details.card summary{cursor:pointer}
+table.left td,table.left th{text-align:left}
+.udl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.udl>div{background:var(--tint);border-radius:10px;padding:10px 12px}
+.udl b{color:var(--green)}.udl ul{margin:4px 0 0;padding-left:18px;font-size:.9rem}
+@media(max-width:640px){.udl{grid-template-columns:1fr}}
+.notes{position:relative}
+.say{position:absolute;top:8px;right:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:4px 9px;font-size:1rem}
+:root[data-theme="dark"] .say{color:var(--ink)}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .say{color:var(--ink)}}
+.notes ul,.notes ol{padding-right:40px}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:14px}
+.vid{display:grid;gap:2px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);text-decoration:none;color:var(--ink)}
+.vid b{color:var(--green)}.vid span{font-size:.8rem;color:var(--muted)}
+.vid:hover{border-color:var(--green)}
+.matchlist{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:1fr minmax(0,220px);gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+@media(max-width:560px){.mrow{grid-template-columns:1fr}}
+.order{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.order{grid-template-columns:1fr 1fr}}
+.order label{display:grid;gap:4px}.order label span{font-weight:700;color:var(--green)}
+.tick{display:inline-flex;gap:8px;align-items:center}
+.hint{font-weight:400;font-size:.8rem;color:var(--muted)}
+#sim{width:100%;max-width:none;margin-top:0;aspect-ratio:4/3;background:#f4f7f5}
+.ctrl select{width:100%}
+
+.withlink{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btnlink{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:600;border-radius:9px;padding:9px 16px}
+:root[data-theme="dark"] .btnlink{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .btnlink{color:#0d1510}}
+.notes h3{padding-right:40px}
+details.hint{margin-top:4px;font-size:.88rem;color:var(--muted)}
+details.hint summary{cursor:pointer;color:var(--green)}
+.chal{border-top:1px dashed var(--line);padding-top:10px}
+table.sort td.lbl{text-align:left}
+table.sort select{min-width:136px}
+.model{margin-top:10px}
+.model summary{cursor:pointer}
+.model ul{margin:6px 0 0;padding-left:20px}
+.model li{margin:4px 0}
+details.card>.model{background:var(--tint);border-radius:8px;padding:8px 12px}
+.tl .btns label{min-width:34px;text-align:center}
+
+h3.nh{margin:18px 0 0;font-size:1.02rem;color:var(--green)}
+figure.wide img{background:#fff;padding:6px}
+textarea.cell{min-height:60px;min-width:200px}
+.savecard{border-style:dashed}
+.where{display:grid;gap:6px;margin:0}.where div{display:grid;grid-template-columns:150px 1fr;gap:10px}
+@media(max-width:560px){.where div{grid-template-columns:1fr;gap:0}}
+.linkrow{display:flex;flex-wrap:wrap;gap:8px}
+.tl .btns label{min-width:38px;text-align:center}
+.skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:12px;top:12px;background:#fff;color:#111;padding:8px 12px;border-radius:8px;z-index:50}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.a11y{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.a11y span{font-weight:700;margin-right:4px}
+.a11y button{border:2px solid currentColor;background:#fff;color:#1f2937;border-radius:9px;padding:8px 12px;font-weight:600;font-size:.95rem;cursor:pointer}
+.a11y button[aria-pressed="true"]{background:#1f2937;color:#fff}
+body.a11y-big{font-size:118%}
+body.a11y-dys{font-family:Verdana,Arial,sans-serif;letter-spacing:.04em;word-spacing:.12em;line-height:1.8}
+body.a11y-hc{background:#000!important;color:#fff!important}
+body.a11y-hc .card,body.a11y-hc .hero{background:#111!important;color:#fff!important;border:2px solid #fff!important}
+body.a11y-hc a,body.a11y-hc .btnlink{color:#ffe600!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header.hero{background:linear-gradient(135deg,#1e3a8a 0%,#6d28d9 55%,#be185d 100%)!important;color:#fff;border-radius:16px;padding:22px 24px;border:0}
+header.hero h1{color:#fff}header.hero .meta{color:#e0e7ff}header.hero .big{color:#fff;font-weight:700}
+header.hero a{color:#fff}header.hero .linkrow a{background:#fff;color:#1e3a8a;border-radius:999px;padding:4px 12px;text-decoration:none;font-weight:700}
+.hook{background:#fef08a;color:#1f2937;border-radius:14px;padding:16px 18px;border-left:8px solid #f59e0b;margin:12px 0}
+.hook b{display:block;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;color:#78350f}
+.hook p{margin:6px 0 0;font-size:1.1rem}
+#step1 .chip{background:#fcd34d;color:#111827}#step2 .chip{background:#6ee7b7;color:#111827}#step3 .chip{background:#93c5fd;color:#111827}
+#step4 .chip{background:#c4b5fd;color:#111827}#step5 .chip{background:#f9a8d4;color:#111827}#step6 .chip{background:#5eead4;color:#111827}
+#step1,#step2,#step3,#step4,#step5,#step6{border-top:6px solid #cbd5e1}
+#step1{border-top-color:#f59e0b}#step2{border-top-color:#10b981}#step3{border-top-color:#3b82f6}#step4{border-top-color:#8b5cf6}#step5{border-top-color:#ec4899}#step6{border-top-color:#14b8a6}
+body.a11y-hc header.hero{background:#000!important;color:#fff;border:3px solid #fff}body.a11y-hc header.hero .linkrow a{background:#fff;color:#000}
+body.a11y-hc .hook{background:#fff;color:#000;border:3px solid #000;border-left-width:12px}body.a11y-hc .hook b{color:#000}
+body.a11y-hc .step .chip{background:#fff;color:#000;border:2px solid #000}
+body.a11y-hc .step{border-top-color:#000}
+.card.notes{background:#ede9fe;border-color:#c4b5fd}
+body.a11y-hc .card.notes{background:#fff;border:2px solid #000}
+</style><script src="/assets/wordbank.js?v=91ade111" defer></script><script src="/assets/icons.js?v=91ade111" defer></script><script src="/assets/search.js?v=91ade111" defer></script><script src="/assets/guard.js?v=91ade111" defer></script></head>
+<body><div id="ev-subj" data-s="p" hidden></div><div style="font:600 14px/1.4 system-ui,Arial,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;max-width:100%;overflow-wrap:anywhere"><a href="/phys/" style="color:#2d6a4f;text-decoration:none">← IB Physics lessons</a> · <a href="/lessons/" style="color:#2d6a4f;text-decoration:none">All classes</a> · <a href="/dashboard/" style="color:#be185d;text-decoration:none">My dashboard</a> · <a href="/" style="color:#2d6a4f;text-decoration:none">BioScienceVista home</a><span style="display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle"><a href="/international-baccalaureate/" style="padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">IB</a><a href="/cambridge-international/" style="padding:2px 10px;border-radius:999px;background:#0369a1;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Cambridge</a><a href="/cbe/" style="padding:2px 10px;border-radius:999px;background:#15803d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Kenya CBE</a><a href="/edexcel/" style="padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Edexcel</a></span></div><a class="skip" href="#lessonmain">Skip to the lesson</a><div class="wrap" id="lessonmain">
+<header class="hero"><h1>C.1 The mass–spring system</h1><div class="meta">IB Diploma Physics · C.1 Simple harmonic motion · Lesson 3 · C.1.5 – C.1.7 · SL and HL · 60 minutes · Prepared by BioScienceVista</div><div class="big">Guiding question: Why do grandfather clocks have such long pendulums?</div><div class="linkrow"><a class="btnlink" href="/simulations/" target="_blank" rel="noopener">Virtual labs</a><a class="btnlink" href="/tools/" target="_blank" rel="noopener">Graph and drawing tools</a></div></header><section class="hook" aria-labelledby="hookh"><b id="hookh">🎯 Start here</b><p>A grandfather clock&#x27;s pendulum is about 1 m long so that each swing takes exactly one second. Its period depends only on its length and gravity, not on its mass.</p><button type="button" class="say" aria-label="Read the hook aloud">🔊 Read aloud</button></section><nav class="a11y" aria-label="Reading options"><span>Make it easier to read:</span>
+<button type="button" data-a11y="big">Bigger text</button><button type="button" data-a11y="dys">Easy-read font</button><button type="button" data-a11y="hc">High contrast</button></nav><div class="card"><div class="signin">
+<div><label class="f" for="sname">Your full name</label><input id="sname" type="text" autocomplete="name" placeholder="e.g. Amina Otieno"></div>
+<div><label class="f" for="scls">Class</label><input id="scls" type="text" placeholder="DP1"></div></div>
+<div class="status" style="margin-top:8px">Type your answers here: your exercise book is for notes, a summary and a simple diagram (see 📓 In your book). Answer every question in a step and press <b>Save step</b>: it marks your work, shows the model answers and sends your mark to your teacher. <b>Your first save of each step is the mark that counts.</b></div></div><section class="card" id="bv-book" style="border-left:8px solid #0d9488;background:#f0fdfa;color:#1f2937"><h3 style="margin:0 0 6px">📓 In your book</h3><p class="small" style="margin:0 0 8px">Your book is for notes, not answers. Type your answers in the lesson: they are saved and marked here. Write only this, neatly, on a new page:</p><ol style="margin:0;padding-left:1.3em"><li><b>Date and title:</b> C.1 The mass–spring system</li><li><b>Lesson objectives:</b> copy the 3 objectives under “By the end of this lesson” below.</li><li><b>Key terms:</b> mass–spring system, spring constant, simple pendulum, small-angle approximation, kinetic energy, potential energy, each with a one-line meaning.</li><li><b>Short notes:</b> 3–5 bullet points in your own words from the notes in steps 1–5.</li><li><b>Summary:</b> two or three sentences that explain the big idea: “A mass on a spring has T = 2π√(m/k); a simple pendulum T = 2π√(l/g); in SHM energy swaps between kinetic (max at equilibrium) and potential (max at the extremes) with constant total.”</li><li><b>Diagram:</b> A flow chart of “Car suspension”: one box for each step (4 boxes), joined by arrows.</li></ol></section><link rel="stylesheet" href="/assets/slides.css?v=91ade111"><div id="lv-deck" class="card"><p class="small muted">Loading the lesson slides…</p></div><script src="/assets/slides.js?v=91ade111" defer></script><div class="progress"><div class="dots" id="dots"></div></div><div class="card notes"><h3>By the end of this lesson I will be able to</h3><ul><li>use T = 2π√(m/k) for a mass–spring system</li><li>use T = 2π√(l/g) for a simple pendulum (small angles)</li><li>describe qualitatively the interchange of kinetic and potential energy during SHM</li></ul></div><div class="card"><div class="where"><div><b>The big idea</b><span>A mass on a spring has T = 2π√(m/k); a simple pendulum T = 2π√(l/g); in SHM energy swaps between kinetic (max at equilibrium) and potential (max at the extremes) with constant total.</span></div><div><b>How to answer</b><span>Answer Cambridge-style: read the command word (state, describe, explain, calculate, show your working) and give as many points as the marks ask for.</span></div><div><b>Assessment</b><span>12 marks, marked as you save each step. Written answers are marked against mark-scheme points; your teacher checks every mark.</span></div></div></div><div class="card"><h3 style="margin:0 0 6px;font-size:1rem">Choose how you learn and show it</h3><div class="udl"><div><b>Engage</b><ul><li>Start from a real question</li><li>Videos chosen by your teacher</li><li>Exam-style challenge at the end</li></ul></div><div><b>Learn</b><ul><li>Notes plus labelled diagrams</li><li>Press 🔊 to hear the notes read aloud</li><li>Support hint under written questions</li></ul></div><div><b>Show</b><ul><li>Type your answers here</li><li>Notes, summary and a simple diagram go in your book</li><li>Model answers appear after you save</li></ul></div></div><div class="small muted" style="margin-top:8px"><b>Word bank</b> <span class="bv-wbhint">click a word to see what it means</span><br><span class="bv-wb"><button type="button" class="bv-term" aria-expanded="false">mass–spring system</button> <button type="button" class="bv-term" aria-expanded="false">spring constant</button> <button type="button" class="bv-term" aria-expanded="false">simple pendulum</button> <button type="button" class="bv-term" aria-expanded="false">small-angle approximation</button> <button type="button" class="bv-term" aria-expanded="false">kinetic energy</button> <button type="button" class="bv-term" aria-expanded="false">potential energy</button></span></div><style>.vhead{margin:18px 0 8px;font-size:1.05rem}.videos{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr))!important;gap:14px!important;margin-top:6px!important}.vwrap{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 8px rgba(15,23,42,.06);transition:transform .15s,box-shadow .15s}.vwrap:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.12)}.vwrap .vid{display:block!important;position:relative;border:0!important;border-radius:0!important;padding:0!important;background:none!important;flex:1}.vwrap .vid img{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:cover;border-radius:0!important;background:#0f172a}.vwrap .vid:has(img)::after{content:"\25B6";position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;display:grid;place-items:center;color:#fff;font-size:2rem;text-shadow:0 2px 10px rgba(0,0,0,.6);background:linear-gradient(transparent 55%,rgba(0,0,0,.25))}.vwrap .vid>div{padding:10px 12px 4px}.vwrap .vid:not(:has(img)){padding:14px 12px 4px!important}.vwrap .vid b{color:var(--ink)!important;font-size:.95rem;line-height:1.3}.vwrap .vid span{display:block;margin-top:4px;font-size:.78rem;color:var(--green)}.vwrap .lv-qr{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:6px 12px 12px;font-size:.74rem;color:var(--muted)}.vwrap .lv-qr svg{width:44px!important;height:44px!important;border:1px solid var(--line)}.vwrap .lv-qr i{font-style:normal}@media print{.vwrap .lv-qr svg{width:72px!important;height:72px!important}}</style><h3 class="vhead">🎬 Videos for this lesson</h3><div class="videos"><div class="vwrap"><a class="vid" href="https://www.youtube.com/results?search_query=IB+physics+C.1+mass+spring+period+pendulum+period+energy+in+SHM" target="_blank" rel="noopener"><b>▶ Pendulum and spring periods</b><span>Opens YouTube search results chosen by your teacher</span></a></div></div></div><script type="application/json" id="sx-data">{"inquiry": {"f": "Why does a pendulum clock keep time?", "c": "What sets the period of springs and pendulums?", "d": "Does amplitude matter?"}, "misc": [["A heavier bob swings more slowly.", false, "Mass does not appear."], ["T = 2π√(m/k) for a spring.", true, "Data booklet."], ["KE is maximum at the extremes.", false, "At equilibrium."], ["Pendulums are SHM only for small angles.", true, "Approximation."]], "ext": {"2": "Calculate periods for five systems.", "4": "Find g from T²–l data.", "5": "Measure g with a pendulum and evaluate uncertainties."}, "dp": "Car suspension.", "recall": {"title": "Describing SHM: period, frequency, angular frequency, amplitude, displacement and their graphs; T = 1/f = 2π/ω", "qs": [["Write the link between T and ω.", "T = 2π/ω."], ["A guitar string vibrates at 440 Hz. Calculate its period and angular frequency.", "T = 1 ÷ 440 = 2.27 × 10^-3 s; ω = 2π × 440 = 2760 rad s-1."], ["Define the period of an oscillation.", "The time taken for one complete oscillation."]]}, "dqm": {"hint": "Think about the pendulum period T = 2π√(l/g).", "model": "The period of a simple pendulum is T = 2π√(l/g), so it depends only on the length and g, not on the mass or (for small swings) the amplitude. A grandfather clock uses a pendulum about 1 m long, which gives a period of 2 s, so each swing in one direction takes exactly 1 s, ticking the seconds. A longer pendulum gives a longer, steady period that is easy to count."}}</script><main><section class="step" id="step1"><div class="stephead"><span class="chip">STEP 1 · QUESTION</span><h2>Mass–spring system</h2><span class="mins">0 – 10 min · C.1.5</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li><b>T = 2π√(m/k)</b> (data booklet). Larger mass: longer period; stiffer spring: shorter period.</li><li>Independent of amplitude and of g (same vertically or horizontally).</li></ul></div><figure class="wide" data-vd><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" class="vd-svg" role="img" aria-labelledby="sh-title sh-desc" font-family="system-ui,Segoe UI,Arial,sans-serif" data-interactive="1" data-vd-start="end" data-vd-play="sh-play" data-vd-play-label="Play: oscillate" data-vd-steps="[[0, &quot;Simple harmonic motion.&quot;], [1, &quot;The mass oscillates; the graphs are drawn in time.&quot;], [5, &quot;v is greatest at equilibrium; a is greatest at the extremes.&quot;], [9, &quot;a = \u2212\u03c9\u00b2x: acceleration is opposite to displacement.&quot;], [11.5, &quot;KE + PE = constant.&quot;]]" data-vd-dur="14">
+<title id="sh-title">Simple harmonic motion</title><desc id="sh-desc">A mass on a spring oscillates while displacement, velocity and acceleration are plotted against time as cosine, negative sine and negative cosine curves; acceleration is proportional to and opposite to displacement, and kinetic and potential energy interchange with a constant total.</desc>
+<style>
+.vd-svg .part{cursor:pointer;transition:filter .15s}
+.vd-svg .part:hover,.vd-svg .part:focus{filter:brightness(1.06) drop-shadow(0 0 3px #2563eb)}
+.vd-svg .part.on{filter:drop-shadow(0 0 5px #2563eb) brightness(1.04)}
+.vd-svg .lbl text{font-size:17px;fill:#1f2937}
+.vd-svg .lbl line,.vd-svg .lbl polyline{stroke:#334155;stroke-width:1.3;fill:none}
+.vd-svg .lbl circle{fill:#334155}
+.vd-svg.hide-labels .lbl{opacity:0}
+.vd-svg.hide-labels .lbl.shown{opacity:1}
+.vd-svg .lbl.on text{fill:#1d4ed8;font-weight:600}
+.vd-svg .note{font-size:14px;fill:#475569;font-style:italic}
+.vd-svg .head{font-size:18px;font-weight:700;fill:#111827}
+@media (prefers-reduced-motion: reduce){.vd-svg .anim{display:none}}
+</style>
+<rect width="1100" height="560" fill="#ffffff"/>
+<g aria-hidden="true"><animate id="sh-play" attributeName="opacity" from="1" to="1" dur="0.01s" begin="indefinite"/></g>
+<text class="head" x="30" y="34">Simple harmonic motion: a = −ω²x</text><text class="note" x="30" y="56">Two full oscillations (period T) shown.</text>
+<rect x="60" y="80" width="160" height="14" fill="#475569"/><line x1="40" y1="300" x2="240" y2="300" stroke="#94a3b8" stroke-dasharray="6 4"/><text x="250" y="304" text-anchor="start" font-size="11" font-weight="700" fill="#64748b">equilibrium</text>
+<g class="part" data-part="mass" data-name="Mass on a spring" data-info="Displaced and released, it oscillates about the equilibrium position. The restoring force is proportional to displacement and directed towards equilibrium." tabindex="0" role="button" aria-label="Mass on a spring"><polyline points="140,94.0 156,111.6 124,129.1 156,146.7 124,164.3 156,181.9 124,199.4 156,217.0 124,234.6 156,252.1 124,269.7 156,287.3 124,304.9 156,322.4 140,340.0" fill="none" stroke="#334155" stroke-width="3"><animate attributeName="points" keyTimes="0.0000;0.0714;0.0857;0.1000;0.1143;0.1286;0.1429;0.1571;0.1714;0.1857;0.2000;0.2143;0.2286;0.2429;0.2571;0.2714;0.2857;0.3000;0.3143;0.3286;0.3429;0.3571;0.3714;0.3857;0.4000;0.4143;0.4286;0.4429;0.4571;0.4714;0.4857;0.5000;0.5143;0.5286;0.5429;0.5571;0.5714;0.5857;0.6000;0.6143;0.6286;0.6429;1.0000" values="140,94.0 156,111.6 124,129.1 156,146.7 124,164.3 156,181.9 124,199.4 156,217.0 124,234.6 156,252.1 124,269.7 156,287.3 124,304.9 156,322.4 140,340.0;140,94.0 156,111.6 124,129.1 156,146.7 124,164.3 156,181.9 124,199.4 156,217.0 124,234.6 156,252.1 124,269.7 156,287.3 124,304.9 156,322.4 140,340.0;140,94.0 156,111.3 124,128.7 156,146.0 124,163.3 156,180.6 124,198.0 156,215.3 124,232.6 156,249.9 124,267.3 156,284.6 124,301.9 156,319.2 140,336.6;140,94.0 156,110.6 124,127.2 156,143.8 124,160.5 156,177.1 124,193.7 156,210.3 124,226.9 156,243.5 124,260.2 156,276.8 124,293.4 156,310.0 140,326.6;140,94.0 156,109.5 124,125.0 156,140.5 124,156.0 156,171.6 124,187.1 156,202.6 124,218.1 156,233.6 124,249.1 156,264.6 124,280.1 156,295.6 140,311.1;140,94.0 156,108.1 124,122.2 156,136.3 124,150.5 156,164.6 124,178.7 156,192.8 124,206.9 156,221.0 124,235.2 156,249.3 124,263.4 156,277.5 140,291.6;140,94.0 156,106.6 124,119.1 156,131.7 124,144.3 156,156.9 124,169.4 156,182.0 124,194.6 156,207.1 124,219.7 156,232.3 124,244.9 156,257.4 140,270.0;140,94.0 156,105.0 124,116.1 156,127.1 124,138.1 156,149.1 124,160.2 156,171.2 124,182.2 156,193.2 124,204.3 156,215.3 124,226.3 156,237.3 140,248.4;140,94.0 156,103.6 124,113.3 156,122.9 124,132.5 156,142.2 124,151.8 156,161.4 124,171.1 156,180.7 124,190.3 156,200.0 124,209.6 156,219.2 140,228.9;140,94.0 156,102.5 124,111.1 156,119.6 124,128.1 156,136.6 124,145.2 156,153.7 124,162.2 156,170.7 124,179.3 156,187.8 124,196.3 156,204.8 140,213.4;140,94.0 156,101.8 124,109.6 156,117.4 124,125.3 156,133.1 124,140.9 156,148.7 124,156.5 156,164.3 124,172.2 156,180.0 124,187.8 156,195.6 140,203.4;140,94.0 156,101.6 124,109.1 156,116.7 124,124.3 156,131.9 124,139.4 156,147.0 124,154.6 156,162.1 124,169.7 156,177.3 124,184.9 156,192.4 140,200.0;140,94.0 156,101.8 124,109.6 156,117.4 124,125.3 156,133.1 124,140.9 156,148.7 124,156.5 156,164.3 124,172.2 156,180.0 124,187.8 156,195.6 140,203.4;140,94.0 156,102.5 124,111.1 156,119.6 124,128.1 156,136.6 124,145.2 156,153.7 124,162.2 156,170.7 124,179.3 156,187.8 124,196.3 156,204.8 140,213.4;140,94.0 156,103.6 124,113.3 156,122.9 124,132.5 156,142.2 124,151.8 156,161.4 124,171.1 156,180.7 124,190.3 156,200.0 124,209.6 156,219.2 140,228.9;140,94.0 156,105.0 124,116.1 156,127.1 124,138.1 156,149.1 124,160.2 156,171.2 124,182.2 156,193.2 124,204.3 156,215.3 124,226.3 156,237.3 140,248.4;140,94.0 156,106.6 124,119.1 156,131.7 124,144.3 156,156.9 124,169.4 156,182.0 124,194.6 156,207.1 124,219.7 156,232.3 124,244.9 156,257.4 140,270.0;140,94.0 156,108.1 124,122.2 156,136.3 124,150.5 156,164.6 124,178.7 156,192.8 124,206.9 156,221.0 124,235.2 156,249.3 124,263.4 156,277.5 140,291.6;140,94.0 156,109.5 124,125.0 156,140.5 124,156.0 156,171.6 124,187.1 156,202.6 124,218.1 156,233.6 124,249.1 156,264.6 124,280.1 156,295.6 140,311.1;140,94.0 156,110.6 124,127.2 156,143.8 124,160.5 156,177.1 124,193.7 156,210.3 124,226.9 156,243.5 124,260.2 156,276.8 124,293.4 156,310.0 140,326.6;140,94.0 156,111.3 124,128.7 156,146.0 124,163.3 156,180.6 124,198.0 156,215.3 124,232.6 156,249.9 124,267.3 156,284.6 124,301.9 156,319.2 140,336.6;140,94.0 156,111.6 124,129.1 156,146.7 124,164.3 156,181.9 124,199.4 156,217.0 124,234.6 156,252.1 124,269.7 156,287.3 124,304.9 156,322.4 140,340.0;140,94.0 156,111.3 124,128.7 156,146.0 124,163.3 156,180.6 124,198.0 156,215.3 124,232.6 156,249.9 124,267.3 156,284.6 124,301.9 156,319.2 140,336.6;140,94.0 156,110.6 124,127.2 156,143.8 124,160.5 156,177.1 124,193.7 156,210.3 124,226.9 156,243.5 124,260.2 156,276.8 124,293.4 156,310.0 140,326.6;140,94.0 156,109.5 124,125.0 156,140.5 124,156.0 156,171.6 124,187.1 156,202.6 124,218.1 156,233.6 124,249.1 156,264.6 124,280.1 156,295.6 140,311.1;140,94.0 156,108.1 124,122.2 156,136.3 124,150.5 156,164.6 124,178.7 156,192.8 124,206.9 156,221.0 124,235.2 156,249.3 124,263.4 156,277.5 140,291.6;140,94.0 156,106.6 124,119.1 156,131.7 124,144.3 156,156.9 124,169.4 156,182.0 124,194.6 156,207.1 124,219.7 156,232.3 124,244.9 156,257.4 140,270.0;140,94.0 156,105.0 124,116.1 156,127.1 124,138.1 156,149.1 124,160.2 156,171.2 124,182.2 156,193.2 124,204.3 156,215.3 124,226.3 156,237.3 140,248.4;140,94.0 156,103.6 124,113.3 156,122.9 124,132.5 156,142.2 124,151.8 156,161.4 124,171.1 156,180.7 124,190.3 156,200.0 124,209.6 156,219.2 140,228.9;140,94.0 156,102.5 124,111.1 156,119.6 124,128.1 156,136.6 124,145.2 156,153.7 124,162.2 156,170.7 124,179.3 156,187.8 124,196.3 156,204.8 140,213.4;140,94.0 156,101.8 124,109.6 156,117.4 124,125.3 156,133.1 124,140.9 156,148.7 124,156.5 156,164.3 124,172.2 156,180.0 124,187.8 156,195.6 140,203.4;140,94.0 156,101.6 124,109.1 156,116.7 124,124.3 156,131.9 124,139.4 156,147.0 124,154.6 156,162.1 124,169.7 156,177.3 124,184.9 156,192.4 140,200.0;140,94.0 156,101.8 124,109.6 156,117.4 124,125.3 156,133.1 124,140.9 156,148.7 124,156.5 156,164.3 124,172.2 156,180.0 124,187.8 156,195.6 140,203.4;140,94.0 156,102.5 124,111.1 156,119.6 124,128.1 156,136.6 124,145.2 156,153.7 124,162.2 156,170.7 124,179.3 156,187.8 124,196.3 156,204.8 140,213.4;140,94.0 156,103.6 124,113.3 156,122.9 124,132.5 156,142.2 124,151.8 156,161.4 124,171.1 156,180.7 124,190.3 156,200.0 124,209.6 156,219.2 140,228.9;140,94.0 156,105.0 124,116.1 156,127.1 124,138.1 156,149.1 124,160.2 156,171.2 124,182.2 156,193.2 124,204.3 156,215.3 124,226.3 156,237.3 140,248.4;140,94.0 156,106.6 124,119.1 156,131.7 124,144.3 156,156.9 124,169.4 156,182.0 124,194.6 156,207.1 124,219.7 156,232.3 124,244.9 156,257.4 140,270.0;140,94.0 156,108.1 124,122.2 156,136.3 124,150.5 156,164.6 124,178.7 156,192.8 124,206.9 156,221.0 124,235.2 156,249.3 124,263.4 156,277.5 140,291.6;140,94.0 156,109.5 124,125.0 156,140.5 124,156.0 156,171.6 124,187.1 156,202.6 124,218.1 156,233.6 124,249.1 156,264.6 124,280.1 156,295.6 140,311.1;140,94.0 156,110.6 124,127.2 156,143.8 124,160.5 156,177.1 124,193.7 156,210.3 124,226.9 156,243.5 124,260.2 156,276.8 124,293.4 156,310.0 140,326.6;140,94.0 156,111.3 124,128.7 156,146.0 124,163.3 156,180.6 124,198.0 156,215.3 124,232.6 156,249.9 124,267.3 156,284.6 124,301.9 156,319.2 140,336.6;140,94.0 156,111.6 124,129.1 156,146.7 124,164.3 156,181.9 124,199.4 156,217.0 124,234.6 156,252.1 124,269.7 156,287.3 124,304.9 156,322.4 140,340.0;140,94.0 156,111.6 124,129.1 156,146.7 124,164.3 156,181.9 124,199.4 156,217.0 124,234.6 156,252.1 124,269.7 156,287.3 124,304.9 156,322.4 140,340.0" dur="14s" begin="sh-play.begin+0s" fill="freeze"/></polyline><g><animateTransform attributeName="transform" type="translate" keyTimes="0.0000;0.0714;0.0857;0.1000;0.1143;0.1286;0.1429;0.1571;0.1714;0.1857;0.2000;0.2143;0.2286;0.2429;0.2571;0.2714;0.2857;0.3000;0.3143;0.3286;0.3429;0.3571;0.3714;0.3857;0.4000;0.4143;0.4286;0.4429;0.4571;0.4714;0.4857;0.5000;0.5143;0.5286;0.5429;0.5571;0.5714;0.5857;0.6000;0.6143;0.6286;0.6429;1.0000" values="0 70;0 70.0;0 66.57395614066074;0 56.63118960624632;0 41.14496766047312;0 21.631189606246323;0 4.2862637970157365e-15;0 -21.631189606246313;0 -41.144967660473114;0 -56.631189606246316;0 -66.57395614066074;0 -70.0;0 -66.57395614066077;0 -56.63118960624633;0 -41.14496766047313;0 -21.63118960624633;0 -1.2858791391047208e-14;0 21.631189606246306;0 41.14496766047311;0 56.631189606246316;0 66.57395614066074;0 70.0;0 66.57395614066075;0 56.631189606246366;0 41.144967660473135;0 21.63118960624634;0 2.1431318985078682e-14;0 -21.6311896062463;0 -41.14496766047311;0 -56.63118960624631;0 -66.57395614066074;0 -70.0;0 -66.57395614066075;0 -56.63118960624634;0 -41.14496766047314;0 -21.63118960624635;0 -3.0003846579110155e-14;0 21.63118960624629;0 41.1449676604731;0 56.631189606246295;0 66.57395614066074;0 70.0;0 70.0" dur="14s" begin="sh-play.begin+0s" fill="freeze"/><rect x="110" y="270" width="60" height="60" rx="6" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/></g></g>
+<g class="part" data-part="x" data-name="Displacement" data-info="x = x₀ cos ωt." tabindex="0" role="button" aria-label="Displacement"><line x1="400" y1="140" x2="1040" y2="140" stroke="#94a3b8"/><line x1="400" y1="80" x2="400" y2="200" stroke="#111827"/><text x="392" y="94" text-anchor="end" font-size="13" font-weight="800" fill="#2563eb">displacement x (down +)</text><clipPath id="shx-c1078400"><rect x="400" y="78" width="640" height="124"><animate attributeName="width" keyTimes="0.0000;0.0714;0.6429;1.0000" values="0;0;640;640" dur="14s" begin="sh-play.begin+0s" fill="freeze"/></rect></clipPath><g clip-path="url(#shx-c1078400)"><polyline points="400.0,90.0 403.2,90.1 406.4,90.4 409.6,90.9 412.8,91.6 416.0,92.4 419.2,93.5 422.4,94.8 425.6,96.2 428.8,97.8 432.0,99.5 435.2,101.5 438.4,103.6 441.6,105.8 444.8,108.1 448.0,110.6 451.2,113.2 454.4,115.9 457.6,118.7 460.8,121.6 464.0,124.5 467.2,127.6 470.4,130.6 473.6,133.7 476.8,136.9 480.0,140.0 483.2,143.1 486.4,146.3 489.6,149.4 492.8,152.4 496.0,155.5 499.2,158.4 502.4,161.3 505.6,164.1 508.8,166.8 512.0,169.4 515.2,171.9 518.4,174.2 521.6,176.4 524.8,178.5 528.0,180.5 531.2,182.2 534.4,183.8 537.6,185.2 540.8,186.5 544.0,187.6 547.2,188.4 550.4,189.1 553.6,189.6 556.8,189.9 560.0,190.0 563.2,189.9 566.4,189.6 569.6,189.1 572.8,188.4 576.0,187.6 579.2,186.5 582.4,185.2 585.6,183.8 588.8,182.2 592.0,180.5 595.2,178.5 598.4,176.4 601.6,174.2 604.8,171.9 608.0,169.4 611.2,166.8 614.4,164.1 617.6,161.3 620.8,158.4 624.0,155.5 627.2,152.4 630.4,149.4 633.6,146.3 636.8,143.1 640.0,140.0 643.2,136.9 646.4,133.7 649.6,130.6 652.8,127.6 656.0,124.5 659.2,121.6 662.4,118.7 665.6,115.9 668.8,113.2 672.0,110.6 675.2,108.1 678.4,105.8 681.6,103.6 684.8,101.5 688.0,99.5 691.2,97.8 694.4,96.2 697.6,94.8 700.8,93.5 704.0,92.4 707.2,91.6 710.4,90.9 713.6,90.4 716.8,90.1 720.0,90.0 723.2,90.1 726.4,90.4 729.6,90.9 732.8,91.6 736.0,92.4 739.2,93.5 742.4,94.8 745.6,96.2 748.8,97.8 752.0,99.5 755.2,101.5 758.4,103.6 761.6,105.8 764.8,108.1 768.0,110.6 771.2,113.2 774.4,115.9 777.6,118.7 780.8,121.6 784.0,124.5 787.2,127.6 790.4,130.6 793.6,133.7 796.8,136.9 800.0,140.0 803.2,143.1 806.4,146.3 809.6,149.4 812.8,152.4 816.0,155.5 819.2,158.4 822.4,161.3 825.6,164.1 828.8,166.8 832.0,169.4 835.2,171.9 838.4,174.2 841.6,176.4 844.8,178.5 848.0,180.5 851.2,182.2 854.4,183.8 857.6,185.2 860.8,186.5 864.0,187.6 867.2,188.4 870.4,189.1 873.6,189.6 876.8,189.9 880.0,190.0 883.2,189.9 886.4,189.6 889.6,189.1 892.8,188.4 896.0,187.6 899.2,186.5 902.4,185.2 905.6,183.8 908.8,182.2 912.0,180.5 915.2,178.5 918.4,176.4 921.6,174.2 924.8,171.9 928.0,169.4 931.2,166.8 934.4,164.1 937.6,161.3 940.8,158.4 944.0,155.5 947.2,152.4 950.4,149.4 953.6,146.3 956.8,143.1 960.0,140.0 963.2,136.9 966.4,133.7 969.6,130.6 972.8,127.6 976.0,124.5 979.2,121.6 982.4,118.7 985.6,115.9 988.8,113.2 992.0,110.6 995.2,108.1 998.4,105.8 1001.6,103.6 1004.8,101.5 1008.0,99.5 1011.2,97.8 1014.4,96.2 1017.6,94.8 1020.8,93.5 1024.0,92.4 1027.2,91.6 1030.4,90.9 1033.6,90.4 1036.8,90.1 1040.0,90.0" fill="none" stroke="#2563eb" stroke-width="3"/></g></g>
+<g class="part" data-part="v" data-name="Velocity" data-info="v = −x₀ω sin ωt: greatest at equilibrium, zero at the extremes. 90° out of phase with x." tabindex="0" role="button" aria-label="Velocity"><line x1="400" y1="290" x2="1040" y2="290" stroke="#94a3b8"/><line x1="400" y1="230" x2="400" y2="350" stroke="#111827"/><text x="392" y="244" text-anchor="end" font-size="13" font-weight="800" fill="#16a34a">velocity v</text><clipPath id="shv-c10228400"><rect x="400" y="228" width="640" height="124"><animate attributeName="width" keyTimes="0.0000;0.0714;0.6429;1.0000" values="0;0;640;640" dur="14s" begin="sh-play.begin+0s" fill="freeze"/></rect></clipPath><g clip-path="url(#shv-c10228400)"><polyline points="400.0,290.0 403.2,293.1 406.4,296.3 409.6,299.4 412.8,302.4 416.0,305.5 419.2,308.4 422.4,311.3 425.6,314.1 428.8,316.8 432.0,319.4 435.2,321.9 438.4,324.2 441.6,326.4 444.8,328.5 448.0,330.5 451.2,332.2 454.4,333.8 457.6,335.2 460.8,336.5 464.0,337.6 467.2,338.4 470.4,339.1 473.6,339.6 476.8,339.9 480.0,340.0 483.2,339.9 486.4,339.6 489.6,339.1 492.8,338.4 496.0,337.6 499.2,336.5 502.4,335.2 505.6,333.8 508.8,332.2 512.0,330.5 515.2,328.5 518.4,326.4 521.6,324.2 524.8,321.9 528.0,319.4 531.2,316.8 534.4,314.1 537.6,311.3 540.8,308.4 544.0,305.5 547.2,302.4 550.4,299.4 553.6,296.3 556.8,293.1 560.0,290.0 563.2,286.9 566.4,283.7 569.6,280.6 572.8,277.6 576.0,274.5 579.2,271.6 582.4,268.7 585.6,265.9 588.8,263.2 592.0,260.6 595.2,258.1 598.4,255.8 601.6,253.6 604.8,251.5 608.0,249.5 611.2,247.8 614.4,246.2 617.6,244.8 620.8,243.5 624.0,242.4 627.2,241.6 630.4,240.9 633.6,240.4 636.8,240.1 640.0,240.0 643.2,240.1 646.4,240.4 649.6,240.9 652.8,241.6 656.0,242.4 659.2,243.5 662.4,244.8 665.6,246.2 668.8,247.8 672.0,249.5 675.2,251.5 678.4,253.6 681.6,255.8 684.8,258.1 688.0,260.6 691.2,263.2 694.4,265.9 697.6,268.7 700.8,271.6 704.0,274.5 707.2,277.6 710.4,280.6 713.6,283.7 716.8,286.9 720.0,290.0 723.2,293.1 726.4,296.3 729.6,299.4 732.8,302.4 736.0,305.5 739.2,308.4 742.4,311.3 745.6,314.1 748.8,316.8 752.0,319.4 755.2,321.9 758.4,324.2 761.6,326.4 764.8,328.5 768.0,330.5 771.2,332.2 774.4,333.8 777.6,335.2 780.8,336.5 784.0,337.6 787.2,338.4 790.4,339.1 793.6,339.6 796.8,339.9 800.0,340.0 803.2,339.9 806.4,339.6 809.6,339.1 812.8,338.4 816.0,337.6 819.2,336.5 822.4,335.2 825.6,333.8 828.8,332.2 832.0,330.5 835.2,328.5 838.4,326.4 841.6,324.2 844.8,321.9 848.0,319.4 851.2,316.8 854.4,314.1 857.6,311.3 860.8,308.4 864.0,305.5 867.2,302.4 870.4,299.4 873.6,296.3 876.8,293.1 880.0,290.0 883.2,286.9 886.4,283.7 889.6,280.6 892.8,277.6 896.0,274.5 899.2,271.6 902.4,268.7 905.6,265.9 908.8,263.2 912.0,260.6 915.2,258.1 918.4,255.8 921.6,253.6 924.8,251.5 928.0,249.5 931.2,247.8 934.4,246.2 937.6,244.8 940.8,243.5 944.0,242.4 947.2,241.6 950.4,240.9 953.6,240.4 956.8,240.1 960.0,240.0 963.2,240.1 966.4,240.4 969.6,240.9 972.8,241.6 976.0,242.4 979.2,243.5 982.4,244.8 985.6,246.2 988.8,247.8 992.0,249.5 995.2,251.5 998.4,253.6 1001.6,255.8 1004.8,258.1 1008.0,260.6 1011.2,263.2 1014.4,265.9 1017.6,268.7 1020.8,271.6 1024.0,274.5 1027.2,277.6 1030.4,280.6 1033.6,283.7 1036.8,286.9 1040.0,290.0" fill="none" stroke="#16a34a" stroke-width="3"/></g></g>
+<g class="part" data-part="a" data-name="Acceleration" data-info="a = −ω²x: greatest at the extremes and always opposite to displacement. 180° out of phase with x." tabindex="0" role="button" aria-label="Acceleration"><line x1="400" y1="440" x2="1040" y2="440" stroke="#94a3b8"/><line x1="400" y1="380" x2="400" y2="500" stroke="#111827"/><text x="392" y="394" text-anchor="end" font-size="13" font-weight="800" fill="#dc2626">acceleration a</text><clipPath id="sha-c10378400"><rect x="400" y="378" width="640" height="124"><animate attributeName="width" keyTimes="0.0000;0.0714;0.6429;1.0000" values="0;0;640;640" dur="14s" begin="sh-play.begin+0s" fill="freeze"/></rect></clipPath><g clip-path="url(#sha-c10378400)"><polyline points="400.0,490.0 403.2,489.9 406.4,489.6 409.6,489.1 412.8,488.4 416.0,487.6 419.2,486.5 422.4,485.2 425.6,483.8 428.8,482.2 432.0,480.5 435.2,478.5 438.4,476.4 441.6,474.2 444.8,471.9 448.0,469.4 451.2,466.8 454.4,464.1 457.6,461.3 460.8,458.4 464.0,455.5 467.2,452.4 470.4,449.4 473.6,446.3 476.8,443.1 480.0,440.0 483.2,436.9 486.4,433.7 489.6,430.6 492.8,427.6 496.0,424.5 499.2,421.6 502.4,418.7 505.6,415.9 508.8,413.2 512.0,410.6 515.2,408.1 518.4,405.8 521.6,403.6 524.8,401.5 528.0,399.5 531.2,397.8 534.4,396.2 537.6,394.8 540.8,393.5 544.0,392.4 547.2,391.6 550.4,390.9 553.6,390.4 556.8,390.1 560.0,390.0 563.2,390.1 566.4,390.4 569.6,390.9 572.8,391.6 576.0,392.4 579.2,393.5 582.4,394.8 585.6,396.2 588.8,397.8 592.0,399.5 595.2,401.5 598.4,403.6 601.6,405.8 604.8,408.1 608.0,410.6 611.2,413.2 614.4,415.9 617.6,418.7 620.8,421.6 624.0,424.5 627.2,427.6 630.4,430.6 633.6,433.7 636.8,436.9 640.0,440.0 643.2,443.1 646.4,446.3 649.6,449.4 652.8,452.4 656.0,455.5 659.2,458.4 662.4,461.3 665.6,464.1 668.8,466.8 672.0,469.4 675.2,471.9 678.4,474.2 681.6,476.4 684.8,478.5 688.0,480.5 691.2,482.2 694.4,483.8 697.6,485.2 700.8,486.5 704.0,487.6 707.2,488.4 710.4,489.1 713.6,489.6 716.8,489.9 720.0,490.0 723.2,489.9 726.4,489.6 729.6,489.1 732.8,488.4 736.0,487.6 739.2,486.5 742.4,485.2 745.6,483.8 748.8,482.2 752.0,480.5 755.2,478.5 758.4,476.4 761.6,474.2 764.8,471.9 768.0,469.4 771.2,466.8 774.4,464.1 777.6,461.3 780.8,458.4 784.0,455.5 787.2,452.4 790.4,449.4 793.6,446.3 796.8,443.1 800.0,440.0 803.2,436.9 806.4,433.7 809.6,430.6 812.8,427.6 816.0,424.5 819.2,421.6 822.4,418.7 825.6,415.9 828.8,413.2 832.0,410.6 835.2,408.1 838.4,405.8 841.6,403.6 844.8,401.5 848.0,399.5 851.2,397.8 854.4,396.2 857.6,394.8 860.8,393.5 864.0,392.4 867.2,391.6 870.4,390.9 873.6,390.4 876.8,390.1 880.0,390.0 883.2,390.1 886.4,390.4 889.6,390.9 892.8,391.6 896.0,392.4 899.2,393.5 902.4,394.8 905.6,396.2 908.8,397.8 912.0,399.5 915.2,401.5 918.4,403.6 921.6,405.8 924.8,408.1 928.0,410.6 931.2,413.2 934.4,415.9 937.6,418.7 940.8,421.6 944.0,424.5 947.2,427.6 950.4,430.6 953.6,433.7 956.8,436.9 960.0,440.0 963.2,443.1 966.4,446.3 969.6,449.4 972.8,452.4 976.0,455.5 979.2,458.4 982.4,461.3 985.6,464.1 988.8,466.8 992.0,469.4 995.2,471.9 998.4,474.2 1001.6,476.4 1004.8,478.5 1008.0,480.5 1011.2,482.2 1014.4,483.8 1017.6,485.2 1020.8,486.5 1024.0,487.6 1027.2,488.4 1030.4,489.1 1033.6,489.6 1036.8,489.9 1040.0,490.0" fill="none" stroke="#dc2626" stroke-width="3"/></g></g>
+<line x1="720.0" y1="90" x2="720.0" y2="500" stroke="#cbd5e1" stroke-dasharray="4 4"/><line x1="1040.0" y1="90" x2="1040.0" y2="500" stroke="#cbd5e1" stroke-dasharray="4 4"/><text x="720.0" y="520" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">T</text><text x="1040" y="520" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">2T</text>
+<g><animate attributeName="opacity" keyTimes="0.0000;0.3571;0.3786;1.0000" values="0;0;1;1" dur="14s" begin="sh-play.begin+0s" fill="freeze"/><text x="480.0" y="270" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">v max at x = 0</text><text x="560.0" y="400" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">a max where |x| max</text></g>
+<g class="part" data-part="energy" data-name="Energy" data-info="Kinetic and potential energy interchange; their total stays constant (no damping)." tabindex="0" role="button" aria-label="Energy"><g><animate attributeName="opacity" keyTimes="0.0000;0.6429;0.6643;1.0000" values="0;0;1;1" dur="14s" begin="sh-play.begin+0s" fill="freeze"/><rect x="40" y="430" width="320" height="100" rx="14" fill="#fef9c3" stroke="#eab308"/><text x="200" y="460" text-anchor="middle" font-size="15" font-weight="800" fill="#713f12">a = −ω²x,  ω = 2π ÷ T</text><text x="200" y="488" text-anchor="middle" font-size="14" font-weight="800" fill="#713f12">v = ±ω√(x₀² − x²)</text><text x="200" y="514" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">KE + PE = ½mω²x₀² (constant)</text></g></g>
+</svg><figcaption>Figure 1 · Simple harmonic motion.</figcaption><div class="credit">Diagram drawn for BSV Science</div></figure><figure class="wide"><img alt="Figure 2 · A mass on a spring." src="https://commons.wikimedia.org/wiki/Special:FilePath/Mass-spring-system.png?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 2 · A mass on a spring.</figcaption><div class="credit">Image: A mass on a spring · Svjo, CC BY-SA 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Mass-spring-system.png" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: Going deeper</h3><p>For a mass on a spring T = 2π√(m/k): a heavier mass or a softer spring (smaller k) gives a longer period. T does not depend on g, so it is the same on the Moon.</p></div><details class="worked" open><summary>✏️ Worked example: Car suspension</summary><ol><li>Car mass on each spring 300 kg; k = 30 000 N m⁻¹.</li><li>T = 2π√(300/30 000).</li><li>T = 0.63 s.</li><li>Shock absorbers damp the bouncing.</li></ol></details><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q1. A 0.50 kg mass oscillates on a spring with k = 200 N m⁻¹. Calculate the period. <em>[1]</em></div><textarea data-save="q1_0" data-label="Q1"></textarea><details class="hint"><summary>Support hint</summary>2π√(m/k).</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="1">Save step 1</button><span class="status" id="st1"></span><span class="muted small">This step: 1 marks</span></div><div class="feedback hidden" id="fb1"></div></div></section><section class="card" id="cbe-labs" style="border-left:8px solid #0f766e;background:#f0fdfa;color:#1f2937"><h2 style="margin-top:0">🔬 Virtual lab for this lesson</h2><p>Do the practical online: plan it, collect results, draw the graph and write it up. Nothing to install: it runs in the browser, so it works on a shared school computer.</p><p style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn" href="/simulations/hooke/" style="display:inline-block;padding:8px 14px;border-radius:10px;background:#0f766e;color:#fff;text-decoration:none;font-weight:600">Hooke&#x27;s law laboratory</a></p></section><section class="step" id="step2"><div class="stephead"><span class="chip">STEP 2 · EXPLORE</span><h2>Simple pendulum</h2><span class="mins">10 – 25 min · C.1.6</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li><b>T = 2π√(l/g)</b> (data booklet), for small angles (below about 10°).</li><li>Independent of the bob's mass and of amplitude (if small).</li></ul></div><figure class="wide"><img alt="Figure 3 · A simple pendulum." src="https://commons.wikimedia.org/wiki/Special:FilePath/Oscillating pendulum.gif?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 3 · A simple pendulum.</figcaption><div class="credit">Image: A simple pendulum · Ruryk, CC BY-SA 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Oscillating pendulum.gif" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: Going deeper</h3><p>For a simple pendulum T = 2π√(l/g), valid for small angles (below about 10°). The mass of the bob does not appear: doubling it changes nothing.</p></div><details class="worked" open><summary>✏️ Worked example: Measuring g</summary><ol><li>Measure T for several l.</li><li>Plot T² against l: gradient = 4π²/g.</li><li>Gradient 4.03 s² m⁻¹.</li><li>g = 4π² ÷ 4.03 = 9.80 m s⁻².</li></ol></details><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q2. Calculate the length of a pendulum with period 2.0 s (g = 9.81 m s⁻²). <em>[1]</em></div><textarea data-save="q2_0" data-label="Q2"></textarea><details class="hint"><summary>Support hint</summary>l = gT²/4π². Type formulas and symbols with ordinary numbers, for example 27Al3+ or C3H8.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="2">Save step 2</button><span class="status" id="st2"></span><span class="muted small">This step: 1 marks</span></div><div class="feedback hidden" id="fb2"></div></div></section><section class="step" id="step3"><div class="stephead"><span class="chip">STEP 3 · TEST</span><h2>Energy in SHM</h2><span class="mins">25 – 40 min · C.1.7</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>At maximum displacement: KE = 0, PE maximum. At equilibrium: KE maximum, PE minimum.</li><li>Total mechanical energy constant (no damping). KE and PE each oscillate at twice the oscillation frequency.</li></ul></div><figure class="wide"><img alt="Figure 4 · Energy swaps between kinetic and potential." src="https://commons.wikimedia.org/wiki/Special:FilePath/Loop Coaster MOMOnGA vertical loop - Yomiuriland.jpg?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 4 · Energy swaps between kinetic and potential.</figcaption><div class="credit">Image: Energy swaps between kinetic and potential · Jeremy Thompson, CC BY 2.0, via <a href="https://commons.wikimedia.org/wiki/File:Loop Coaster MOMOnGA vertical loop - Yomiuriland.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: Going deeper</h3><p>Energy swaps between kinetic (maximum at equilibrium) and potential (maximum at the extremes); with no damping the total stays constant.</p></div><details class="worked" open><summary>✏️ Worked example: Pendulum speed</summary><ol><li>Pendulum bob rises 5.0 cm at the extremes.</li><li>mgh = ½mv².</li><li>v = √(2 × 9.81 × 0.050).</li><li>v = 0.99 m s⁻¹ at the bottom.</li></ol></details><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q3. Energy at this point (undamped) <em>[3]</em></div><div class="matchlist"><div class="mrow"><span>equilibrium position</span><select class="sel" data-save="q3_0_0" aria-label="equilibrium position"><option value="">choose…</option><option>Kinetic maximum</option><option>Total constant</option><option>Potential maximum</option></select></div><div class="mrow"><span>maximum displacement</span><select class="sel" data-save="q3_0_1" aria-label="maximum displacement"><option value="">choose…</option><option>Kinetic maximum</option><option>Total constant</option><option>Potential maximum</option></select></div><div class="mrow"><span>anywhere in the cycle</span><select class="sel" data-save="q3_0_2" aria-label="anywhere in the cycle"><option value="">choose…</option><option>Kinetic maximum</option><option>Total constant</option><option>Potential maximum</option></select></div></div></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="3">Save step 3</button><span class="status" id="st3"></span><span class="muted small">This step: 3 marks</span></div><div class="feedback hidden" id="fb3"></div></div></section><section class="step" id="step4"><div class="stephead"><span class="chip">STEP 4 · EXPLAIN</span><h2>What changes the period?</h2><span class="mins">40 – 55 min · C.1.5 – C.1.6</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Spring: m and k. Pendulum: l and g. Neither depends on amplitude (SHM).</li></ul></div><figure class="wide"><img alt="Figure 5 · g varies between planets." src="https://commons.wikimedia.org/wiki/Special:FilePath/The Earth seen from Apollo 17.jpg?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 5 · g varies between planets.</figcaption><div class="credit">Image: g varies between planets · NASA / Apollo 17 crew, Public domain, via <a href="https://commons.wikimedia.org/wiki/File:The Earth seen from Apollo 17.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: Going deeper</h3><p>Isochronous: the period does not depend on amplitude, which is why pendulums can keep time even as the swing slowly dies away.</p></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q4. Effect on the period <em>[4]</em></div><div class="matchlist"><div class="mrow"><span>doubling the mass on a spring</span><select class="sel" data-save="q4_0_0" aria-label="doubling the mass on a spring"><option value="">choose…</option><option>No change</option><option>Decreases</option><option>Increases</option></select></div><div class="mrow"><span>doubling the bob mass of a pendulum</span><select class="sel" data-save="q4_0_1" aria-label="doubling the bob mass of a pendulum"><option value="">choose…</option><option>No change</option><option>Decreases</option><option>Increases</option></select></div><div class="mrow"><span>taking a pendulum to the Moon</span><select class="sel" data-save="q4_0_2" aria-label="taking a pendulum to the Moon"><option value="">choose…</option><option>No change</option><option>Decreases</option><option>Increases</option></select></div><div class="mrow"><span>using a stiffer spring</span><select class="sel" data-save="q4_0_3" aria-label="using a stiffer spring"><option value="">choose…</option><option>No change</option><option>Decreases</option><option>Increases</option></select></div></div></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="4">Save step 4</button><span class="status" id="st4"></span><span class="muted small">This step: 4 marks</span></div><div class="feedback hidden" id="fb4"></div></div></section><section class="step" id="step5"><div class="stephead"><span class="chip">STEP 5 · CHALLENGE</span><h2>Exam-style challenge: periods and energy</h2><span class="mins">55 – 70 min · C.1.5 – C.1.7</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Formulae and energy.</li></ul></div><div class="card notes deep" style="border-left:6px solid #7c3aed"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><h3 style="margin:0 0 6px">📖 In depth: How to tackle it</h3><p>Identify which system and substitute.</p></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q5. A pendulum has period 1.5 s on Earth. Calculate its period on the Moon (g = 1.6 m s⁻²). <em>[2]</em></div><textarea data-save="q5_0" data-label="Q5"></textarea><details class="hint"><summary>Support hint</summary>T ∝ 1/√g.</details></div><div class="q"><div class="ql">Q6. State where in the oscillation the kinetic energy is maximum. <em>[1]</em></div><textarea data-save="q5_1" data-label="Q6"></textarea><details class="hint"><summary>Support hint</summary>Fastest point.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="5">Save step 5</button><span class="status" id="st5"></span><span class="muted small">This step: 3 marks</span></div><div class="feedback hidden" id="fb5"></div></div></section><section class="step" id="step6"><div class="stephead"><span class="chip">STEP 6 · REFLECT</span><h2>Content check</h2><span class="mins">5 min</span></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Exit ticket. Does the period of a simple pendulum depend on the bob&#x27;s mass? <em>not marked</em></div><textarea data-save="q6_0" data-label="Exit ticket"></textarea></div><h3>Tick, half-tick or cross each statement (not marked)</h3><div class="tl"><span><b class="tl-code">C.1.5</b> I can use T = 2π√(m/k)</span><span class="btns"><label class="g"><input type="radio" name="cc0" value="tick" data-save="cc0"><span>✓</span></label><label class="a"><input type="radio" name="cc0" value="half" data-save="cc0"><span>½</span></label><label class="r"><input type="radio" name="cc0" value="cross" data-save="cc0"><span>✗</span></label></span></div><div class="tl"><span><b class="tl-code">C.1.6</b> I can use T = 2π√(l/g)</span><span class="btns"><label class="g"><input type="radio" name="cc1" value="tick" data-save="cc1"><span>✓</span></label><label class="a"><input type="radio" name="cc1" value="half" data-save="cc1"><span>½</span></label><label class="r"><input type="radio" name="cc1" value="cross" data-save="cc1"><span>✗</span></label></span></div><div class="tl"><span><b class="tl-code">C.1.7</b> I can describe energy changes in SHM</span><span class="btns"><label class="g"><input type="radio" name="cc2" value="tick" data-save="cc2"><span>✓</span></label><label class="a"><input type="radio" name="cc2" value="half" data-save="cc2"><span>½</span></label><label class="r"><input type="radio" name="cc2" value="cross" data-save="cc2"><span>✗</span></label></span></div><div class="q"><div class="ql">Anything not ticked is your revision list. Which will you revise first, and how?</div><textarea data-save="s6rev" data-label="Revision plan"></textarea></div><div class="q"><div class="ql">One question you still have</div><textarea data-save="s6q" data-label="Question"></textarea></div><div class="row"><button type="button" data-step="6">Save step 6</button><span class="status" id="st6"></span><span class="muted small"></span></div><div class="feedback hidden" id="fb6"></div></div></section><section class="card" id="lv-exam" style="border-left:8px solid #7c3aed;background:#f5f3ff;color:#1f2937"><h3 style="margin:0 0 6px">📝 Exam-style questions</h3><p style="margin:0 0 10px">6 questions, 7 marks, written in the style of the IB Diploma Physics papers and based on this lesson. Answer them after the six steps. You get detailed feedback on every answer when you submit.</p><a class="btnlink" style="background:#7c3aed;color:#fff" href="/quizzes/#b69e2bc3-ca40-588d-be60-ffa35d5868ed">Open the exam-style questions</a></section></main><footer>Lesson by BioScienceVista. Set out as an interactive lesson for the IB Physics guide (first assessment 2025). Images from Wikimedia Commons (credited under each image). Videos open on YouTube.<br>Prepared by BioScienceVista • IB Diploma Physics</footer></div>
+<div class="totalbar" id="totalbar">Marked so far: 0 / 12</div>
+<script>var SB_URL = 'https://syfwkraeylsvkavfmiha.supabase.co', SB_KEY = 'sb_publishable_Tm8gdqIuBo1DvcGcpZ8P1Q_L6jyh8y9';
+(function(){
+  var K='bv-reading';
+  function load(){try{return JSON.parse(localStorage.getItem(K))||{};}catch(e){return {};}}
+  function save(o){try{localStorage.setItem(K,JSON.stringify(o));}catch(e){}}
+  var st=load();
+  function apply(){
+    var b=document.body;
+    b.classList.toggle('a11y-big',!!st.big); b.classList.toggle('a11y-dys',!!st.dys); b.classList.toggle('a11y-hc',!!st.hc);
+    document.querySelectorAll('[data-a11y]').forEach(function(x){x.setAttribute('aria-pressed',String(!!st[x.getAttribute('data-a11y')]));});
+  }
+  document.querySelectorAll('[data-a11y]').forEach(function(x){
+    x.addEventListener('click',function(){var k=x.getAttribute('data-a11y'); st[k]=!st[k]; save(st); apply();});
+  });
+  document.querySelectorAll('textarea[data-label]').forEach(function(t){ if(!t.getAttribute('aria-label')) t.setAttribute('aria-label', t.getAttribute('data-label')); });
+  document.querySelectorAll('.stepnotes').forEach(function(c){
+    var b=document.createElement('button'); b.type='button'; b.className='say'; b.setAttribute('aria-label','Read these notes aloud'); b.textContent='🔊';
+    c.insertBefore(b, c.firstChild);
+  });
+  apply();
+})();
+
+var SPEC = {"id": "PHYS-C1-L3", "total": 12, "marks": {"1": [{"kind": "text", "id": "q1_0", "q": "Q1", "max": 1, "pts": [["0.31", "0.314"]], "tips": ["2π√(m/k)."]}], "2": [{"kind": "text", "id": "q2_0", "q": "Q2", "max": 1, "pts": [["0.99", "0.994", "1.0 m"]], "tips": ["l = gT²/4π². Type formulas and symbols with ordinary numbers, for example 27Al3+ or C3H8."]}], "3": [{"kind": "choice", "id": "q3_0", "q": "Q3", "max": 3, "n": 3, "ans": ["Kinetic maximum", "Potential maximum", "Total constant"], "tip": "Swap between stores."}], "4": [{"kind": "choice", "id": "q4_0", "q": "Q4", "max": 4, "n": 4, "ans": ["Increases", "No change", "Increases", "Decreases"], "tip": "Check each formula."}], "5": [{"kind": "text", "id": "q5_0", "q": "Q5", "max": 2, "pts": [["√(9.81/1.6)", "2.48", "ratio"], ["3.7", "3.71"]], "tips": ["T ∝ 1/√g."]}, {"kind": "text", "id": "q5_1", "q": "Q6", "max": 1, "pts": [["equilibrium"]], "tips": ["Fastest point."]}]}, "models": {"1": [["Q1", "T = 2π√(0.50 ÷ 200) = 0.31 s [1]."]], "2": [["Q2", "l = 9.81 × 4.0 ÷ (4π²) = 0.99 m [1]."]], "3": [["Q3", "KE peaks at equilibrium, PE at the ends; total constant."]], "4": [["Q4", "m↑ → T↑; bob mass no effect; lower g → T↑; larger k → T↓."]], "5": [["Q5", "T ∝ 1/√g, ratio = √(9.81 ÷ 1.6) = 2.48 [1]; T = 1.5 × 2.48 = 3.7 s [1]."], ["Q6", "At the equilibrium position [1]."]], "6": [["Exit ticket", "No."]]}};
+var LESSON_ID = SPEC.id, TOTAL_MAX = SPEC.total;
+var FORM = { url: '',
+  lesson: 'entry.278587299', name: 'entry.1904342126', cls: 'entry.386386694', step: 'entry.221444120', answers: 'entry.1787489026' };
+var KEY = LESSON_ID + ':';
+var store = { get: function (k) { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} } };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function norm(s) { return ' ' + String(s || '').toLowerCase().replace(/α/g, ' alpha ').replace(/β/g, ' beta ').replace(/δ\s*[−–-]/g, ' partial negative ').replace(/δ\s*\+/g, ' partial positive ').replace(/₂/g, '2').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+function hit(t, alt) { return alt.split('+').every(function (p) { var core = norm(p).trim(); return t.indexOf(' ' + core + (/\s$/.test(p) ? ' ' : '')) >= 0; }); }
+
+/* read-aloud for notes (UDL) */
+document.querySelectorAll('button.say').forEach(function (b) {
+  if (!('speechSynthesis' in window)) { b.remove(); return; }
+  b.addEventListener('click', function () {
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+    var t = b.parentNode.cloneNode(true); t.querySelectorAll('button').forEach(function (x) { x.remove(); });
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/\s+/g, ' ')); u.rate = 0.95; speechSynthesis.speak(u);
+  });
+});
+
+/* drafts */
+var draft = store.get('draft') || {};
+document.querySelectorAll('[data-save]').forEach(function (inp) {
+  var k = inp.getAttribute('data-save');
+  if (inp.type === 'radio') { if (draft[k] === inp.value) inp.checked = true; } else if (draft[k] != null) inp.value = draft[k];
+  function keep() { if (inp.type !== 'radio' || inp.checked) { draft[k] = inp.value; store.set('draft', draft); } }
+  inp.addEventListener('change', keep); inp.addEventListener('input', keep);
+});
+var who = store.get('who') || {}, nameEl = document.getElementById('sname'), clsEl = document.getElementById('scls');
+nameEl.value = who.name || ''; clsEl.value = who.cls || "phys";
+[nameEl, clsEl].forEach(function (x) { x.addEventListener('input', function () { store.set('who', { name: nameEl.value, cls: clsEl.value }); }); });
+function val(k) { var e = document.querySelector('[data-save="' + k + '"]:not([type=radio])') || document.querySelector('[data-save="' + k + '"]:checked'); return e ? e.value : ''; }
+
+/* marking */
+function mark(n) {
+  var items = SPEC.marks[n]; if (!items) return null;
+  var out = [], missing = 0;
+  items.forEach(function (it) {
+    if (it.kind === 'text') {
+      var raw = val(it.id); if (raw.trim().length < 3) missing++;
+      var t = norm(raw), got = 0, tips = [];
+      it.pts.forEach(function (alts, i) {
+        if (alts.some(function (a) { return hit(t, a); })) got++; else if (it.tips[i] && !it.ms) tips.push(it.tips[i]);
+      });
+      got = Math.min(got, it.max); if (got >= it.max) tips = [];
+      if (it.ms && got < it.max) tips.push('Compare your answer with the mark scheme below.');
+      out.push({ q: it.q, got: got, max: it.max, tip: tips.join(' ') });
+    } else if (it.kind === 'mcq') {
+      var v = val(it.id); if (!v) missing++;
+      out.push({ q: it.q, got: v === it.ans ? 1 : 0, max: 1, tip: v === it.ans ? '' : 'Check the model answer below and why the other options are wrong.' });
+    } else if (it.kind === 'choice') {
+      var right = 0;
+      for (var ci = 0; ci < it.n; ci++) { var cv = val(it.id + '_' + ci); if (!cv) missing++; if (cv === it.ans[ci]) right++; }
+      var g = right === it.n ? it.max : Math.min(it.max - 1, Math.floor(right * it.max / it.n));
+      out.push({ q: it.q, got: g, max: it.max, tip: g < it.max ? it.tip + ' (' + right + ' of ' + it.n + ' right)' : '' });
+    } else if (it.kind === 'rows') {
+      var okr = 0, bad = [];
+      it.rows.forEach(function (row, ri) {
+        var good = true;
+        (row.sel || []).forEach(function (ans, si) { var x = val(it.id + '_r' + ri + '_s' + si); if (!x) missing++; if (x !== ans) good = false; });
+        if (row.pts && row.pts.length) { var raw = val(it.id + '_r' + ri + '_t'); if (raw.trim().length < 3) missing++;
+          var tt = norm(raw); row.pts.forEach(function (alts) { if (!alts.some(function (a) { return hit(tt, a); })) good = false; }); }
+        if (good) okr++; else bad.push(row.label);
+      });
+      out.push({ q: it.q, got: okr, max: it.rows.length, tip: bad.length ? it.tip + ' Check: ' + bad.join(', ') + '.' : '' });
+    } else if (it.kind === 'sort') {
+      var ok = 0, wrong = [];
+      for (var r = 0; r < it.rows; r++) {
+        var all = true;
+        for (var c = 0; c < it.cols; c++) { var x = val('sort' + r + '_' + c); if (!x) missing++; if (it.ans[r][c].indexOf(x) < 0) all = false; }
+        if (all) ok++; else wrong.push(r + 1);
+      }
+      out.push({ q: 'Table', got: ok, max: it.rows, tip: wrong.length ? 'Check row' + (wrong.length > 1 ? 's ' : ' ') + wrong.join(', ') + ' against the notes, then correct it in your book.' : '' });
+    }
+  });
+  var m = { score: 0, max: 0, items: out, missing: missing };
+  out.forEach(function (i) { m.score += i.got; m.max += i.max; });
+  return m;
+}
+var marks = store.get('marks') || {};
+function total() { var s = 0; Object.keys(marks).forEach(function (k) { s += marks[k].score; }); return s; }
+function lead(m) { var p = m.max ? m.score / m.max : 0; return p === 1 ? 'Excellent: full marks.' : p >= 0.6 ? 'Good work. To reach full marks:' : p > 0 ? 'A start. To improve:' : 'Not there yet. Use these to improve:'; }
+function tipsOf(m) { var t = []; m.items.forEach(function (it) { if (it.tip) t.push(it.q + ': ' + it.tip); }); return t; }
+function modelsHtml(n) {
+  var md = SPEC.models[n]; if (!md || !md.length) return '';
+  return '<details class="model" open><summary><b>Model answers: check your work and correct it in your book</b></summary><ul>' +
+    md.map(function (x) { return '<li><b>' + esc(x[0]) + '</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ul></details>';
+}
+function show(n, m) {
+  var box = document.getElementById('fb' + n);
+  if (!m) { box.innerHTML = '<h4>Saved</h4><div>This step is not marked. Well done for completing it.</div>' + modelsHtml(n); box.classList.remove('hidden'); return; }
+  var tips = tipsOf(m);
+  box.innerHTML = '<h4>Marked: ' + m.score + ' / ' + m.max + '</h4><div>' + esc(lead(m)) + '</div>' +
+    (tips.length ? '<ul>' + tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    '<div class="small">' + m.items.map(function (it) { return it.q + ': ' + it.got + '/' + it.max; }).join(' · ') + '</div>' +
+    modelsHtml(n) + '<div class="small">This mark is locked. Your teacher checks every mark and may adjust it.</div>';
+  box.classList.remove('hidden');
+}
+function bar() { document.getElementById('totalbar').textContent = 'Marked so far: ' + total() + ' / ' + TOTAL_MAX; }
+Object.keys(marks).forEach(function (n) { show(Number(n), marks[n]); }); bar();
+
+/* progress dots */
+var saved = store.get('saved') || {};
+['Question', 'Explore', 'Test', 'Explain', 'Challenge', 'Reflect'].forEach(function (s, i) {
+  document.getElementById('dots').insertAdjacentHTML('beforeend', '<a class="dot" id="dot' + (i + 1) + '" href="#step' + (i + 1) + '"><span></span>' + (i + 1) + ' ' + s + '</a>'); });
+function paint() { for (var i = 1; i <= 6; i++) document.getElementById('dot' + i).classList.toggle('done', !!saved[i]); }
+paint();
+
+/* save and send */
+document.querySelectorAll('button[data-step]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var n = Number(btn.getAttribute('data-step')), st = document.getElementById('st' + n);
+    var name = nameEl.value.trim(), cls = clsEl.value.trim();
+    if (!name || !cls) { st.className = 'status err'; st.textContent = 'Type your name and class at the top first.'; nameEl.focus(); return; }
+    var m = mark(n);
+    if (m && !marks[n] && m.missing) { st.className = 'status err'; st.textContent = 'Answer every question in this step first (' + m.missing + ' still empty). Your first save is the mark that counts.'; return; }
+    if (m && !marks[n]) { delete m.missing; marks[n] = m; store.set('marks', marks); }
+    show(n, m ? marks[n] : null); bar();
+    var parts = [], sec = document.getElementById('step' + n);
+    sec.querySelectorAll('select[data-save]').length && parts.push('Table: ' + Array.prototype.map.call(sec.querySelectorAll('tr'), function (tr) {
+      var s = tr.querySelectorAll('select'); return s.length ? Array.prototype.map.call(s, function (x) { return x.value || '-'; }).join('/') : null; }).filter(Boolean).join('; '));
+    sec.querySelectorAll('.opts').forEach(function (o, i) { var c = o.querySelector('input:checked'); parts.push(o.parentNode.querySelector('b').textContent.split(' ')[0] + ': ' + (c ? c.value : '-')); });
+    var fmt = sec.querySelector('[name^=fmt]:checked'); if (fmt) parts.push('Format: ' + fmt.value);
+    if (n === 6) parts.push('Confidence: ' + Array.prototype.map.call(sec.querySelectorAll('.tl'), function (r, i) { return 'O' + (i + 1) + '=' + (val('ob' + i) || '-'); }).join(', '));
+    sec.querySelectorAll('textarea').forEach(function (t) { parts.push(t.getAttribute('data-label') + ': ' + (t.value.trim() || '-').replace(/\s*\n\s*/g, ' / ')); });
+    var fb = Object.keys(marks).sort().map(function (s) { var t = tipsOf(marks[s]); return 'Step ' + s + ' (' + marks[s].score + '/' + marks[s].max + '): ' + lead(marks[s]) + (t.length ? ' ' + t.join(' ') : ''); });
+    var line = '[AUTO A=' + total() + ' TOTAL=' + total() + '/' + TOTAL_MAX + (marks[n] ? ' THIS=' + marks[n].score + '/' + marks[n].max : '') + '] ' + parts.join('  ‖  ') + '  ‖  Feedback: ' + (fb.length ? fb.join(' | ') : 'no marked steps yet.');
+    var body = new URLSearchParams();
+    body.append(FORM.lesson, LESSON_ID); body.append(FORM.name, name); body.append(FORM.cls, cls); body.append(FORM.step, String(n)); body.append(FORM.answers, line);
+    btn.disabled = true; st.className = 'status'; st.textContent = 'Saving...';
+    var time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    fetch(SB_URL + '/rest/v1/lesson_work', { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify({ lesson: LESSON_ID, student_name: name, class_name: cls, step: n, answers: line }) }).then(function (r) { if (!r.ok) throw new Error('save failed'); })
+      .then(function () { btn.disabled = false; st.className = 'status ok'; st.textContent = (marks[n] ? 'Marked and sent' : 'Sent') + ' to your teacher at ' + time; saved[n] = 1; store.set('saved', saved); paint(); })
+      .catch(function () { btn.disabled = false; st.className = 'status err'; st.textContent = 'Not sent. Check your internet and press Save again.'; });
+  });
+});
+</script>
+<script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script><script src="/assets/sb-lesson.js?v=91ade111"></script><script src="/assets/tasktimer.js?v=91ade111" data-auto="lesson"></script>
+<script src="/kit/autosave.js"></script>
+<script src="/kit/download.js"></script>
+<script src="/assets/i18n.js?v=91ade111"></script>
+<script src="/assets/readopts.js?v=91ade111"></script>
+<script src="/assets/listen.js?v=91ade111" defer></script>
+<script src="/assets/toolsdock.js?v=91ade111" defer></script>
+<script src="/assets/helpdock.js?help=1&v=91ade111" defer></script>
+<script src="/assets/support-chat.js?v=91ade111" defer></script>
+<script>window.BV_LESSON = {"path": "phys-c1-lesson3", "title": "C.1 The mass–spring system", "course": "phys", "courseName": "IB Physics", "subject": "Physics", "curriculum": "IB Diploma", "unit": "C.1 Simple harmonic motion", "topic": "C.1 Simple harmonic motion"};</script><script src="/assets/notebook.js?v=91ade111" defer></script>
+<script src="/assets/lesson-feedback.js?v=91ade111" defer></script>
+<script src="/assets/stuck.js?v=91ade111" defer></script>
+<link rel="stylesheet" href="/assets/sixstep.css?v=91ade111"><script src="/assets/sixstep.js?v=91ade111" defer></script>
+<script src="/assets/diagram.js?v=91ade111" defer></script>
+<script src="/assets/shade.js?v=91ade111" defer></script>
+<script>window.BV_SCALE = "DP";</script>
+<script>window.BV_IBL = {"subj": "IB Physics", "plan": "/ib-physics-plan/", "code": "C.1", "topic": "Simple harmonic motion", "n": 3, "of": 6, "minutes": 60, "level": "SL", "hour": "Hour 3", "range": "C.1.5 – C.1.7", "sl_h": 3.0, "hl_h": 7.0, "hl_only": false};</script><script src="/assets/ibbadge.js?v=91ade111" defer></script>
+<script src="/assets/qtools.js?v=91ade111" defer></script>
+<script src="/assets/lessonplus.js?v=91ade111" defer></script>
+<script src="/assets/imgsim.js?v=91ade111" defer></script>
+<script src="/assets/lvideo.js?v=91ade111" defer></script>
+<script src="/assets/lesson-tools.js?v=91ade111"></script>
+<script type="application/json" id="bv-defs">{"mass–spring system": {"d": "A mass on a spring that oscillates."}, "spring constant": {"d": "How stiff a spring is: force ÷ extension."}, "simple pendulum": {"d": "A mass on a spring has T = 2π√(m/k); a simple pendulum T = 2π√(l/g); in SHM energy swaps between kinetic (max at equilibrium) and potential (max at the extremes) with constant total.", "l": 1}, "kinetic energy": {"d": "The energy an object has because it is moving."}, "potential energy": {"d": "Stored energy."}}</script></body></html>

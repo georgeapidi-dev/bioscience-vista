@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en"><head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><style id="bv-mobile">img,video,iframe,canvas,svg{max-width:100%}img,video{height:auto}select,input,textarea{max-width:100%}h1,h2,h3,h4{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap;overflow-x:auto}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}html,body{overflow-x:clip}}html body .notes>.say,html body button.say{position:static!important;float:right;margin:0 0 6px 10px!important;padding:2px 7px!important;font-size:.85rem!important;line-height:1.3!important;box-shadow:none!important}.totalbar{padding:3px 12px!important;font-size:.8rem!important}body{padding-bottom:64px}html body #dlkit-btn,html body #dlkit-pdf,html body #bvdock-btn{font-size:0!important;max-width:38px!important;width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;left:auto!important;right:calc(10px + env(safe-area-inset-right,0px))!important;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)!important}#dlkit-btn:hover,#dlkit-pdf:hover,#bvdock-btn:hover,#dlkit-btn:focus-visible,#dlkit-pdf:focus-visible,#bvdock-btn:focus-visible{opacity:1}html body #dlkit-btn{bottom:calc(44px + env(safe-area-inset-bottom,0px))!important}html body #dlkit-pdf{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}html body #bvdock-btn{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}#dlkit-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-pdf::before{content:"PDF";font:700 11px/1 system-ui,Arial,sans-serif}#bvdock-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-toast{bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}html body nav.a11y{display:grid!important;grid-template-columns:max-content repeat(3,max-content);gap:8px;align-items:stretch;justify-content:start;margin:0 0 14px!important}html body nav.a11y>span{align-self:center}html body nav.a11y>span{margin:0 4px 0 0!important;font-size:.95rem}html body nav.a11y button{position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:0!important;padding:6px 14px!important;font-size:.9rem!important;line-height:1.2;text-align:center;white-space:nowrap;border-radius:10px!important;border:2px solid #1f2937!important}html body nav.a11y button::before{font:700 .85rem/1 system-ui,Arial,sans-serif;display:inline-block;min-width:1.4em}nav.a11y button[data-a11y=big]::before{content:"A+"}nav.a11y button[data-a11y=dys]::before{content:"Aa"}nav.a11y button[data-a11y=hc]::before{content:"";width:14px;height:14px;min-width:0!important;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}body.a11y-hc nav.a11y button,html.a11y-hc nav.a11y button{border-color:#fff!important}nav.a11y button[aria-pressed=true]{padding-right:24px!important}nav.a11y button[aria-pressed=true]::after{content:"✓";font-weight:700;position:absolute;top:3px;right:7px;font-size:.8rem}@media (max-width:640px){html body nav.a11y{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;width:100%}html body nav.a11y>span{grid-column:1/-1}html body nav.a11y button{width:100%}html body nav.a11y button{flex-direction:column;gap:2px;white-space:normal;padding:6px 4px!important;font-size:.8rem!important;min-height:56px}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradients, tangents and stationary points · BioScienceVista</title><script>/* low-data mode (28 Nov 2026): smaller pictures on this device */
+(function(){try{if(localStorage.getItem('bv-lowdata')!=='1')return;}catch(e){return;}document.documentElement.classList.add('bv-lowdata');
+function small(i){var s=i.getAttribute('src')||'';if(/[?&]width=\d+/.test(s)){var n=s.replace(/([?&]width=)\d+/,'$1420');if(n!==s)i.setAttribute('src',n);}i.setAttribute('loading','lazy');i.setAttribute('decoding','async');}
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==='IMG')small(n);else if(n.querySelectorAll)n.querySelectorAll('img').forEach(small);});});}).observe(document.documentElement,{childList:true,subtree:true});})();</script><style>
+
+:root{--bg:#f6f8f6;--card:#ffffff;--ink:#1f2a24;--muted:#5d6b62;--green:#1b6b3a;--green2:#2e8b57;--tint:#e8f3ec;--amber:#fff4d6;--amberline:#c98a00;--line:#d5e0d8;--red:#b03a2e;--focus:#2e86ab}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}}
+:root[data-theme="dark"]{--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header.hero{background:var(--green);color:#fff;border-radius:14px;padding:22px 22px 18px}
+:root[data-theme="dark"] header.hero{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) header.hero{color:#0d1510}}
+.hero h1{margin:0 0 4px;font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.2}
+.hero .meta{opacity:.9;font-size:.9rem}
+.hero .big{margin-top:12px;font-size:1.1rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.signin{display:grid;grid-template-columns:1fr 140px;gap:10px}
+@media(max-width:520px){.signin{grid-template-columns:1fr}}
+label.f{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+.dots{display:flex;gap:6px}
+.dot{flex:1;text-align:center;font-size:.72rem;color:var(--muted);text-decoration:none}
+.dot span{display:block;height:8px;border-radius:5px;background:var(--line);margin-bottom:4px}
+.dot.done span{background:var(--green2)}
+.dot.done{color:var(--green);font-weight:600}
+.step{scroll-margin-top:70px}
+.stephead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.8rem;letter-spacing:.04em}
+:root[data-theme="dark"] .chip{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .chip{color:#0d1510}}
+.stephead h2{margin:0;font-size:1.3rem}
+.mins{color:var(--muted);font-size:.85rem}
+.notes{background:var(--tint);border-color:transparent}
+.notes h3,.task h3{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:3px 0}
+.withqr{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.qr{text-align:center;font-size:.75rem;color:var(--muted);max-width:120px}
+.qr img{width:96px;height:96px;background:#fff;padding:4px;border-radius:6px}
+figure{margin:14px 0 0;text-align:center}
+figure img{max-width:100%;border-radius:8px}
+figcaption{font-size:.85rem;color:var(--muted);font-style:italic}
+.credit{font-size:.72rem;color:var(--muted)}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.choices label{border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--card)}
+.choices input{accent-color:var(--green)}
+ol.method{padding-left:22px;margin:6px 0}
+.safety{border-left:0;background:color-mix(in srgb,var(--red) 10%,var(--card));border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.safety b{color:var(--red)}
+.task{border:2px solid var(--green)}
+.q{margin:12px 0}
+.q .ql{font-weight:600;margin-bottom:4px}
+.q .ql em{font-style:normal;color:var(--muted);font-weight:400;font-size:.8rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:var(--tint)}
+td input{min-width:52px;text-align:center;padding:6px 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;background:var(--green);color:#fff;font-weight:600}
+:root[data-theme="dark"] button{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) button{color:#0d1510}}
+button.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+button[disabled]{opacity:.6;cursor:wait}
+.status{font-size:.88rem;color:var(--muted)}
+.status.ok{color:var(--green);font-weight:600}
+.status.err{color:var(--red);font-weight:600}
+canvas{width:100%;max-width:640px;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:10px}
+footer{color:var(--muted);font-size:.78rem;margin:30px 0 40px}
+footer a{color:var(--green)}
+.banner{background:var(--amber);border:1px solid var(--amberline);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+.hidden{display:none}
+.simcard h3{margin:0 0 2px;font-size:1.05rem;color:var(--green)}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:10px}
+@media(max-width:700px){.simgrid{grid-template-columns:1fr}}
+.ctrl{margin:8px 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--green)}
+.ctrl select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.readout div{background:var(--tint);border-radius:8px;padding:8px;text-align:center}
+.readout b{display:block;font-size:1.35rem;color:var(--green);font-variant-numeric:tabular-nums}
+.readout span{font-size:.75rem;color:var(--muted)}
+#simcanvas{width:100%;margin-top:0;aspect-ratio:4/3}
+#simgraph{width:100%;max-width:none}
+.simtable td,.simtable th{font-variant-numeric:tabular-nums}
+.simtable td.mean{font-weight:700;color:var(--green)}
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .tip{color:var(--ink)}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.x{background:none;color:var(--muted);padding:2px 8px;border:1px solid var(--line);font-weight:400}
+
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.cards{display:grid;gap:8px;margin-top:8px}
+.cardrow{display:grid;grid-template-columns:44px 1fr 110px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.cardrow b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;align-items:center;justify-content:center}
+:root[data-theme="dark"] .cardrow b{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .cardrow b{color:#0d1510}}
+.cardrow select,.sel{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.9rem}
+.chain span.link{background:var(--tint);border-radius:8px;padding:4px 8px}
+.quiz{display:grid;gap:12px}
+.qq{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qq .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+@media(max-width:560px){.qq .opts{grid-template-columns:1fr}}
+.qq label{border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;background:var(--card)}
+.qq input{accent-color:var(--green)}
+.tl{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.tl .btns{display:flex;gap:4px}
+.tl label{padding:4px 10px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.85rem}
+.tl input{display:none}
+.tl input:checked+span{font-weight:700}
+.tl .g input:checked+span{color:#2e7d32}.tl .a input:checked+span{color:#b7791f}.tl .r input:checked+span{color:#c0392b}
+.figs2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.figs2{grid-template-columns:1fr}}
+.totalbar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px;font-size:.9rem;text-align:center;z-index:5}
+
+.small{font-size:.82rem}figure img{height:auto}.muted{color:var(--muted)}
+details.card summary{cursor:pointer}
+table.left td,table.left th{text-align:left}
+.udl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.udl>div{background:var(--tint);border-radius:10px;padding:10px 12px}
+.udl b{color:var(--green)}.udl ul{margin:4px 0 0;padding-left:18px;font-size:.9rem}
+@media(max-width:640px){.udl{grid-template-columns:1fr}}
+.notes{position:relative}
+.say{position:absolute;top:8px;right:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:4px 9px;font-size:1rem}
+:root[data-theme="dark"] .say{color:var(--ink)}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .say{color:var(--ink)}}
+.notes ul,.notes ol{padding-right:40px}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:14px}
+.vid{display:grid;gap:2px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);text-decoration:none;color:var(--ink)}
+.vid b{color:var(--green)}.vid span{font-size:.8rem;color:var(--muted)}
+.vid:hover{border-color:var(--green)}
+.matchlist{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:1fr minmax(0,220px);gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+@media(max-width:560px){.mrow{grid-template-columns:1fr}}
+.order{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.order{grid-template-columns:1fr 1fr}}
+.order label{display:grid;gap:4px}.order label span{font-weight:700;color:var(--green)}
+.tick{display:inline-flex;gap:8px;align-items:center}
+.hint{font-weight:400;font-size:.8rem;color:var(--muted)}
+#sim{width:100%;max-width:none;margin-top:0;aspect-ratio:4/3;background:#f4f7f5}
+.ctrl select{width:100%}
+
+.withlink{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btnlink{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:600;border-radius:9px;padding:9px 16px}
+:root[data-theme="dark"] .btnlink{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .btnlink{color:#0d1510}}
+.notes h3{padding-right:40px}
+details.hint{margin-top:4px;font-size:.88rem;color:var(--muted)}
+details.hint summary{cursor:pointer;color:var(--green)}
+.chal{border-top:1px dashed var(--line);padding-top:10px}
+table.sort td.lbl{text-align:left}
+table.sort select{min-width:136px}
+.model{margin-top:10px}
+.model summary{cursor:pointer}
+.model ul{margin:6px 0 0;padding-left:20px}
+.model li{margin:4px 0}
+details.card>.model{background:var(--tint);border-radius:8px;padding:8px 12px}
+.tl .btns label{min-width:34px;text-align:center}
+
+h3.nh{margin:18px 0 0;font-size:1.02rem;color:var(--green)}
+figure.wide img{background:#fff;padding:6px}
+textarea.cell{min-height:60px;min-width:200px}
+.savecard{border-style:dashed}
+.where{display:grid;gap:6px;margin:0}.where div{display:grid;grid-template-columns:150px 1fr;gap:10px}
+@media(max-width:560px){.where div{grid-template-columns:1fr;gap:0}}
+.linkrow{display:flex;flex-wrap:wrap;gap:8px}
+.tl .btns label{min-width:38px;text-align:center}
+.skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:12px;top:12px;background:#fff;color:#111;padding:8px 12px;border-radius:8px;z-index:50}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.a11y{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.a11y span{font-weight:700;margin-right:4px}
+.a11y button{border:2px solid currentColor;background:#fff;color:#1f2937;border-radius:9px;padding:8px 12px;font-weight:600;font-size:.95rem;cursor:pointer}
+.a11y button[aria-pressed="true"]{background:#1f2937;color:#fff}
+body.a11y-big{font-size:118%}
+body.a11y-dys{font-family:Verdana,Arial,sans-serif;letter-spacing:.04em;word-spacing:.12em;line-height:1.8}
+body.a11y-hc{background:#000!important;color:#fff!important}
+body.a11y-hc .card,body.a11y-hc .hero{background:#111!important;color:#fff!important;border:2px solid #fff!important}
+body.a11y-hc a,body.a11y-hc .btnlink{color:#ffe600!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header.hero{background:linear-gradient(135deg,#1e3a8a 0%,#6d28d9 55%,#be185d 100%)!important;color:#fff;border-radius:16px;padding:22px 24px;border:0}
+header.hero h1{color:#fff}header.hero .meta{color:#e0e7ff}header.hero .big{color:#fff;font-weight:700}
+header.hero a{color:#fff}header.hero .linkrow a{background:#fff;color:#1e3a8a;border-radius:999px;padding:4px 12px;text-decoration:none;font-weight:700}
+.hook{background:#fef08a;color:#1f2937;border-radius:14px;padding:16px 18px;border-left:8px solid #f59e0b;margin:12px 0}
+.hook b{display:block;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;color:#78350f}
+.hook p{margin:6px 0 0;font-size:1.1rem}
+#step1 .chip{background:#fcd34d;color:#111827}#step2 .chip{background:#6ee7b7;color:#111827}#step3 .chip{background:#93c5fd;color:#111827}
+#step4 .chip{background:#c4b5fd;color:#111827}#step5 .chip{background:#f9a8d4;color:#111827}#step6 .chip{background:#5eead4;color:#111827}
+#step1,#step2,#step3,#step4,#step5,#step6{border-top:6px solid #cbd5e1}
+#step1{border-top-color:#f59e0b}#step2{border-top-color:#10b981}#step3{border-top-color:#3b82f6}#step4{border-top-color:#8b5cf6}#step5{border-top-color:#ec4899}#step6{border-top-color:#14b8a6}
+body.a11y-hc header.hero{background:#000!important;color:#fff;border:3px solid #fff}body.a11y-hc header.hero .linkrow a{background:#fff;color:#000}
+body.a11y-hc .hook{background:#fff;color:#000;border:3px solid #000;border-left-width:12px}body.a11y-hc .hook b{color:#000}
+body.a11y-hc .step .chip{background:#fff;color:#000;border:2px solid #000}
+body.a11y-hc .step{border-top-color:#000}
+.card.notes{background:#ede9fe;border-color:#c4b5fd}
+body.a11y-hc .card.notes{background:#fff;border:2px solid #000}
+</style><script src="/assets/wordbank.js?v=91ade111" defer></script><script src="/assets/icons.js?v=91ade111" defer></script><script src="/assets/search.js?v=91ade111" defer></script><script src="/assets/guard.js?v=91ade111" defer></script></head>
+<body><div id="ev-subj" data-s="m" hidden></div><div style="font:600 14px/1.4 system-ui,Arial,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;max-width:100%;overflow-wrap:anywhere"><a href="/cbe12-maths/" style="color:#2d6a4f;text-decoration:none">← Grade 12 Core Mathematics lessons</a> · <a href="/lessons/" style="color:#2d6a4f;text-decoration:none">All classes</a> · <a href="/dashboard/" style="color:#be185d;text-decoration:none">My dashboard</a> · <a href="/" style="color:#2d6a4f;text-decoration:none">BioScienceVista home</a><span style="display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle"><a href="/international-baccalaureate/" style="padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">IB</a><a href="/cambridge-international/" style="padding:2px 10px;border-radius:999px;background:#0369a1;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Cambridge</a><a href="/cbe/" style="padding:2px 10px;border-radius:999px;background:#15803d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Kenya CBE</a><a href="/edexcel/" style="padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Edexcel</a></span></div><a class="skip" href="#lessonmain">Skip to the lesson</a><div class="wrap" id="lessonmain">
+<header class="hero"><h1>Gradients, tangents and stationary points</h1><div class="meta">Kenya CBE Senior School · Grade 12 Core Mathematics · Gradients, tangents and stationary points · Sub-strand 4.1 · Grade 12 · 60 minutes · Prepared by BioScienceVista</div><div class="big">Guiding question: How can we find the highest or lowest point of a curve?</div><div class="linkrow"><a class="btnlink" href="/simulations/" target="_blank" rel="noopener">Virtual labs</a><a class="btnlink" href="/tools/" target="_blank" rel="noopener">Graph and drawing tools</a></div></header><section class="hook" aria-labelledby="hookh"><b id="hookh">🎯 Start here</b><p>A farmer in Kitale has 100 m of fencing to enclose a rectangular calf pen against a wall. What dimensions give the largest area? A company wants to minimise cost. Differentiation finds where a curve turns.</p><button type="button" class="say" aria-label="Read the hook aloud">🔊 Read aloud</button></section><nav class="a11y" aria-label="Reading options"><span>Make it easier to read:</span>
+<button type="button" data-a11y="big">Bigger text</button><button type="button" data-a11y="dys">Easy-read font</button><button type="button" data-a11y="hc">High contrast</button></nav><div class="card"><div class="signin">
+<div><label class="f" for="sname">Your full name</label><input id="sname" type="text" autocomplete="name" placeholder="e.g. Amina Otieno"></div>
+<div><label class="f" for="scls">Class</label><input id="scls" type="text" placeholder="Grade 12"></div></div>
+<div class="status" style="margin-top:8px">Type your answers here: your exercise book is for notes, a summary and a simple diagram (see 📓 In your book). Answer every question in a step and press <b>Save step</b>: it marks your work, shows the model answers and sends your mark to your teacher. <b>Your first save of each step is the mark that counts.</b></div></div><section class="card" id="bv-book" style="border-left:8px solid #0d9488;background:#f0fdfa;color:#1f2937"><h3 style="margin:0 0 6px">📓 In your book</h3><p class="small" style="margin:0 0 8px">Your book is for notes, not answers. Type your answers in the lesson: they are saved and marked here. Write only this, neatly, on a new page:</p><ol style="margin:0;padding-left:1.3em"><li><b>Date and title:</b> Gradients, tangents and stationary points</li><li><b>Lesson objectives:</b> copy the 5 objectives under “By the end of this lesson” below.</li><li><b>Key terms:</b> derivative, gradient function, tangent, normal, stationary point, turning point, maximum, minimum, each with a one-line meaning.</li><li><b>Short notes:</b> 3–5 bullet points in your own words from the notes in steps 1–5.</li><li><b>Summary:</b> two or three sentences that explain the big idea: “The derivative dy/dx gives the gradient of a curve; at stationary points dy/dx = 0, and the second derivative (or the sign of the gradient) shows whether it is a maximum or minimum; velocity is ds/dt and acceleration dv/dt.”</li><li><b>Diagram:</b> A simple labelled sketch: The tangent touches the curve at one point; its gradient is dy/dx. Pencil, 4–6 labels, no shading.</li></ol></section><link rel="stylesheet" href="/assets/slides.css?v=91ade111"><div id="lv-deck" class="card"><p class="small muted">Loading the lesson slides…</p></div><script src="/assets/slides.js?v=91ade111" defer></script><div class="progress"><div class="dots" id="dots"></div></div><div class="card notes"><h3>By the end of this lesson I will be able to</h3><ul><li>Differentiate polynomials using the power rule.</li><li>Find equations of tangents and normals.</li><li>Find and classify stationary points.</li><li>Solve maximum and minimum problems.</li><li>Apply derivatives to velocity and acceleration.</li></ul></div><div class="card"><div class="where"><div><b>The big idea</b><span>The derivative dy/dx gives the gradient of a curve; at stationary points dy/dx = 0, and the second derivative (or the sign of the gradient) shows whether it is a maximum or minimum; velocity is ds/dt and acceleration dv/dt.</span></div><div><b>How to answer</b><span>Read the command word (name, state, describe, explain, suggest, calculate, show your working) and give as many points as the marks ask for.</span></div><div><b>Assessment</b><span>20 marks, marked as you save each step. Written answers are marked against mark-scheme points; your teacher checks every mark.</span></div></div></div><div class="card"><h3 style="margin:0 0 6px;font-size:1rem">Choose how you learn and show it</h3><div class="udl"><div><b>Engage</b><ul><li>Start from a real question</li><li>Videos chosen by your teacher</li><li>Exam-style challenge at the end</li></ul></div><div><b>Learn</b><ul><li>Notes plus labelled diagrams</li><li>Press 🔊 to hear the notes read aloud</li><li>Support hint under written questions</li></ul></div><div><b>Show</b><ul><li>Type your answers here</li><li>Notes, summary and a simple diagram go in your book</li><li>Model answers appear after you save</li></ul></div></div><div class="small muted" style="margin-top:8px"><b>Word bank</b> <span class="bv-wbhint">click a word to see what it means</span><br><span class="bv-wb"><button type="button" class="bv-term" aria-expanded="false">derivative</button> <button type="button" class="bv-term" aria-expanded="false">gradient function</button> <button type="button" class="bv-term" aria-expanded="false">tangent</button> <button type="button" class="bv-term" aria-expanded="false">normal</button> <button type="button" class="bv-term" aria-expanded="false">stationary point</button> <button type="button" class="bv-term" aria-expanded="false">turning point</button> <button type="button" class="bv-term" aria-expanded="false">maximum</button> <button type="button" class="bv-term" aria-expanded="false">minimum</button> <button type="button" class="bv-term" aria-expanded="false">second derivative</button> <button type="button" class="bv-term" aria-expanded="false">rate of change</button> <button type="button" class="bv-term" aria-expanded="false">velocity</button> <button type="button" class="bv-term" aria-expanded="false">acceleration</button></span></div><style>.vhead{margin:18px 0 8px;font-size:1.05rem}.videos{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr))!important;gap:14px!important;margin-top:6px!important}.vwrap{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 8px rgba(15,23,42,.06);transition:transform .15s,box-shadow .15s}.vwrap:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.12)}.vwrap .vid{display:block!important;position:relative;border:0!important;border-radius:0!important;padding:0!important;background:none!important;flex:1}.vwrap .vid img{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:cover;border-radius:0!important;background:#0f172a}.vwrap .vid:has(img)::after{content:"\25B6";position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;display:grid;place-items:center;color:#fff;font-size:2rem;text-shadow:0 2px 10px rgba(0,0,0,.6);background:linear-gradient(transparent 55%,rgba(0,0,0,.25))}.vwrap .vid>div{padding:10px 12px 4px}.vwrap .vid:not(:has(img)){padding:14px 12px 4px!important}.vwrap .vid b{color:var(--ink)!important;font-size:.95rem;line-height:1.3}.vwrap .vid span{display:block;margin-top:4px;font-size:.78rem;color:var(--green)}.vwrap .lv-qr{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:6px 12px 12px;font-size:.74rem;color:var(--muted)}.vwrap .lv-qr svg{width:44px!important;height:44px!important;border:1px solid var(--line)}.vwrap .lv-qr i{font-style:normal}@media print{.vwrap .lv-qr svg{width:72px!important;height:72px!important}}</style><h3 class="vhead">🎬 Videos for this lesson</h3><div class="videos"><div class="vwrap"><a class="vid" href="https://www.youtube.com/results?search_query=stationary+points+maximum+minimum+differentiation" target="_blank" rel="noopener"><b>▶ Stationary points</b><span>Opens YouTube search results chosen by your teacher</span></a></div><div class="vwrap"><a class="vid" href="https://www.youtube.com/results?search_query=differentiation+maximum+area+fencing+problem" target="_blank" rel="noopener"><b>▶ Optimisation problems</b><span>Opens YouTube search results chosen by your teacher</span></a></div></div></div><script type="application/json" id="sx-data">{"recall": {"title": "Assumed mean, quartiles, variance and standard deviation", "qs": [["What does a large standard deviation tell you?", "The data are widely spread out from the mean."], ["From an ogive for 80 learners, Q1 = 42 and Q3 = 66 marks. Find the interquartile range and the semi-interquartile range.", "IQR = 66 − 42 = 24; semi-IQR = 12."], ["Find the variance of 3, 5, 7.", "Mean = 5; variance = (4 + 0 + 4) ÷ 3 = 2.67."]]}, "dqm": {"hint": "Think about stationary points where dy/dx = 0, and the second derivative.", "model": "At the highest or lowest point of a curve (a stationary point), the gradient is zero: dy/dx = 0. Solve this to find x, then decide the nature: if d²y/dx² < 0 it is a maximum, and if > 0 it is a minimum. For example, for y = x² − 6x + 5, dy/dx = 2x − 6 = 0 gives x = 3, and d²y/dx² = 2 > 0, so (3, −4) is a minimum. This solves problems such as maximising area or profit."}}</script><main><section class="step" id="step1"><div class="stephead"><span class="chip">STEP 1 · QUESTION</span><h2>Question: the gradient function</h2><span class="mins">0 – 10 min</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>If y = axⁿ, then dy/dx = naxⁿ⁻¹. Constants differentiate to 0.</li><li>dy/dx gives the gradient of the tangent at any point.</li></ul></div><figure class="wide" data-vd><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" class="vd-svg" role="img" aria-labelledby="df-title df-desc" font-family="system-ui,Segoe UI,Arial,sans-serif" data-interactive="1" data-vd-start="end" data-vd-play="df-play" data-vd-play-label="Play: slide Q towards P" data-vd-steps="[[0, &quot;Differentiation from first principles.&quot;], [1, &quot;Chord from P(1, 1) to Q.&quot;], [2, &quot;Slide Q towards P: the chord gradient approaches 2.&quot;], [9, &quot;The tangent gradient is the derivative: dy/dx = 2x = 2.&quot;]]" data-vd-dur="14">
+<title id="df-title">From chord to tangent</title><desc id="df-desc">On y equals x squared, a chord joins P at 1, 1 to a point Q; as Q slides towards P the chord gradient falls from 4 through 3, 2.5 and 2.1 towards 2, the gradient of the tangent, which is the derivative 2x at x equals 1.</desc>
+<style>
+.vd-svg .part{cursor:pointer;transition:filter .15s}
+.vd-svg .part:hover,.vd-svg .part:focus{filter:brightness(1.06) drop-shadow(0 0 3px #2563eb)}
+.vd-svg .part.on{filter:drop-shadow(0 0 5px #2563eb) brightness(1.04)}
+.vd-svg .lbl text{font-size:17px;fill:#1f2937}
+.vd-svg .lbl line,.vd-svg .lbl polyline{stroke:#334155;stroke-width:1.3;fill:none}
+.vd-svg .lbl circle{fill:#334155}
+.vd-svg.hide-labels .lbl{opacity:0}
+.vd-svg.hide-labels .lbl.shown{opacity:1}
+.vd-svg .lbl.on text{fill:#1d4ed8;font-weight:600}
+.vd-svg .note{font-size:14px;fill:#475569;font-style:italic}
+.vd-svg .head{font-size:18px;font-weight:700;fill:#111827}
+@media (prefers-reduced-motion: reduce){.vd-svg .anim{display:none}}
+</style>
+<rect width="1100" height="560" fill="#ffffff"/>
+<g aria-hidden="true"><animate id="df-play" attributeName="opacity" from="1" to="1" dur="0.01s" begin="indefinite"/></g>
+<text class="head" x="30" y="34">Differentiation: from chord to tangent</text><text class="note" x="30" y="56">gradient of tangent = lim (h→0) [f(1 + h) − f(1)] / h</text>
+<rect x="120" y="80" width="540" height="440" fill="#fff"/><line x1="120.0" y1="80" x2="120.0" y2="520" stroke="#e5e7eb"/><text x="120.0" y="494.0" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">-1</text><line x1="237.4" y1="80" x2="237.4" y2="520" stroke="#e5e7eb"/><line x1="354.8" y1="80" x2="354.8" y2="520" stroke="#e5e7eb"/><text x="354.7826086956522" y="494.0" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">1</text><line x1="472.2" y1="80" x2="472.2" y2="520" stroke="#e5e7eb"/><text x="472.17391304347825" y="494.0" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">2</text><line x1="589.6" y1="80" x2="589.6" y2="520" stroke="#e5e7eb"/><text x="589.5652173913044" y="494.0" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">3</text><line x1="120" y1="520.0" x2="660" y2="520.0" stroke="#e5e7eb"/><text x="229.3913043478261" y="524.0" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">-1</text><line x1="120" y1="476.0" x2="660" y2="476.0" stroke="#e5e7eb"/><line x1="120" y1="432.0" x2="660" y2="432.0" stroke="#e5e7eb"/><text x="229.3913043478261" y="436.0" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">1</text><line x1="120" y1="388.0" x2="660" y2="388.0" stroke="#e5e7eb"/><text x="229.3913043478261" y="392.0" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">2</text><line x1="120" y1="344.0" x2="660" y2="344.0" stroke="#e5e7eb"/><text x="229.3913043478261" y="348.0" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">3</text><line x1="120" y1="300.0" x2="660" y2="300.0" stroke="#e5e7eb"/><text x="229.3913043478261" y="304.0" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">4</text><line x1="120" y1="256.0" x2="660" y2="256.0" stroke="#e5e7eb"/><text x="229.3913043478261" y="260.0" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">5</text><line x1="120" y1="212.0" x2="660" y2="212.0" stroke="#e5e7eb"/><text x="229.3913043478261" y="216.0" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">6</text><line x1="120" y1="168.0" x2="660" y2="168.0" stroke="#e5e7eb"/><text x="229.3913043478261" y="172.0" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">7</text><line x1="120" y1="124.0" x2="660" y2="124.0" stroke="#e5e7eb"/><text x="229.3913043478261" y="128.0" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">8</text><line x1="120" y1="80.0" x2="660" y2="80.0" stroke="#e5e7eb"/><text x="229.3913043478261" y="84.0" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">9</text><line x1="120" y1="476.0" x2="660" y2="476.0" stroke="#334155" stroke-width="2"/><line x1="237.4" y1="80" x2="237.4" y2="520" stroke="#334155" stroke-width="2"/><text x="674" y="481.0" text-anchor="start" font-size="14" font-weight="800" fill="#334155">x</text><text x="237.3913043478261" y="72" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">y</text>
+<g class="part" data-part="curve" data-name="y = x²" data-info="The curve whose gradient we want at the point P(1, 1)." tabindex="0" role="button" aria-label="y = x²"><polyline points="120.0,432.0 122.0,433.5 123.9,434.9 125.9,436.3 127.8,437.7 129.8,439.0 131.7,440.4 133.7,441.7 135.7,443.0 137.6,444.2 139.6,445.4 141.5,446.7 143.5,447.8 145.4,449.0 147.4,450.1 149.3,451.2 151.3,452.3 153.3,453.4 155.2,454.4 157.2,455.5 159.1,456.4 161.1,457.4 163.0,458.4 165.0,459.3 167.0,460.2 168.9,461.0 170.9,461.9 172.8,462.7 174.8,463.5 176.7,464.3 178.7,465.0 180.7,465.7 182.6,466.4 184.6,467.1 186.5,467.7 188.5,468.4 190.4,469.0 192.4,469.5 194.3,470.1 196.3,470.6 198.3,471.1 200.2,471.6 202.2,472.0 204.1,472.5 206.1,472.9 208.0,473.2 210.0,473.6 212.0,473.9 213.9,474.2 215.9,474.5 217.8,474.8 219.8,475.0 221.7,475.2 223.7,475.4 225.7,475.6 227.6,475.7 229.6,475.8 231.5,475.9 233.5,476.0 235.4,476.0 237.4,476.0 239.3,476.0 241.3,476.0 243.3,475.9 245.2,475.8 247.2,475.7 249.1,475.6 251.1,475.4 253.0,475.2 255.0,475.0 257.0,474.8 258.9,474.5 260.9,474.2 262.8,473.9 264.8,473.6 266.7,473.2 268.7,472.9 270.7,472.5 272.6,472.0 274.6,471.6 276.5,471.1 278.5,470.6 280.4,470.1 282.4,469.5 284.3,469.0 286.3,468.4 288.3,467.7 290.2,467.1 292.2,466.4 294.1,465.7 296.1,465.0 298.0,464.3 300.0,463.5 302.0,462.7 303.9,461.9 305.9,461.0 307.8,460.2 309.8,459.3 311.7,458.4 313.7,457.4 315.7,456.4 317.6,455.5 319.6,454.4 321.5,453.4 323.5,452.3 325.4,451.2 327.4,450.1 329.3,449.0 331.3,447.8 333.3,446.7 335.2,445.4 337.2,444.2 339.1,443.0 341.1,441.7 343.0,440.4 345.0,439.0 347.0,437.7 348.9,436.3 350.9,434.9 352.8,433.5 354.8,432.0 356.7,430.5 358.7,429.0 360.7,427.5 362.6,425.9 364.6,424.4 366.5,422.8 368.5,421.1 370.4,419.5 372.4,417.8 374.3,416.1 376.3,414.4 378.3,412.6 380.2,410.9 382.2,409.1 384.1,407.2 386.1,405.4 388.0,403.5 390.0,401.6 392.0,399.7 393.9,397.8 395.9,395.8 397.8,393.8 399.8,391.8 401.7,389.8 403.7,387.7 405.7,385.6 407.6,383.5 409.6,381.4 411.5,379.2 413.5,377.0 415.4,374.8 417.4,372.6 419.3,370.3 421.3,368.0 423.3,365.7 425.2,363.4 427.2,361.0 429.1,358.6 431.1,356.2 433.0,353.8 435.0,351.3 437.0,348.8 438.9,346.3 440.9,343.8 442.8,341.2 444.8,338.7 446.7,336.1 448.7,333.4 450.7,330.8 452.6,328.1 454.6,325.4 456.5,322.7 458.5,319.9 460.4,317.2 462.4,314.4 464.3,311.5 466.3,308.7 468.3,305.8 470.2,302.9 472.2,300.0 474.1,297.1 476.1,294.1 478.0,291.1 480.0,288.1 482.0,285.0 483.9,282.0 485.9,278.9 487.8,275.8 489.8,272.6 491.7,269.4 493.7,266.3 495.7,263.0 497.6,259.8 499.6,256.5 501.5,253.2 503.5,249.9 505.4,246.6 507.4,243.2 509.3,239.9 511.3,236.4 513.3,233.0 515.2,229.6 517.2,226.1 519.1,222.6 521.1,219.0 523.0,215.5 525.0,211.9 527.0,208.3 528.9,204.7 530.9,201.0 532.8,197.3 534.8,193.6 536.7,189.9 538.7,186.1 540.7,182.4 542.6,178.6 544.6,174.7 546.5,170.9 548.5,167.0 550.4,163.1 552.4,159.2 554.3,155.2 556.3,151.3 558.3,147.3 560.2,143.2 562.2,139.2 564.1,135.1 566.1,131.0 568.0,126.9 570.0,122.8 572.0,118.6 573.9,114.4 575.9,110.2 577.8,106.0 579.8,101.7 581.7,97.4 583.7,93.1 585.7,88.8 587.6,84.4 589.6,80.0" fill="none" stroke="#2563eb" stroke-width="5" /><circle cx="354.8" cy="432.0" r="8" fill="#111827"/><text x="342.7826086956522" y="424.0" text-anchor="end" font-size="16" font-weight="800" fill="#111827">P</text></g>
+<g class="part" data-part="chord" data-name="Chords" data-info="The gradient of the chord PQ is (y_Q − y_P)/(x_Q − x_P). As Q slides towards P this approaches the tangent gradient." tabindex="0" role="button" aria-label="Chords"><clipPath id="dfc"><rect x="120" y="80" width="540" height="440"/></clipPath><g clip-path="url(#dfc)"><path d="M 120.0 784.0 L 660.0 -25.6" fill="none" stroke="#f59e0b" stroke-width="4" ><animate attributeName="d" keyTimes="0.0000;0.1429;0.2500;0.3571;0.4643;0.5714;0.6429;1.0000" values="M 120.0 784.0 L 660.0 -25.6;M 120.0 784.0 L 660.0 -25.6;M 120.0 696.0 L 660.0 88.8;M 120.0 652.0 L 660.0 146.0;M 120.0 630.0 L 660.0 174.6;M 120.0 616.8 L 660.0 191.8;M 120.0 609.8 L 660.0 200.9;M 120.0 609.8 L 660.0 200.9" dur="14s" begin="df-play.begin+0s" fill="freeze"/></path></g><circle r="8" fill="#dc2626"><animate attributeName="cx" keyTimes="0.0000;0.1429;0.2500;0.3571;0.4643;0.5714;0.6429;1.0000" values="589.6;589.6;472.2;413.5;384.1;366.5;357.1;357.1" dur="14s" begin="df-play.begin+0s" fill="freeze"/><animate attributeName="cy" keyTimes="0.0000;0.1429;0.2500;0.3571;0.4643;0.5714;0.6429;1.0000" values="80.0;80.0;300.0;377.0;407.2;422.8;430.2;430.2" dur="14s" begin="df-play.begin+0s" fill="freeze"/></circle><rect x="720" y="100" width="340" height="250" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><text x="760" y="132" text-anchor="start" font-size="15" font-weight="700" fill="#475569" font-family="ui-monospace,Consolas,monospace">h</text><text x="900" y="132" text-anchor="start" font-size="15" font-weight="700" fill="#475569" font-family="ui-monospace,Consolas,monospace">gradient of PQ</text><g><animate attributeName="opacity" keyTimes="0.0000;0.1429;0.1643;1.0000" values="0;0;1;1" dur="14s" begin="df-play.begin+0s" fill="freeze"/><text x="760" y="166" text-anchor="start" font-size="16" font-weight="700" fill="#111827" font-family="ui-monospace,Consolas,monospace">2</text><text x="900" y="166" text-anchor="start" font-size="16" font-weight="700" fill="#b45309" font-family="ui-monospace,Consolas,monospace">4</text></g><g><animate attributeName="opacity" keyTimes="0.0000;0.2500;0.2714;1.0000" values="0;0;1;1" dur="14s" begin="df-play.begin+0s" fill="freeze"/><text x="760" y="196" text-anchor="start" font-size="16" font-weight="700" fill="#111827" font-family="ui-monospace,Consolas,monospace">1</text><text x="900" y="196" text-anchor="start" font-size="16" font-weight="700" fill="#b45309" font-family="ui-monospace,Consolas,monospace">3</text></g><g><animate attributeName="opacity" keyTimes="0.0000;0.3571;0.3786;1.0000" values="0;0;1;1" dur="14s" begin="df-play.begin+0s" fill="freeze"/><text x="760" y="226" text-anchor="start" font-size="16" font-weight="700" fill="#111827" font-family="ui-monospace,Consolas,monospace">0.5</text><text x="900" y="226" text-anchor="start" font-size="16" font-weight="700" fill="#b45309" font-family="ui-monospace,Consolas,monospace">2.5</text></g><g><animate attributeName="opacity" keyTimes="0.0000;0.4643;0.4857;1.0000" values="0;0;1;1" dur="14s" begin="df-play.begin+0s" fill="freeze"/><text x="760" y="256" text-anchor="start" font-size="16" font-weight="700" fill="#111827" font-family="ui-monospace,Consolas,monospace">0.25</text><text x="900" y="256" text-anchor="start" font-size="16" font-weight="700" fill="#b45309" font-family="ui-monospace,Consolas,monospace">2.25</text></g><g><animate attributeName="opacity" keyTimes="0.0000;0.5714;0.5929;1.0000" values="0;0;1;1" dur="14s" begin="df-play.begin+0s" fill="freeze"/><text x="760" y="286" text-anchor="start" font-size="16" font-weight="700" fill="#111827" font-family="ui-monospace,Consolas,monospace">0.1</text><text x="900" y="286" text-anchor="start" font-size="16" font-weight="700" fill="#b45309" font-family="ui-monospace,Consolas,monospace">2.1</text></g><g><animate attributeName="opacity" keyTimes="0.0000;0.6429;0.6643;1.0000" values="0;0;1;1" dur="14s" begin="df-play.begin+0s" fill="freeze"/><text x="760" y="316" text-anchor="start" font-size="16" font-weight="700" fill="#111827" font-family="ui-monospace,Consolas,monospace">0.01</text><text x="900" y="316" text-anchor="start" font-size="16" font-weight="700" fill="#b45309" font-family="ui-monospace,Consolas,monospace">2.01</text></g></g>
+<g class="part" data-part="tangent" data-name="Derivative" data-info="The limit is the gradient of the tangent: dy/dx = 2x, so at x = 1 the gradient is 2." tabindex="0" role="button" aria-label="Derivative"><g><animate attributeName="opacity" keyTimes="0.0000;0.6786;0.7000;1.0000" values="0;0;1;1" dur="14s" begin="df-play.begin+0s" fill="freeze"/><line x1="179" y1="564" x2="648" y2="212" stroke="#16a34a" stroke-width="4"/><rect x="720" y="380" width="340" height="100" rx="12" fill="#ecfdf5" stroke="#16a34a"/><text x="890" y="416" text-anchor="middle" font-size="18" font-weight="800" fill="#15803d">tangent gradient → 2</text><text x="890" y="450" text-anchor="middle" font-size="18" font-weight="800" fill="#15803d">y = x²  ⇒  dy/dx = 2x</text></g></g>
+</svg><figcaption>Figure 1 · From chord to tangent: the derivative.</figcaption><div class="credit">Diagram drawn for BSV Science</div></figure><figure class="wide"><img alt="Figure 2 · The tangent touches the curve at one point; its gradient is dy/dx." src="https://commons.wikimedia.org/wiki/Special:FilePath/Tangent-calculus.svg?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 2 · The tangent touches the curve at one point; its gradient is dy/dx.</figcaption><div class="credit">Image: The tangent touches the curve at one point; its gradient is dy/dx (author and licence on the file page), via <a href="https://commons.wikimedia.org/wiki/File:Tangent-calculus.svg" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q1. Differentiate y = 2x³ − 5x² + 4x − 7. <em>[2]</em></div><textarea data-save="q1_0" data-label="Q1"></textarea><details class="hint"><summary>Support hint</summary>Power rule term by term.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="1">Save step 1</button><span class="status" id="st1"></span><span class="muted small">This step: 2 marks</span></div><div class="feedback hidden" id="fb1"></div></div></section><section class="card" id="cbe-labs" style="border-left:8px solid #0f766e;background:#f0fdfa;color:#1f2937"><h2 style="margin-top:0">🧮 Maths lab for this lesson</h2><p>Investigate it yourself: change the numbers, collect results, draw the graph and explain the pattern.</p><p style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn" href="/simulations/trigheights/" style="display:inline-block;padding:8px 14px;border-radius:10px;background:#0f766e;color:#fff;text-decoration:none;font-weight:600">Trigonometry laboratory</a></p></section><section class="step" id="step2"><div class="stephead"><span class="chip">STEP 2 · EXPLORE</span><h2>Explore: tangents and normals</h2><span class="mins">10 – 22 min</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Tangent at (a, b): gradient m = dy/dx at x = a; equation y − b = m(x − a).</li><li>Normal: perpendicular to the tangent, gradient −1/m.</li></ul></div><figure class="wide"><img alt="Figure 3 · The gradient of a distance-time graph is the speed." src="https://commons.wikimedia.org/wiki/Special:FilePath/Distance-time_graph_example.svg?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 3 · The gradient of a distance-time graph is the speed.</figcaption><div class="credit">Image: The gradient of a distance-time graph is the speed (author and licence on the file page), via <a href="https://commons.wikimedia.org/wiki/File:Distance-time_graph_example.svg" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q2. Find the equation of the tangent to y = x² − 3x + 2 at the point (4, 6). <em>[3]</em></div><textarea data-save="q2_0" data-label="Q2"></textarea><details class="hint"><summary>Support hint</summary>Gradient at x = 4.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="2">Save step 2</button><span class="status" id="st2"></span><span class="muted small">This step: 3 marks</span></div><div class="feedback hidden" id="fb2"></div></div></section><section class="step" id="step3"><div class="stephead"><span class="chip">STEP 3 · TEST</span><h2>Test: stationary points</h2><span class="mins">22 – 35 min</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Set dy/dx = 0 and solve.</li><li>Classify: d²y/dx² < 0 → maximum; > 0 → minimum. Or check the sign of dy/dx either side.</li></ul></div><figure class="wide"><img alt="Figure 4 · The turning point of a parabola is a stationary point." src="https://commons.wikimedia.org/wiki/Special:FilePath/Quadratic function graph key values.svg?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 4 · The turning point of a parabola is a stationary point.</figcaption><div class="credit">Image: The turning point of a parabola is a stationary point · Cmglee, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:Quadratic function graph key values.svg" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q3. Find and classify the stationary points of y = x³ − 3x² − 9x + 5. <em>[3]</em></div><textarea data-save="q3_0" data-label="Q3"></textarea><details class="hint"><summary>Support hint</summary>Factorise 3(x² − 2x − 3).</details></div><div class="q"><div class="ql">Q4. 📐 Sketch y = x² and draw the tangent at x = 1. Measure its gradient from your drawing, then find the exact gradient by differentiating and give the equation of the tangent. <em>[4]</em></div><textarea data-save="q3_1" data-label="Q4" data-draw="geo"></textarea><details class="hint"><summary>Support hint</summary>A tangent touches the curve at one point. Pick two points far apart on your tangent line to measure its gradient.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="3">Save step 3</button><span class="status" id="st3"></span><span class="muted small">This step: 7 marks</span></div><div class="feedback hidden" id="fb3"></div></div></section><section class="step" id="step4"><div class="stephead"><span class="chip">STEP 4 · EXPLAIN</span><h2>Explain: optimisation and kinematics</h2><span class="mins">35 – 48 min</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Write the quantity to optimise in one variable, differentiate, set to zero, check it is a max or min.</li><li>Displacement s(t): velocity v = ds/dt; acceleration a = dv/dt.</li></ul></div><figure class="wide"><img alt="Figure 5 · Velocity is the rate of change of displacement." src="https://commons.wikimedia.org/wiki/Special:FilePath/Velocity-time graph example.png?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 5 · Velocity is the rate of change of displacement.</figcaption><div class="credit">Image: Velocity is the rate of change of displacement (author and licence on the file page), via <a href="https://commons.wikimedia.org/wiki/File:Velocity-time graph example.png" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q5. Solve the hook: the pen has width x m (two sides) and length 100 − 2x m along the wall. Find the maximum area. <em>[3]</em></div><textarea data-save="q4_0" data-label="Q5"></textarea><details class="hint"><summary>Support hint</summary>A = x(100 − 2x).</details></div><div class="q"><div class="ql">Q6. A particle moves with s = t³ − 6t² + 9t metres. Find when it is momentarily at rest. <em>[2]</em></div><textarea data-save="q4_1" data-label="Q6"></textarea><details class="hint"><summary>Support hint</summary>v = 0.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="4">Save step 4</button><span class="status" id="st4"></span><span class="muted small">This step: 5 marks</span></div><div class="feedback hidden" id="fb4"></div></div></section><section class="step" id="step5"><div class="stephead"><span class="chip">STEP 5 · CHALLENGE</span><h2>Challenge: an open box</h2><span class="mins">48 – 55 min</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Optimise a volume.</li></ul></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q7. Squares of side x cm are cut from the corners of a 30 cm by 30 cm card to make an open box, V = x(30 − 2x)². Find x for maximum volume. <em>[3]</em></div><textarea data-save="q5_0" data-label="Q7"></textarea><details class="hint"><summary>Support hint</summary>Expand: V = 900x − 120x² + 4x³.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="5">Save step 5</button><span class="status" id="st5"></span><span class="muted small">This step: 3 marks</span></div><div class="feedback hidden" id="fb5"></div></div></section><section class="step" id="step6"><div class="stephead"><span class="chip">STEP 6 · REFLECT</span><h2>Content check</h2><span class="mins">5 min</span></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Exit ticket. What is true of dy/dx at a stationary point? <em>not marked</em></div><textarea data-save="q6_0" data-label="Exit ticket"></textarea></div><h3>Tick, half-tick or cross each statement (not marked)</h3><div class="tl"><span><b class="tl-code">4.1</b> I can differentiate polynomials.</span><span class="btns"><label class="g"><input type="radio" name="cc0" value="tick" data-save="cc0"><span>✓</span></label><label class="a"><input type="radio" name="cc0" value="half" data-save="cc0"><span>½</span></label><label class="r"><input type="radio" name="cc0" value="cross" data-save="cc0"><span>✗</span></label></span></div><div class="tl"><span><b class="tl-code">4.1</b> I can find tangents, normals and stationary points.</span><span class="btns"><label class="g"><input type="radio" name="cc1" value="tick" data-save="cc1"><span>✓</span></label><label class="a"><input type="radio" name="cc1" value="half" data-save="cc1"><span>½</span></label><label class="r"><input type="radio" name="cc1" value="cross" data-save="cc1"><span>✗</span></label></span></div><div class="tl"><span><b class="tl-code">4.1</b> I can solve optimisation and motion problems.</span><span class="btns"><label class="g"><input type="radio" name="cc2" value="tick" data-save="cc2"><span>✓</span></label><label class="a"><input type="radio" name="cc2" value="half" data-save="cc2"><span>½</span></label><label class="r"><input type="radio" name="cc2" value="cross" data-save="cc2"><span>✗</span></label></span></div><div class="q"><div class="ql">Anything not ticked is your revision list. Which will you revise first, and how?</div><textarea data-save="s6rev" data-label="Revision plan"></textarea></div><div class="q"><div class="ql">One question you still have</div><textarea data-save="s6q" data-label="Question"></textarea></div><div class="row"><button type="button" data-step="6">Save step 6</button><span class="status" id="st6"></span><span class="muted small"></span></div><div class="feedback hidden" id="fb6"></div></div></section><section class="card" id="lv-exam" style="border-left:8px solid #15803d;background:#f0fdf4;color:#1f2937"><h3 style="margin:0 0 6px">📝 Exam-style questions</h3><p style="margin:0 0 10px">3 questions, 5 marks, written in the style of the Kenyan Senior School (KCSE, CBE) assessments for this lesson. Answer them after the six steps. You get detailed feedback on every answer when you submit.</p><a class="btnlink" style="background:#15803d;color:#fff" href="/quizzes/#a397125e-f06e-57ee-909b-5a89ddd4a154">Open the exam-style questions</a></section></main><footer>Notes by BioScienceVista, written for the KICD Senior School curriculum design, Grade 12 Core Mathematics. Images from Wikimedia Commons (credited under each image). Videos open on YouTube.<br>Prepared by BioScienceVista • Kenya CBE Senior School · Grade 12 Core Mathematics</footer></div>
+<div class="totalbar" id="totalbar">Marked so far: 0 / 20</div>
+<script>var SB_URL = 'https://syfwkraeylsvkavfmiha.supabase.co', SB_KEY = 'sb_publishable_Tm8gdqIuBo1DvcGcpZ8P1Q_L6jyh8y9';
+(function(){
+  var K='bv-reading';
+  function load(){try{return JSON.parse(localStorage.getItem(K))||{};}catch(e){return {};}}
+  function save(o){try{localStorage.setItem(K,JSON.stringify(o));}catch(e){}}
+  var st=load();
+  function apply(){
+    var b=document.body;
+    b.classList.toggle('a11y-big',!!st.big); b.classList.toggle('a11y-dys',!!st.dys); b.classList.toggle('a11y-hc',!!st.hc);
+    document.querySelectorAll('[data-a11y]').forEach(function(x){x.setAttribute('aria-pressed',String(!!st[x.getAttribute('data-a11y')]));});
+  }
+  document.querySelectorAll('[data-a11y]').forEach(function(x){
+    x.addEventListener('click',function(){var k=x.getAttribute('data-a11y'); st[k]=!st[k]; save(st); apply();});
+  });
+  document.querySelectorAll('textarea[data-label]').forEach(function(t){ if(!t.getAttribute('aria-label')) t.setAttribute('aria-label', t.getAttribute('data-label')); });
+  document.querySelectorAll('.stepnotes').forEach(function(c){
+    var b=document.createElement('button'); b.type='button'; b.className='say'; b.setAttribute('aria-label','Read these notes aloud'); b.textContent='🔊';
+    c.insertBefore(b, c.firstChild);
+  });
+  apply();
+})();
+
+var SPEC = {"id": "CBE12-MATHS-L13", "total": 20, "marks": {"1": [{"kind": "text", "id": "q1_0", "q": "Q1", "max": 2, "pts": [["6x²", "6x"], ["10x", "4"]], "tips": ["Power rule term by term."]}], "2": [{"kind": "text", "id": "q2_0", "q": "Q2", "max": 3, "pts": [["2x − 3", "2x"], ["= 5", "gradient 5", "m = 5"], ["5x − 14", "y = 5x"]], "tips": ["Gradient at x = 4."]}], "3": [{"kind": "text", "id": "q3_0", "q": "Q3", "max": 3, "pts": [["3x² − 6x − 9", "3x²"], ["x = 3", "(x − 3)"], ["maximum", "minimum"]], "tips": ["Factorise 3(x² − 2x − 3)."]}, {"kind": "text", "id": "q3_1", "q": "Q4", "max": 4, "pts": [["tangent"], ["2"], ["2x", "dy/dx"], ["y = 2x − 1", "y=2x-1", "y = 2x - 1"]], "tips": ["A tangent touches the curve at one point. Pick two points far apart on your tangent line to measure its gradient."]}], "4": [{"kind": "text", "id": "q4_0", "q": "Q5", "max": 3, "pts": [["100x − 2x²", "100 − 4x"], ["x = 25", "25 m"], ["1250"]], "tips": ["A = x(100 − 2x)."]}, {"kind": "text", "id": "q4_1", "q": "Q6", "max": 2, "pts": [["3t² − 12t", "3t²"], ["t = 1", "1 s"]], "tips": ["v = 0."]}], "5": [{"kind": "text", "id": "q5_0", "q": "Q7", "max": 3, "pts": [["12x²", "900 − 240x", "(30 − 2x)"], ["x = 5", "5 cm"], ["2000"]], "tips": ["Expand: V = 900x − 120x² + 4x³."]}]}, "models": {"1": [["Q1", "dy/dx = 6x² [1] − 10x + 4 [1]."]], "2": [["Q2", "dy/dx = 2x − 3 [1]; at x = 4, m = 5 [1]; y − 6 = 5(x − 4), so y = 5x − 14 [1]."]], "3": [["Q3", "dy/dx = 3x² − 6x − 9 = 3(x − 3)(x + 1) [1]; stationary at x = 3 and x = −1 [1]; d²y/dx² = 6x − 6: at x = 3 it is 12 > 0 (minimum, y = −22), at x = −1 it is −12 < 0 (maximum, y = 10) [1]."], ["Q4", "Tangent drawn touching at (1, 1) [1]; gradient about 2 [1]; dy/dx = 2x, so 2 at x = 1 [1]; tangent y = 2x − 1 [1]."]], "4": [["Q5", "A = 100x − 2x², dA/dx = 100 − 4x [1]; = 0 when x = 25 m [1]; the pen is 25 m by 50 m with area 1250 m² [1]."], ["Q6", "v = 3t² − 12t + 9 = 3(t − 1)(t − 3) [1]; at rest when t = 1 s or t = 3 s [1]."]], "5": [["Q7", "dV/dx = 900 − 240x + 12x² [1]; = 0 gives x² − 20x + 75 = 0, (x − 5)(x − 15) = 0, so x = 5 cm (x = 15 gives no box) [1]; V = 5 × 20² = 2000 cm³ [1]."]], "6": [["Exit ticket", "dy/dx = 0."]]}};
+var LESSON_ID = SPEC.id, TOTAL_MAX = SPEC.total;
+var FORM = { url: '',
+  lesson: 'entry.278587299', name: 'entry.1904342126', cls: 'entry.386386694', step: 'entry.221444120', answers: 'entry.1787489026' };
+var KEY = LESSON_ID + ':';
+var store = { get: function (k) { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} } };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function norm(s) { return ' ' + String(s || '').toLowerCase().replace(/α/g, ' alpha ').replace(/β/g, ' beta ').replace(/δ\s*[−–-]/g, ' partial negative ').replace(/δ\s*\+/g, ' partial positive ').replace(/₂/g, '2').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+function hit(t, alt) { return alt.split('+').every(function (p) { var core = norm(p).trim(); return t.indexOf(' ' + core + (/\s$/.test(p) ? ' ' : '')) >= 0; }); }
+
+/* read-aloud for notes (UDL) */
+document.querySelectorAll('button.say').forEach(function (b) {
+  if (!('speechSynthesis' in window)) { b.remove(); return; }
+  b.addEventListener('click', function () {
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+    var t = b.parentNode.cloneNode(true); t.querySelectorAll('button').forEach(function (x) { x.remove(); });
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/\s+/g, ' ')); u.rate = 0.95; speechSynthesis.speak(u);
+  });
+});
+
+/* drafts */
+var draft = store.get('draft') || {};
+document.querySelectorAll('[data-save]').forEach(function (inp) {
+  var k = inp.getAttribute('data-save');
+  if (inp.type === 'radio') { if (draft[k] === inp.value) inp.checked = true; } else if (draft[k] != null) inp.value = draft[k];
+  function keep() { if (inp.type !== 'radio' || inp.checked) { draft[k] = inp.value; store.set('draft', draft); } }
+  inp.addEventListener('change', keep); inp.addEventListener('input', keep);
+});
+var who = store.get('who') || {}, nameEl = document.getElementById('sname'), clsEl = document.getElementById('scls');
+nameEl.value = who.name || ''; clsEl.value = who.cls || "Grade 12";
+[nameEl, clsEl].forEach(function (x) { x.addEventListener('input', function () { store.set('who', { name: nameEl.value, cls: clsEl.value }); }); });
+function val(k) { var e = document.querySelector('[data-save="' + k + '"]:not([type=radio])') || document.querySelector('[data-save="' + k + '"]:checked'); return e ? e.value : ''; }
+
+/* marking */
+function mark(n) {
+  var items = SPEC.marks[n]; if (!items) return null;
+  var out = [], missing = 0;
+  items.forEach(function (it) {
+    if (it.kind === 'text') {
+      var raw = val(it.id); if (raw.trim().length < 3) missing++;
+      var t = norm(raw), got = 0, tips = [];
+      it.pts.forEach(function (alts, i) {
+        if (alts.some(function (a) { return hit(t, a); })) got++; else if (it.tips[i] && !it.ms) tips.push(it.tips[i]);
+      });
+      got = Math.min(got, it.max); if (got >= it.max) tips = [];
+      if (it.ms && got < it.max) tips.push('Compare your answer with the mark scheme below.');
+      out.push({ q: it.q, got: got, max: it.max, tip: tips.join(' ') });
+    } else if (it.kind === 'mcq') {
+      var v = val(it.id); if (!v) missing++;
+      out.push({ q: it.q, got: v === it.ans ? 1 : 0, max: 1, tip: v === it.ans ? '' : 'Check the model answer below and why the other options are wrong.' });
+    } else if (it.kind === 'choice') {
+      var right = 0;
+      for (var ci = 0; ci < it.n; ci++) { var cv = val(it.id + '_' + ci); if (!cv) missing++; if (cv === it.ans[ci]) right++; }
+      var g = right === it.n ? it.max : Math.min(it.max - 1, Math.floor(right * it.max / it.n));
+      out.push({ q: it.q, got: g, max: it.max, tip: g < it.max ? it.tip + ' (' + right + ' of ' + it.n + ' right)' : '' });
+    } else if (it.kind === 'rows') {
+      var okr = 0, bad = [];
+      it.rows.forEach(function (row, ri) {
+        var good = true;
+        (row.sel || []).forEach(function (ans, si) { var x = val(it.id + '_r' + ri + '_s' + si); if (!x) missing++; if (x !== ans) good = false; });
+        if (row.pts && row.pts.length) { var raw = val(it.id + '_r' + ri + '_t'); if (raw.trim().length < 3) missing++;
+          var tt = norm(raw); row.pts.forEach(function (alts) { if (!alts.some(function (a) { return hit(tt, a); })) good = false; }); }
+        if (good) okr++; else bad.push(row.label);
+      });
+      out.push({ q: it.q, got: okr, max: it.rows.length, tip: bad.length ? it.tip + ' Check: ' + bad.join(', ') + '.' : '' });
+    } else if (it.kind === 'sort') {
+      var ok = 0, wrong = [];
+      for (var r = 0; r < it.rows; r++) {
+        var all = true;
+        for (var c = 0; c < it.cols; c++) { var x = val('sort' + r + '_' + c); if (!x) missing++; if (it.ans[r][c].indexOf(x) < 0) all = false; }
+        if (all) ok++; else wrong.push(r + 1);
+      }
+      out.push({ q: 'Table', got: ok, max: it.rows, tip: wrong.length ? 'Check row' + (wrong.length > 1 ? 's ' : ' ') + wrong.join(', ') + ' against the notes, then correct it in your book.' : '' });
+    }
+  });
+  var m = { score: 0, max: 0, items: out, missing: missing };
+  out.forEach(function (i) { m.score += i.got; m.max += i.max; });
+  return m;
+}
+var marks = store.get('marks') || {};
+function total() { var s = 0; Object.keys(marks).forEach(function (k) { s += marks[k].score; }); return s; }
+function lead(m) { var p = m.max ? m.score / m.max : 0; return p === 1 ? 'Excellent: full marks.' : p >= 0.6 ? 'Good work. To reach full marks:' : p > 0 ? 'A start. To improve:' : 'Not there yet. Use these to improve:'; }
+function tipsOf(m) { var t = []; m.items.forEach(function (it) { if (it.tip) t.push(it.q + ': ' + it.tip); }); return t; }
+function modelsHtml(n) {
+  var md = SPEC.models[n]; if (!md || !md.length) return '';
+  return '<details class="model" open><summary><b>Model answers: check your work and correct it in your book</b></summary><ul>' +
+    md.map(function (x) { return '<li><b>' + esc(x[0]) + '</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ul></details>';
+}
+function show(n, m) {
+  var box = document.getElementById('fb' + n);
+  if (!m) { box.innerHTML = '<h4>Saved</h4><div>This step is not marked. Well done for completing it.</div>' + modelsHtml(n); box.classList.remove('hidden'); return; }
+  var tips = tipsOf(m);
+  box.innerHTML = '<h4>Marked: ' + m.score + ' / ' + m.max + '</h4><div>' + esc(lead(m)) + '</div>' +
+    (tips.length ? '<ul>' + tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    '<div class="small">' + m.items.map(function (it) { return it.q + ': ' + it.got + '/' + it.max; }).join(' · ') + '</div>' +
+    modelsHtml(n) + '<div class="small">This mark is locked. Your teacher checks every mark and may adjust it.</div>';
+  box.classList.remove('hidden');
+}
+function bar() { document.getElementById('totalbar').textContent = 'Marked so far: ' + total() + ' / ' + TOTAL_MAX; }
+Object.keys(marks).forEach(function (n) { show(Number(n), marks[n]); }); bar();
+
+/* progress dots */
+var saved = store.get('saved') || {};
+['Question', 'Explore', 'Test', 'Explain', 'Challenge', 'Reflect'].forEach(function (s, i) {
+  document.getElementById('dots').insertAdjacentHTML('beforeend', '<a class="dot" id="dot' + (i + 1) + '" href="#step' + (i + 1) + '"><span></span>' + (i + 1) + ' ' + s + '</a>'); });
+function paint() { for (var i = 1; i <= 6; i++) document.getElementById('dot' + i).classList.toggle('done', !!saved[i]); }
+paint();
+
+/* save and send */
+document.querySelectorAll('button[data-step]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var n = Number(btn.getAttribute('data-step')), st = document.getElementById('st' + n);
+    var name = nameEl.value.trim(), cls = clsEl.value.trim();
+    if (!name || !cls) { st.className = 'status err'; st.textContent = 'Type your name and class at the top first.'; nameEl.focus(); return; }
+    var m = mark(n);
+    if (m && !marks[n] && m.missing) { st.className = 'status err'; st.textContent = 'Answer every question in this step first (' + m.missing + ' still empty). Your first save is the mark that counts.'; return; }
+    if (m && !marks[n]) { delete m.missing; marks[n] = m; store.set('marks', marks); }
+    show(n, m ? marks[n] : null); bar();
+    var parts = [], sec = document.getElementById('step' + n);
+    sec.querySelectorAll('select[data-save]').length && parts.push('Table: ' + Array.prototype.map.call(sec.querySelectorAll('tr'), function (tr) {
+      var s = tr.querySelectorAll('select'); return s.length ? Array.prototype.map.call(s, function (x) { return x.value || '-'; }).join('/') : null; }).filter(Boolean).join('; '));
+    sec.querySelectorAll('.opts').forEach(function (o, i) { var c = o.querySelector('input:checked'); parts.push(o.parentNode.querySelector('b').textContent.split(' ')[0] + ': ' + (c ? c.value : '-')); });
+    var fmt = sec.querySelector('[name^=fmt]:checked'); if (fmt) parts.push('Format: ' + fmt.value);
+    if (n === 6) parts.push('Confidence: ' + Array.prototype.map.call(sec.querySelectorAll('.tl'), function (r, i) { return 'O' + (i + 1) + '=' + (val('ob' + i) || '-'); }).join(', '));
+    sec.querySelectorAll('textarea').forEach(function (t) { parts.push(t.getAttribute('data-label') + ': ' + (t.value.trim() || '-').replace(/\s*\n\s*/g, ' / ')); });
+    var fb = Object.keys(marks).sort().map(function (s) { var t = tipsOf(marks[s]); return 'Step ' + s + ' (' + marks[s].score + '/' + marks[s].max + '): ' + lead(marks[s]) + (t.length ? ' ' + t.join(' ') : ''); });
+    var line = '[AUTO A=' + total() + ' TOTAL=' + total() + '/' + TOTAL_MAX + (marks[n] ? ' THIS=' + marks[n].score + '/' + marks[n].max : '') + '] ' + parts.join('  ‖  ') + '  ‖  Feedback: ' + (fb.length ? fb.join(' | ') : 'no marked steps yet.');
+    var body = new URLSearchParams();
+    body.append(FORM.lesson, LESSON_ID); body.append(FORM.name, name); body.append(FORM.cls, cls); body.append(FORM.step, String(n)); body.append(FORM.answers, line);
+    btn.disabled = true; st.className = 'status'; st.textContent = 'Saving...';
+    var time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    fetch(SB_URL + '/rest/v1/lesson_work', { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify({ lesson: LESSON_ID, student_name: name, class_name: cls, step: n, answers: line }) }).then(function (r) { if (!r.ok) throw new Error('save failed'); })
+      .then(function () { btn.disabled = false; st.className = 'status ok'; st.textContent = (marks[n] ? 'Marked and sent' : 'Sent') + ' to your teacher at ' + time; saved[n] = 1; store.set('saved', saved); paint(); })
+      .catch(function () { btn.disabled = false; st.className = 'status err'; st.textContent = 'Not sent. Check your internet and press Save again.'; });
+  });
+});
+</script>
+<script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script><script src="/assets/sb-lesson.js?v=91ade111"></script><script src="/assets/tasktimer.js?v=91ade111" data-auto="lesson"></script>
+<script src="/kit/autosave.js"></script>
+<script src="/kit/download.js"></script>
+<script src="/assets/i18n.js?v=91ade111"></script>
+<script src="/assets/readopts.js?v=91ade111"></script>
+<script src="/assets/listen.js?v=91ade111" defer></script>
+<script src="/assets/toolsdock.js?v=91ade111" defer></script>
+<script src="/assets/helpdock.js?help=1&v=91ade111" defer></script>
+<script src="/assets/support-chat.js?v=91ade111" defer></script>
+<script>window.BV_LESSON = {"path": "cbe12-maths-13", "title": "Gradients, tangents and stationary points", "course": "cbe12-maths", "courseName": "Grade 12 Core Mathematics", "subject": "Mathematics", "curriculum": "Kenya CBE", "unit": "Sub-strand 4.1 Differentiation II", "topic": "4.1"};</script><script src="/assets/notebook.js?v=91ade111" defer></script>
+<script src="/assets/lesson-feedback.js?v=91ade111" defer></script>
+<script src="/assets/stuck.js?v=91ade111" defer></script>
+<link rel="stylesheet" href="/assets/sixstep.css?v=91ade111"><script src="/assets/sixstep.js?v=91ade111" defer></script>
+<script src="/assets/diagram.js?v=91ade111" defer></script>
+<script src="/assets/shade.js?v=91ade111" defer></script>
+<script src="/assets/qtools.js?v=91ade111" defer></script>
+<script src="/assets/lessonplus.js?v=91ade111" defer></script>
+<script src="/assets/imgsim.js?v=91ade111" defer></script>
+<script src="/assets/lvideo.js?v=91ade111" defer></script>
+<script src="/assets/lesson-tools.js?v=91ade111"></script>
+<script type="application/json" id="bv-defs">{"derivative": {"d": "The gradient of a curve at any point, found by differentiating."}, "gradient function": {"d": "A function that gives the gradient of a curve at any point (the derivative)."}, "tangent": {"d": "A straight line that touches a curve at one point without cutting across it."}, "normal": {"d": "A line drawn at right angles (90°) to a surface, where a ray hits it."}, "stationary point": {"d": "A point on a curve where the gradient is zero."}, "turning point": {"d": "A point on a curve where it changes from going up to going down, or the other way."}, "maximum": {"d": "The highest value or highest point."}, "minimum": {"d": "The lowest value or lowest point."}, "second derivative": {"d": "The derivative of the derivative; it shows how the gradient is changing."}, "rate of change": {"d": "How fast one quantity changes compared with another; the gradient."}, "velocity": {"d": "Speed in a given direction."}, "acceleration": {"d": "The rate of change of velocity: change in velocity ÷ time taken, measured in m/s²."}}</script></body></html>

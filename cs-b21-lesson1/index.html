@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en"><head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><style id="bv-mobile">img,video,iframe,canvas,svg{max-width:100%}img,video{height:auto}select,input,textarea{max-width:100%}h1,h2,h3,h4{overflow-wrap:anywhere;white-space:normal}pre{white-space:pre-wrap;overflow-x:auto}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}html,body{overflow-x:clip}}html body .notes>.say,html body button.say{position:static!important;float:right;margin:0 0 6px 10px!important;padding:2px 7px!important;font-size:.85rem!important;line-height:1.3!important;box-shadow:none!important}.totalbar{padding:3px 12px!important;font-size:.8rem!important}body{padding-bottom:64px}html body #dlkit-btn,html body #dlkit-pdf,html body #bvdock-btn{font-size:0!important;max-width:38px!important;width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;left:auto!important;right:calc(10px + env(safe-area-inset-right,0px))!important;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)!important}#dlkit-btn:hover,#dlkit-pdf:hover,#bvdock-btn:hover,#dlkit-btn:focus-visible,#dlkit-pdf:focus-visible,#bvdock-btn:focus-visible{opacity:1}html body #dlkit-btn{bottom:calc(44px + env(safe-area-inset-bottom,0px))!important}html body #dlkit-pdf{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}html body #bvdock-btn{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}#dlkit-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /%3E %3Cpath d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /%3E %3Cpath d="M7 3v4a1 1 0 0 0 1 1h7" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-pdf::before{content:"PDF";font:700 11px/1 system-ui,Arial,sans-serif}#bvdock-btn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M3 3v16a2 2 0 0 0 2 2h16" /%3E %3Cpath d="m19 9-5 5-4-4-3 3" /%3E%3C/svg%3E') center/contain no-repeat}#dlkit-toast{bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}html body nav.a11y{display:grid!important;grid-template-columns:max-content repeat(3,max-content);gap:8px;align-items:stretch;justify-content:start;margin:0 0 14px!important}html body nav.a11y>span{align-self:center}html body nav.a11y>span{margin:0 4px 0 0!important;font-size:.95rem}html body nav.a11y button{position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:0!important;padding:6px 14px!important;font-size:.9rem!important;line-height:1.2;text-align:center;white-space:nowrap;border-radius:10px!important;border:2px solid #1f2937!important}html body nav.a11y button::before{font:700 .85rem/1 system-ui,Arial,sans-serif;display:inline-block;min-width:1.4em}nav.a11y button[data-a11y=big]::before{content:"A+"}nav.a11y button[data-a11y=dys]::before{content:"Aa"}nav.a11y button[data-a11y=hc]::before{content:"";width:14px;height:14px;min-width:0!important;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}body.a11y-hc nav.a11y button,html.a11y-hc nav.a11y button{border-color:#fff!important}nav.a11y button[aria-pressed=true]{padding-right:24px!important}nav.a11y button[aria-pressed=true]::after{content:"✓";font-weight:700;position:absolute;top:3px;right:7px;font-size:.8rem}@media (max-width:640px){html body nav.a11y{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;width:100%}html body nav.a11y>span{grid-column:1/-1}html body nav.a11y button{width:100%}html body nav.a11y button{flex-direction:column;gap:2px;white-space:normal;padding:6px 4px!important;font-size:.8rem!important;min-height:56px}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2.1.1 Variables and data types · BioScienceVista</title><script>/* low-data mode (28 Nov 2026): smaller pictures on this device */
+(function(){try{if(localStorage.getItem('bv-lowdata')!=='1')return;}catch(e){return;}document.documentElement.classList.add('bv-lowdata');
+function small(i){var s=i.getAttribute('src')||'';if(/[?&]width=\d+/.test(s)){var n=s.replace(/([?&]width=)\d+/,'$1420');if(n!==s)i.setAttribute('src',n);}i.setAttribute('loading','lazy');i.setAttribute('decoding','async');}
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==='IMG')small(n);else if(n.querySelectorAll)n.querySelectorAll('img').forEach(small);});});}).observe(document.documentElement,{childList:true,subtree:true});})();</script><style>
+
+:root{--bg:#f6f8f6;--card:#ffffff;--ink:#1f2a24;--muted:#5d6b62;--green:#1b6b3a;--green2:#2e8b57;--tint:#e8f3ec;--amber:#fff4d6;--amberline:#c98a00;--line:#d5e0d8;--red:#b03a2e;--focus:#2e86ab}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}}
+:root[data-theme="dark"]{--bg:#111714;--card:#1a221d;--ink:#e6efe9;--muted:#9fb0a5;--green:#5fbf83;--green2:#7fd19b;--tint:#203028;--amber:#3a3220;--amberline:#d9a641;--line:#2f3d34;--red:#e7786c;--focus:#7cc3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header.hero{background:var(--green);color:#fff;border-radius:14px;padding:22px 22px 18px}
+:root[data-theme="dark"] header.hero{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) header.hero{color:#0d1510}}
+.hero h1{margin:0 0 4px;font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.2}
+.hero .meta{opacity:.9;font-size:.9rem}
+.hero .big{margin-top:12px;font-size:1.1rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.signin{display:grid;grid-template-columns:1fr 140px;gap:10px}
+@media(max-width:520px){.signin{grid-template-columns:1fr}}
+label.f{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+.dots{display:flex;gap:6px}
+.dot{flex:1;text-align:center;font-size:.72rem;color:var(--muted);text-decoration:none}
+.dot span{display:block;height:8px;border-radius:5px;background:var(--line);margin-bottom:4px}
+.dot.done span{background:var(--green2)}
+.dot.done{color:var(--green);font-weight:600}
+.step{scroll-margin-top:70px}
+.stephead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.8rem;letter-spacing:.04em}
+:root[data-theme="dark"] .chip{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .chip{color:#0d1510}}
+.stephead h2{margin:0;font-size:1.3rem}
+.mins{color:var(--muted);font-size:.85rem}
+.notes{background:var(--tint);border-color:transparent}
+.notes h3,.task h3{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:3px 0}
+.withqr{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.qr{text-align:center;font-size:.75rem;color:var(--muted);max-width:120px}
+.qr img{width:96px;height:96px;background:#fff;padding:4px;border-radius:6px}
+figure{margin:14px 0 0;text-align:center}
+figure img{max-width:100%;border-radius:8px}
+figcaption{font-size:.85rem;color:var(--muted);font-style:italic}
+.credit{font-size:.72rem;color:var(--muted)}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.choices label{border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--card)}
+.choices input{accent-color:var(--green)}
+ol.method{padding-left:22px;margin:6px 0}
+.safety{border-left:0;background:color-mix(in srgb,var(--red) 10%,var(--card));border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.safety b{color:var(--red)}
+.task{border:2px solid var(--green)}
+.q{margin:12px 0}
+.q .ql{font-weight:600;margin-bottom:4px}
+.q .ql em{font-style:normal;color:var(--muted);font-weight:400;font-size:.8rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:var(--tint)}
+td input{min-width:52px;text-align:center;padding:6px 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;background:var(--green);color:#fff;font-weight:600}
+:root[data-theme="dark"] button{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) button{color:#0d1510}}
+button.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+button[disabled]{opacity:.6;cursor:wait}
+.status{font-size:.88rem;color:var(--muted)}
+.status.ok{color:var(--green);font-weight:600}
+.status.err{color:var(--red);font-weight:600}
+canvas{width:100%;max-width:640px;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:10px}
+footer{color:var(--muted);font-size:.78rem;margin:30px 0 40px}
+footer a{color:var(--green)}
+.banner{background:var(--amber);border:1px solid var(--amberline);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+.hidden{display:none}
+.simcard h3{margin:0 0 2px;font-size:1.05rem;color:var(--green)}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:10px}
+@media(max-width:700px){.simgrid{grid-template-columns:1fr}}
+.ctrl{margin:8px 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--green)}
+.ctrl select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.readout div{background:var(--tint);border-radius:8px;padding:8px;text-align:center}
+.readout b{display:block;font-size:1.35rem;color:var(--green);font-variant-numeric:tabular-nums}
+.readout span{font-size:.75rem;color:var(--muted)}
+#simcanvas{width:100%;margin-top:0;aspect-ratio:4/3}
+#simgraph{width:100%;max-width:none}
+.simtable td,.simtable th{font-variant-numeric:tabular-nums}
+.simtable td.mean{font-weight:700;color:var(--green)}
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .tip{color:var(--ink)}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.x{background:none;color:var(--muted);padding:2px 8px;border:1px solid var(--line);font-weight:400}
+
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--tint);border:1px solid var(--line)}
+.feedback h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+.feedback ul{margin:4px 0 0;padding-left:20px}
+.feedback li{margin:4px 0}
+.feedback .got{color:var(--green);font-weight:700}
+.feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
+.cards{display:grid;gap:8px;margin-top:8px}
+.cardrow{display:grid;grid-template-columns:44px 1fr 110px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.cardrow b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;align-items:center;justify-content:center}
+:root[data-theme="dark"] .cardrow b{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .cardrow b{color:#0d1510}}
+.cardrow select,.sel{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.9rem}
+.chain span.link{background:var(--tint);border-radius:8px;padding:4px 8px}
+.quiz{display:grid;gap:12px}
+.qq{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qq .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+@media(max-width:560px){.qq .opts{grid-template-columns:1fr}}
+.qq label{border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;background:var(--card)}
+.qq input{accent-color:var(--green)}
+.tl{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.tl .btns{display:flex;gap:4px}
+.tl label{padding:4px 10px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.85rem}
+.tl input{display:none}
+.tl input:checked+span{font-weight:700}
+.tl .g input:checked+span{color:#2e7d32}.tl .a input:checked+span{color:#b7791f}.tl .r input:checked+span{color:#c0392b}
+.figs2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.figs2{grid-template-columns:1fr}}
+.totalbar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px;font-size:.9rem;text-align:center;z-index:5}
+
+.small{font-size:.82rem}figure img{height:auto}.muted{color:var(--muted)}
+details.card summary{cursor:pointer}
+table.left td,table.left th{text-align:left}
+.udl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.udl>div{background:var(--tint);border-radius:10px;padding:10px 12px}
+.udl b{color:var(--green)}.udl ul{margin:4px 0 0;padding-left:18px;font-size:.9rem}
+@media(max-width:640px){.udl{grid-template-columns:1fr}}
+.notes{position:relative}
+.say{position:absolute;top:8px;right:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:4px 9px;font-size:1rem}
+:root[data-theme="dark"] .say{color:var(--ink)}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .say{color:var(--ink)}}
+.notes ul,.notes ol{padding-right:40px}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:14px}
+.vid{display:grid;gap:2px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);text-decoration:none;color:var(--ink)}
+.vid b{color:var(--green)}.vid span{font-size:.8rem;color:var(--muted)}
+.vid:hover{border-color:var(--green)}
+.matchlist{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:1fr minmax(0,220px);gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+@media(max-width:560px){.mrow{grid-template-columns:1fr}}
+.order{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.order{grid-template-columns:1fr 1fr}}
+.order label{display:grid;gap:4px}.order label span{font-weight:700;color:var(--green)}
+.tick{display:inline-flex;gap:8px;align-items:center}
+.hint{font-weight:400;font-size:.8rem;color:var(--muted)}
+#sim{width:100%;max-width:none;margin-top:0;aspect-ratio:4/3;background:#f4f7f5}
+.ctrl select{width:100%}
+
+.withlink{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btnlink{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:600;border-radius:9px;padding:9px 16px}
+:root[data-theme="dark"] .btnlink{color:#0d1510}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .btnlink{color:#0d1510}}
+.notes h3{padding-right:40px}
+details.hint{margin-top:4px;font-size:.88rem;color:var(--muted)}
+details.hint summary{cursor:pointer;color:var(--green)}
+.chal{border-top:1px dashed var(--line);padding-top:10px}
+table.sort td.lbl{text-align:left}
+table.sort select{min-width:136px}
+.model{margin-top:10px}
+.model summary{cursor:pointer}
+.model ul{margin:6px 0 0;padding-left:20px}
+.model li{margin:4px 0}
+details.card>.model{background:var(--tint);border-radius:8px;padding:8px 12px}
+.tl .btns label{min-width:34px;text-align:center}
+
+h3.nh{margin:18px 0 0;font-size:1.02rem;color:var(--green)}
+figure.wide img{background:#fff;padding:6px}
+textarea.cell{min-height:60px;min-width:200px}
+.savecard{border-style:dashed}
+.where{display:grid;gap:6px;margin:0}.where div{display:grid;grid-template-columns:150px 1fr;gap:10px}
+@media(max-width:560px){.where div{grid-template-columns:1fr;gap:0}}
+.linkrow{display:flex;flex-wrap:wrap;gap:8px}
+.tl .btns label{min-width:38px;text-align:center}
+.skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:12px;top:12px;background:#fff;color:#111;padding:8px 12px;border-radius:8px;z-index:50}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.a11y{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.a11y span{font-weight:700;margin-right:4px}
+.a11y button{border:2px solid currentColor;background:#fff;color:#1f2937;border-radius:9px;padding:8px 12px;font-weight:600;font-size:.95rem;cursor:pointer}
+.a11y button[aria-pressed="true"]{background:#1f2937;color:#fff}
+body.a11y-big{font-size:118%}
+body.a11y-dys{font-family:Verdana,Arial,sans-serif;letter-spacing:.04em;word-spacing:.12em;line-height:1.8}
+body.a11y-hc{background:#000!important;color:#fff!important}
+body.a11y-hc .card,body.a11y-hc .hero{background:#111!important;color:#fff!important;border:2px solid #fff!important}
+body.a11y-hc a,body.a11y-hc .btnlink{color:#ffe600!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header.hero{background:linear-gradient(135deg,#1e3a8a 0%,#6d28d9 55%,#be185d 100%)!important;color:#fff;border-radius:16px;padding:22px 24px;border:0}
+header.hero h1{color:#fff}header.hero .meta{color:#e0e7ff}header.hero .big{color:#fff;font-weight:700}
+header.hero a{color:#fff}header.hero .linkrow a{background:#fff;color:#1e3a8a;border-radius:999px;padding:4px 12px;text-decoration:none;font-weight:700}
+.hook{background:#fef08a;color:#1f2937;border-radius:14px;padding:16px 18px;border-left:8px solid #f59e0b;margin:12px 0}
+.hook b{display:block;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;color:#78350f}
+.hook p{margin:6px 0 0;font-size:1.1rem}
+#step1 .chip{background:#fcd34d;color:#111827}#step2 .chip{background:#6ee7b7;color:#111827}#step3 .chip{background:#93c5fd;color:#111827}
+#step4 .chip{background:#c4b5fd;color:#111827}#step5 .chip{background:#f9a8d4;color:#111827}#step6 .chip{background:#5eead4;color:#111827}
+#step1,#step2,#step3,#step4,#step5,#step6{border-top:6px solid #cbd5e1}
+#step1{border-top-color:#f59e0b}#step2{border-top-color:#10b981}#step3{border-top-color:#3b82f6}#step4{border-top-color:#8b5cf6}#step5{border-top-color:#ec4899}#step6{border-top-color:#14b8a6}
+body.a11y-hc header.hero{background:#000!important;color:#fff;border:3px solid #fff}body.a11y-hc header.hero .linkrow a{background:#fff;color:#000}
+body.a11y-hc .hook{background:#fff;color:#000;border:3px solid #000;border-left-width:12px}body.a11y-hc .hook b{color:#000}
+body.a11y-hc .step .chip{background:#fff;color:#000;border:2px solid #000}
+body.a11y-hc .step{border-top-color:#000}
+.card.notes{background:#ede9fe;border-color:#c4b5fd}
+body.a11y-hc .card.notes{background:#fff;border:2px solid #000}
+</style><script src="/assets/wordbank.js?v=91ade111" defer></script><script src="/assets/icons.js?v=91ade111" defer></script><script src="/assets/search.js?v=91ade111" defer></script><script src="/assets/guard.js?v=91ade111" defer></script></head>
+<body><div id="ev-subj" data-s="x" hidden></div><div style="font:600 14px/1.4 system-ui,Arial,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;max-width:100%;overflow-wrap:anywhere"><a href="/cs/" style="color:#2d6a4f;text-decoration:none">← IB Computer Science lessons</a> · <a href="/lessons/" style="color:#2d6a4f;text-decoration:none">All classes</a> · <a href="/dashboard/" style="color:#be185d;text-decoration:none">My dashboard</a> · <a href="/" style="color:#2d6a4f;text-decoration:none">BioScienceVista home</a><span style="display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle"><a href="/international-baccalaureate/" style="padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">IB</a><a href="/cambridge-international/" style="padding:2px 10px;border-radius:999px;background:#0369a1;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Cambridge</a><a href="/cbe/" style="padding:2px 10px;border-radius:999px;background:#15803d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Kenya CBE</a><a href="/edexcel/" style="padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Edexcel</a></span></div><a class="skip" href="#lessonmain">Skip to the lesson</a><div class="wrap" id="lessonmain">
+<header class="hero"><h1>B2.1.1 Variables and data types</h1><div class="meta">IB Diploma Computer Science · B2.1 Programming fundamentals · Lesson 1 · B2.1.1 · SL and HL · 90 minutes · Prepared by BioScienceVista</div><div class="big">Guiding question: Why does a computer need to know what kind of data a variable holds?</div><div class="linkrow"><a class="btnlink" href="/simulations/" target="_blank" rel="noopener">Virtual labs</a><a class="btnlink" href="/tools/" target="_blank" rel="noopener">Graph and drawing tools</a></div></header><section class="hook" aria-labelledby="hookh"><b id="hookh">🎯 Start here</b><p>Type &quot;5&quot; + &quot;5&quot; into one program and you get 10; into another and you get 55. The difference is the data type: numbers add, text joins.</p><button type="button" class="say" aria-label="Read the hook aloud">🔊 Read aloud</button></section><nav class="a11y" aria-label="Reading options"><span>Make it easier to read:</span>
+<button type="button" data-a11y="big">Bigger text</button><button type="button" data-a11y="dys">Easy-read font</button><button type="button" data-a11y="hc">High contrast</button></nav><div class="card"><div class="signin">
+<div><label class="f" for="sname">Your full name</label><input id="sname" type="text" autocomplete="name" placeholder="e.g. Amina Otieno"></div>
+<div><label class="f" for="scls">Class</label><input id="scls" type="text" placeholder="DP1"></div></div>
+<div class="status" style="margin-top:8px">Type your answers here: your exercise book is for notes, a summary and a simple diagram (see 📓 In your book). Answer every question in a step and press <b>Save step</b>: it marks your work, shows the model answers and sends your mark to your teacher. <b>Your first save of each step is the mark that counts.</b></div></div><section class="card" id="bv-book" style="border-left:8px solid #0d9488;background:#f0fdfa;color:#1f2937"><h3 style="margin:0 0 6px">📓 In your book</h3><p class="small" style="margin:0 0 8px">Your book is for notes, not answers. Type your answers in the lesson: they are saved and marked here. Write only this, neatly, on a new page:</p><ol style="margin:0;padding-left:1.3em"><li><b>Date and title:</b> B2.1.1 Variables and data types</li><li><b>Lesson objectives:</b> copy the 3 objectives under “By the end of this lesson” below.</li><li><b>Key terms:</b> variable, identifier, assignment, data type, integer, decimal, float, double, each with a one-line meaning.</li><li><b>Short notes:</b> 3–5 bullet points in your own words from the notes in steps 1–5.</li><li><b>Summary:</b> two or three sentences that explain the big idea: “A variable is a named store for a value. Its data type decides what values it can hold, how much memory it uses and which operations make sense: integers count, decimals measure, Booleans decide, chars and strings hold text.”</li><li><b>Diagram:</b> A flow chart of “Integer division and modulus”: one box for each step (4 boxes), joined by arrows.</li></ol></section><link rel="stylesheet" href="/assets/slides.css?v=91ade111"><div id="lv-deck" class="card"><p class="small muted">Loading the lesson slides…</p></div><script src="/assets/slides.js?v=91ade111" defer></script><div class="progress"><div class="dots" id="dots"></div></div><div class="card notes"><h3>By the end of this lesson I will be able to</h3><ul><li>declare, assign and use variables</li><li>choose suitable data types: Boolean, char, decimal, integer and string</li><li>convert between data types (casting) and predict the result of operations on each type</li></ul></div><div class="card"><div class="where"><div><b>The big idea</b><span>A variable is a named store for a value. Its data type decides what values it can hold, how much memory it uses and which operations make sense: integers count, decimals measure, Booleans decide, chars and strings hold text.</span></div><div><b>How to answer</b><span>Answer Cambridge-style: read the command word (state, describe, explain, calculate, show your working) and give as many points as the marks ask for.</span></div><div><b>Assessment</b><span>23 marks, marked as you save each step. Written answers are marked against mark-scheme points; your teacher checks every mark.</span></div></div></div><div class="card"><h3 style="margin:0 0 6px;font-size:1rem">Choose how you learn and show it</h3><div class="udl"><div><b>Engage</b><ul><li>Start from a real question</li><li>Videos chosen by your teacher</li><li>Exam-style challenge at the end</li></ul></div><div><b>Learn</b><ul><li>Notes plus labelled diagrams</li><li>Press 🔊 to hear the notes read aloud</li><li>Support hint under written questions</li></ul></div><div><b>Show</b><ul><li>Type your answers here</li><li>Notes, summary and a simple diagram go in your book</li><li>Model answers appear after you save</li></ul></div></div><div class="small muted" style="margin-top:8px"><b>Word bank</b> <span class="bv-wbhint">click a word to see what it means</span><br><span class="bv-wb"><button type="button" class="bv-term" aria-expanded="false">variable</button> <button type="button" class="bv-term" aria-expanded="false">identifier</button> <button type="button" class="bv-term" aria-expanded="false">assignment</button> <button type="button" class="bv-term" aria-expanded="false">data type</button> <button type="button" class="bv-term" aria-expanded="false">integer</button> <button type="button" class="bv-term" aria-expanded="false">decimal</button> <button type="button" class="bv-term" aria-expanded="false">float</button> <button type="button" class="bv-term" aria-expanded="false">double</button> <button type="button" class="bv-term" aria-expanded="false">Boolean</button> <button type="button" class="bv-term" aria-expanded="false">char</button> <button type="button" class="bv-term" aria-expanded="false">string</button> <button type="button" class="bv-term" aria-expanded="false">casting</button> <button type="button" class="bv-term" aria-expanded="false">type conversion</button> <button type="button" class="bv-term" aria-expanded="false">constant</button></span></div><style>.vhead{margin:18px 0 8px;font-size:1.05rem}.videos{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr))!important;gap:14px!important;margin-top:6px!important}.vwrap{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 8px rgba(15,23,42,.06);transition:transform .15s,box-shadow .15s}.vwrap:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.12)}.vwrap .vid{display:block!important;position:relative;border:0!important;border-radius:0!important;padding:0!important;background:none!important;flex:1}.vwrap .vid img{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:cover;border-radius:0!important;background:#0f172a}.vwrap .vid:has(img)::after{content:"\25B6";position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;display:grid;place-items:center;color:#fff;font-size:2rem;text-shadow:0 2px 10px rgba(0,0,0,.6);background:linear-gradient(transparent 55%,rgba(0,0,0,.25))}.vwrap .vid>div{padding:10px 12px 4px}.vwrap .vid:not(:has(img)){padding:14px 12px 4px!important}.vwrap .vid b{color:var(--ink)!important;font-size:.95rem;line-height:1.3}.vwrap .vid span{display:block;margin-top:4px;font-size:.78rem;color:var(--green)}.vwrap .lv-qr{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:6px 12px 12px;font-size:.74rem;color:var(--muted)}.vwrap .lv-qr svg{width:44px!important;height:44px!important;border:1px solid var(--line)}.vwrap .lv-qr i{font-style:normal}@media print{.vwrap .lv-qr svg{width:72px!important;height:72px!important}}</style><h3 class="vhead">🎬 Videos for this lesson</h3><div class="videos"><div class="vwrap"><a class="vid" href="https://www.youtube.com/results?search_query=variables+data+types+integer+float+boolean+string+char+programming" target="_blank" rel="noopener"><b>▶ Variables and data types</b><span>Opens YouTube search results chosen by your teacher</span></a></div></div></div><script type="application/json" id="sx-data">{"misc": [["\"5\" + \"5\" gives 10 in every language.", false, "For strings, + joins them: \"55\"."], ["Python input() returns a string.", true, "Cast it to use it as a number."], ["Decimals are always stored exactly.", false, "Floating point is approximate."], ["A char holds exactly one character.", true, "For example 'A'."]], "ext": {"2": "Sort 12 values into data types.", "4": "Write a program that converts minutes into hours and minutes using // and %.", "5": "Research why 0.1 + 0.2 is not exactly 0.3 in floating point."}, "dqm": {"hint": "In memory everything is bits. How would the computer know how many bytes to use, and whether 3 + 4 means 7 or \"34\"?", "model": "The data type tells the computer how much memory to reserve, how to interpret the bits, and which operations are allowed: an integer 3 + 4 gives 7, but strings \"3\" + \"4\" give \"34\". Types (int, float, boolean, char, string) also catch errors, such as dividing a word by a number."}}</script><main><section class="step" id="step1"><div class="stephead"><span class="chip">STEP 1 · QUESTION</span><h2>What is a variable?</h2><span class="mins">0 – 10 min · B2.1.1</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>A <b>variable</b> is a named location in memory that holds a value which can change while the program runs. A <b>constant</b> holds a value that does not change.</li><li><b>Assignment</b> stores a value: Python <code>score = 0</code>; Java <code>int score = 0;</code> (Java declares the type; Python infers it).</li><li>Good <b>identifiers</b> are meaningful (<code>totalPrice</code>, not <code>x</code>).</li></ul></div><figure class="wide" data-vd><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" class="vd-svg" role="img" aria-labelledby="va-title va-desc" font-family="system-ui,Segoe UI,Arial,sans-serif" data-interactive="1" data-vd-start="end" data-vd-play="va-play" data-vd-play-label="Play: run the code" data-vd-steps="[[0, &quot;Variables are labelled boxes in memory.&quot;], [1, &quot;Each assignment stores a value.&quot;], [7.5, &quot;age = age + 1: read 15, add 1, store 16.&quot;]]" data-vd-dur="12">
+<title id="va-title">Variables and data types</title><desc id="va-desc">Five lines of Python store a string, an integer, a float and a Boolean in labelled boxes; the last line reads age as 15, adds 1 and replaces it with 16.</desc>
+<style>
+.vd-svg .part{cursor:pointer;transition:filter .15s}
+.vd-svg .part:hover,.vd-svg .part:focus{filter:brightness(1.06) drop-shadow(0 0 3px #2563eb)}
+.vd-svg .part.on{filter:drop-shadow(0 0 5px #2563eb) brightness(1.04)}
+.vd-svg .lbl text{font-size:17px;fill:#1f2937}
+.vd-svg .lbl line,.vd-svg .lbl polyline{stroke:#334155;stroke-width:1.3;fill:none}
+.vd-svg .lbl circle{fill:#334155}
+.vd-svg.hide-labels .lbl{opacity:0}
+.vd-svg.hide-labels .lbl.shown{opacity:1}
+.vd-svg .lbl.on text{fill:#1d4ed8;font-weight:600}
+.vd-svg .note{font-size:14px;fill:#475569;font-style:italic}
+.vd-svg .head{font-size:18px;font-weight:700;fill:#111827}
+@media (prefers-reduced-motion: reduce){.vd-svg .anim{display:none}}
+</style>
+<rect width="1100" height="560" fill="#ffffff"/>
+<g aria-hidden="true"><animate id="va-play" attributeName="opacity" from="1" to="1" dur="0.01s" begin="indefinite"/></g>
+<text class="head" x="30" y="34">Variables and data types</text><text class="note" x="30" y="56">Each variable is a named box holding one value.</text>
+<g class="part" data-part="code" data-name="Assignment" data-info="score = score + 5 reads the current value (10), adds 5 and stores 15 back in score." tabindex="0" role="button" aria-label="Assignment"><rect x="40" y="110" width="430" height="174" rx="10" fill="#0f172a"/><text x="255.0" y="102" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">Python</text><text x="54" y="140" text-anchor="start" font-size="15" font-weight="700" fill="#e2e8f0" font-family="ui-monospace,Consolas,monospace"> 1  name = "Amina"</text><text x="54" y="170" text-anchor="start" font-size="15" font-weight="700" fill="#e2e8f0" font-family="ui-monospace,Consolas,monospace"> 2  age = 15</text><text x="54" y="200" text-anchor="start" font-size="15" font-weight="700" fill="#e2e8f0" font-family="ui-monospace,Consolas,monospace"> 3  height = 1.62</text><text x="54" y="230" text-anchor="start" font-size="15" font-weight="700" fill="#e2e8f0" font-family="ui-monospace,Consolas,monospace"> 4  passed = True</text><text x="54" y="260" text-anchor="start" font-size="15" font-weight="700" fill="#e2e8f0" font-family="ui-monospace,Consolas,monospace"> 5  age = age + 1</text><rect x="44" y="122" width="422" height="28" rx="4" fill="#fde047" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.0833;0.0875;0.2000;0.2042;1.0000" values="0;0;0.3;0.3;0;0" dur="12s" begin="va-play.begin+0s" fill="freeze"/></rect><rect x="44" y="152" width="422" height="28" rx="4" fill="#fde047" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.2083;0.2125;0.3250;0.3292;1.0000" values="0;0;0.3;0.3;0;0" dur="12s" begin="va-play.begin+0s" fill="freeze"/></rect><rect x="44" y="182" width="422" height="28" rx="4" fill="#fde047" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.3333;0.3375;0.4500;0.4542;1.0000" values="0;0;0.3;0.3;0;0" dur="12s" begin="va-play.begin+0s" fill="freeze"/></rect><rect x="44" y="212" width="422" height="28" rx="4" fill="#fde047" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.4583;0.4625;0.5750;0.5792;1.0000" values="0;0;0.3;0.3;0;0" dur="12s" begin="va-play.begin+0s" fill="freeze"/></rect><rect x="44" y="242" width="422" height="28" rx="4" fill="#fde047" opacity="0"><animate attributeName="opacity" keyTimes="0.0000;0.6250;0.6292;0.7417;0.7458;1.0000" values="0;0;0.3;0.3;0;0" dur="12s" begin="va-play.begin+0s" fill="freeze"/></rect></g>
+<g class="part" data-part="boxes" data-name="Variables" data-info="A variable is a named location in memory that stores a value. Assigning a new value replaces the old one." tabindex="0" role="button" aria-label="Variables"><g><animate attributeName="opacity" keyTimes="0.0000;0.1250;0.1500;1.0000" values="0;0;1;1" dur="12s" begin="va-play.begin+0s" fill="freeze"/><rect x="540" y="130" width="220" height="110" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="3"/><text x="650" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#7c3aed">name</text><text x="740" y="230" text-anchor="end" font-size="12" font-weight="800" fill="#7c3aed">str</text><text x="650" y="196" text-anchor="middle" font-size="26" font-weight="700" fill="#111827" font-family="ui-monospace,Consolas,monospace">"Amina"</text></g><g><animate attributeName="opacity" keyTimes="0.0000;0.2500;0.2750;1.0000" values="0;0;1;1" dur="12s" begin="va-play.begin+0s" fill="freeze"/><rect x="810" y="130" width="220" height="110" rx="12" fill="#fff" stroke="#2563eb" stroke-width="3"/><text x="920" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#2563eb">age</text><text x="1010" y="230" text-anchor="end" font-size="12" font-weight="800" fill="#2563eb">int</text><text x="920" y="196" text-anchor="middle" font-size="28" font-weight="800" fill="#111827" font-family="ui-monospace,Consolas,monospace">15<set attributeName="opacity" to="0" begin="va-play.begin+8.6s" fill="freeze"/></text><g><animate attributeName="opacity" keyTimes="0.0000;0.7167;0.7417;1.0000" values="0;0;1;1" dur="12s" begin="va-play.begin+0s" fill="freeze"/><text x="920" y="196" text-anchor="middle" font-size="28" font-weight="700" fill="#15803d" font-family="ui-monospace,Consolas,monospace">16</text></g><g><animate attributeName="opacity" keyTimes="0.0000;0.7167;0.7417;1.0000" values="0;0;1;1" dur="12s" begin="va-play.begin+0s" fill="freeze"/><text x="920" y="265" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">15 + 1 → 16 (old value replaced)</text></g></g><g><animate attributeName="opacity" keyTimes="0.0000;0.3750;0.4000;1.0000" values="0;0;1;1" dur="12s" begin="va-play.begin+0s" fill="freeze"/><rect x="540" y="300" width="220" height="110" rx="12" fill="#fff" stroke="#0891b2" stroke-width="3"/><text x="650" y="292" text-anchor="middle" font-size="16" font-weight="800" fill="#0891b2">height</text><text x="740" y="400" text-anchor="end" font-size="12" font-weight="800" fill="#0891b2">float</text><text x="650" y="366" text-anchor="middle" font-size="26" font-weight="700" fill="#111827" font-family="ui-monospace,Consolas,monospace">1.62</text></g><g><animate attributeName="opacity" keyTimes="0.0000;0.5000;0.5250;1.0000" values="0;0;1;1" dur="12s" begin="va-play.begin+0s" fill="freeze"/><rect x="810" y="300" width="220" height="110" rx="12" fill="#fff" stroke="#16a34a" stroke-width="3"/><text x="920" y="292" text-anchor="middle" font-size="16" font-weight="800" fill="#16a34a">passed</text><text x="1010" y="400" text-anchor="end" font-size="12" font-weight="800" fill="#16a34a">bool</text><text x="920" y="366" text-anchor="middle" font-size="26" font-weight="700" fill="#111827" font-family="ui-monospace,Consolas,monospace">True</text></g></g>
+<g class="part" data-part="types" data-name="Data types" data-info="int (whole numbers), float (decimals), str (text), bool (True/False). The type decides which operations work." tabindex="0" role="button" aria-label="Data types"><g><animate attributeName="opacity" keyTimes="0.0000;0.5417;0.5667;1.0000" values="0;0;1;1" dur="12s" begin="va-play.begin+0s" fill="freeze"/><rect x="40" y="320" width="430" height="190" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><text x="255" y="350" text-anchor="middle" font-size="15" font-weight="800" fill="#111827">common data types</text><text x="60" y="384" text-anchor="start" font-size="15" font-weight="700" fill="#2563eb" font-family="ui-monospace,Consolas,monospace">int    15, −3, 0</text><text x="60" y="414" text-anchor="start" font-size="15" font-weight="700" fill="#0891b2" font-family="ui-monospace,Consolas,monospace">float  1.62, 0.5</text><text x="60" y="444" text-anchor="start" font-size="15" font-weight="700" fill="#7c3aed" font-family="ui-monospace,Consolas,monospace">str    "Amina", "42"</text><text x="60" y="474" text-anchor="start" font-size="15" font-weight="700" fill="#16a34a" font-family="ui-monospace,Consolas,monospace">bool   True, False</text><text x="255" y="500" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">"42" + 1 is an error: casting int("42") fixes it</text></g></g>
+</svg><figcaption>Figure 1 · Variables and data types.</figcaption><div class="credit">Diagram drawn for BSV Science</div></figure><figure class="wide"><img alt="Figure 2 · Variables are stored in memory (RAM) while a program runs." src="https://commons.wikimedia.org/wiki/Special:FilePath/Memory module DDRAM 20-03-2006.jpg?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 2 · Variables are stored in memory (RAM) while a program runs.</figcaption><div class="credit">Image: Variables are stored in memory (RAM) while a program runs · Cyberdex, Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Memory module DDRAM 20-03-2006.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q1. Best data type? <em>[5]</em></div><div class="matchlist"><div class="mrow"><span>Number of students in a class</span><select class="sel" data-save="q1_0_0" aria-label="Number of students in a class"><option value="">choose…</option><option>Decimal</option><option>Char</option><option>Integer</option><option>String</option><option>Boolean</option></select></div><div class="mrow"><span>Price of a meal: 150.50</span><select class="sel" data-save="q1_0_1" aria-label="Price of a meal: 150.50"><option value="">choose…</option><option>Decimal</option><option>Char</option><option>Integer</option><option>String</option><option>Boolean</option></select></div><div class="mrow"><span>Has the student paid?</span><select class="sel" data-save="q1_0_2" aria-label="Has the student paid?"><option value="">choose…</option><option>Decimal</option><option>Char</option><option>Integer</option><option>String</option><option>Boolean</option></select></div><div class="mrow"><span>A grade letter such as A</span><select class="sel" data-save="q1_0_3" aria-label="A grade letter such as A"><option value="">choose…</option><option>Decimal</option><option>Char</option><option>Integer</option><option>String</option><option>Boolean</option></select></div><div class="mrow"><span>A student&#x27;s full name</span><select class="sel" data-save="q1_0_4" aria-label="A student&#x27;s full name"><option value="">choose…</option><option>Decimal</option><option>Char</option><option>Integer</option><option>String</option><option>Boolean</option></select></div></div></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="1">Save step 1</button><span class="status" id="st1"></span><span class="muted small">This step: 5 marks</span></div><div class="feedback hidden" id="fb1"></div></div></section><section class="step" id="step2"><div class="stephead"><span class="chip">STEP 2 · EXPLORE</span><h2>The five types</h2><span class="mins">10 – 25 min · B2.1.1</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li><b>Integer</b>: whole numbers (−3, 0, 42). Java <code>int</code>/<code>long</code>; Python <code>int</code>.</li><li><b>Decimal</b> (real, floating point): numbers with fractions (3.14). Java <code>double</code>/<code>float</code>; Python <code>float</code>. Stored approximately: 0.1 + 0.2 may give 0.30000000000000004.</li><li><b>Boolean</b>: <code>True</code>/<code>False</code> (Python) or <code>true</code>/<code>false</code> (Java).</li><li><b>Char</b>: a single character in single quotes in Java (<code>'A'</code>), stored as a code (A = 65). Python has no separate char: a 1-character string.</li><li><b>String</b>: a sequence of characters (<code>"Tokyo"</code>).</li></ul></div><figure class="wide"><img alt="Figure 3 · The ASCII table: each char is stored as a number code." src="https://commons.wikimedia.org/wiki/Special:FilePath/ASCII-Table-wide.svg?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 3 · The ASCII table: each char is stored as a number code.</figcaption><div class="credit">Image: The ASCII table: each char is stored as a number code · ZZT32 and Yufeng Huang, Public domain, via <a href="https://commons.wikimedia.org/wiki/File:ASCII-Table-wide.svg" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q2. Explain why a phone number should be stored as a string, not an integer. <em>[2]</em></div><textarea data-save="q2_0" data-label="Q2"></textarea><details class="hint"><summary>Support hint</summary>What would happen to 0712…? Would you ever add phone numbers?</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="2">Save step 2</button><span class="status" id="st2"></span><span class="muted small">This step: 2 marks</span></div><div class="feedback hidden" id="fb2"></div></div></section><section class="step" id="step3"><div class="stephead"><span class="chip">STEP 3 · TEST</span><h2>Operations depend on type</h2><span class="mins">25 – 40 min · B2.1.1</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>Integers and decimals: <code>+ − * /</code>, plus integer division (<code>//</code> in Python, <code>/</code> between ints in Java) and modulus <code>%</code>.</li><li>Strings: <code>+</code> joins (concatenates); in Python <code>"ab" * 3</code> repeats.</li><li>Booleans: <code>and</code>, <code>or</code>, <code>not</code> (Python) or <code>&amp;&amp;</code>, <code>||</code>, <code>!</code> (Java).</li></ul></div><details class="worked" open><summary>✏️ Worked example: Integer division and modulus</summary><ol><li>17 sweets shared among 5 children.</li><li>17 // 5 = 3 sweets each (integer division).</li><li>17 % 5 = 2 sweets left over (modulus).</li><li>Check: 5 × 3 + 2 = 17.</li></ol></details><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q3. What is the result? (Python) <em>[5]</em></div><div class="matchlist"><div class="mrow"><span>17 // 5</span><select class="sel" data-save="q3_0_0" aria-label="17 // 5"><option value="">choose…</option><option>True</option><option>7</option><option>3</option><option>34</option><option>1</option></select></div><div class="mrow"><span>22 % 3</span><select class="sel" data-save="q3_0_1" aria-label="22 % 3"><option value="">choose…</option><option>True</option><option>7</option><option>3</option><option>34</option><option>1</option></select></div><div class="mrow"><span>&quot;3&quot; + &quot;4&quot;</span><select class="sel" data-save="q3_0_2" aria-label="&quot;3&quot; + &quot;4&quot;"><option value="">choose…</option><option>True</option><option>7</option><option>3</option><option>34</option><option>1</option></select></div><div class="mrow"><span>3 + 4</span><select class="sel" data-save="q3_0_3" aria-label="3 + 4"><option value="">choose…</option><option>True</option><option>7</option><option>3</option><option>34</option><option>1</option></select></div><div class="mrow"><span>not False</span><select class="sel" data-save="q3_0_4" aria-label="not False"><option value="">choose…</option><option>True</option><option>7</option><option>3</option><option>34</option><option>1</option></select></div></div></div><div class="q"><div class="ql">Q4. ✍️ Draw a flowchart for an algorithm that asks for a test mark (0–100) and outputs &quot;Pass&quot; if it is 50 or more and &quot;Fail&quot; otherwise. Use the correct flowchart symbols. Type the symbols you used. <em>[4]</em></div><textarea data-save="q3_1" data-label="Q4" data-draw="draw"></textarea><details class="hint"><summary>Support hint</summary>Terminators (rounded) start and stop. Inputs and outputs are parallelograms. A decision is a diamond with Yes and No arrows.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="3">Save step 3</button><span class="status" id="st3"></span><span class="muted small">This step: 9 marks</span></div><div class="feedback hidden" id="fb3"></div></div></section><section class="step" id="step4"><div class="stephead"><span class="chip">STEP 4 · EXPLAIN</span><h2>Casting</h2><span class="mins">40 – 55 min · B2.1.1</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li><b>Casting</b> (type conversion) changes a value from one type to another.</li><li>Python <code>input()</code> always returns a string, so <code>age = int(input("Age? "))</code>. Java: <code>Integer.parseInt(text)</code>, <code>(int) 3.9</code> → 3 (truncates).</li><li>Converting text that is not a number (<code>int("ten")</code>) causes an error: this is handled in the exceptions lesson.</li></ul></div><figure class="wide"><img alt="Figure 4 · The same bits can mean different things depending on the data type." src="https://commons.wikimedia.org/wiki/Special:FilePath/Binary clock.svg?width=900" loading="lazy" style="max-height:460px;object-fit:contain" onerror="this.closest('figure').remove()"><figcaption>Figure 4 · The same bits can mean different things depending on the data type.</figcaption><div class="credit">Image: The same bits can mean different things depending on the data type · Alexander Jones and Eric Pierce, CC BY-SA 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Binary clock.svg" target="_blank" rel="noopener">Wikimedia Commons</a></div></figure><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q5. A Python program runs &lt;code&gt;a = input()&lt;/code&gt; and &lt;code&gt;b = input()&lt;/code&gt;; the user types 4 and 5. Explain why &lt;code&gt;print(a + b)&lt;/code&gt; outputs 45 and how to fix it. <em>[2]</em></div><textarea data-save="q4_0" data-label="Q5"></textarea><details class="hint"><summary>Support hint</summary>What type does input() return?</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="4">Save step 4</button><span class="status" id="st4"></span><span class="muted small">This step: 2 marks</span></div><div class="feedback hidden" id="fb4"></div></div></section><section class="step" id="step5"><div class="stephead"><span class="chip">STEP 5 · CHALLENGE</span><h2>Exam-style challenge: choose and justify</h2><span class="mins">55 – 70 min · B2.1.1</span></div><div class="card notes"><button type="button" class="say" aria-label="Read the notes aloud">🔊</button><ul><li>A canteen program stores: item name, price, quantity in stock, whether the item is vegetarian, and a size code S/M/L.</li></ul></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Q6. State a suitable data type for each of the five values. <em>[5]</em></div><textarea data-save="q5_0" data-label="Q6"></textarea><details class="hint"><summary>Support hint</summary>One type per value.</details></div></div><div class="card task savecard"><div class="row"><button type="button" data-step="5">Save step 5</button><span class="status" id="st5"></span><span class="muted small">This step: 5 marks</span></div><div class="feedback hidden" id="fb5"></div></div></section><section class="step" id="step6"><div class="stephead"><span class="chip">STEP 6 · REFLECT</span><h2>Content check</h2><span class="mins">5 min</span></div><div class="card task"><h3>Your answers</h3><div class="q"><div class="ql">Exit ticket. Which data type would store whether a door is locked? <em>not marked</em></div><textarea data-save="q6_0" data-label="Exit ticket"></textarea></div><h3>Tick, half-tick or cross each statement (not marked)</h3><div class="tl"><span><b class="tl-code">B2.1.1</b> I can declare and assign variables</span><span class="btns"><label class="g"><input type="radio" name="cc0" value="tick" data-save="cc0"><span>✓</span></label><label class="a"><input type="radio" name="cc0" value="half" data-save="cc0"><span>½</span></label><label class="r"><input type="radio" name="cc0" value="cross" data-save="cc0"><span>✗</span></label></span></div><div class="tl"><span><b class="tl-code">B2.1.1</b> I can choose data types</span><span class="btns"><label class="g"><input type="radio" name="cc1" value="tick" data-save="cc1"><span>✓</span></label><label class="a"><input type="radio" name="cc1" value="half" data-save="cc1"><span>½</span></label><label class="r"><input type="radio" name="cc1" value="cross" data-save="cc1"><span>✗</span></label></span></div><div class="tl"><span><b class="tl-code">B2.1.1</b> I can cast between types</span><span class="btns"><label class="g"><input type="radio" name="cc2" value="tick" data-save="cc2"><span>✓</span></label><label class="a"><input type="radio" name="cc2" value="half" data-save="cc2"><span>½</span></label><label class="r"><input type="radio" name="cc2" value="cross" data-save="cc2"><span>✗</span></label></span></div><div class="q"><div class="ql">Anything not ticked is your revision list. Which will you revise first, and how?</div><textarea data-save="s6rev" data-label="Revision plan"></textarea></div><div class="q"><div class="ql">One question you still have</div><textarea data-save="s6q" data-label="Question"></textarea></div><div class="row"><button type="button" data-step="6">Save step 6</button><span class="status" id="st6"></span><span class="muted small"></span></div><div class="feedback hidden" id="fb6"></div></div></section><section class="card" id="lv-exam" style="border-left:8px solid #7c3aed;background:#f5f3ff;color:#1f2937"><h3 style="margin:0 0 6px">📝 Exam-style questions</h3><p style="margin:0 0 10px">5 questions, 10 marks, written in the style of the IB Diploma Computer Science papers and based on this lesson. Answer them after the six steps. You get detailed feedback on every answer when you submit.</p><a class="btnlink" style="background:#7c3aed;color:#fff" href="/quizzes/#5174b44f-010c-5bdc-8fe8-eec20323fdbe">Open the exam-style questions</a></section></main><footer>Lesson by BioScienceVista. Set out as an interactive lesson for the IB Computer science guide (first assessment 2027). Images from Wikimedia Commons (credited under each image). Videos open on YouTube.<br>Prepared by BioScienceVista • IB Diploma Computer Science</footer></div>
+<div class="totalbar" id="totalbar">Marked so far: 0 / 23</div>
+<script>var SB_URL = 'https://syfwkraeylsvkavfmiha.supabase.co', SB_KEY = 'sb_publishable_Tm8gdqIuBo1DvcGcpZ8P1Q_L6jyh8y9';
+(function(){
+  var K='bv-reading';
+  function load(){try{return JSON.parse(localStorage.getItem(K))||{};}catch(e){return {};}}
+  function save(o){try{localStorage.setItem(K,JSON.stringify(o));}catch(e){}}
+  var st=load();
+  function apply(){
+    var b=document.body;
+    b.classList.toggle('a11y-big',!!st.big); b.classList.toggle('a11y-dys',!!st.dys); b.classList.toggle('a11y-hc',!!st.hc);
+    document.querySelectorAll('[data-a11y]').forEach(function(x){x.setAttribute('aria-pressed',String(!!st[x.getAttribute('data-a11y')]));});
+  }
+  document.querySelectorAll('[data-a11y]').forEach(function(x){
+    x.addEventListener('click',function(){var k=x.getAttribute('data-a11y'); st[k]=!st[k]; save(st); apply();});
+  });
+  document.querySelectorAll('textarea[data-label]').forEach(function(t){ if(!t.getAttribute('aria-label')) t.setAttribute('aria-label', t.getAttribute('data-label')); });
+  document.querySelectorAll('.stepnotes').forEach(function(c){
+    var b=document.createElement('button'); b.type='button'; b.className='say'; b.setAttribute('aria-label','Read these notes aloud'); b.textContent='🔊';
+    c.insertBefore(b, c.firstChild);
+  });
+  apply();
+})();
+
+var SPEC = {"id": "CS-B21-L1", "total": 23, "marks": {"1": [{"kind": "choice", "id": "q1_0", "q": "Q1", "max": 5, "n": 5, "ans": ["Integer", "Decimal", "Boolean", "Char", "String"], "tip": "Whole number, measurement, yes/no, one character, or text?"}], "2": [{"kind": "text", "id": "q2_0", "q": "Q2", "max": 2, "pts": [["leading zero", "starts with 0", "07", "254"], ["not calculat", "no arithmetic", "not used in maths", "symbols", "spaces", "plus sign"]], "tips": ["What would happen to 0712…? Would you ever add phone numbers?"]}], "3": [{"kind": "choice", "id": "q3_0", "q": "Q3", "max": 5, "n": 5, "ans": ["3", "1", "34", "7", "True"], "tip": "Integer division, remainder, joining text, adding numbers, negation."}, {"kind": "text", "id": "q3_1", "q": "Q4", "max": 4, "pts": [["start", "terminator"], ["input"], ["decision", "diamond"], ["output", "parallelogram"]], "tips": ["Terminators (rounded) start and stop. Inputs and outputs are parallelograms. A decision is a diamond with Yes and No arrows."]}], "4": [{"kind": "text", "id": "q4_0", "q": "Q5", "max": 2, "pts": [["string", "text", "input returns"], ["int(", "cast", "convert", "integer"]], "tips": ["What type does input() return?"]}], "5": [{"kind": "text", "id": "q5_0", "q": "Q6", "max": 5, "pts": [["string"], ["decimal", "float", "double", "real"], ["integer", "int"], ["boolean", "bool"], ["char", "character"]], "tips": ["One type per value."]}]}, "models": {"1": [["Q1", "Count: integer. Price: decimal. Paid?: Boolean. One letter: char. Name: string."]], "2": [["Q2", "An integer would lose the leading zero of numbers like 0712 345 678 [1], and phone numbers are never used in calculations and may contain + or spaces, so a string is correct [1]."]], "3": [["Q3", "17 // 5 = 3; 22 % 3 = 1; \"3\" + \"4\" = \"34\"; 3 + 4 = 7; not False = True."], ["Q4", "Start and stop terminators [1]; input mark (parallelogram) [1]; decision diamond mark ≥ 50 with Yes/No branches [1]; output \"Pass\" or \"Fail\" (parallelograms) [1]."]], "4": [["Q5", "input() returns strings, so + joins \"4\" and \"5\" into \"45\" [1]; cast them with int(a) + int(b) to get 9 [1]."]], "5": [["Q6", "Item name: string [1]; price: decimal (float/double) [1]; quantity: integer [1]; vegetarian: Boolean [1]; size code: char [1]."]], "6": [["Exit ticket", "Boolean."]]}};
+var LESSON_ID = SPEC.id, TOTAL_MAX = SPEC.total;
+var FORM = { url: '',
+  lesson: 'entry.278587299', name: 'entry.1904342126', cls: 'entry.386386694', step: 'entry.221444120', answers: 'entry.1787489026' };
+var KEY = LESSON_ID + ':';
+var store = { get: function (k) { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} } };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function norm(s) { return ' ' + String(s || '').toLowerCase().replace(/α/g, ' alpha ').replace(/β/g, ' beta ').replace(/δ\s*[−–-]/g, ' partial negative ').replace(/δ\s*\+/g, ' partial positive ').replace(/₂/g, '2').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+function hit(t, alt) { return alt.split('+').every(function (p) { var core = norm(p).trim(); return t.indexOf(' ' + core + (/\s$/.test(p) ? ' ' : '')) >= 0; }); }
+
+/* read-aloud for notes (UDL) */
+document.querySelectorAll('button.say').forEach(function (b) {
+  if (!('speechSynthesis' in window)) { b.remove(); return; }
+  b.addEventListener('click', function () {
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+    var t = b.parentNode.cloneNode(true); t.querySelectorAll('button').forEach(function (x) { x.remove(); });
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/\s+/g, ' ')); u.rate = 0.95; speechSynthesis.speak(u);
+  });
+});
+
+/* drafts */
+var draft = store.get('draft') || {};
+document.querySelectorAll('[data-save]').forEach(function (inp) {
+  var k = inp.getAttribute('data-save');
+  if (inp.type === 'radio') { if (draft[k] === inp.value) inp.checked = true; } else if (draft[k] != null) inp.value = draft[k];
+  function keep() { if (inp.type !== 'radio' || inp.checked) { draft[k] = inp.value; store.set('draft', draft); } }
+  inp.addEventListener('change', keep); inp.addEventListener('input', keep);
+});
+var who = store.get('who') || {}, nameEl = document.getElementById('sname'), clsEl = document.getElementById('scls');
+nameEl.value = who.name || ''; clsEl.value = who.cls || "cs";
+[nameEl, clsEl].forEach(function (x) { x.addEventListener('input', function () { store.set('who', { name: nameEl.value, cls: clsEl.value }); }); });
+function val(k) { var e = document.querySelector('[data-save="' + k + '"]:not([type=radio])') || document.querySelector('[data-save="' + k + '"]:checked'); return e ? e.value : ''; }
+
+/* marking */
+function mark(n) {
+  var items = SPEC.marks[n]; if (!items) return null;
+  var out = [], missing = 0;
+  items.forEach(function (it) {
+    if (it.kind === 'text') {
+      var raw = val(it.id); if (raw.trim().length < 3) missing++;
+      var t = norm(raw), got = 0, tips = [];
+      it.pts.forEach(function (alts, i) {
+        if (alts.some(function (a) { return hit(t, a); })) got++; else if (it.tips[i] && !it.ms) tips.push(it.tips[i]);
+      });
+      got = Math.min(got, it.max); if (got >= it.max) tips = [];
+      if (it.ms && got < it.max) tips.push('Compare your answer with the mark scheme below.');
+      out.push({ q: it.q, got: got, max: it.max, tip: tips.join(' ') });
+    } else if (it.kind === 'mcq') {
+      var v = val(it.id); if (!v) missing++;
+      out.push({ q: it.q, got: v === it.ans ? 1 : 0, max: 1, tip: v === it.ans ? '' : 'Check the model answer below and why the other options are wrong.' });
+    } else if (it.kind === 'choice') {
+      var right = 0;
+      for (var ci = 0; ci < it.n; ci++) { var cv = val(it.id + '_' + ci); if (!cv) missing++; if (cv === it.ans[ci]) right++; }
+      var g = right === it.n ? it.max : Math.min(it.max - 1, Math.floor(right * it.max / it.n));
+      out.push({ q: it.q, got: g, max: it.max, tip: g < it.max ? it.tip + ' (' + right + ' of ' + it.n + ' right)' : '' });
+    } else if (it.kind === 'rows') {
+      var okr = 0, bad = [];
+      it.rows.forEach(function (row, ri) {
+        var good = true;
+        (row.sel || []).forEach(function (ans, si) { var x = val(it.id + '_r' + ri + '_s' + si); if (!x) missing++; if (x !== ans) good = false; });
+        if (row.pts && row.pts.length) { var raw = val(it.id + '_r' + ri + '_t'); if (raw.trim().length < 3) missing++;
+          var tt = norm(raw); row.pts.forEach(function (alts) { if (!alts.some(function (a) { return hit(tt, a); })) good = false; }); }
+        if (good) okr++; else bad.push(row.label);
+      });
+      out.push({ q: it.q, got: okr, max: it.rows.length, tip: bad.length ? it.tip + ' Check: ' + bad.join(', ') + '.' : '' });
+    } else if (it.kind === 'sort') {
+      var ok = 0, wrong = [];
+      for (var r = 0; r < it.rows; r++) {
+        var all = true;
+        for (var c = 0; c < it.cols; c++) { var x = val('sort' + r + '_' + c); if (!x) missing++; if (it.ans[r][c].indexOf(x) < 0) all = false; }
+        if (all) ok++; else wrong.push(r + 1);
+      }
+      out.push({ q: 'Table', got: ok, max: it.rows, tip: wrong.length ? 'Check row' + (wrong.length > 1 ? 's ' : ' ') + wrong.join(', ') + ' against the notes, then correct it in your book.' : '' });
+    }
+  });
+  var m = { score: 0, max: 0, items: out, missing: missing };
+  out.forEach(function (i) { m.score += i.got; m.max += i.max; });
+  return m;
+}
+var marks = store.get('marks') || {};
+function total() { var s = 0; Object.keys(marks).forEach(function (k) { s += marks[k].score; }); return s; }
+function lead(m) { var p = m.max ? m.score / m.max : 0; return p === 1 ? 'Excellent: full marks.' : p >= 0.6 ? 'Good work. To reach full marks:' : p > 0 ? 'A start. To improve:' : 'Not there yet. Use these to improve:'; }
+function tipsOf(m) { var t = []; m.items.forEach(function (it) { if (it.tip) t.push(it.q + ': ' + it.tip); }); return t; }
+function modelsHtml(n) {
+  var md = SPEC.models[n]; if (!md || !md.length) return '';
+  return '<details class="model" open><summary><b>Model answers: check your work and correct it in your book</b></summary><ul>' +
+    md.map(function (x) { return '<li><b>' + esc(x[0]) + '</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ul></details>';
+}
+function show(n, m) {
+  var box = document.getElementById('fb' + n);
+  if (!m) { box.innerHTML = '<h4>Saved</h4><div>This step is not marked. Well done for completing it.</div>' + modelsHtml(n); box.classList.remove('hidden'); return; }
+  var tips = tipsOf(m);
+  box.innerHTML = '<h4>Marked: ' + m.score + ' / ' + m.max + '</h4><div>' + esc(lead(m)) + '</div>' +
+    (tips.length ? '<ul>' + tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    '<div class="small">' + m.items.map(function (it) { return it.q + ': ' + it.got + '/' + it.max; }).join(' · ') + '</div>' +
+    modelsHtml(n) + '<div class="small">This mark is locked. Your teacher checks every mark and may adjust it.</div>';
+  box.classList.remove('hidden');
+}
+function bar() { document.getElementById('totalbar').textContent = 'Marked so far: ' + total() + ' / ' + TOTAL_MAX; }
+Object.keys(marks).forEach(function (n) { show(Number(n), marks[n]); }); bar();
+
+/* progress dots */
+var saved = store.get('saved') || {};
+['Question', 'Explore', 'Test', 'Explain', 'Challenge', 'Reflect'].forEach(function (s, i) {
+  document.getElementById('dots').insertAdjacentHTML('beforeend', '<a class="dot" id="dot' + (i + 1) + '" href="#step' + (i + 1) + '"><span></span>' + (i + 1) + ' ' + s + '</a>'); });
+function paint() { for (var i = 1; i <= 6; i++) document.getElementById('dot' + i).classList.toggle('done', !!saved[i]); }
+paint();
+
+/* save and send */
+document.querySelectorAll('button[data-step]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var n = Number(btn.getAttribute('data-step')), st = document.getElementById('st' + n);
+    var name = nameEl.value.trim(), cls = clsEl.value.trim();
+    if (!name || !cls) { st.className = 'status err'; st.textContent = 'Type your name and class at the top first.'; nameEl.focus(); return; }
+    var m = mark(n);
+    if (m && !marks[n] && m.missing) { st.className = 'status err'; st.textContent = 'Answer every question in this step first (' + m.missing + ' still empty). Your first save is the mark that counts.'; return; }
+    if (m && !marks[n]) { delete m.missing; marks[n] = m; store.set('marks', marks); }
+    show(n, m ? marks[n] : null); bar();
+    var parts = [], sec = document.getElementById('step' + n);
+    sec.querySelectorAll('select[data-save]').length && parts.push('Table: ' + Array.prototype.map.call(sec.querySelectorAll('tr'), function (tr) {
+      var s = tr.querySelectorAll('select'); return s.length ? Array.prototype.map.call(s, function (x) { return x.value || '-'; }).join('/') : null; }).filter(Boolean).join('; '));
+    sec.querySelectorAll('.opts').forEach(function (o, i) { var c = o.querySelector('input:checked'); parts.push(o.parentNode.querySelector('b').textContent.split(' ')[0] + ': ' + (c ? c.value : '-')); });
+    var fmt = sec.querySelector('[name^=fmt]:checked'); if (fmt) parts.push('Format: ' + fmt.value);
+    if (n === 6) parts.push('Confidence: ' + Array.prototype.map.call(sec.querySelectorAll('.tl'), function (r, i) { return 'O' + (i + 1) + '=' + (val('ob' + i) || '-'); }).join(', '));
+    sec.querySelectorAll('textarea').forEach(function (t) { parts.push(t.getAttribute('data-label') + ': ' + (t.value.trim() || '-').replace(/\s*\n\s*/g, ' / ')); });
+    var fb = Object.keys(marks).sort().map(function (s) { var t = tipsOf(marks[s]); return 'Step ' + s + ' (' + marks[s].score + '/' + marks[s].max + '): ' + lead(marks[s]) + (t.length ? ' ' + t.join(' ') : ''); });
+    var line = '[AUTO A=' + total() + ' TOTAL=' + total() + '/' + TOTAL_MAX + (marks[n] ? ' THIS=' + marks[n].score + '/' + marks[n].max : '') + '] ' + parts.join('  ‖  ') + '  ‖  Feedback: ' + (fb.length ? fb.join(' | ') : 'no marked steps yet.');
+    var body = new URLSearchParams();
+    body.append(FORM.lesson, LESSON_ID); body.append(FORM.name, name); body.append(FORM.cls, cls); body.append(FORM.step, String(n)); body.append(FORM.answers, line);
+    btn.disabled = true; st.className = 'status'; st.textContent = 'Saving...';
+    var time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    fetch(SB_URL + '/rest/v1/lesson_work', { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify({ lesson: LESSON_ID, student_name: name, class_name: cls, step: n, answers: line }) }).then(function (r) { if (!r.ok) throw new Error('save failed'); })
+      .then(function () { btn.disabled = false; st.className = 'status ok'; st.textContent = (marks[n] ? 'Marked and sent' : 'Sent') + ' to your teacher at ' + time; saved[n] = 1; store.set('saved', saved); paint(); })
+      .catch(function () { btn.disabled = false; st.className = 'status err'; st.textContent = 'Not sent. Check your internet and press Save again.'; });
+  });
+});
+</script>
+<script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script><script src="/assets/sb-lesson.js?v=91ade111"></script><script src="/assets/tasktimer.js?v=91ade111" data-auto="lesson"></script>
+<script src="/kit/autosave.js"></script>
+<script src="/kit/download.js"></script>
+<script src="/assets/i18n.js?v=91ade111"></script>
+<script src="/assets/readopts.js?v=91ade111"></script>
+<script src="/assets/listen.js?v=91ade111" defer></script>
+<script src="/assets/toolsdock.js?v=91ade111" defer></script>
+<script src="/assets/helpdock.js?help=1&v=91ade111" defer></script>
+<script src="/assets/support-chat.js?v=91ade111" defer></script>
+<script>window.BV_LESSON = {"path": "cs-b21-lesson1", "title": "B2.1.1 Variables and data types", "course": "cs", "courseName": "IB Computer Science", "subject": "Computer Science", "curriculum": "IB Diploma", "unit": "B2.1 Programming fundamentals", "topic": "B2.1 Programming fundamentals"};</script><script src="/assets/notebook.js?v=91ade111" defer></script>
+<script src="/assets/lesson-feedback.js?v=91ade111" defer></script>
+<script src="/assets/stuck.js?v=91ade111" defer></script>
+<link rel="stylesheet" href="/assets/sixstep.css?v=91ade111"><script src="/assets/sixstep.js?v=91ade111" defer></script>
+<script src="/assets/diagram.js?v=91ade111" defer></script>
+<script src="/assets/shade.js?v=91ade111" defer></script>
+<script>window.BV_SCALE = "DP";</script>
+<script>window.BV_IBL = {"subj": "IB Computer Science", "plan": "/ib-computer-science-plan/", "code": "B2.1", "topic": "Programming fundamentals", "n": 1, "of": 7, "minutes": 90, "level": "SL", "hour": "Hours 1–2", "range": "B2.1.1", "sl_h": 10.0, "hl_h": 10.0, "hl_only": false};</script><script src="/assets/ibbadge.js?v=91ade111" defer></script>
+<script src="/assets/qtools.js?v=91ade111" defer></script>
+<script src="/assets/lessonplus.js?v=91ade111" defer></script>
+<script src="/assets/imgsim.js?v=91ade111" defer></script>
+<script src="/assets/lvideo.js?v=91ade111" defer></script>
+<script src="/assets/lesson-tools.js?v=91ade111"></script>
+<script type="application/json" id="bv-defs">{"variable": {"d": "Something that can change in an experiment."}, "identifier": {"d": "A name given to a variable, function or object."}, "assignment": {"d": "Giving a variable a value, e.g. x = 5."}, "data type": {"d": "The kind of data a variable holds, such as integer, string or Boolean."}, "integer": {"d": "A whole number. It can be positive, negative or zero."}, "decimal": {"d": "A number using a decimal point to show parts of a whole, such as 0.25."}, "float": {"d": "Stay at the surface of a fluid because the upthrust equals the weight."}, "double": {"d": "Java double / float; Python float.", "l": 1}, "boolean": {"d": "Boolean: True / False (Python) or true / false (Java).", "l": 1}, "char": {"d": "Python has no separate char: a 1-character string.", "l": 1}, "string": {"d": "String: a sequence of characters ( \"Tokyo\" ).", "l": 1}, "casting": {"d": "Changing a value from one data type to another."}, "type conversion": {"d": "Changing a value from one data type to another."}, "constant": {"d": "A value that does not change."}}</script></body></html>
