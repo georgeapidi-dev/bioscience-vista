@@ -1,4 +1,4 @@
-/* Seed germination laboratory: conditions for germination · BioScienceVista · by BioScienceVista (29 Nov 2026) */
+/* Seed germination laboratory: conditions for germination · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var SEED = { bean: ['Bean (Phaseolus)', 25, 4], maize: ['Maize', 30, 3], cress: ['Cress', 20, 2] };   // name, optimum °C, days to emerge at optimum

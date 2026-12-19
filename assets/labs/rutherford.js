@@ -1,4 +1,4 @@
-/* Atomic structure laboratory: Rutherford's alpha-scattering experiment · BioScienceVista · by BioScienceVista (29 Nov 2026) */
+/* Atomic structure laboratory: Rutherford's alpha-scattering experiment · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   LABS.rutherford = {

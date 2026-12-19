@@ -1,4 +1,4 @@
-/* Radioactive decay laboratory: Geiger counter, background count and half-life · BioScienceVista · by BioScienceVista (29 Nov 2026) */
+/* Radioactive decay laboratory: Geiger counter, background count and half-life · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var SRC = { pa: ['Protactinium-234m (β)', 70, 'beta'], rn: ['Radon-220 (α)', 56, 'alpha'], i: ['Iodine-128 (β, γ)', 1500, 'beta'], dice: ['400 dice: a model (one "throw" = 1 minute; a six decays)', null, 'model'] };

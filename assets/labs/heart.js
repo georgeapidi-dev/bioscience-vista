@@ -1,4 +1,4 @@
-/* Heart and circulation laboratory · BioScienceVista · by BioScienceVista */
+/* Heart and circulation laboratory · EduZella · by EduZella */
 (function () {
   var M = window.LABM, LABS = window.LABS = window.LABS || {};
   var CONDS = [['normal', 'Healthy heart'], ['stenosis', 'Aortic valve stenosis (narrow valve)'], ['regurg', 'Mitral valve regurgitation (leaky valve)'], ['weak', 'Weakened heart muscle (heart failure)']];

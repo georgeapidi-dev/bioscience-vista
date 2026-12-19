@@ -1,4 +1,4 @@
-/* Probability laboratory: coins, dice, spinners and relative frequency · BioScienceVista · by BioScienceVista (29 Nov 2026) */
+/* Probability laboratory: coins, dice, spinners and relative frequency · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var EXP = {

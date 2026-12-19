@@ -1,4 +1,4 @@
-/* Logic gates laboratory: truth tables, combinations and a half adder · BioScienceVista · by BioScienceVista (29 Nov 2026) */
+/* Logic gates laboratory: truth tables, combinations and a half adder · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var G = {

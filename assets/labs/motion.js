@@ -1,4 +1,4 @@
-/* Force and acceleration laboratory: Newton's second law with a trolley and light gates · BioScienceVista · by BioScienceVista */
+/* Force and acceleration laboratory: Newton's second law with a trolley and light gates · EduZella · by EduZella */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var g = 9.81, CARD = 0.05, S = 0.50, X1 = 0.20;   // card length (m), distance between gates (m), first gate 0.20 m from the start

@@ -1,4 +1,4 @@
-/* DNA replication laboratory · BioScienceVista · by BioScienceVista */
+/* DNA replication laboratory · EduZella · by EduZella */
 (function () {
   var M = window.LABM, LABS = window.LABS = window.LABS || {};
   LABS.dna = {

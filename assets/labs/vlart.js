@@ -1,6 +1,6 @@
-/* BioScienceVista lab art kit · by BioScienceVista (29 Nov 2026)
+/* EduZella lab art kit · by EduZella (29 Nov 2026)
    Shaded, labelled SVG laboratory equipment and particle views that labs build their stages from.
-   Every function returns an SVG string (uses the gradients in vgfx.js; falls back to flat colours). Diagrams drawn for BSV Science. */
+   Every function returns an SVG string (uses the gradients in vgfx.js; falls back to flat colours). Diagrams drawn for BioScience&#86;ista. */
 (function () {
   'use strict';
   var R = function (v) { return Math.round(v * 10) / 10; };

@@ -1,4 +1,4 @@
-/* Electromagnet laboratory: turns, current, core and magnetic field strength · BioScienceVista · by BioScienceVista (29 Nov 2026) */
+/* Electromagnet laboratory: turns, current, core and magnetic field strength · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var CORE = { air: ['No core (air)', 1], iron: ['Soft iron nail', 60], steel: ['Steel nail', 40], al: ['Aluminium rod', 1], copper: ['Copper rod', 1] };

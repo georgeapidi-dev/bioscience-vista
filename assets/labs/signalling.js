@@ -1,4 +1,4 @@
-/* Chemical signalling laboratory · BioScienceVista · by BioScienceVista
+/* Chemical signalling laboratory · EduZella · by EduZella
    Ligands bind receptors: transmembrane receptors (adrenaline → G protein → cAMP; insulin → tyrosine kinase → GLUT4) and an intracellular
    receptor (oestradiol → gene expression). Change the ligand concentration, the number of receptors, a competitive blocker and the cell type;
    measure receptor occupancy and the size and speed of the response. */

@@ -1,4 +1,4 @@
-/* Sorting and searching laboratory: comparing algorithms by counting steps · BioScienceVista · by BioScienceVista (29 Nov 2026) */
+/* Sorting and searching laboratory: comparing algorithms by counting steps · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   function bubble(a, ev) { var n = a.length, sw = true; for (var p = 0; p < n - 1 && sw; p++) { sw = false; for (var i = 0; i < n - 1 - p; i++) { ev('c', i, i + 1); if (a[i] > a[i + 1]) { var t = a[i]; a[i] = a[i + 1]; a[i + 1] = t; sw = true; ev('s', i, i + 1); } } } }

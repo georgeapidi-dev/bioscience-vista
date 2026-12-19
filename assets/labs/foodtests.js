@@ -1,4 +1,4 @@
-/* Food tests laboratory: Benedict's, iodine, biuret and emulsion tests · BioScienceVista · by BioScienceVista
+/* Food tests laboratory: Benedict's, iodine, biuret and emulsion tests · EduZella · by EduZella
    15 Dec 2026 (George: match the Edexcel International A Level Biology core practical 1): starch standards and a graded iodine colour
    (score 0–5), so students estimate the starch concentration of an unknown against colour standards, as they do for reducing sugar. */
 (function () {

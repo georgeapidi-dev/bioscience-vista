@@ -1,4 +1,4 @@
-/* Organic chemistry laboratory: homologous series and tests for functional groups · BioScienceVista · by BioScienceVista (29 Nov 2026) */
+/* Organic chemistry laboratory: homologous series and tests for functional groups · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   // name, series, carbons, formula, boiling point (°C)

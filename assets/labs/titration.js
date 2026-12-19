@@ -1,4 +1,4 @@
-/* Acid–base titration laboratory · BioScienceVista · by BioScienceVista */
+/* Acid–base titration laboratory · EduZella · by EduZella */
 (function () {
   var M = window.LABM, LABS = window.LABS = window.LABS || {};
   LABS.titration = {

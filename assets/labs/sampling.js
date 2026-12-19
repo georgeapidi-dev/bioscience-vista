@@ -1,4 +1,4 @@
-/* Ecological sampling laboratory · BioScienceVista · by BioScienceVista
+/* Ecological sampling laboratory · EduZella · by EduZella
    IB DP C4.1.3 random quadrat sampling (mean, standard deviation, population estimate), C4.1.4 capture–mark–release–recapture and the
    Lincoln index, C4.1.15 chi-squared test for association between two species. A virtual field 50 m × 50 m. */
 (function () {

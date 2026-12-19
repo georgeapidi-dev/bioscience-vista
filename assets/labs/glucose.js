@@ -1,4 +1,4 @@
-/* Homeostasis laboratory: blood glucose, insulin and glucagon · BioScienceVista · by BioScienceVista (29 Nov 2026) */
+/* Homeostasis laboratory: blood glucose, insulin and glucagon · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   LABS.glucose = {

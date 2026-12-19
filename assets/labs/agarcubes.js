@@ -1,4 +1,4 @@
-/* Diffusion and surface area to volume laboratory: agar cubes · BioScienceVista · by BioScienceVista */
+/* Diffusion and surface area to volume laboratory: agar cubes · EduZella · by EduZella */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   // depth (cm) that acid has diffused into the agar after t seconds: d = k √t, with k from the acid concentration and temperature

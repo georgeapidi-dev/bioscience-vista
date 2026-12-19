@@ -1,4 +1,4 @@
-/* Simple pendulum laboratory: period, length and g · BioScienceVista · by BioScienceVista (29 Nov 2026) */
+/* Simple pendulum laboratory: period, length and g · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var PLACES = { earth: ['Earth (Nairobi)', 9.78], pole: ['Earth (North Pole)', 9.83], moon: ['The Moon', 1.62], mars: ['Mars', 3.71] };

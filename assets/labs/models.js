@@ -1,4 +1,4 @@
-/* BioScienceVista virtual labs · scientific models (by BioScienceVista)
+/* EduZella virtual labs · scientific models (by EduZella)
    Pure functions, no drawing. Each model states its assumptions in the lab's "About the model" panel. */
 (function (root) {
   var M = {};

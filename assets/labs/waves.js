@@ -1,4 +1,4 @@
-/* Ripple tank laboratory: frequency, wavelength and wave speed · BioScienceVista · by BioScienceVista (29 Nov 2026) */
+/* Ripple tank laboratory: frequency, wavelength and wave speed · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   function speed(depth) { return Math.sqrt(9.81 * depth / 100) * 100; }   // shallow-water waves: v = √(g d), d in m → cm/s

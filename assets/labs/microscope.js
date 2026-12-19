@@ -1,4 +1,4 @@
-/* Microscope laboratory · BioScienceVista · by BioScienceVista
+/* Microscope laboratory · EduZella · by EduZella
    IB DP A2.2.2 microscopy skills (temporary mounts, staining, coarse and fine focus, eyepiece graticule, magnification and actual size),
    D2.1.8 and D2.1.17 phases of mitosis and the mitotic index, B3.1.10 stomatal density, B3.2.2 arteries and veins,
    B3.2.9–10 plan diagrams of dicot stem and root. One virtual light microscope with eight slides. */

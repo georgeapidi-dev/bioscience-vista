@@ -1,4 +1,4 @@
-/* Nuclear radiation laboratory: penetration, absorption and the inverse square law · BioScienceVista · by BioScienceVista (29 Nov 2026)
+/* Nuclear radiation laboratory: penetration, absorption and the inverse square law · EduZella · by EduZella (29 Nov 2026)
    15 Dec 2026 (George: match the Edexcel International A Level Physics core practical 15): a "lead sheets, choose the thickness" absorber
    for the absorption of gamma radiation by lead: I = I₀ e^(−μx), μ = 0.066 mm⁻¹ for cobalt-60 gamma (half-thickness about 10.5 mm). */
 (function () {

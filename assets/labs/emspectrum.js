@@ -1,4 +1,4 @@
-/* Light laboratory: the electromagnetic spectrum · BioScienceVista · by BioScienceVista (29 Nov 2026) */
+/* Light laboratory: the electromagnetic spectrum · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var C = 3e8, H = 6.63e-34;

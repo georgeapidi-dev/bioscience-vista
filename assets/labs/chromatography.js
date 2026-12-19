@@ -1,4 +1,4 @@
-/* Paper chromatography laboratory: food colourings and Rf values · BioScienceVista · by BioScienceVista */
+/* Paper chromatography laboratory: food colourings and Rf values · EduZella · by EduZella */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   // each dye: name, colour, Rf in each solvent [water, 1% salt water, 50% ethanol]

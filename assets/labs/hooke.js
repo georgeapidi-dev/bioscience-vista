@@ -1,4 +1,4 @@
-/* Hooke's law laboratory: springs, rubber bands and the elastic limit · BioScienceVista · by BioScienceVista */
+/* Hooke's law laboratory: springs, rubber bands and the elastic limit · EduZella · by EduZella */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var SPR = { A: ['Spring A (stiff)', 40, 0.20], B: ['Spring B (soft)', 20, 0.25], band: ['Rubber band', 0, 0.30] };   // name, k (N/m), extension at the elastic limit (m)

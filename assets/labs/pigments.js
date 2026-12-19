@@ -1,4 +1,4 @@
-/* Photosynthetic pigments laboratory · BioScienceVista · by BioScienceVista
+/* Photosynthetic pigments laboratory · EduZella · by EduZella
    IB DP C1.3.4: extract pigments from leaves, spot them on a TLC plate or chromatography paper, run the solvent, then measure the distances
    and calculate Rf values to identify carotene, pheophytin, chlorophyll a, chlorophyll b and the xanthophylls. */
 (function () {

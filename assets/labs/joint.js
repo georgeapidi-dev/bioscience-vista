@@ -1,4 +1,4 @@
-/* Range of motion laboratory: goniometer · BioScienceVista · by BioScienceVista
+/* Range of motion laboratory: goniometer · EduZella · by EduZella
    IB DP B3.3.7: measure joint angles with a goniometer (or image analysis) and compare the range of motion of the elbow, knee, shoulder and
    hip in different planes and for different people. */
 (function () {

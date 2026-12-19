@@ -1,4 +1,4 @@
-/* Density laboratory: mass, volume by displacement, floating and sinking · BioScienceVista · by BioScienceVista (29 Nov 2026) */
+/* Density laboratory: mass, volume by displacement, floating and sinking · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   // name, density kg/m³ (g/cm³ × 1000), volume cm³, colour

@@ -1,4 +1,4 @@
-/* Cell respiration laboratory: the respirometer · BioScienceVista · by BioScienceVista
+/* Cell respiration laboratory: the respirometer · EduZella · by EduZella
    IB DP C1.2.6: germinating seeds in a sealed tube with soda lime (absorbs CO₂). As they take in oxygen the coloured liquid in the capillary
    moves towards them. Change the temperature, the seeds and their mass; measure the distance moved and calculate the rate of respiration.
    15 Dec 2026 (George: match the Edexcel International A Level Biology core practical 16): water in place of soda lime measures O₂ − CO₂,
