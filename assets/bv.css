@@ -596,3 +596,7 @@ html.a11y-calm .mainnav{transition:none!important}
 b.ez-w::before{content:none!important}
 .ez-z{display:inline-block;height:1.18em;width:1.57em;vertical-align:-.24em;margin:0 -.36em 0 -.3em;overflow:visible}
 .brand .ez-sr,.ez-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;display:block!important;font-size:1px!important}
+/* 19 Dec 2026 (admin): the section name under the EduZella wordmark (Learn, Exams, Labs, Research, Schools, PlayLab, Careers,
+   EduZella) shows on phones too; on small screens it is a compact coloured tag */
+@media (max-width:560px){.brand span.bvw small{display:block!important;font-size:.5em;letter-spacing:.1em;margin-top:3px;white-space:nowrap}}
+@media (max-width:380px){.brand span.bvw small{font-size:.46em;letter-spacing:.05em}}
