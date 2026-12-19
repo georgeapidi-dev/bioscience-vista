@@ -1,4 +1,4 @@
-/* Ventilation rate laboratory: exercise, carbon dioxide and fitness · EduZella · by EduZella (7 Dec 2026)
+/* Ventilation rate laboratory: exercise, carbon dioxide and fitness · Eduzella · by Eduzella (7 Dec 2026)
    MYP 4 (Grade 9) Biology, body systems: what makes us breathe faster and deeper? A volunteer does step-ups at different rates, or
    breathes air with added carbon dioxide while at rest. Students count breaths for 30 s, read the tidal volume from a spirometer trace
    and calculate ventilation rate = breathing rate × tidal volume. A fitter and a less fit volunteer can be compared at the same workload.
@@ -161,7 +161,7 @@
     // the volunteer is a 3D chest model (organ3d.js, 8 Dec 2026); the canvas keeps the trace, the stopwatch and the breath counter
     api.stage.innerHTML = '<div id="vn-3d" style="height:300px;margin-bottom:8px"></div><canvas id="vn-cv" width="680" height="330" style="width:100%;height:auto;background:#f8fafc;border-radius:12px" role="img" aria-label="A volunteer breathing through a spirometer, with the chest, lungs and diaphragm, and the spirometer trace"></canvas>' +
       '<p class="small" id="vn-cap" style="margin:6px 0;font-weight:700" aria-live="polite"></p>' +
-      '<p class="small muted" style="margin:0">Lab by EduZella · Diagram drawn for BioScience&#86;ista</p>';
+      '<p class="small muted" style="margin:0">Lab by Eduzella · Diagram drawn for BioScience&#86;ista</p>';
     var cv = api.stage.querySelector('#vn-cv'), c = cv.getContext('2d'), cap = api.stage.querySelector('#vn-cap');
     var M3 = window.BV3D ? BV3D.chest(api.stage.querySelector('#vn-3d'), { spirometer: true }) : null;
 

@@ -1,4 +1,4 @@
-/* MYP 4 (Grade 9) exam-style task, Criteria B and C: factors affecting ventilation rate · EduZella · by EduZella (26 Nov 2026).
+/* MYP 4 (Grade 9) exam-style task, Criteria B and C: factors affecting ventilation rate · Eduzella · by Eduzella (26 Nov 2026).
    Students design an investigation into ONE factor (altitude / atmospheric pressure, air temperature, stress or emotion, age, smoking),
    run it in a breathing simulator that records every trial automatically, process the data (means, ranges), draw the graph in the
    built-in graphing tool, analyse, and evaluate. Every written answer gets rule-based feedback against the MYP Sciences strands;

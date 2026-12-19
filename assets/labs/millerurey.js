@@ -1,4 +1,4 @@
-/* Miller–Urey laboratory · EduZella · by EduZella
+/* Miller–Urey laboratory · Eduzella · by Eduzella
    The 1953 spark-discharge experiment: water boils in one flask, vapour and the "early atmosphere" gases pass sparks between two electrodes,
    a condenser cools them and the products collect in a U-trap. Change the gas mixture, the spark energy and the time; measure the amino acid
    yield and identify the amino acids by paper chromatography. */

@@ -1,4 +1,4 @@
-/* Transect laboratory · EduZella · by EduZella
+/* Transect laboratory · Eduzella · by Eduzella
    IB DP B4.1.4 range of tolerance: a belt transect from inside a woodland into an open meadow. At each station measure light intensity and
    soil moisture, count the plants in a quadrat, and correlate distribution with an abiotic factor (Pearson's r). */
 (function () {

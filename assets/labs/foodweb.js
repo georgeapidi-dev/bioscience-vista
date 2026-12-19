@@ -1,4 +1,4 @@
-/* Ecosystem laboratory: energy flow, food chains and pyramids · EduZella · by EduZella (29 Nov 2026) */
+/* Ecosystem laboratory: energy flow, food chains and pyramids · Eduzella · by Eduzella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var CHAINS = {

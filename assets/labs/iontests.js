@@ -1,4 +1,4 @@
-/* Identifying ions laboratory: flame tests, precipitates and gas tests · EduZella · by EduZella */
+/* Identifying ions laboratory: flame tests, precipitates and gas tests · Eduzella · by Eduzella */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   // cation, anion of each solution

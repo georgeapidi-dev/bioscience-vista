@@ -1,4 +1,4 @@
-/* Nerve impulse laboratory · EduZella · by EduZella
+/* Nerve impulse laboratory · Eduzella · by Eduzella
    Membrane potential from the Hodgkin–Huxley equations (shifted so the resting potential is about −70 mV), and conduction speed along an axon
    from its diameter, myelin and temperature. Watch the Na⁺ and K⁺ channels open, measure the impulse at two electrodes and work out the speed. */
 (function () {

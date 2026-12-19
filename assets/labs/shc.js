@@ -1,4 +1,4 @@
-/* Specific heat capacity laboratory: heating blocks and water with an immersion heater · EduZella · by EduZella (29 Nov 2026) */
+/* Specific heat capacity laboratory: heating blocks and water with an immersion heater · Eduzella · by Eduzella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var MAT = { al: ['Aluminium block (1.0 kg)', 900, 1.0], cu: ['Copper block (1.0 kg)', 385, 1.0], fe: ['Iron block (1.0 kg)', 450, 1.0], water: ['Water (0.50 kg in a beaker)', 4200, 0.5], oil: ['Cooking oil (0.50 kg)', 1900, 0.5] };

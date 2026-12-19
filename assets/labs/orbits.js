@@ -1,4 +1,4 @@
-/* Space laboratory: planets, orbits and gravity · EduZella · by EduZella (29 Nov 2026) */
+/* Space laboratory: planets, orbits and gravity · Eduzella · by Eduzella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   // name, distance from Sun (AU), orbital period (Earth years), surface gravity (N/kg), colour, radius px

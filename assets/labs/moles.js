@@ -1,4 +1,4 @@
-/* Moles laboratory: metals and acid, gas volume, molar volume and the limiting reactant · EduZella · by EduZella (29 Nov 2026) */
+/* Moles laboratory: metals and acid, gas volume, molar volume and the limiting reactant · Eduzella · by Eduzella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var MET = { mg: ['Magnesium ribbon', 24.3, 'Mg + 2HCl → MgCl₂ + H₂', 1], zn: ['Zinc powder', 65.4, 'Zn + 2HCl → ZnCl₂ + H₂', 1], caco3: ['Calcium carbonate (marble powder)', 100.1, 'CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂', 1] };

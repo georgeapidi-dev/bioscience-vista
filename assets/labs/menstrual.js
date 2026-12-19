@@ -1,4 +1,4 @@
-/* Human reproduction laboratory: hormones of the menstrual cycle · EduZella · by EduZella (29 Nov 2026) */
+/* Human reproduction laboratory: hormones of the menstrual cycle · Eduzella · by Eduzella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   // relative hormone levels by day (0–28) for a typical 28-day cycle, smooth teaching curves

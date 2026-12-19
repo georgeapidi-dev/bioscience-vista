@@ -1,4 +1,4 @@
-/* Gas laws laboratory: Boyle's law, Charles's law and the pressure law · EduZella · by EduZella (29 Nov 2026) */
+/* Gas laws laboratory: Boyle's law, Charles's law and the pressure law · Eduzella · by Eduzella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var R = 8.314, N = 0.00205;   // mol of air trapped: 50 cm³ at 100 kPa and 20 °C

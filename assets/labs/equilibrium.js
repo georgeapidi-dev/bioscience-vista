@@ -1,4 +1,4 @@
-/* Chemical equilibrium laboratory: N₂O₄ ⇌ 2NO₂ and Le Châtelier's principle · EduZella · by EduZella */
+/* Chemical equilibrium laboratory: N₂O₄ ⇌ 2NO₂ and Le Châtelier's principle · Eduzella · by Eduzella */
 (function () {
   var LABS = window.LABS = window.LABS || {}, R = 8.314, DH = 57200, K298 = 4.6e-3, N0 = 0.0100;   // ΔH forward (J/mol), Kc at 298 K (mol/dm³), mol of N₂O₄ put in
   function Kc(T) { return K298 * Math.exp(-DH / R * (1 / (T + 273.15) - 1 / 298.15)); }

@@ -1,4 +1,4 @@
-/* Momentum laboratory: collisions on an air track · EduZella · by EduZella (29 Nov 2026)
+/* Momentum laboratory: collisions on an air track · Eduzella · by Eduzella (29 Nov 2026)
    15 Dec 2026 (George: match the Edexcel International A Level Physics core practical 10): a second set-up, steel ball bearings
    colliding on a table top, filmed at 60 frames per second and analysed with video-analysis software (ICT). Steel balls: coefficient of
    restitution 0.90, rolling losses about 3 %, positions read to ±1 mm from the video. */

@@ -1,4 +1,4 @@
-/* Inhibition-zone laboratory: antiseptics and antibiotics on bacterial growth (required practical: microorganisms) · EduZella · by EduZella (17 Dec 2026)
+/* Inhibition-zone laboratory: antiseptics and antibiotics on bacterial growth (required practical: microorganisms) · Eduzella · by Eduzella (17 Dec 2026)
    Illustrative model: the zone sizes are teaching values, not measurements of real products. */
 (function () {
   var LABS = window.LABS = window.LABS || {};

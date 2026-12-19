@@ -1,4 +1,4 @@
-/* PCR and gel electrophoresis laboratory · EduZella · by EduZella
+/* PCR and gel electrophoresis laboratory · Eduzella · by Eduzella
    IB DP D1.1.4–D1.1.5: copy DNA in a thermocycler (denature, anneal, extend), then separate the fragments by gel electrophoresis and
    compare them with a DNA ladder. Applications: a forensic investigation, a paternity test and testing for a virus (COVID-19 RT-PCR). */
 (function () {

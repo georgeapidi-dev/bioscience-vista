@@ -1,4 +1,4 @@
-/* Questions for the quick simulators (/simulations/play/?s=KEY) · EduZella · by George Apidi
+/* Questions for the quick simulators (/simulations/play/?s=KEY) · Eduzella · by George Apidi
    Each key is a simulator key from data/sim_catalog.py. Questions use the kinds in site_assets/qtypes.js (plus mcq) and are drawn by
    site_assets/simq.js under the simulator. Fixed-rule marking, no AI. Practice, not a grade; answers are not saved.
    Numbers are worked out from each simulator's own model; a teacher should read them before they are relied on. */

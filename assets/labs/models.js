@@ -1,4 +1,4 @@
-/* EduZella virtual labs · scientific models (by EduZella)
+/* Eduzella virtual labs · scientific models (by Eduzella)
    Pure functions, no drawing. Each model states its assumptions in the lab's "About the model" panel. */
 (function (root) {
   var M = {};

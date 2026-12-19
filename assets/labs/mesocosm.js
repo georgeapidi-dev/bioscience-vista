@@ -1,4 +1,4 @@
-/* Mesocosm laboratory · EduZella · by EduZella
+/* Mesocosm laboratory · Eduzella · by Eduzella
    IB DP D4.2.4: use a sealed jar ecosystem (pond water, pondweed, snails, decomposers) as a model to investigate how light, producers,
    consumers and decomposers affect ecosystem stability. Track dissolved oxygen, carbon dioxide and the populations for 12 weeks. */
 (function () {

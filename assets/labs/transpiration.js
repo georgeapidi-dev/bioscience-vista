@@ -1,4 +1,4 @@
-/* Transpiration laboratory: the bubble potometer · EduZella · by EduZella */
+/* Transpiration laboratory: the bubble potometer · Eduzella · by Eduzella */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var WIND = { still: ['Still air', 1], fan: ['Fan on low', 1.6], fanhi: ['Fan on high', 2.1] };

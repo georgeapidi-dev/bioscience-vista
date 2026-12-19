@@ -1,4 +1,4 @@
-/* Photosynthesis laboratory · EduZella · by EduZella
+/* Photosynthesis laboratory · Eduzella · by Eduzella
    IB DP C1.3.6–C1.3.8: pondweed (Elodea) in hydrogencarbonate solution under a lamp. Change light intensity (lamp distance), carbon dioxide
    (hydrogencarbonate concentration), temperature and the colour (wavelength) of the light; count oxygen bubbles to find the rate. Find the
    limiting factor, build an action spectrum and model carbon dioxide enrichment. */

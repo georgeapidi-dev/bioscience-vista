@@ -101,8 +101,8 @@ footer a{color:var(--green)}
 .feedback .small{font-size:.8rem;color:var(--muted);margin-top:6px}
 .x{background:none;color:var(--muted);padding:2px 8px;border:1px solid var(--line);font-weight:400}
 </style>
-<script src="/assets/icons.js?v=e84c640c" defer></script><script src="/assets/search.js?v=e84c640c" defer></script><script src="/assets/guard.js?v=e84c640c" defer></script></head>
-<body><div id="ev-subj" data-s="b" hidden></div><div style="font:600 14px/1.4 system-ui,Arial,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;max-width:100%;overflow-wrap:anywhere"><a href="/grade-8/#biology" style="color:#15803d;text-decoration:none">← Grade 8 Biology lessons</a> · <a href="/lessons/" style="color:#2d6a4f;text-decoration:none">All classes</a> · <a href="/dashboard/" style="color:#be185d;text-decoration:none">My dashboard</a> · <a href="/" style="color:#2d6a4f;text-decoration:none">EduZella home</a><span style="display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle"><a href="/international-baccalaureate/" style="padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">IB</a><a href="/cambridge-international/" style="padding:2px 10px;border-radius:999px;background:#0369a1;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Cambridge</a><a href="/cbe/" style="padding:2px 10px;border-radius:999px;background:#15803d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Kenya CBE</a><a href="/edexcel/" style="padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Edexcel</a><a href="/?dir=aqa#subjects" style="padding:2px 10px;border-radius:999px;background:#047857;color:#fff;text-decoration:none;font-size:12px;font-weight:700">AQA</a><a href="/?dir=ap#subjects" style="padding:2px 10px;border-radius:999px;background:#b45309;color:#fff;text-decoration:none;font-size:12px;font-weight:700">AP</a><a href="/?dir=sqa#subjects" style="padding:2px 10px;border-radius:999px;background:#6d28d9;color:#fff;text-decoration:none;font-size:12px;font-weight:700">SQA</a></span></div>
+<script src="/assets/icons.js?v=a30ef9a1" defer></script><script src="/assets/search.js?v=a30ef9a1" defer></script><script src="/assets/guard.js?v=a30ef9a1" defer></script></head>
+<body><div id="ev-subj" data-s="b" hidden></div><div style="font:600 14px/1.4 system-ui,Arial,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;max-width:100%;overflow-wrap:anywhere"><a href="/grade-8/#biology" style="color:#15803d;text-decoration:none">← Grade 8 Biology lessons</a> · <a href="/lessons/" style="color:#2d6a4f;text-decoration:none">All classes</a> · <a href="/dashboard/" style="color:#be185d;text-decoration:none">My dashboard</a> · <a href="/" style="color:#2d6a4f;text-decoration:none">Eduzella home</a><span style="display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle"><a href="/international-baccalaureate/" style="padding:2px 10px;border-radius:999px;background:#be185d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">IB</a><a href="/cambridge-international/" style="padding:2px 10px;border-radius:999px;background:#0369a1;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Cambridge</a><a href="/cbe/" style="padding:2px 10px;border-radius:999px;background:#15803d;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Kenya CBE</a><a href="/edexcel/" style="padding:2px 10px;border-radius:999px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:700">Edexcel</a><a href="/?dir=aqa#subjects" style="padding:2px 10px;border-radius:999px;background:#047857;color:#fff;text-decoration:none;font-size:12px;font-weight:700">AQA</a><a href="/?dir=ap#subjects" style="padding:2px 10px;border-radius:999px;background:#b45309;color:#fff;text-decoration:none;font-size:12px;font-weight:700">AP</a><a href="/?dir=sqa#subjects" style="padding:2px 10px;border-radius:999px;background:#6d28d9;color:#fff;text-decoration:none;font-size:12px;font-weight:700">SQA</a></span></div>
 <div class="wrap">
 <header class="hero">
   <h1 id="title"></h1>
@@ -151,7 +151,7 @@ function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&
 function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
 document.getElementById('title').textContent = DATA.title;
-document.getElementById('meta').textContent = 'MYP 3 / Grade 8 Biology  •  ' + DATA.mins + ' minutes  •  Prepared by EduZella';
+document.getElementById('meta').textContent = 'MYP 3 / Grade 8 Biology  •  ' + DATA.mins + ' minutes  •  Prepared by Eduzella';
 document.getElementById('big').textContent = 'Big question: ' + DATA.big;
 DATA.objectives.forEach(function (o) { document.getElementById('objectives').appendChild(el('li', '', esc(o))); });
 
@@ -570,23 +570,23 @@ document.querySelectorAll('button[data-step]').forEach(function (btn) {
 });
 paintDots();
 
-document.getElementById('footer').innerHTML = 'Images: ' + esc(DATA.steps[0].figs[0].credit) + '. Video: <a target="_blank" rel="noopener" href="' + DATA.steps[0].video.u + '">' + esc(DATA.steps[0].video.t) + '</a>.<br>Prepared by EduZella • MYP Sciences';
+document.getElementById('footer').innerHTML = 'Images: ' + esc(DATA.steps[0].figs[0].credit) + '. Video: <a target="_blank" rel="noopener" href="' + DATA.steps[0].video.u + '">' + esc(DATA.steps[0].video.t) + '</a>.<br>Prepared by Eduzella • MYP Sciences';
 </script>
-<script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script><script src="/assets/sb-lesson.js?v=e84c640c"></script><script src="/assets/tasktimer.js?v=e84c640c" data-auto="lesson"></script>
+<script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script><script src="/assets/sb-lesson.js?v=a30ef9a1"></script><script src="/assets/tasktimer.js?v=a30ef9a1" data-auto="lesson"></script>
 <script src="/kit/autosave.js"></script>
 <script src="/kit/download.js"></script>
-<script src="/assets/i18n.js?v=e84c640c"></script>
-<script src="/assets/readopts.js?v=e84c640c"></script>
-<script src="/assets/listen.js?v=e84c640c" defer></script>
-<script src="/assets/toolsdock.js?v=e84c640c" defer></script>
-<script src="/assets/helpdock.js?help=1&v=e84c640c" defer></script>
-<script src="/assets/support-chat.js?v=e84c640c" defer></script>
-<script>window.BV_LESSON = {"path": "leafdisc", "title": "The Floating Leaf Disc Investigation", "course": "grade-8", "courseName": "Grade 8", "subject": "Biology", "curriculum": "IB MYP", "unit": "Unit 3: Photosynthesis and respiration", "topic": "Unit 3 Photosynthesis and respiration"};</script><script src="/assets/notebook.js?v=e84c640c" defer></script>
+<script src="/assets/i18n.js?v=a30ef9a1"></script>
+<script src="/assets/readopts.js?v=a30ef9a1"></script>
+<script src="/assets/listen.js?v=a30ef9a1" defer></script>
+<script src="/assets/toolsdock.js?v=a30ef9a1" defer></script>
+<script src="/assets/helpdock.js?help=1&v=a30ef9a1" defer></script>
+<script src="/assets/support-chat.js?v=a30ef9a1" defer></script>
+<script>window.BV_LESSON = {"path": "leafdisc", "title": "The Floating Leaf Disc Investigation", "course": "grade-8", "courseName": "Grade 8", "subject": "Biology", "curriculum": "IB MYP", "unit": "Unit 3: Photosynthesis and respiration", "topic": "Unit 3 Photosynthesis and respiration"};</script><script src="/assets/notebook.js?v=a30ef9a1" defer></script>
 <script type="application/json" id="sx-data">{"myp": {"gc": "Scientific and technical innovation", "key": "Relationships", "related": ["Evidence", "Energy"], "soi": "A simple leaf disc investigation gives real data on how fast plants photosynthesise.", "atl": ["Research: process and interpret data", "Thinking: evaluate evidence and methods"], "iq": {"f": "What gas makes the leaf discs float?", "c": "Why does more light make the discs float sooner?", "d": "Should farmers use artificial lighting to grow more food?"}}, "misc": [["The discs float because they absorb water.", false, "They float because oxygen from photosynthesis collects in the air spaces."], ["Brighter light makes discs float faster.", true, "Up to a limit."], ["Plants photosynthesise only in sunlight, not in lamp light.", false, "Any suitable light works."], ["Sodium hydrogencarbonate supplies carbon dioxide.", true, "Needed for photosynthesis."]], "ext": {"2": "Plot time-to-float against lamp distance.", "4": "Explain why the rate levels off at high light intensity (limiting factors).", "5": "Design an experiment to test the effect of light colour."}, "worked": [["Processing leaf disc data", ["Times for 5 discs to float at 10 cm: 6, 7, 6, 8, 7 min.", "Mean = 34 ÷ 5 = 6.8 min.", "Rate ≈ 1 ÷ 6.8 = 0.15 per min.", "Compare rates at other distances to find the pattern."]]], "figs": [["Simple photosynthesis overview.svg", "Photosynthesis releases oxygen.", "Daniel Mayer (mav), Yerpo, CC BY-SA 4.0"], ["Leaf in the sun.jpg", "Leaves capture light.", "mingzi zhongqiu, CC BY-SA 2.0"], ["Photosynthesis en.svg", "Photosynthesis.", "At09kg, Wattcle, Nefronus, CC BY-SA 4.0"]]}</script>
 <script>window.BV_MYP = 1; window.BV_SCALE = "MYP";</script>
-<script>window.BV_IBL = {"kind": "myp", "subj": "MYP 3 Biology", "plan": "/grade-8/", "planlabel": "Grade 8 Biology", "code": "Unit 3", "topic": "Photosynthesis and respiration", "n": 2, "of": 6, "minutes": null, "range": "Unit 3: Photosynthesis and respiration · Topic 5: Photosynthesis and limiting factors", "crit": ""};</script><script src="/assets/ibbadge.js?v=e84c640c" defer></script>
-<script src="/assets/qtools.js?v=e84c640c" defer></script>
-<script src="/assets/lvideo.js?v=e84c640c" defer></script>
+<script>window.BV_IBL = {"kind": "myp", "subj": "MYP 3 Biology", "plan": "/grade-8/", "planlabel": "Grade 8 Biology", "code": "Unit 3", "topic": "Photosynthesis and respiration", "n": 2, "of": 6, "minutes": null, "range": "Unit 3: Photosynthesis and respiration · Topic 5: Photosynthesis and limiting factors", "crit": ""};</script><script src="/assets/ibbadge.js?v=a30ef9a1" defer></script>
+<script src="/assets/qtools.js?v=a30ef9a1" defer></script>
+<script src="/assets/lvideo.js?v=a30ef9a1" defer></script>
 <script>window.BV_MODELS = {
  "1": [
   [
@@ -647,6 +647,6 @@ document.getElementById('footer').innerHTML = 'Images: ' + esc(DATA.steps[0].fig
   ]
  ]
 };</script>
-<script src="/assets/lesson-tools.js?v=e84c640c"></script>
+<script src="/assets/lesson-tools.js?v=a30ef9a1"></script>
 </body>
 </html>

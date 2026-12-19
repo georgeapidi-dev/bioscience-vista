@@ -1,4 +1,4 @@
-/* Enthalpy of combustion laboratory: burning alcohols · EduZella · by EduZella */
+/* Enthalpy of combustion laboratory: burning alcohols · Eduzella · by Eduzella */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   // name, formula, carbons, molar mass (g/mol), data-book ΔcH (kJ/mol)

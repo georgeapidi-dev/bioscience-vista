@@ -1,4 +1,4 @@
-/* Properties of water laboratory · EduZella · by EduZella
+/* Properties of water laboratory · Eduzella · by Eduzella
    Animations of water's polarity and hydrogen bonds, cohesion and surface tension, adhesion and capillary action, high specific heat
    capacity, water as a solvent, and ice floating. Investigation: how tube width and the liquid affect capillary rise, and how much a
    liquid warms when the same energy is supplied. */

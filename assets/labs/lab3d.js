@@ -1,4 +1,4 @@
-/* EduZella 3D Labs, by George Apidi (5 Dec 2026).
+/* Eduzella 3D Labs, by George Apidi (5 Dec 2026).
    True 3D laboratories drawn with three.js: turn them, zoom in, change the variables and record results.
    Each lab has its own page, /simulations/3d-<lab>/ (so it follows the level rules of the lessons that link to it);
    Lab3D.mount(element, '<lab>') draws it. /simulations/3d/ lists them. Recorded results are saved to the student's

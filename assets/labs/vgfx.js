@@ -1,4 +1,4 @@
-/* EduZella lab graphics layer · by EduZella (29 Nov 2026)
+/* Eduzella lab graphics layer · by Eduzella (29 Nov 2026)
    Adds to every virtual lab's experiment stage, without changing the labs themselves:
    zoom (buttons, mouse wheel, pinch), pan when zoomed, full screen, labels on/off, tap-to-explain tooltips with highlighting,
    your own annotation pins, and a shared set of SVG gradients (glass, liquids, metal, flame) and arrowheads labs can use. */

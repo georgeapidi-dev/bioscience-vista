@@ -1,4 +1,4 @@
-/* Natural and sexual selection laboratory: Endler's guppies · EduZella · by EduZella
+/* Natural and sexual selection laboratory: Endler's guppies · Eduzella · by Eduzella
    IB DP D4.1.8: John Endler's experiments with guppies (Poecilia reticulata). Females prefer males with more coloured spots (sexual
    selection); predators find colourful males more easily (natural selection). Change the predator and the gravel, run 20 generations and
    track the mean number of spots per male. */

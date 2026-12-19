@@ -1,4 +1,4 @@
-/* EduZella · questions on the 3D labs (window.LAB3DQ), by George Apidi (16 Dec 2026).
+/* Eduzella · questions on the 3D labs (window.LAB3DQ), by George Apidi (16 Dec 2026).
    key (the lab's key in lab3d.js) -> questions drawn by site_assets/simq.js under that lab. Marked in the page by fixed rules, no AI.
    A lab with no entry here shows no question card. Question kinds: mcq, number, classify, cloze, order, match, gaps, multi, table (see qtypes.js). */
 window.LAB3DQ = {

@@ -1,4 +1,4 @@
-/* Membrane transport laboratory: diffusion, facilitated diffusion and active transport · EduZella · by EduZella (29 Nov 2026) */
+/* Membrane transport laboratory: diffusion, facilitated diffusion and active transport · Eduzella · by Eduzella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   LABS.transport = {
