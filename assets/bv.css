@@ -589,3 +589,10 @@ html.a11y-calm .mainnav{transition:none!important}
 .brand span.bvw b{font-family:Outfit,var(--display),system-ui,sans-serif;font-style:normal;margin-left:0;padding-right:0;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#4ade80;-webkit-text-fill-color:#4ade80}
 .brand span.bvw b::before{content:none}
 .brand span.bvw small{letter-spacing:.14em;color:#a7f3d0;-webkit-text-fill-color:#a7f3d0}
+
+/* 19 Dec 2026 (admin): logo F "Orbit Z": the mark brings its own dark tile; in the wordmark the Z is the orbit Z drawing */
+.brand img{background:none;padding:0;border-radius:12px}
+.brand span.bvw b.ez-w,footer.site .pf-brand a.pf-logo b.ez-w{color:inherit!important;-webkit-text-fill-color:inherit!important;background:none;font-style:normal;margin:0;padding:0;white-space:nowrap}
+b.ez-w::before{content:none!important}
+.ez-z{display:inline-block;height:1.18em;width:1.57em;vertical-align:-.24em;margin:0 -.36em 0 -.3em;overflow:visible}
+.brand .ez-sr,.ez-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;display:block!important;font-size:1px!important}
