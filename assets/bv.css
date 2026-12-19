@@ -543,6 +543,11 @@ html.bvnav .navdd-list a{display:flex!important;border-radius:12px!important;mar
 .lc-fam{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:start}
 .lc-fam-h{font-weight:800;font-size:.85rem;color:var(--muted,#555);padding-top:8px}
 .lc-fam .tabs{border-bottom:0;padding-bottom:0}
+.lc-lvs{display:grid;gap:2px;min-width:0}
+.lc-lv{display:grid;grid-template-columns:158px 1fr;gap:8px;align-items:start}
+.lc-lv-h{font-weight:700;font-size:.74rem;color:#1e3a8a;background:#e0e7ff;border-radius:999px;padding:4px 10px;margin-top:7px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.lc-lv{grid-template-columns:1fr;gap:0}.lc-lv-h{justify-self:start;margin-top:4px}}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .lc-lv-h{background:#1e2a55;color:#c7d2fe}}
 @media (max-width:640px){.lc-fam{grid-template-columns:1fr;gap:4px}.lc-fam-h{padding-top:0}}
 .lcard .go{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--c);color:#fff;font-size:.9rem;align-self:center}
 .lcard .small.muted{display:block;margin-top:2px;line-height:1.35}
