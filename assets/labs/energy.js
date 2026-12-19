@@ -1,4 +1,4 @@
-/* Energy laboratory: stores, transfers and efficiency on a ramp · Eduzella · by Eduzella (29 Nov 2026) */
+/* Energy laboratory: stores, transfers and efficiency on a ramp · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var SURF = { ice: ['Smooth track (low friction)', 0.02], wood: ['Wooden ramp', 0.12], carpet: ['Carpet', 0.30] };

@@ -1,4 +1,4 @@
-/* Population growth laboratory · Eduzella · by Eduzella
+/* Population growth laboratory · EduZella · by EduZella
    IB DP C4.1.7–C4.1.8: grow yeast in a flask (count cells with a haemocytometer) or duckweed in a beaker (count fronds). Change the food,
    temperature and starting number; plot the growth curve on normal and logarithmic scales and find the carrying capacity. */
 (function () {

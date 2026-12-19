@@ -1,4 +1,4 @@
-/* Periodic table laboratory: group 1 with water and halogen displacement · Eduzella · by Eduzella (29 Nov 2026) */
+/* Periodic table laboratory: group 1 with water and halogen displacement · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   // group 1: [name, symbol, atomic number, time to react (s) for a 2 mm cube, observation, melting point °C, atomic radius pm]

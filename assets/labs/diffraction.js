@@ -1,4 +1,4 @@
-/* Diffraction laboratory: a laser and a diffraction grating · Eduzella · by Eduzella (29 Nov 2026) */
+/* Diffraction laboratory: a laser and a diffraction grating · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var LASER = { red: ['Red laser', 650, '#ef4444'], green: ['Green laser', 532, '#22c55e'], violet: ['Violet laser', 405, '#8b5cf6'], mystery: ['Mystery laser', 594, '#f59e0b'] };

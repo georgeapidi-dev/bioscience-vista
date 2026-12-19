@@ -1,4 +1,4 @@
-/* Transformations of graphs laboratory: y = a f(b(x − c)) + d · Eduzella · by Eduzella (29 Nov 2026) */
+/* Transformations of graphs laboratory: y = a f(b(x − c)) + d · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var F = { sq: ['y = x²', function (x) { return x * x; }, [0, 0]], abs: ['y = |x|', Math.abs, [0, 0]], cube: ['y = x³', function (x) { return x * x * x; }, [0, 0]],

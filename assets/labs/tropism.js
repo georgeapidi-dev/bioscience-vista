@@ -1,4 +1,4 @@
-/* Tropisms laboratory · Eduzella · by Eduzella
+/* Tropisms laboratory · EduZella · by EduZella
    IB DP C3.1.17 (and C3.1 auxin): grow seedlings with light from one side, all round or none; lay them on their side, or turn them on a
    clinostat. Remove or cover the tip, insert mica, or add an agar block with auxin. Watch auxin move and the shoots bend; measure the angle
    of curvature of ten seedlings over time. */

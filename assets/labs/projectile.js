@@ -1,4 +1,4 @@
-/* Projectile and motion laboratory: speed, angle, range and motion graphs · Eduzella · by Eduzella (29 Nov 2026) */
+/* Projectile and motion laboratory: speed, angle, range and motion graphs · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var g = 9.81;

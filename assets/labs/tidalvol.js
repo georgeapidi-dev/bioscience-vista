@@ -1,4 +1,4 @@
-/* Tidal volume laboratory: measuring breath volume by water displacement · Eduzella · by Eduzella (7 Dec 2026)
+/* Tidal volume laboratory: measuring breath volume by water displacement · EduZella · by EduZella (7 Dec 2026)
    MYP 4 (Grade 9) Biology, body systems. The school "respirometer" (lung-volume apparatus): an upturned graduated bottle or measuring
    cylinder full of water stands in a trough; the volunteer breathes out through rubber tubing and the exhaled air pushes water out.
    The volume of air collected is read from the scale. Students measure tidal volume (a normal breath) at rest and after exercise and
@@ -100,7 +100,7 @@
     var fx = api.fx, raf = null, playing = false, t0 = 0, W = 680, H = 360, st = { filled: false, v: 0, target: 0, done: false, over: false };
     var reps = {};
     api.stage.innerHTML = '<svg id="tv-sv" viewBox="0 0 680 360" style="width:100%;height:auto;background:#f8fafc;border-radius:12px" role="img" aria-label="An upturned graduated container full of water in a trough, with a rubber tube for breathing out into it, and a magnified view of the scale"></svg>' +
-      '<p class="small" id="tv-cap" style="margin:6px 0;font-weight:700" aria-live="polite"></p><p class="small muted" style="margin:0">Lab by Eduzella · Diagram drawn for BioScience&#86;ista</p>';
+      '<p class="small" id="tv-cap" style="margin:6px 0;font-weight:700" aria-live="polite"></p><p class="small muted" style="margin:0">Lab by EduZella · Diagram drawn for BioScience&#86;ista</p>';
     var sv = api.stage.querySelector('#tv-sv'), cap = api.stage.querySelector('#tv-cap');
     // container geometry: the inside runs from y = TOP (closed end, 0 cm³) down to y = BOT (open end, full capacity)
     var CX = 250, TOP = 40, BOT = 290;

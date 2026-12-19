@@ -1,4 +1,4 @@
-/* Trigonometry laboratory: measuring heights with a clinometer · Eduzella · by Eduzella (29 Nov 2026) */
+/* Trigonometry laboratory: measuring heights with a clinometer · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var OBJ = { flag: ['School flagpole', 9.4], tree: ['Acacia tree', 7.2], tower: ['Water tower', 18.6], block: ['Classroom block', 11.5] };

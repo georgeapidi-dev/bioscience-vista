@@ -1,4 +1,4 @@
-/* Moments laboratory: balancing a beam and the principle of moments · Eduzella · by Eduzella (29 Nov 2026) */
+/* Moments laboratory: balancing a beam and the principle of moments · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var g = 9.81;

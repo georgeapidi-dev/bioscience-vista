@@ -1,4 +1,4 @@
-/* Variation laboratory: continuous and discontinuous variation in a class · Eduzella · by Eduzella (29 Nov 2026) */
+/* Variation laboratory: continuous and discontinuous variation in a class · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var CONT = { height: ['Height', 'cm', 158, 8, 130, 190, 5], span: ['Hand span', 'cm', 19.5, 1.5, 15, 25, 1], mass: ['Seed mass (bean)', 'g', 0.75, 0.12, 0.3, 1.2, 0.1] };

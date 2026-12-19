@@ -1,4 +1,4 @@
-/* Refraction laboratory: Snell's law, refractive index and total internal reflection · Eduzella · by Eduzella */
+/* Refraction laboratory: Snell's law, refractive index and total internal reflection · EduZella · by EduZella */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var MAT = { glass: ['Glass block', 1.52], perspex: ['Perspex (acrylic) block', 1.49], water: ['Water in a clear box', 1.33], diamond: ['Diamond (simulated)', 2.42] };

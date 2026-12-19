@@ -1,7 +1,7 @@
 {
- "name": "Eduzella",
- "short_name": "Eduzella",
- "description": "Eduzella: interactive lessons, virtual labs, IA and Extended Essay research studios, exam practice and an AI tutor for IB, Cambridge and Kenya CBE students, led by science and STEM.",
+ "name": "EduZella",
+ "short_name": "EduZella",
+ "description": "EduZella: interactive lessons, virtual labs, IA and Extended Essay research studios, exam practice and an AI tutor for IB, Cambridge and Kenya CBE students, led by science and STEM.",
  "id": "/",
  "start_url": "/?source=app",
  "scope": "/",

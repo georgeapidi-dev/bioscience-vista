@@ -1,4 +1,4 @@
-/* Cell structure laboratory: organelles, cell types and real size · Eduzella · by Eduzella (29 Nov 2026) */
+/* Cell structure laboratory: organelles, cell types and real size · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   // organelle: [name, function, in animal, in plant, in bacterium]

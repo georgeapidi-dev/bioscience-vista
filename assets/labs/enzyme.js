@@ -1,4 +1,4 @@
-/* Enzyme activity laboratory · Eduzella · by Eduzella */
+/* Enzyme activity laboratory · EduZella · by EduZella */
 (function () {
   var M = window.LABM, LABS = window.LABS = window.LABS || {};
   LABS.enzyme = {

@@ -1,4 +1,4 @@
-/* Osmosis and diffusion laboratory · Eduzella · by Eduzella */
+/* Osmosis and diffusion laboratory · EduZella · by EduZella */
 (function () {
   var M = window.LABM, LABS = window.LABS = window.LABS || {};
   LABS.osmosis = {

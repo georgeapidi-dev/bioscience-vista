@@ -1,4 +1,4 @@
-/* Cell division laboratory: mitotic index in an onion root tip · Eduzella · by Eduzella (29 Nov 2026) */
+/* Cell division laboratory: mitotic index in an onion root tip · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   // fraction of time in each stage of a 20-hour onion root-tip cycle (teaching values): interphase, prophase, metaphase, anaphase, telophase

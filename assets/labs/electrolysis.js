@@ -1,4 +1,4 @@
-/* Electrolysis laboratory: products, masses and Faraday's law · Eduzella · by Eduzella */
+/* Electrolysis laboratory: products, masses and Faraday's law · EduZella · by EduZella */
 (function () {
   var LABS = window.LABS = window.LABS || {}, F = 96485, VM = 24.0;   // C/mol; dm³/mol at RTP
   // cathode and anode: product, electrons per mole of product, and kind: metal (mass) or gas (volume); sign of mass change

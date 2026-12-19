@@ -1,4 +1,4 @@
-/* Dihybrid crosses and chi-squared laboratory · Eduzella · by Eduzella
+/* Dihybrid crosses and chi-squared laboratory · EduZella · by EduZella
    IB DP D3.2.21 (and D3.2 inheritance): cross maize plants for two genes (purple/yellow kernels, smooth/wrinkled), count the offspring on
    the cobs and use a chi-squared test to compare the observed numbers with the expected 9:3:3:1 or 1:1:1:1 ratio. Try linked genes. */
 (function () {

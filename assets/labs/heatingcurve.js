@@ -1,4 +1,4 @@
-/* States of matter laboratory: heating and cooling curves · Eduzella · by Eduzella (29 Nov 2026) */
+/* States of matter laboratory: heating and cooling curves · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   // substance: [name, mp °C, bp °C or null, c_solid, c_liquid (J/g°C), L_fusion (J/g), start T, mass g]

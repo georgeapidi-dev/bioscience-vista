@@ -1,4 +1,4 @@
-/* Reactivity laboratory: displacement reactions and simple electrochemical cells · Eduzella · by Eduzella */
+/* Reactivity laboratory: displacement reactions and simple electrochemical cells · EduZella · by EduZella */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   // metal: name, standard electrode potential E° (V) of M^n+/M, charge n, colour of metal, colour of its salt solution

@@ -1,4 +1,4 @@
-/* Electricity laboratory: series and parallel circuits · Eduzella · by Eduzella (29 Nov 2026) */
+/* Electricity laboratory: series and parallel circuits · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   LABS.seriesparallel = {

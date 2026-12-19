@@ -1,4 +1,4 @@
-/* Lung volumes laboratory: the spirometer · Eduzella · by Eduzella
+/* Lung volumes laboratory: the spirometer · EduZella · by EduZella
    IB DP B3.1.6: breathe into a spirometer and read tidal volume, inspiratory and expiratory reserve volumes and vital capacity from the
    trace. Compare people and the effect of exercise; calculate ventilation rate. */
 (function () {

@@ -1,4 +1,4 @@
-/* Electric circuits laboratory: I–V characteristics, series and parallel · Eduzella · by Eduzella */
+/* Electric circuits laboratory: I–V characteristics, series and parallel · EduZella · by EduZella */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var COMP = { res: 'Fixed resistor (22 Ω)', lamp: 'Filament lamp (6 V, 0.5 A)', diode: 'Diode with 100 Ω protective resistor', therm: 'Thermistor (NTC)', series: 'Two resistors in series', parallel: 'Two resistors in parallel' };

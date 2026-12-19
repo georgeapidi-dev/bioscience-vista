@@ -1,4 +1,4 @@
-/* Infrared laboratory: emission and absorption by different surfaces (Leslie cube) · Eduzella · by Eduzella (29 Nov 2026) */
+/* Infrared laboratory: emission and absorption by different surfaces (Leslie cube) · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   // surface: [name, emissivity]

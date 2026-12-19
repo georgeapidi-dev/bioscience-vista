@@ -1,4 +1,4 @@
-/* Eduzella theme · by Eduzella */
+/* EduZella theme · by EduZella */
 :root{
   --bg:#f7f6f2;--raised:#ffffff;--surface:#efede6;--ink:#172033;--muted:#5a6478;--line:#e3e0d7;
   --accent:#0f766e;--accent-ink:#ffffff;--warm:#d9480f;--sun:#b7791f;--sky:#2563eb;--violet:#7c3aed;--leaf:#15803d;--pink:#be185d;--coral:#e4572e;
@@ -509,7 +509,7 @@ html.bvnav .navdd-list a{display:flex!important;border-radius:12px!important;mar
 @media (max-width:420px){.bv-tiles{grid-template-columns:1fr}}
 @media print{.bvdir{display:none!important}}
 
-/* the Eduzella wordmark (16 Nov 2026, admin: "make the website name unique and attractive"):
+/* the EduZella wordmark (16 Nov 2026, admin: "make the website name unique and attractive"):
    "Bio" in leaf green, "science" in deep ink, "Vista" in an italic serif with the sunrise gradient of the logo, a small rising sun over it, and the motto underneath */
 .brand span.bvw{display:inline-block;line-height:1;padding-bottom:0;font-family:Outfit,var(--display),system-ui,sans-serif;font-weight:900;letter-spacing:-.035em;color:var(--ink,#13213c)}
 .brand span.bvw::after{content:none}
@@ -583,7 +583,7 @@ html[data-theme=dark] .curbar{background:#0f172a;border-color:#1e293b}html[data-
 @media (max-width:760px) and (prefers-reduced-motion:reduce){html.bvnav .mainnav{transition:none}}
 html.a11y-calm .mainnav{transition:none!important}
 
-/* 19 Dec 2026 (admin): Eduzella brand, from the owner's logo: "Edu" navy, "Zella" green, plain upright type, no gradient or dot */
+/* 19 Dec 2026 (admin): EduZella brand, from the owner's logo: "Edu" navy, "Zella" green, plain upright type, no gradient or dot */
 .brand img{filter:none;object-fit:contain;background:#fff;border-radius:12px;padding:3px;box-sizing:border-box}
 .brand span.bvw{color:#0b2a5c}
 .brand span.bvw b{font-family:Outfit,var(--display),system-ui,sans-serif;font-style:normal;margin-left:0;padding-right:0;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#4ade80;-webkit-text-fill-color:#4ade80}

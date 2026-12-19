@@ -1,4 +1,4 @@
-/* Structure and bonding laboratory: properties of substances · Eduzella · by Eduzella (29 Nov 2026) */
+/* Structure and bonding laboratory: properties of substances · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   // name, melting point °C, soluble in water?, conducts solid, conducts molten (or n/a), conducts in solution (or null), structure, colour

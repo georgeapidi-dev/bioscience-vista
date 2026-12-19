@@ -1,4 +1,4 @@
-/* Electricity laboratory: static electricity, charging by friction · Eduzella · by Eduzella (29 Nov 2026) */
+/* Electricity laboratory: static electricity, charging by friction · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   // material: [name, position in the triboelectric series (higher = gives up electrons more easily, becomes +)]

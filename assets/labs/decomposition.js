@@ -1,4 +1,4 @@
-/* Decomposition laboratory: leaf litter bags and the carbon cycle · Eduzella · by Eduzella (29 Nov 2026) */
+/* Decomposition laboratory: leaf litter bags and the carbon cycle · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   LABS.decomposition = {

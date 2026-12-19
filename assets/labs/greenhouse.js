@@ -1,4 +1,4 @@
-/* Climate laboratory: the greenhouse effect, CO₂ and feedbacks · Eduzella · by Eduzella (29 Nov 2026) */
+/* Climate laboratory: the greenhouse effect, CO₂ and feedbacks · EduZella · by EduZella (29 Nov 2026) */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var LAMBDA = 0.8;   // climate sensitivity parameter, K per W/m² (about 3 K for doubled CO₂)

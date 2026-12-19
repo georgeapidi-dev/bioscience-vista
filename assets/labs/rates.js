@@ -1,4 +1,4 @@
-/* Rates of reaction laboratory: marble chips and hydrochloric acid · Eduzella · by Eduzella */
+/* Rates of reaction laboratory: marble chips and hydrochloric acid · EduZella · by EduZella */
 (function () {
   var LABS = window.LABS = window.LABS || {};
   var AREA = { large: ['Large chips', 1], medium: ['Medium chips', 1.6], small: ['Small chips', 2.6], powder: ['Powder', 8] };

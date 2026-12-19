@@ -1,4 +1,4 @@
-/* Pulse rate laboratory · Eduzella · by Eduzella
+/* Pulse rate laboratory · EduZella · by EduZella
    IB DP B3.2.4: measure heart rate by feeling the radial or carotid pulse, and compare with a digital pulse oximeter. Investigate the effect
    of exercise and the recovery time of fitter and less fit people. */
 (function () {
