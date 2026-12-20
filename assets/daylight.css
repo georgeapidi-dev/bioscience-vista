@@ -1,0 +1,13 @@
+/* Daylight look for inner pages (George approved 20 Dec 2026): navy top that joins the header, clean white page, blue actions. Linked by home_swap.py */
+body{background:#fff!important;background-image:none!important;font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif!important;color:#0B1437}
+main.wrap h1,main.wrap h2,main.wrap h3{font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif!important;letter-spacing:-.02em;color:#0B1437}
+main.wrap{padding-top:0!important}
+main.wrap .lh-hero,main.wrap .sd-hero,main.wrap>section.hero{background:#0C1236!important;background-image:none!important;color:#fff!important;border:0!important;border-radius:0!important;margin:0 0 10px!important;padding:38px 0 34px!important;box-shadow:0 0 0 100vmax #0C1236!important;clip-path:inset(0 -100vmax);max-width:none!important}
+main.wrap .lh-hero::before,main.wrap .lh-hero::after,main.wrap .sd-hero::before,main.wrap .sd-hero::after,main.wrap>section.hero::before,main.wrap>section.hero::after{display:none!important}
+main.wrap .lh-hero h1,main.wrap .sd-hero h1,main.wrap>section.hero h1{color:#fff!important;font-weight:800;font-size:clamp(32px,4.2vw,52px)!important;line-height:1.05;letter-spacing:-.04em}
+main.wrap .lh-hero p,main.wrap .sd-hero p,main.wrap>section.hero p{color:#C9D4EE!important}
+main.wrap .lh-hero .label,main.wrap .sd-hero .label,main.wrap>section.hero .label,main.wrap>section.hero .eyebrow,main.wrap .lh-hero b,main.wrap .lh-hero strong{color:#2FF3C8!important;opacity:1!important}
+main.wrap .btn.main,main.wrap a.btn.main,main.wrap button.btn.main{background:#1F5BFF!important;background-image:none!important;border-color:#1F5BFF!important;color:#fff!important;border-radius:10px!important}
+main.wrap .btn{border-radius:10px!important}
+main.wrap section.panel,main.wrap .card,main.wrap .sd-card,main.wrap .sd-cur{border:1.5px solid #D5DCEE!important;border-radius:14px!important;box-shadow:none!important;background:#fff}
+main.wrap~footer.site,main.wrap+footer{margin-top:0!important}
