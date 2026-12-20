@@ -9,3 +9,6 @@ html:not(.a11y-hc) main :is(.hero,.sd-hero,.lh-hero,.lab-hero,.ex-hero,.pw-hero,
 html:not(.a11y-hc) main :is(.hero,.sd-hero,.lh-hero,.lab-hero,.ex-hero,.pw-hero,.vl-hero,.su-hero,.sm-hero,.ls-hero,.ait-hero):not(.hb-hero) :is(.label,.eyebrow){color:#2FF3C8!important;opacity:1!important}
 html:not(.a11y-hc) main.wrap:has(> :is(.hero,.sd-hero,.lh-hero,.lab-hero,.ex-hero):first-child){padding-top:0!important}
 html:not(.a11y-hc) main :is(a,button).btn.main{background:#1F5BFF!important;background-image:none!important;border-color:#1F5BFF!important;color:#fff!important}
+
+/* 20 Dec 2026: five-item public menu; the "All pages" button is retired (dashboards and Search replace it) */
+header.top .all-btn{display:none!important}
