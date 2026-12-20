@@ -12,3 +12,6 @@ html:not(.a11y-hc) main :is(a,button).btn.main{background:#1F5BFF!important;back
 
 /* 20 Dec 2026: five-item public menu; the "All pages" button is retired (dashboards and Search replace it) */
 header.top .all-btn{display:none!important}
+
+/* pricing tabs: the selected tab keeps white text on blue (20 Dec 2026) */
+.pp-tabs .btn.main,.pp-tabs .btn.main:hover{color:#fff!important}
