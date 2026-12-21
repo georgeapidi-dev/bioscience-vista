@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Copy social image</title>
+<style>body{font:18px system-ui,Arial;margin:24px}button{font:inherit;padding:14px 22px;margin:8px;border-radius:10px;border:0;background:#1F5BFF;color:#fff;cursor:pointer}img{max-width:420px;display:block;margin:8px}</style></head>
+<body><p>Click a button to copy that image, then paste it into a post.</p>
+<button id="en">Copy English banner</button><button id="ar">Copy Arabic square</button><p id="msg" aria-live="polite"></p>
+<img src="eduzella-intl-en.jpg" alt="English banner"><img src="eduzella-intl-ar.jpg" alt="Arabic square">
+<script>
+for (const k of ['en','ar']) document.getElementById(k).addEventListener('click', async () => {
+  const m = document.getElementById('msg');
+  try {
+    const img = await createImageBitmap(await (await fetch('eduzella-intl-' + k + '.jpg')).blob());
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; c.getContext('2d').drawImage(img, 0, 0);
+    const png = await new Promise(r => c.toBlob(r, 'image/png'));
+    await navigator.clipboard.write([new ClipboardItem({'image/png': png})]);
+    m.textContent = 'Copied ' + k + ' image (' + img.width + 'x' + img.height + ').';
+  } catch (e) { m.textContent = 'Could not copy: ' + e.message; }
+});
+</script></body></html>
