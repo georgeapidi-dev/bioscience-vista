@@ -123,6 +123,17 @@ body{padding-left:9mm}
 .mynotes p{margin:.5mm 0 1mm;font-size:8.5pt;color:#7a6a5a;font-style:italic}
 .mlines{height:47.4mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent 7.6mm,#b9cbe3 7.6mm,#b9cbe3 7.9mm)}
 .mynotes.mnbig .mlines{height:94.8mm}
+/* compact figures (George, 21 Dec 2026: "arrange images and diagrams neatly so that they do not take much space") */
+.sbody.two{grid-template-columns:1.4fr 1fr}
+figure{padding:1.5mm;margin:1mm 0 2mm}
+figure img{max-height:56mm;width:auto}
+.sbody.two>div:last-child figure img{max-height:50mm}
+.sbody:not(.two)>div:last-child:has(figure+figure){display:grid;grid-template-columns:1fr 1fr;gap:3mm;align-items:start}
+.sbody:not(.two)>div:last-child figure img{max-height:62mm}
+.wide{display:grid;grid-template-columns:repeat(auto-fit,minmax(75mm,1fr));gap:3mm;align-items:start}
+.wide figure img{max-height:80mm}
+figcaption{font-size:8pt;line-height:1.35}
+.ph{padding:4mm 4mm;font-size:8.5pt}
 
 html{background:#efe7da}body{-webkit-user-select:none;user-select:none}
 .znbar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 16px;
