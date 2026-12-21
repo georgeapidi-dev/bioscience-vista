@@ -2,6 +2,7 @@
    typed answers, ticks, marks, feedback and graphs filled in. Added to every lesson by the hub. */
 (function () {
   if (window.__dlkit) return; window.__dlkit = 1;
+  if (!(window.BV && window.BV.downloadsOpen)) return;   // hidden until Premium begins (George, 21 Dec 2026; switch in site-config.js)
   var css = document.createElement("style");
   css.textContent = "#dlkit-btn{width:auto!important;max-width:max-content!important;left:auto!important;margin:0!important;position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9999;" +
     "border:0;border-radius:999px;padding:11px 18px;background:#1b6b3a;color:#fff;font:700 14px/1 system-ui,'Segoe UI',Arial,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}" +
