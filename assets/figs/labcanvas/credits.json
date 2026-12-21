@@ -1,0 +1,331 @@
+{
+ "collection": "LabCanvas science diagrams",
+ "added": "2026-12-21",
+ "note": "Transparent backgrounds: show on a white or light panel. Keep the credit line visible wherever a diagram is used.",
+ "items": [
+  {
+   "file": "plant-cell-labelled.webp",
+   "title": "Plant cell diagram (labelled)",
+   "credit": "Plant cell diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/plant-cell-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "plant-cell-unlabelled.webp",
+   "title": "Plant cell diagram (unlabelled)",
+   "credit": "Plant cell diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/plant-cell-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "animal-cell-labelled.webp",
+   "title": "Animal cell diagram (labelled)",
+   "credit": "Animal cell diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/animal-cell-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "animal-cell-unlabelled.webp",
+   "title": "Animal cell diagram (unlabelled)",
+   "credit": "Animal cell diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/animal-cell-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "cell-membrane-labelled.webp",
+   "title": "Cell membrane diagram (labelled)",
+   "credit": "Cell membrane diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/cell-membrane-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "cell-membrane-unlabelled.webp",
+   "title": "Cell membrane diagram (unlabelled)",
+   "credit": "Cell membrane diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/cell-membrane-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "mitochondria-labelled.webp",
+   "title": "Mitochondrion diagram (labelled)",
+   "credit": "Mitochondrion diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/mitochondria-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "mitochondria-unlabelled.webp",
+   "title": "Mitochondrion diagram (unlabelled)",
+   "credit": "Mitochondrion diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/mitochondria-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "mitosis-labelled.webp",
+   "title": "Mitosis diagram (labelled)",
+   "credit": "Mitosis diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/mitosis-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1400
+  },
+  {
+   "file": "mitosis-unlabelled.webp",
+   "title": "Mitosis diagram (unlabelled)",
+   "credit": "Mitosis diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/mitosis-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1400
+  },
+  {
+   "file": "meiosis-labelled.webp",
+   "title": "Meiosis diagram (labelled)",
+   "credit": "Meiosis diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/meiosis-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1400
+  },
+  {
+   "file": "meiosis-unlabelled.webp",
+   "title": "Meiosis diagram (unlabelled)",
+   "credit": "Meiosis diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/meiosis-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1400
+  },
+  {
+   "file": "cell-cycle-labelled.webp",
+   "title": "Cell cycle diagram (labelled)",
+   "credit": "Cell cycle diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/cell-cycle-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "cell-cycle-unlabelled.webp",
+   "title": "Cell cycle diagram (unlabelled)",
+   "credit": "Cell cycle diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/cell-cycle-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "ear-labelled.webp",
+   "title": "Ear diagram (labelled)",
+   "credit": "Ear diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/ear-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "ear-unlabelled.webp",
+   "title": "Ear diagram (unlabelled)",
+   "credit": "Ear diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/ear-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "digestive-system-labelled.webp",
+   "title": "Digestive system diagram (labelled)",
+   "credit": "Digestive system diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/digestive-system-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "digestive-system-unlabelled.webp",
+   "title": "Digestive system diagram (unlabelled)",
+   "credit": "Digestive system diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/digestive-system-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "heart-labelled.webp",
+   "title": "Heart diagram (labelled)",
+   "credit": "Heart diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/heart-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "heart-unlabelled.webp",
+   "title": "Heart diagram (unlabelled)",
+   "credit": "Heart diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/heart-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "eye-labelled.webp",
+   "title": "Eye diagram (labelled)",
+   "credit": "Eye diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/eye-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "eye-unlabelled.webp",
+   "title": "Eye diagram (unlabelled)",
+   "credit": "Eye diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/eye-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "neuron-labelled.webp",
+   "title": "Neuron diagram (labelled)",
+   "credit": "Neuron diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/neuron-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "neuron-unlabelled.webp",
+   "title": "Neuron diagram (unlabelled)",
+   "credit": "Neuron diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/neuron-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "microscope-labelled.webp",
+   "title": "Light microscope diagram (labelled)",
+   "credit": "Light microscope diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/microscope-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "microscope-unlabelled.webp",
+   "title": "Light microscope diagram (unlabelled)",
+   "credit": "Light microscope diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/microscope-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "water-cycle-labelled.webp",
+   "title": "Water cycle diagram (labelled)",
+   "credit": "Water cycle diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/water-cycle-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "water-cycle-unlabelled.webp",
+   "title": "Water cycle diagram (unlabelled)",
+   "credit": "Water cycle diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/water-cycle-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "photosynthesis-labelled.webp",
+   "title": "Photosynthesis diagram (labelled)",
+   "credit": "Photosynthesis diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/photosynthesis-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "photosynthesis-unlabelled.webp",
+   "title": "Photosynthesis diagram (unlabelled)",
+   "credit": "Photosynthesis diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/photosynthesis-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "dna-structure-labelled.webp",
+   "title": "DNA structure diagram (labelled)",
+   "credit": "DNA structure diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/dna-structure-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "dna-structure-unlabelled.webp",
+   "title": "DNA structure diagram (unlabelled)",
+   "credit": "DNA structure diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/dna-structure-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "bacterial-cell-labelled.webp",
+   "title": "Bacterial cell diagram (labelled)",
+   "credit": "Bacterial cell diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/bacterial-cell-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "bacterial-cell-unlabelled.webp",
+   "title": "Bacterial cell diagram (unlabelled)",
+   "credit": "Bacterial cell diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/bacterial-cell-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "virus-labelled.webp",
+   "title": "Virus diagram (labelled)",
+   "credit": "Virus diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/virus-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  },
+  {
+   "file": "virus-unlabelled.webp",
+   "title": "Virus diagram (unlabelled)",
+   "credit": "Virus diagram by LabCanvas (labcanvas.com), CC BY 4.0",
+   "source": "https://www.labcanvas.com/diagrams/virus-diagram",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "width": 1600,
+   "height": 1100
+  }
+ ]
+}
