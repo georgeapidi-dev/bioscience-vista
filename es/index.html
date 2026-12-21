@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduZella | Lecciones interactivas, laboratorios virtuales y preparación de exámenes</title>
+<meta name="description" content="EduZella, de BioScience&#86;ista: lecciones interactivas, laboratorios de ciencias virtuales y preguntas de tipo examen para estudiantes del IB, Cambridge, Pearson Edexcel, AQA y AP.">
+<link rel="canonical" href="https://biosciencevista.com/es/">
+<link rel="alternate" hreflang="en" href="https://biosciencevista.com/"><link rel="alternate" hreflang="ar" href="https://biosciencevista.com/ar/"><link rel="alternate" hreflang="fr" href="https://biosciencevista.com/fr/"><link rel="alternate" hreflang="de" href="https://biosciencevista.com/de/"><link rel="alternate" hreflang="es" href="https://biosciencevista.com/es/"><link rel="alternate" hreflang="x-default" href="https://biosciencevista.com/">
+<meta property="og:title" content="EduZella | Lecciones interactivas, laboratorios virtuales y preparación de exámenes">
+<meta property="og:description" content="EduZella, de BioScience&#86;ista: lecciones interactivas, laboratorios de ciencias virtuales y preguntas de tipo examen para estudiantes del IB, Cambridge, Pearson Edexcel, AQA y AP.">
+<meta property="og:locale" content="es_ES">
+<style>
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2')}@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#0B1437;font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #1F5BFF;outline-offset:3px}
+.w{max-width:1160px;margin:0 auto;padding:0 24px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+header{background:#0B1437;color:#fff}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo img{height:34px;width:auto}
+.logo small{display:block;font-weight:500;font-size:12px;color:#C9D4EE}
+.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nav a{padding:8px 12px;border-radius:10px;font-size:15px}
+.nav .en{border:1.5px solid #3A4A7A}
+.nav .join{background:#1F5BFF;font-weight:700}
+.hero{background:linear-gradient(180deg,#0B1437 0,#0B1437 18px,#EEF3FF 18px);padding:44px 0 40px}
+.hero .w{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center}
+h1{font-size:clamp(30px,4vw,48px);line-height:1.25;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 8px;font-weight:800}
+h3{margin:0 0 4px;font-size:18px}
+p{margin:0}
+.lead{font-size:19px;color:#33405F;max-width:34em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:12px;font-weight:700}
+.b1{background:#1F5BFF;color:#fff}.b1:hover{background:#1747CC}
+.b2{background:#fff;border:1.5px solid #B9C3DE}.b2:hover{border-color:#1F5BFF}
+.note{margin-top:14px;font-size:14px;color:#4A5578}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 14px 40px rgba(31,91,255,.14)}
+.card ul{margin:10px 0 0;padding:0 0 0 18px}
+.card li{margin:6px 0}
+section{padding:40px 0 0}
+.sub{color:#4A5578;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.cur{border:1.5px solid #D5DCEE;border-radius:14px;padding:16px}
+.cur:hover{border-color:#1F5BFF;background:#F6F8FF}
+.cur span{color:#4A5578;font-size:15px}
+.feat{background:#F6F8FF;border-radius:14px;padding:18px}
+.feat .ic{font-size:26px;line-height:1}
+.labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.labs a{background:#0B1437;color:#fff;border-radius:12px;padding:14px 16px;min-height:48px;display:flex;flex-direction:column}
+.labs a:hover{background:#1F5BFF}
+.labs span{color:#C9D4EE;font-size:14px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.pl{border:1.5px solid #D5DCEE;border-radius:16px;padding:20px}
+.pl.pro{border-color:#1F5BFF;background:#F6F8FF}
+.amt{font-size:28px;font-weight:800;margin:6px 0}
+.amt small{font-size:15px;font-weight:500;color:#4A5578}
+.band{background:#0B1437;color:#fff;border-radius:18px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:40px}
+.band p{color:#C9D4EE}
+footer{margin-top:44px;background:#0B1437;color:#C9D4EE;font-size:14px;padding:22px 0}
+footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:#fff;text-decoration:underline}
+@media (max-width:820px){.hero .w{grid-template-columns:1fr}.nav .hide{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="w">
+  <a class="logo" href="/es/" aria-label="EduZella">
+   <img src="/assets/brand/EduZella-logo-dark.png" alt="EduZella" onerror="this.remove()">
+   <small>de BioScience&#86;ista</small>
+  </a>
+  <nav class="nav" aria-label="Menu">
+   <a class="hide" href="/learning-hub/">Lecciones</a>
+   <a class="hide" href="/simulations/">Laboratorios</a>
+   <a class="hide" href="/premium/">Precios</a>
+   <a class="en" href="/" lang="en" hreflang="en">English</a>
+   <a class="join" href="/register/">Únete gratis</a>
+  </nav>
+ </div>
+</header>
+<main id="main">
+ <div class="hero">
+  <div class="w">
+   <div>
+    <h1>Aprende ciencias y matemáticas de forma interactiva y prepárate para tus exámenes con confianza</h1>
+    <p class="lead">Lecciones interactivas, laboratorios de ciencias virtuales y preguntas de tipo examen con retroalimentación inmediata, para estudiantes del IB, Cambridge, Pearson Edexcel, AQA y AP en toda Europa.</p>
+    <div class="btns"><a class="btn b1" href="/register/">Empieza gratis</a><a class="btn b2" href="/simulations/enzyme/">Prueba un laboratorio, sin cuenta</a></div>
+    <p class="note">Las lecciones y los exámenes están en inglés, el idioma de evaluación de estos programas. La interfaz del sitio está disponible en español.</p>
+   </div>
+   <div class="card"><h3>Todo en un solo lugar</h3><ul><li>Más de 3.100 lecciones interactivas, ordenadas por programa, nivel y tema</li><li>Laboratorios virtuales, 12 de ellos abiertos a todos sin registrarse</li><li>Preguntas y exámenes de práctica de estilo oficial, con esquema de calificación</li><li>Un espacio de investigación para la IA y la Monografía (EE) del IB</li><li>Herramientas para docentes: clases, tareas, corrección y seguimiento</li></ul></div>
+  </div>
+ </div>
+ <section><div class="w"><h2>Programas disponibles</h2><p class="sub">Elige tu programa y tu nivel, y abre solo las lecciones que te corresponden.</p><div class="grid"><a class="cur" href="/learning-hub/"><h3>Bachillerato Internacional (IB)</h3><span>Programa de la Escuela Primaria (PYP), Programa de los Años Intermedios (MYP) y Programa del Diploma (DP), NM y NS</span></a><a class="cur" href="/learning-hub/"><h3>Cambridge International</h3><span>Lower Secondary, IGCSE, AS y A Level</span></a><a class="cur" href="/edexcel/"><h3>Pearson Edexcel</h3><span>International GCSE e International AS/A Level</span></a><a class="cur" href="/subjects/"><h3>AQA y AP</h3><span>Asignaturas seleccionadas que se añaden poco a poco, alineadas con cada programa</span></a></div></div></section>
+ <section><div class="w"><h2>Cómo se aprende en EduZella</h2><p class="sub">Cada lección sigue seis pasos: una pregunta, explorar, probar, explicar, un reto y, al final, reflexionar.</p><div class="grid"><div class="feat"><h3>Experimenta</h3><p>Laboratorios virtuales en los que el estudiante cambia variables, registra resultados y traza gráficas, como en un laboratorio real.</p></div><div class="feat"><h3>Practica para el examen</h3><p>Preguntas de tipo examen corregidas al instante con retroalimentación, y exámenes de práctica completos con esquema de calificación.</p></div><div class="feat"><h3>Sigue tu progreso</h3><p>Un informe de preparación para el examen muestra los puntos fuertes y los temas que conviene repasar.</p></div><div class="feat"><h3>Para las familias</h3><p>Un panel donde madres, padres o tutores siguen el progreso y los resultados de su hijo o hija.</p></div></div></div></section>
+ <section><div class="w"><h2>Prueba un laboratorio ahora, gratis y sin cuenta</h2><p class="sub">Estos laboratorios están abiertos a todos. Crea una cuenta para guardar tus resultados.</p><div class="labs"><a href="/simulations/enzyme/"><b>Actividad enzimática</b><span>Biología</span></a><a href="/simulations/photosynthesis/"><b>Fotosíntesis</b><span>Biología</span></a><a href="/simulations/osmosis/"><b>Ósmosis</b><span>Biología</span></a><a href="/simulations/titration/"><b>Valoración</b><span>Química</span></a><a href="/simulations/rates/"><b>Velocidad de reacción</b><span>Química</span></a><a href="/simulations/circuits/"><b>Circuitos eléctricos</b><span>Física</span></a><a href="/simulations/pendulum/"><b>Péndulo simple</b><span>Física</span></a><a href="/simulations/probability/"><b>Probabilidad</b><span>Matemáticas</span></a></div></div></section>
+ <section><div class="w"><h2>Precios</h2><p class="sub">Todas las páginas son gratuitas para todos los miembros hasta el <b>5 de enero de 2027</b>. Después, la primera lección de cada tema y los laboratorios abiertos siguen siendo gratuitos, y los nuevos miembros tienen una prueba gratuita de 7 días.</p>
+  <div class="price">
+   <div class="pl"><h3>Gratis</h3><div class="amt">$0</div><p>La primera lección de cada tema, los laboratorios abiertos y un número limitado de preguntas y herramientas.</p></div>
+   <div class="pl pro"><h3>Premium para estudiantes</h3><div class="amt">$7.99 <small>al mes</small></div><p>o $59.99 al año. Todas las lecciones, exámenes de práctica completos con corrección, el informe de preparación y apuntes descargables. Reembolso en un plazo de 14 días.</p></div>
+   <div class="pl"><h3>Docentes y colegios</h3><div class="amt"><small>Planes para docentes, clases y colegios</small></div><p>Cuando un colegio se suscribe, el sitio es gratuito para su alumnado y su profesorado. <a href="/premium/" style="text-decoration:underline">Ver planes</a></p></div>
+  </div>
+  <p class="note">Precios en dólares estadounidenses; pago con tarjeta a través de Paystack.</p></div></section>
+ <div class="w"><div class="band"><div><h2 style="color:#fff">¿Eres un colegio?</h2><p>Reserva una demostración en directo para tu departamento de ciencias: te mostramos cómo crear una clase, asignar lecciones y laboratorios, y corregir.</p></div><a class="btn b1" href="/demo/">Reservar una demostración</a></div></div>
+</main>
+<footer><div class="w"><span>EduZella, de BioScience&#86;ista, es un producto de Eduzella Technologies, Kenia.</span><span><a href="/privacy/">Privacidad</a> · <a href="/" lang="en">English</a> · <a href="/ar/" lang="ar">العربية</a></span></div></footer>
+</body>
+</html>
