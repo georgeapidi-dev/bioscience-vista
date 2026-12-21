@@ -14,4 +14,14 @@ for (const k of ['en','ar']) document.getElementById(k).addEventListener('click'
     m.textContent = 'Copied ' + k + ' image (' + img.width + 'x' + img.height + ').';
   } catch (e) { m.textContent = 'Could not copy: ' + e.message; }
 });
+</script><script>
+// When a post composer opens this page in a new window (#send-en or #send-ar), send that image back to it.
+(async () => {
+  const k = (location.hash.match(/^#send-(en|ar)$/) || [])[1];
+  if (!k || !window.opener) return;
+  const b = await (await fetch('eduzella-intl-' + k + '.jpg')).blob();
+  window.opener.postMessage({ eduzellaImage: k, blob: b }, '*');
+  document.getElementById('msg').textContent = 'Image sent. You can close this window.';
+  setTimeout(() => window.close(), 1500);
+})();
 </script></body></html>
