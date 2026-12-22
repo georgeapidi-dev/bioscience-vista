@@ -1,0 +1,34 @@
+/* EduZella design system, stage 6 of site audit 2 (22 Dec 2026). One set of parts for hubs and dashboards: a dark navy shell, light
+   content, one card, three buttons, one teal-green accent for the main action. Applied only where html has the class bvs6
+   (structure.js adds it; preview ?s6=1). Lesson pages keep their own layout. */
+html.bvs6{--ez-navy:#0B1020;--ez-surface:#121A33;--ez-edge:#24324B;--ez-accent:#2DD4BF;--ez-accent-2:#14B8A6;--ez-accent-ink:#04231F;
+  --ez-page:#F4F6FB;--ez-card:#FFFFFF;--ez-line:#E2E8F2;--ez-ink:#0F172A;--ez-ink-2:#475569;--ez-r:16px}
+html.bvs6 body{background:var(--ez-page)}
+html.bvs6 main.wrap{font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif}
+
+/* one card */
+html.bvs6 main .db-sec,html.bvs6 main .ds-links,html.bvs6 main .ps-card,html.bvs6 main section.panel,html.bvs6 main .lcx-card,html.bvs6 main .lc-card{
+  background:var(--ez-card)!important;border:1px solid var(--ez-line)!important;border-radius:var(--ez-r)!important;box-shadow:none!important;background-image:none!important}
+html.bvs6 main .db-sec{border-top:1px solid var(--ez-line)!important}
+html.bvs6 main .db-h{color:var(--ez-ink)!important;font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;letter-spacing:-.01em}
+html.bvs6 main .db-li{background:#fff;border-color:var(--ez-line);border-radius:12px}
+
+/* dark cards: the dashboard banner and the "continue" cards share the navy surface; the accent marks the action only */
+html.bvs6 main .db-hero,html.bvs6 main .db-open,html.bvs6 main .db-next{background:var(--ez-surface)!important;background-image:none!important;border:1px solid var(--ez-edge)!important;border-radius:var(--ez-r)!important;box-shadow:none!important;color:#E8EEF7}
+html.bvs6 main .db-open .db-eye,html.bvs6 main .db-next .db-eye{color:var(--ez-accent);opacity:1}
+
+/* three buttons: main (filled accent), second (outline), quiet (text) */
+html.bvs6 main .btn.main,html.bvs6 main a.btn.main,html.bvs6 main .xh-btn:not(.ghost),html.bvs6 main .db-open .btn,html.bvs6 main .db-next .btn{
+  background:var(--ez-accent)!important;color:var(--ez-accent-ink)!important;border:1px solid var(--ez-accent)!important;border-radius:12px!important;font-weight:700!important;box-shadow:none!important;background-image:none!important}
+html.bvs6 main .btn.main:hover,html.bvs6 main .xh-btn:not(.ghost):hover{background:var(--ez-accent-2)!important;border-color:var(--ez-accent-2)!important}
+html.bvs6 main .btn:not(.main):not(.sm.cc-star){background:#fff;color:var(--ez-ink);border:1px solid #C9D3E3;border-radius:12px;box-shadow:none}
+html.bvs6 main .btn:not(.main):hover{border-color:var(--ez-accent-2)}
+html.bvs6 main .btn.ghost,html.bvs6 main .xh-btn.ghost{background:transparent!important;border-color:transparent!important;text-decoration:underline;text-underline-offset:3px}
+
+/* the side menus of the three dashboards: one look, the accent marks where you are */
+html.bvs6 .sl.ds .sl-side,html.bvs6 .ps-side,html.bvs6 .ts-side{background:var(--ez-navy)!important;border:1px solid var(--ez-edge)}
+html.bvs6 .sl.ds .sl-side button.ds-b[aria-current=page],html.bvs6 .ps-side button[aria-current=page]{background:var(--ez-accent)!important;color:var(--ez-accent-ink)!important}
+
+/* focus: always visible */
+html.bvs6 main a:focus-visible,html.bvs6 main button:focus-visible{outline:3px solid var(--ez-accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html.bvs6 *{transition:none!important;animation:none!important}}
