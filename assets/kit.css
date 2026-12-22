@@ -56,3 +56,8 @@ html.bvs6 .to2-nums a{border-color:var(--ez-line)!important;border-radius:var(--
 html.bvs6 main .db-sec{border:1px solid var(--ez-line)!important;border-radius:var(--ez-r)!important}
 html.bvs6 main .db-sec::before{display:none!important}
 html.bvs6 main .db-sec>h2,html.bvs6 main .db-sec>h3,html.bvs6 main .db-sec .db-h{color:var(--ez-navy)!important}
+/* feature cards: navy surface, teal button */
+html.bvs6 main .lotw-c{background:var(--ez-surface)!important;border:1px solid var(--ez-edge);border-radius:var(--ez-r)!important;box-shadow:none!important}
+html.bvs6 main .lotw-k{color:var(--ez-accent)!important}
+html.bvs6 main .lotw-d,html.bvs6 main .lotw-s{color:#C9D4EE!important}
+html.bvs6 main .lotw-go{background:var(--ez-accent)!important;color:var(--ez-accent-ink)!important}
