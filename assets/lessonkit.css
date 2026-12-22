@@ -1,0 +1,14 @@
+/* EduZella design system on lesson pages (html.ezl, set by toolsdock.js). Colours only: no layout, no lesson content changed */
+html.ezl{--green:#0F766E;--green2:#14B8A6;--tint:#E6FAF6;--line:#E2E8F2;--bg:#F4F6FB;--focus:#2DD4BF;--ez-navy:#0B1020;--ez-surface:#121A33;--ez-edge:#24324B;--ez-accent:#2DD4BF;--ez-accent-ink:#04231F}
+html.ezl[data-theme="dark"]{--green:#2DD4BF;--green2:#5EEAD4;--tint:#12263A;--line:#24324B;--bg:#0B1020;--card:#121A33}
+html.ezl[data-theme="dark"] button,html.ezl[data-theme="dark"] .chip,html.ezl[data-theme="dark"] .btnlink,html.ezl[data-theme="dark"] .cardrow b{color:#04231F}
+html.ezl header.hero{background:var(--ez-navy)!important;color:#E8EEF7!important;border:1px solid var(--ez-edge);border-radius:16px}
+html.ezl header.hero h1{color:#fff}
+html.ezl header.hero .big{color:var(--ez-accent)}
+html.ezl .card{border-radius:16px}
+html.ezl .chip{background:var(--ez-navy);color:var(--ez-accent)}
+html.ezl[data-theme="dark"] .chip{background:var(--ez-accent);color:var(--ez-accent-ink)}
+html.ezl .ezl-crumbs{background:var(--ez-navy);color:#9FB0CC;border-bottom:1px solid var(--ez-edge)}
+html.ezl .ezl-crumbs>a{color:#E8EEF7!important}
+html.ezl .ezl-crumbs>a[href="/dashboard/"]{color:var(--ez-accent)!important}
+html.ezl :focus-visible{outline:3px solid var(--ez-accent);outline-offset:2px}
