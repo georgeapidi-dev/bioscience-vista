@@ -45,3 +45,10 @@ html.bvs6:has(#lc-tabs) #gb-bar,html.bvs6:has(.xh-tabs) #gb-bar{display:none!imp
 html.bvs6 main .lh-hero,html.bvs6 main section.hero,html.bvs6 main .vl-hero{background:var(--ez-navy)!important;background-image:none!important;color:#E8EEF7;border-radius:var(--ez-r)}
 html.bvs6 main .lh-hero h1,html.bvs6 main section.hero h1,html.bvs6 main .vl-hero h1{color:#fff}
 html.bvs6 main .lh-hero p,html.bvs6 main section.hero p,html.bvs6 main .vl-hero p{color:#C9D4EE}
+/* teacher dashboard: the same menu and main button as the other two */
+html.bvs6 .cc-side{background:var(--ez-navy)!important;border:1px solid var(--ez-edge)}
+html.bvs6 .cc-side .ts-b[aria-expanded=true]{background:var(--ez-accent)!important;color:var(--ez-accent-ink)!important}
+html.bvs6 .ts-quick a{border-radius:12px!important;border:1px solid #C9D3E3!important}
+html.bvs6 .ts-quick a:first-child{background:var(--ez-accent)!important;border-color:var(--ez-accent)!important;color:var(--ez-accent-ink)!important}
+html.bvs6 .to2-doors a{background:var(--ez-surface)!important;border:1px solid var(--ez-edge)}
+html.bvs6 .to2-nums a{border-color:var(--ez-line)!important;border-radius:var(--ez-r)!important}
