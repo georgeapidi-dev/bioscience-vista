@@ -52,3 +52,7 @@ html.bvs6 .ts-quick a{border-radius:12px!important;border:1px solid #C9D3E3!impo
 html.bvs6 .ts-quick a:first-child{background:var(--ez-accent)!important;border-color:var(--ez-accent)!important;color:var(--ez-accent-ink)!important}
 html.bvs6 .to2-doors a{background:var(--ez-surface)!important;border:1px solid var(--ez-edge)}
 html.bvs6 .to2-nums a{border-color:var(--ez-line)!important;border-radius:var(--ez-r)!important}
+/* one card: no coloured top stripe on dashboard sections */
+html.bvs6 main .db-sec{border:1px solid var(--ez-line)!important;border-radius:var(--ez-r)!important}
+html.bvs6 main .db-sec::before{display:none!important}
+html.bvs6 main .db-sec>h2,html.bvs6 main .db-sec>h3,html.bvs6 main .db-sec .db-h{color:var(--ez-navy)!important}
