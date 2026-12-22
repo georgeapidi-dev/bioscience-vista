@@ -9,16 +9,17 @@ html.bvs6 main.wrap{font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif}
 /* one card */
 html.bvs6 main .db-sec,html.bvs6 main .ds-links,html.bvs6 main .ps-card,html.bvs6 main section.panel,html.bvs6 main .lcx-card,html.bvs6 main .lc-card{
   background:var(--ez-card)!important;border:1px solid var(--ez-line)!important;border-radius:var(--ez-r)!important;box-shadow:none!important;background-image:none!important}
-html.bvs6 main .db-sec{border-top:1px solid var(--ez-line)!important}
+html.bvs6 main .db-sec,html.bvs6 main #db-pri,html.bvs6 main #db-todo,html.bvs6 main #db-res,html.bvs6 main #db-tools{border:1px solid var(--ez-line)!important;border-radius:var(--ez-r)!important;box-shadow:none!important;background:#fff!important}
 html.bvs6 main .db-h{color:var(--ez-ink)!important;font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;letter-spacing:-.01em}
 html.bvs6 main .db-li{background:#fff;border-color:var(--ez-line);border-radius:12px}
 
 /* dark cards: the dashboard banner and the "continue" cards share the navy surface; the accent marks the action only */
-html.bvs6 main .db-hero,html.bvs6 main .db-open,html.bvs6 main .db-next{background:var(--ez-surface)!important;background-image:none!important;border:1px solid var(--ez-edge)!important;border-radius:var(--ez-r)!important;box-shadow:none!important;color:#E8EEF7}
-html.bvs6 main .db-open .db-eye,html.bvs6 main .db-next .db-eye{color:var(--ez-accent);opacity:1}
+html.bvs6 main .db-hero,html.bvs6 main .db-open,html.bvs6 main .db-next,html.bvs6 main .sl-cont{background:var(--ez-surface)!important;background-image:none!important;border:1px solid var(--ez-edge)!important;border-radius:var(--ez-r)!important;box-shadow:none!important;color:#E8EEF7}
+html.bvs6 main .db-open .db-eye,html.bvs6 main .db-next .db-eye,html.bvs6 main .sl-cont .sl-k{color:var(--ez-accent)!important;opacity:1}
+html.bvs6 main .sl-cont .small{color:#A9B6C9!important}
 
 /* three buttons: main (filled accent), second (outline), quiet (text) */
-html.bvs6 main .btn.main,html.bvs6 main a.btn.main,html.bvs6 main .xh-btn:not(.ghost),html.bvs6 main .db-open .btn,html.bvs6 main .db-next .btn{
+html.bvs6 main .btn.main,html.bvs6 main a.btn.main,html.bvs6 main .xh-btn:not(.ghost),html.bvs6 main .db-open .btn,html.bvs6 main .db-next .btn,html.bvs6 main .sl-cont .btn{
   background:var(--ez-accent)!important;color:var(--ez-accent-ink)!important;border:1px solid var(--ez-accent)!important;border-radius:12px!important;font-weight:700!important;box-shadow:none!important;background-image:none!important}
 html.bvs6 main .btn.main:hover,html.bvs6 main .xh-btn:not(.ghost):hover{background:var(--ez-accent-2)!important;border-color:var(--ez-accent-2)!important}
 html.bvs6 main .btn:not(.main):not(.sm.cc-star){background:#fff;color:var(--ez-ink);border:1px solid #C9D3E3;border-radius:12px;box-shadow:none}
