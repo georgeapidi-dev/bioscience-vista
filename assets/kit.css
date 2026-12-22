@@ -33,3 +33,15 @@ html.bvs6 .sl.ds .sl-side button.ds-b[aria-current=page],html.bvs6 .ps-side butt
 /* focus: always visible */
 html.bvs6 main a:focus-visible,html.bvs6 main button:focus-visible{outline:3px solid var(--ez-accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){html.bvs6 *{transition:none!important;animation:none!important}}
+
+/* full roll-out, groups 1 and 2: dashboards and hubs */
+html.bvs6 main .tile,html.bvs6 main .feat a,html.bvs6 main .td-set,html.bvs6 main .td-mine{border:1px solid var(--ez-line)!important;border-radius:var(--ez-r)!important;box-shadow:none!important}
+html.bvs6 main .db-sec{background:#fff!important;padding:16px 18px}
+html.bvs6 main .lc-cont{background:var(--ez-surface)!important;background-image:none!important;border:1px solid var(--ez-edge);border-radius:var(--ez-r)!important}
+html.bvs6 main .lc-cont h3{color:var(--ez-accent)!important}
+/* one navigation per page: where the page has its own tab bar, the older joined-tools bar is not shown */
+html.bvs6:has(#lc-tabs) #gb-bar,html.bvs6:has(.xh-tabs) #gb-bar{display:none!important}
+/* hub heroes: the navy shell */
+html.bvs6 main .lh-hero,html.bvs6 main section.hero,html.bvs6 main .vl-hero{background:var(--ez-navy)!important;background-image:none!important;color:#E8EEF7;border-radius:var(--ez-r)}
+html.bvs6 main .lh-hero h1,html.bvs6 main section.hero h1,html.bvs6 main .vl-hero h1{color:#fff}
+html.bvs6 main .lh-hero p,html.bvs6 main section.hero p,html.bvs6 main .vl-hero p{color:#C9D4EE}
