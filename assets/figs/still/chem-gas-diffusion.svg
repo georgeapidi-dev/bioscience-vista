@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" class="vd-svg" role="img" aria-labelledby="gd-title gd-desc" font-family="system-ui,Segoe UI,Arial,sans-serif" data-interactive="1" data-vd-start="end">
+<title id="gd-title">Diffusion of ammonia and hydrogen chloride</title><desc id="gd-desc">A glass tube with cotton wool soaked in concentrated ammonia at one end and concentrated hydrochloric acid at the other: the gases diffuse along the tube and form a white ring of ammonium chloride nearer the hydrochloric acid end, because ammonia, with the lower relative molecular mass, diffuses faster.</desc>
+<style>
+.vd-svg .part{cursor:pointer;transition:filter .15s}
+.vd-svg .part:hover,.vd-svg .part:focus{filter:brightness(1.06) drop-shadow(0 0 3px #2563eb)}
+.vd-svg .part.on{filter:drop-shadow(0 0 5px #2563eb) brightness(1.04)}
+.vd-svg .lbl text{font-size:17px;fill:#1f2937}
+.vd-svg .lbl line,.vd-svg .lbl polyline{stroke:#334155;stroke-width:1.3;fill:none}
+.vd-svg .lbl circle{fill:#334155}
+.vd-svg.hide-labels .lbl{opacity:0}
+.vd-svg.hide-labels .lbl.shown{opacity:1}
+.vd-svg .lbl.on text{fill:#1d4ed8;font-weight:600}
+.vd-svg .note{font-size:14px;fill:#475569;font-style:italic}
+.vd-svg .head{font-size:18px;font-weight:700;fill:#111827}
+@media (prefers-reduced-motion: reduce){.vd-svg .anim{display:none}}
+</style>
+<rect width="1100" height="560" fill="#ffffff" />
+<g aria-hidden="true" />
+<text class="head" x="30" y="34">Diffusion: lighter gases spread faster</text><text class="note" x="30" y="56">The ring forms where the two gases meet.</text>
+<g class="part" data-part="tube" data-name="Glass tube" data-info="Sealed at both ends with cotton wool soaked in each solution, so the gases spread only by diffusion." tabindex="0" role="button" aria-label="Glass tube"><rect x="120" y="190" width="860" height="80" rx="40" fill="#f8fafc" stroke="#334155" stroke-width="3" /></g>
+<g class="part" data-part="nh3" data-name="Ammonia, NH₃" data-info="Mr = 17. Lighter molecules move faster on average, so ammonia diffuses further in the same time." tabindex="0" role="button" aria-label="Ammonia, NH₃"><rect x="110" y="196" width="60" height="68" rx="20" fill="#e0f2fe" stroke="#0369a1" /><text x="140" y="310" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">cotton wool + conc. ammonia</text></g>
+<g class="part" data-part="hcl" data-name="Hydrogen chloride, HCl" data-info="Mr = 36.5. Heavier molecules move more slowly, so HCl diffuses a shorter distance." tabindex="0" role="button" aria-label="Hydrogen chloride, HCl"><rect x="930" y="196" width="60" height="68" rx="20" fill="#fef3c7" stroke="#b45309" /><text x="960" y="310" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">cotton wool + conc. HCl</text></g>
+<g opacity="1"><g transform="translate(226.15648371482223 208.31813844134453)"><circle r="6" fill="#0ea5e9" stroke="#0369a1" /></g></g>
+<g opacity="1"><g transform="translate(743.2866417878853 206.54899493888811)"><circle r="8" fill="#f59e0b" stroke="#92400e" /></g></g>
+<g opacity="1"><g transform="translate(590.6930862774454 229.79234886127296)"><circle r="6" fill="#0ea5e9" stroke="#0369a1" /></g></g>
+<g opacity="1"><g transform="translate(861.6123580476735 218.92766032497053)"><circle r="8" fill="#f59e0b" stroke="#92400e" /></g></g>
+<g opacity="1"><g transform="translate(303.7878146757048 224.17774630642015)"><circle r="6" fill="#0ea5e9" stroke="#0369a1" /></g></g>
+<g opacity="1"><g transform="translate(677.921641268899 226.3420891093679)"><circle r="8" fill="#f59e0b" stroke="#92400e" /></g></g>
+<g opacity="1"><g transform="translate(550.8588298234648 259.9475921308307)"><circle r="6" fill="#0ea5e9" stroke="#0369a1" /></g></g>
+<g opacity="1"><g transform="translate(863.4264766450998 247.80734772035618)"><circle r="8" fill="#f59e0b" stroke="#92400e" /></g></g>
+<g opacity="1"><g transform="translate(460.5088845196344 226.44456476860094)"><circle r="6" fill="#0ea5e9" stroke="#0369a1" /></g></g>
+<g opacity="1"><g transform="translate(841.5523918179128 226.95261263599798)"><circle r="8" fill="#f59e0b" stroke="#92400e" /></g></g>
+<g opacity="1"><g transform="translate(451.05813277627425 206.97529766176393)"><circle r="6" fill="#0ea5e9" stroke="#0369a1" /></g></g>
+<g opacity="1"><g transform="translate(823.93984617672 200.41202563237132)"><circle r="8" fill="#f59e0b" stroke="#92400e" /></g></g>
+<g opacity="1"><g transform="translate(219.97349313053564 235.83060510846977)"><circle r="6" fill="#0ea5e9" stroke="#0369a1" /></g></g>
+<g opacity="1"><g transform="translate(900.8605552771131 229.4736990965092)"><circle r="8" fill="#f59e0b" stroke="#92400e" /></g></g>
+<g opacity="1"><g transform="translate(586.6285674841306 226.460106213682)"><circle r="6" fill="#0ea5e9" stroke="#0369a1" /></g></g>
+<g opacity="1"><g transform="translate(794.8745261732918 225.7746431805789)"><circle r="8" fill="#f59e0b" stroke="#92400e" /></g></g>
+<g opacity="1"><g transform="translate(365.1994596971369 229.08971336450023)"><circle r="6" fill="#0ea5e9" stroke="#0369a1" /></g></g>
+<g opacity="1"><g transform="translate(802.6417893627909 223.69526514106627)"><circle r="8" fill="#f59e0b" stroke="#92400e" /></g></g>
+<g opacity="1"><g transform="translate(543.5538033571293 210.01268938030364)"><circle r="6" fill="#0ea5e9" stroke="#0369a1" /></g></g>
+<g opacity="1"><g transform="translate(640.0515760505399 221.61326431103146)"><circle r="8" fill="#f59e0b" stroke="#92400e" /></g></g>
+<g opacity="1"><g transform="translate(419.1897910290535 214.56112515895137)"><circle r="6" fill="#0ea5e9" stroke="#0369a1" /></g></g>
+<g opacity="1"><g transform="translate(765.284849197247 227.64983733395047)"><circle r="8" fill="#f59e0b" stroke="#92400e" /></g></g>
+<g opacity="1"><g transform="translate(364.6843292766372 215.60541531848605)"><circle r="6" fill="#0ea5e9" stroke="#0369a1" /></g></g>
+<g opacity="1"><g transform="translate(686.7014222920432 208.47821238185932)"><circle r="8" fill="#f59e0b" stroke="#92400e" /></g></g>
+<g opacity="1"><g transform="translate(514.182155475133 223.09710192967955)"><circle r="6" fill="#0ea5e9" stroke="#0369a1" /></g></g>
+<g opacity="1"><g transform="translate(721.2277210908745 230.01282428862487)"><circle r="8" fill="#f59e0b" stroke="#92400e" /></g></g>
+<g opacity="1"><g transform="translate(207.56442228877467 212.95809339472564)"><circle r="6" fill="#0ea5e9" stroke="#0369a1" /></g></g>
+<g opacity="1"><g transform="translate(694.3671982138626 209.96349007077407)"><circle r="8" fill="#f59e0b" stroke="#92400e" /></g></g>
+<g opacity="1"><g transform="translate(328.1193737293141 214.47573655362177)"><circle r="6" fill="#0ea5e9" stroke="#0369a1" /></g></g>
+<g opacity="1"><g transform="translate(679.3481143170925 206.15158526585864)"><circle r="8" fill="#f59e0b" stroke="#92400e" /></g></g>
+<g opacity="1"><g transform="translate(580.8380883746295 245.74590449132356)"><circle r="6" fill="#0ea5e9" stroke="#0369a1" /></g></g>
+<g opacity="1"><g transform="translate(906.7562212749701 250.24569719410405)"><circle r="8" fill="#f59e0b" stroke="#92400e" /></g></g>
+<g class="part" data-part="ring" data-name="White ring" data-info="Where the gases meet they react: NH₃ + HCl → NH₄Cl, a white solid. The ring forms nearer the HCl end." tabindex="0" role="button" aria-label="White ring"><g opacity="1"><rect x="613.4" y="192" width="28" height="76" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="2" /><text x="627.4" y="176" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">white ring of NH₄Cl</text></g></g>
+<g opacity="1"><line x1="140" y1="340" x2="627.4" y2="340" stroke="#0369a1" stroke-width="3" /><line x1="627.4" y1="340" x2="960" y2="340" stroke="#b45309" stroke-width="3" /><text x="373.7" y="364" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">NH₃ travels further</text><text x="803.7" y="364" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">HCl travels less far</text></g>
+<g opacity="1"><rect x="200" y="420" width="700" height="100" rx="16" fill="#f0fdf4" stroke="#16a34a" /><text x="550" y="452" text-anchor="middle" font-size="16" font-weight="800" fill="#14532d">NH₃ (Mr 17) is lighter than HCl (Mr 36.5)</text><text x="550" y="482" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">lighter particles move faster at the same temperature</text><text x="550" y="506" text-anchor="middle" font-size="14" font-weight="800" fill="#14532d">NH₃(g) + HCl(g) → NH₄Cl(s)</text></g>
+</svg>

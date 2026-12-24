@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" class="vd-svg" role="img" aria-labelledby="br-title br-desc" font-family="system-ui,Segoe UI,Arial,sans-serif" data-interactive="1" data-vd-start="end">
+<title id="br-title">Bearings</title><desc id="br-desc">From point A a line turns clockwise from North through 65 degrees to point B, giving a bearing of 065 degrees; at B, measuring clockwise from North back to A gives 245 degrees, which is 65 plus 180.</desc>
+<style>
+.vd-svg .part{cursor:pointer;transition:filter .15s}
+.vd-svg .part:hover,.vd-svg .part:focus{filter:brightness(1.06) drop-shadow(0 0 3px #2563eb)}
+.vd-svg .part.on{filter:drop-shadow(0 0 5px #2563eb) brightness(1.04)}
+.vd-svg .lbl text{font-size:17px;fill:#1f2937}
+.vd-svg .lbl line,.vd-svg .lbl polyline{stroke:#334155;stroke-width:1.3;fill:none}
+.vd-svg .lbl circle{fill:#334155}
+.vd-svg.hide-labels .lbl{opacity:0}
+.vd-svg.hide-labels .lbl.shown{opacity:1}
+.vd-svg .lbl.on text{fill:#1d4ed8;font-weight:600}
+.vd-svg .note{font-size:14px;fill:#475569;font-style:italic}
+.vd-svg .head{font-size:18px;font-weight:700;fill:#111827}
+@media (prefers-reduced-motion: reduce){.vd-svg .anim{display:none}}
+</style>
+<rect width="1100" height="560" fill="#ffffff" />
+<g aria-hidden="true" />
+<text class="head" x="30" y="34">Bearings</text><text class="note" x="30" y="56">From North, clockwise, three figures</text>
+<g class="part" data-part="rule" data-name="Three-figure bearings" data-info="Measured from North, clockwise, written with three figures: 065°, 230°." tabindex="0" role="button" aria-label="Three-figure bearings"><line x1="300" y1="380" x2="300" y2="250" stroke="#111827" stroke-width="3" /><path d="M 300 238 l -9 18 l 18 0 z" fill="#111827" /><text x="300" y="230" text-anchor="middle" font-size="18" font-weight="800" fill="#111827">N</text><circle cx="300" cy="380" r="7" fill="#111827" /><text x="284" y="404" text-anchor="end" font-size="20" font-weight="800" fill="#111827">A</text><g opacity="1"><path d="M 300 310 A 70 70 0 0 1 363.4 350.4" fill="none" stroke="#2563eb" stroke-width="5" /><text x="340" y="292" text-anchor="middle" font-size="17" font-weight="800" fill="#1d4ed8">65°</text></g><line x1="300" y1="380" x2="300" y2="80" stroke="#2563eb" stroke-width="4" transform="rotate(65 300 380)" /><g opacity="1"><circle cx="572" cy="253" r="7" fill="#111827" /><text x="587.892336110995" y="259.2145214777902" text-anchor="start" font-size="20" font-weight="800" fill="#111827">B</text></g></g>
+<g class="part" data-part="back" data-name="Back bearings" data-info="The bearing of A from B differs by 180°: if B is 065° from A, A is 245° from B." tabindex="0" role="button" aria-label="Back bearings"><g opacity="1"><line x1="571.892336110995" y1="253.21452147779019" x2="571.892336110995" y2="123.21452147779019" stroke="#111827" stroke-width="3" /><path d="M 571.892336110995 111.21452147779019 l -9 18 l 18 0 z" fill="#111827" /><text x="571.892336110995" y="103.21452147779019" text-anchor="middle" font-size="18" font-weight="800" fill="#111827">N</text><path d="M 571.9 193.2 A 60 60 0 1 1 517.5 278.6" fill="none" stroke="#dc2626" stroke-width="5" /><text x="651.892336110995" y="293.2145214777902" text-anchor="middle" font-size="17" font-weight="800" fill="#b91c1c">245°</text></g></g>
+<rect x="720" y="300" width="350" height="200" rx="14" fill="#f8fafc" stroke="#cbd5e1" /><g opacity="1"><text x="895" y="340" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8" font-family="ui-monospace,Consolas,monospace">bearing of B from A</text><text x="895" y="370" text-anchor="middle" font-size="24" font-weight="700" fill="#1d4ed8" font-family="ui-monospace,Consolas,monospace">= 065°</text></g><g opacity="1"><text x="895" y="420" text-anchor="middle" font-size="16" font-weight="700" fill="#b91c1c" font-family="ui-monospace,Consolas,monospace">bearing of A from B</text><text x="895" y="450" text-anchor="middle" font-size="20" font-weight="700" fill="#b91c1c" font-family="ui-monospace,Consolas,monospace">= 065° + 180° = 245°</text></g><text x="895" y="486" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">always 3 figures: 065°, not 65°</text>
+</svg>
