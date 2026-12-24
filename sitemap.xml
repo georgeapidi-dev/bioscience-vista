@@ -3354,16 +3354,19 @@
   <url><loc>https://biosciencevista.com/simulations/electromagnet/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/emspectrum/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/energy/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/energycycle/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/equilibrium/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/foodweb/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/gaslaws/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/germination/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/gibbs/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/glucose/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/greenhouse/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/guppies/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/halflife/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/heatingcurve/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/hooke/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/hspectrum/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/inhibition/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/iontests/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/joint/</loc></url>
@@ -3402,6 +3405,7 @@
   <url><loc>https://biosciencevista.com/simulations/shc/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/signalling/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/sorting/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/spectro/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/static/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/statsdata/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/tidalvol/</loc></url>
