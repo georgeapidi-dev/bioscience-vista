@@ -3380,12 +3380,14 @@
   <url><loc>https://biosciencevista.com/simulations/3d-vsepr/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/3d-waves/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/agarcubes/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/bearings/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/bonding/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/calorimetry/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/capacitor/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/cells/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/cellstructure/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/chromatography/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/circlepi/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/crosses/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/decomposition/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/density/</loc></url>
@@ -3437,6 +3439,7 @@
   <url><loc>https://biosciencevista.com/simulations/signalling/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/sorting/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/static/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/statsdata/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/tidalvol/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/transect/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/transform/</loc></url>
