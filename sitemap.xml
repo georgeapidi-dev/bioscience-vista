@@ -3711,6 +3711,7 @@
   <url><loc>https://biosciencevista.com/simulations/3d-waves/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/agarcubes/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/bearings/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/biomes/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/bonding/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/calorimetry/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/capacitor/</loc></url>
@@ -3718,6 +3719,7 @@
   <url><loc>https://biosciencevista.com/simulations/cellstructure/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/chromatography/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/circlepi/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/cladogram/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/crosses/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/decomposition/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/density/</loc></url>
@@ -3729,6 +3731,7 @@
   <url><loc>https://biosciencevista.com/simulations/energy/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/energycycle/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/equilibrium/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/flower/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/foodweb/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/gaslaws/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/germination/</loc></url>
@@ -3736,13 +3739,16 @@
   <url><loc>https://biosciencevista.com/simulations/glucose/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/greenhouse/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/guppies/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/haemoglobin/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/halflife/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/heatingcurve/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/hooke/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/hspectrum/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/immunity/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/inhibition/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/iontests/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/joint/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/karyogram/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/leslie/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/logicgates/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/lungs/</loc></url>
@@ -3762,7 +3768,9 @@
   <url><loc>https://biosciencevista.com/simulations/periodic/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/pigments/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/popgrowth/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/predprey/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/projectile/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/protsynth/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/pulse/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/pypchute/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/pypcircuit/</loc></url>
@@ -3774,6 +3782,7 @@
   <url><loc>https://biosciencevista.com/simulations/refraction/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/respiration/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/rutherford/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/sarcomere/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/seriesparallel/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/shc/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/signalling/</loc></url>
@@ -3781,6 +3790,7 @@
   <url><loc>https://biosciencevista.com/simulations/spectro/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/static/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/statsdata/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/thermo/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/tidalvol/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/transect/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/transform/</loc></url>
@@ -3791,9 +3801,11 @@
   <url><loc>https://biosciencevista.com/simulations/variation/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/ventilation-task/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/ventilation/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/virusgrowth/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/water/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/waves/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/induction/</loc></url>
+  <url><loc>https://biosciencevista.com/simulations/inherit/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/thermocycle/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/photoelectric/</loc></url>
   <url><loc>https://biosciencevista.com/simulations/standingwaves/</loc></url>
