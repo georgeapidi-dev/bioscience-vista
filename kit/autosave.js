@@ -52,7 +52,7 @@
       n.innerHTML = 'Your saved work is back. <button type="button" style="margin-left:6px;background:none;border:1px solid #fff;color:#fff;border-radius:6px;padding:2px 8px;cursor:pointer;font:inherit">Not me? Clear it</button>';
       n.querySelector('button').addEventListener('click', function () {
         if (!window.confirm || window.confirm('Clear all saved answers on this device? Do this only if this is not your work.')) {
-          try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('mas-key') !== 0) localStorage.removeItem(k); }); } catch (e) {}
+          try { if (window.BVDevice) BVDevice.clear(); else Object.keys(localStorage).forEach(function (k) { if (k.indexOf('mas-key') !== 0) localStorage.removeItem(k); }); } catch (e) {}   // on a shared device only the work on show goes (25 Dec 2026)
           stopped = true;
           location.reload();
         }
