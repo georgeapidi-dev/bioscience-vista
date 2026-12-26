@@ -61,7 +61,7 @@ function pano() {
     else { var ld = new T.TextureLoader(); ld.setCrossOrigin('anonymous'); ld.load(thumb(x.f, small ? 1920 : 3840), function (t) { if (at < L.length && L[at].f === key) put(t); }, undefined, no); }
   } };
 }
-VFE.onstep = function (k) { if (!box) build(); if (k === 'question' || k === 'explore') set(!R.model, true);   // R.model: the model itself is measured from the real thing (DNA), so it opens first
+VFE.onstep = function (k) { if (!box) build(); if (k === 'question' || k === 'explore') set(!R.model || !VFE.cur.E, true);   // R.model: the model itself is measured from the real thing (DNA), so it opens first
   else if (k === 'test' || k === 'challenge') set(false); };
 VFE.onspot = function (i) { if (box) photo(i); };
 /* the controls in the panel act on the model, so using one brings the model back; walking and VR use the model too */

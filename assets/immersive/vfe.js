@@ -176,6 +176,7 @@ function part(f, b) { if (!cur.flat) { f(); return; } try { f(); } catch (e) { b
 function showStep(k) {
   cur.step = k; var w = cur.w, b = $('#pbody'); if (window.speechSynthesis) speechSynthesis.cancel(); b.innerHTML = ''; b.scrollTop = 0;
   document.querySelectorAll('#steps button').forEach(function (q) { var on = q.dataset.s === k; q.setAttribute('aria-current', on ? 'step' : 'false'); if (on && q.scrollIntoView) { var p = q.parentNode; p.scrollLeft = q.offsetLeft - 16; } });
+  if (k !== 'explore') $('#card').hidden = true;   // an open point would cover the scene in the next step
   if (w.onstep && !cur.flat) w.onstep(k, cur.E);
   if (k === 'question') {
     b.appendChild(el('h2', null, w.q)); b.appendChild(el('p', null, w.intro)); b.appendChild(sayBtn(w.q + ' ' + w.intro)); var l = el('label', 'lab', 'Answer the question now, before you explore. A prediction is enough.'), a = el('textarea'); a.id = 'pred'; l.htmlFor = 'pred'; a.rows = 3; a.value = cur.st.pred || ''; a.oninput = function () { cur.st.pred = a.value; store.set(cur.id, cur.st); done('question', a.value.trim().length > 7); }; b.appendChild(l); b.appendChild(a); b.appendChild(el('details', null, '<summary>Hint</summary><p>' + w.hint + '</p>'));
