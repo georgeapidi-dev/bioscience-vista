@@ -1,4 +1,4 @@
-/* EduZella Immersive: real films, 360-degree pictures and photographs in place of the drawn model (George, 26 Dec 2026). Author: George Apidi.
+/* EduZella Immersive: real films, 360-degree pictures and photographs in place of the drawn model (George, 26 Dec 2026). Author: EduZella.
    Data: window.VFE_REAL (data/immersive_real.py). Question and Explore open on the real thing; Test and Challenge need the model, because students measure there.
    The files come from Wikimedia Commons and carry their credit. If one does not load, the model is shown and nothing else changes. */
 (function () {
