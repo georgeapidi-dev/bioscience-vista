@@ -30,3 +30,9 @@ a{color:var(--cy)}:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
 
 .imles{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:14px 0}.imles summary{cursor:pointer;font-weight:600;min-height:28px}.imles ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
 .im-lock #steps button:not([data-s=question]){opacity:.55}
+#real{position:absolute;inset:0;background:#02060d;z-index:1}#real video,#real>img,#real .rpano{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}#real .rpano{touch-action:none;cursor:grab}#real .rpano:active{cursor:grabbing}
+.im-real #pins,.im-real #hud,.im-real #bWalk,.im-real #bHome,.im-real #bPins,.im-real #joy{display:none!important}
+.rcap{position:absolute;left:12px;bottom:122px;max-width:min(560px,calc(100% - 24px));padding:9px 13px;border-radius:12px;font-size:.95rem;line-height:1.4;z-index:2}.rcap b{display:block;font-weight:600}.rcap span{font-size:.78rem;color:var(--soft)}
+.rtabs{position:absolute;left:12px;right:12px;bottom:68px;display:flex;gap:8px;overflow-x:auto;z-index:2;scrollbar-width:none}.rtabs .btn{white-space:nowrap;flex:none}.rtabs .btn[aria-pressed=true]{background:var(--cy);color:#04172a;border-color:var(--cy)}
+.rfig{margin:0 0 8px}.rfig img{width:100%;max-height:190px;object-fit:cover;border-radius:10px;display:block}.rfig figcaption{font-size:.75rem;color:var(--soft);margin-top:4px}.im-real #stage:has(#card:not([hidden])) .rcap,.im-real #stage:has(#card:not([hidden])) .rtabs{display:none}
+@media(max-width:900px){.im-real #card{max-height:46%;overflow:auto}.rfig img{max-height:88px}.rcap{font-size:.86rem;padding:7px 11px}.rcap span{font-size:.72rem}}
