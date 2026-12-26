@@ -1,0 +1,107 @@
+/* EduZella Immersive: the DNA molecule. The 486 atoms are where X-ray crystallography found them (Protein Data Bank entry 1BNA, Drew and others, 1981). Author: EduZella. */
+(function () {
+var T = THREE, D = null, A, open = 0, want = 0, look = 0, elem = false, pos, base, ang, rise, O = {}, helix = [], ringAt = null, hot = false;
+var NAME = { A: 'Adenine', T: 'Thymine', C: 'Cytosine', G: 'Guanine' }, PAIR = { A: 'thymine, with 2 hydrogen bonds', T: 'adenine, with 2 hydrogen bonds', C: 'guanine, with 3 hydrogen bonds', G: 'cytosine, with 3 hydrogen bonds' };
+var BC = { A: 0x35c26b, T: 0xf0609a, C: 0x4a8df6, G: 0xf59a2e }, SC = [0xf5d9a0, 0x9fdcea], EC = [0xb9c4d0, 0x3f6df0, 0xe8443a, 0xf2a01e], EN = ['carbon', 'nitrogen', 'oxygen', 'phosphorus'];
+var VDW = [1.7, 1.55, 1.52, 1.8];
+function lvl(r) { return r <= 12 ? r - 1 : 24 - r; } function side(r) { return r <= 12 ? 0 : 1; }
+function sm(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+function left() { var n = 0; for (var k = 0; k < 12; k++) if (open - (11 - k) < 0.5) n += D.q[k] === 'G' || D.q[k] === 'C' ? 3 : 2; return n; }
+function joined() { return D ? Math.max(0, Math.min(12, 12 - Math.floor(open + 0.5))) : 12; }
+var a = new T.Vector3(), b = new T.Vector3(), m = new T.Matrix4(), q = new T.Quaternion(), s = new T.Vector3(), Yv = new T.Vector3(0, 1, 0), v = new T.Vector3(), w = new T.Vector3();
+/* where each atom is when "open" pairs have come apart: above the fork the ladder untwists and the two strands move apart */
+function place() {
+  var F = 11 - open, f0 = Math.max(0, Math.min(11, Math.floor(F))), f1 = Math.min(11, f0 + 1), tF = Math.max(0, Math.min(1, F - f0)), aF = ang[f0] + (ang[f1] - ang[f0]) * tF, dx = Math.sin(aF), dz = Math.cos(aF), R = [];
+  for (var r = 1; r <= 24; r++) { var k = lvl(r), u = Math.max(0, open - (11 - k)), t = -(ang[k] - aF) * sm(u), g = (side(r) ? 1 : -1) * (0.75 * sm(u) + 0.3 * Math.max(0, u - 0.6)); var h = (side(r) ? 1 : -1) * 0.65 * sm(u); R[r] = [Math.cos(t), Math.sin(t), dx * g, dz * g, Math.cos(h), Math.sin(h), rise[k], 0.2 * (rise[k] - (rise[f0] + (rise[f1] - rise[f0]) * tF)) * sm(u)]; }
+  D.a.forEach(function (p, i) { var c = R[p[0]], x0 = base[i * 3], z0 = base[i * 3 + 2], x = x0 * c[0] + z0 * c[1], z = -x0 * c[1] + z0 * c[0], y = base[i * 3 + 1] - c[6], n = (x * dx + z * dz) * (1 - c[4]);
+    // each opened nucleotide also leans round the line across its pair, so that the backbone stays nearly unstretched
+    pos[i * 3] = x * c[4] - dz * y * c[5] + dx * n + c[2]; pos[i * 3 + 1] = y * c[4] + (dz * x - dx * z) * c[5] + c[6] + c[7]; pos[i * 3 + 2] = z * c[4] + dx * y * c[5] + dz * n + c[3]; });
+  var y = -5.3 + (joined() / 12) * 10.6; ringAt = [-dx * 1.75, Math.min(4.6, y + 0.15), -dz * 1.75, [dz, -dx]];
+}
+function get(i, o) { return o.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); }
+function rod(o, i, p, z, r) { v.copy(z).sub(p); var L = v.length() || 1e-4; q.setFromUnitVectors(Yv, v.divideScalar(L)); w.copy(p).add(z).multiplyScalar(0.5); m.compose(w, q, s.set(r, L, r)); o.setMatrixAt(i, m); }
+function draw() {
+  if (!D || !O.at) return; place(); var fill = look === 1;
+  D.a.forEach(function (p, i) { var r = fill ? VDW[p[1]] * D.s * 0.92 : p[1] === 3 ? 0.13 : 0.092; get(i, a); m.compose(a, q.identity(), s.set(r, r, r)); O.at.setMatrixAt(i, m); }); O.at.instanceMatrix.needsUpdate = true;
+  D.b.forEach(function (p, i) { get(p[0], a); get(p[1], b); var c = a.clone().add(b).multiplyScalar(0.5); rod(O.bo, i * 2, a, c, 0.052); rod(O.bo, i * 2 + 1, c, b, 0.052); }); O.bo.instanceMatrix.needsUpdate = true; O.bo.visible = !fill;
+  D.h.forEach(function (p, i) { var k = lvl(D.a[p[0]][0]), off = open - (11 - k) >= 0.5; get(p[0], a); get(p[1], b); for (var j = 0; j < 4; j++) { var x = a.clone().lerp(b, 0.2 + j * 0.17), y = a.clone().lerp(b, 0.2 + j * 0.17 + 0.09); rod(O.hb, i * 4 + j, x, y, off || fill ? 0.0001 : 0.034); } }); O.hb.instanceMatrix.needsUpdate = true;
+  [0, 1].forEach(function (d) { var P = helix[d].map(function (i) { return get(i, new T.Vector3()); }); O.rb[d].geometry.dispose(); O.rb[d].geometry = new T.TubeGeometry(new T.CatmullRomCurve3(P), 90, 0.2, 10); O.rb[d].visible = !fill; });
+  O.ring.visible = open > 0.6 && open < 11.6 && !fill && !hot; O.ring.position.set(ringAt[0], ringAt[1], ringAt[2]); spotsAt();
+}
+function paint() { var c = new T.Color(); function col(i) { var p = D.a[i]; return elem ? EC[p[1]] : p[2] ? (p[1] === 3 ? 0xffb02e : SC[side(p[0])]) : BC[D.q[p[0] - 1]]; } D.a.forEach(function (p, i) { c.set(col(i)); if (!elem && !p[2] && p[1] === 1) c.multiplyScalar(0.72); O.at.setColorAt(i, c); }); O.at.instanceColor.needsUpdate = true; D.b.forEach(function (p, i) { [0, 1].forEach(function (k) { O.bo.setColorAt(i * 2 + k, c.set(col(p[k]))); }); }); O.bo.instanceColor.needsUpdate = true; }
+function mid(list) { var o = [0, 0, 0]; list.forEach(function (i) { for (var k = 0; k < 3; k++) o[k] += pos[i * 3 + k] / list.length; }); return o; }
+function set(x, now) { want = Math.max(0, Math.min(12, x)); if (now) { open = want; draw(); } }
+/* the numbered points sit on real atoms, so they follow the strands. "far" is how far back the camera stands */
+var SP = [
+  ['The double helix', function () { return O.ax; }, 0, 'Two strands wind round each other in a right-handed spiral. It is 2 nanometres wide, about 40,000 times thinner than a hair, and makes one full turn every 10 or so base pairs. This piece has 12 pairs.', 15],
+  ['Sugar–phosphate backbone', function () { return O.p6; }, 0, 'The outside of each strand is a chain of sugar, phosphate, sugar, phosphate. Strong covalent bonds join it, so the order of the bases stays safe. The phosphates carry a negative charge.', 6.2],
+  ['Deoxyribose sugar', function () { return O.sug; }, 0, 'A ring of four carbon atoms and one oxygen atom. A fifth carbon joins it to a phosphate. One sugar, one phosphate and one base make a nucleotide, the unit from which DNA is built.', 5],
+  ['Adenine and thymine', function () { return O.at1; }, 0, 'A large base, adenine (green), always faces a small one, thymine (pink). Two hydrogen bonds, shown as white dashes, hold them together.', 5.4],
+  ['Guanine and cytosine', function () { return O.gc1; }, 0, 'Guanine (orange) always faces cytosine (blue). Three hydrogen bonds hold them. Each bond is weak, but there are millions along a chromosome, so the whole molecule is stable.', 5.4],
+  ['Major and minor grooves', function () { return O.gr; }, 0, 'The two strands are not directly opposite each other, so the spiral has one wide groove and one narrow groove. Proteins that switch genes on or off read the edges of the bases mostly through the wide one.', 10],
+  ['Strands run opposite ways', function () { return O.end; }, 0, 'At this end one strand finishes with a 3′ carbon and the other begins with a 5′ carbon. The strands are antiparallel. Enzymes that copy DNA can add new nucleotides only to a 3′ end.', 6.5],
+  ['The fork, opened by helicase', function () { return ringAt; }, 5, 'The enzyme helicase, drawn here as a simple violet ring, moves along one strand and uses ATP. It separates the strands by breaking the hydrogen bonds between the bases. The backbones are not cut.', 11]];
+var spots = SP.map(function (x, i) { return { n: x[0], t: x[3], p: [0, 0, 0], cam: [0, 2, 15], look: [0, 0, 0], open: x[2], off: function () { return open > 0.5 && [1, 2, 7].indexOf(i) < 0; } }; });   // points on the closed helix hide while it is open
+function spotsAt() { SP.forEach(function (x, i) { var p = x[1](), S = spots[i], dx, dz; if (!p) return; if (typeof p === 'function') p = p(); var e = p[3] || [p[0], p[2]], n = Math.hypot(e[0], e[1]) || 1; dx = e[0] / n; dz = e[1] / n; for (var k = 0; k < 3; k++) { S.p[k] = p[k]; S.look[k] = i === 0 ? 0 : p[k] * (k === 1 ? 1 : 0.6); } S.cam[0] = S.look[0] + dx * x[4]; S.cam[1] = S.look[1] + x[4] * 0.16; S.cam[2] = S.look[2] + dz * x[4]; }); }
+/* a sample of DNA from a real living thing: share of G and C, and the temperature at which half has separated (Marmur and Doty, 1962) */
+var SM = [['Malaria parasite', 19], ['Human', 41], ['E. coli bacterium', 51], ['Tuberculosis bacterium', 66], ['Soil bacterium', 72]], now = 1, temp = 60;
+function half(i) { return 69.3 + 0.41 * SM[i][1]; } function apart() { return 1 / (1 + Math.exp(-(temp - half(now)) / 1.1)); }
+
+VFE.world('dna', {
+  title: 'DNA molecule', alt: 'A real DNA molecule in 3D: two strands wound round each other with coloured base pairs between them.', vr: { s: 5, p: [0, -7, 9.5] },
+  q: 'How can DNA be strong enough to last a lifetime, yet easy to open and copy?', intro: 'You are looking at a real piece of DNA, enlarged about 80 million times. Every atom is where scientists measured it with X-rays in 1981. Your body has about two metres of this molecule in almost every cell. It must keep its message safe, and still open every time a cell divides or reads a gene.', hint: 'Look at two kinds of bond: those along each strand, and those between the strands. Are they equally strong?',
+  how: 'Drag to turn the molecule and pinch to move closer. Use the slider to separate the strands: the closed part is measured, the opened part is drawn. Tap any atom to name it.',
+  hud: function () { return [['Base pairs joined', joined() + ' of 12'], ['Hydrogen bonds', D ? left() + ' of 32' : '32 of 32'], ['Width', '2 nm']]; }, sound: function (C, n) { n('lowpass', 160, 0.7, 0.15, 0.3); n('bandpass', 700, 0.03, 0.4, 0.02); },
+  build: function (E) {
+    var S = E.scene, U = E.UI, r = U.rng(3), i; O = {}; helix = []; open = want = 0; look = 0; elem = false; D = null; temp = 60;
+    S.background = E.canvas(16, 256, function (x, W, H) { var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0d2a4c'); g.addColorStop(0.55, '#07162e'); g.addColorStop(1, '#1a0f33'); x.fillStyle = g; x.fillRect(0, 0, W, H); }); S.fog = new T.FogExp2(0x081730, 0.018);
+    E.env(0x9cc8f2, 0x33557f, 0x1a1436, [[6, 8, 6, 6, 6, 6], [-9, 3, 5, 3, 9, 4], [0, -9, 4, 6, 3, 2]]); S.add(new T.HemisphereLight(0xd6eaff, 0x33244e, 0.45)); E.sun(0xfff1dd, 1.15, [7, 9, 9], 8); var bk = new T.DirectionalLight(0x4bc4ff, 0.9); bk.position.set(-8, 3, -9); S.add(bk);
+    var dust = []; for (i = 0; i < 420; i++) { var R = 7 + r() * 16, t = r() * 6.283; dust.push(E.M(Math.cos(t) * R, (r() - 0.5) * 24, Math.sin(t) * R, 0, 0, 0, 0.025 + r() * 0.05)); } var du = E.many(new T.SphereGeometry(1, 8, 6), new T.MeshBasicMaterial({ color: 0x6fb6e8, transparent: true, opacity: 0.45 }), dust); E.upd.push(function (dt) { du.rotation.y += dt * 0.02; });
+    E.view([6.2, 2.4, 13.4], [0, 0, 0], 2.2, 26); E.ctl.autoRotate = !window.VFE_TEST && !matchMedia('(prefers-reduced-motion:reduce)').matches; E.ctl.autoRotateSpeed = 0.7;
+    E.upd.push(function (dt) { if (!D || open === want) return; if (!dt || window.VFE_TEST) open = want; else { var d = want - open, st = dt * Math.max(2, Math.abs(d) * 2.2); open = Math.abs(d) <= st ? want : open + Math.sign(d) * st; } draw(); });
+    return fetch((window.VFE_BASE || '') + 'dna.json' + (window.VFE_V || '')).then(function (x) { if (!x.ok) throw 0; return x.json(); }).then(function (J) {
+      D = J; var n = J.a.length, at = {}, by = function (l, k) { return J.a.map(function (p, i) { return i; }).filter(function (i) { return lvl(J.a[i][0]) === l && !J.a[i][2]; }); }; base = new Float32Array(n * 3); pos = new Float32Array(n * 3); J.a.forEach(function (p, i) { for (var k = 0; k < 3; k++) base[i * 3 + k] = p[3 + k] / 100 * J.s; });
+      // direction across each pair, from one sugar to the other, unwrapped so that it keeps growing
+      var c1 = {}; for (i = 1; i <= 24; i++) { var su = J.a.map(function (p, j) { return j; }).filter(function (j) { return J.a[j][0] === i && J.a[j][2] && J.a[j][1] === 0; }), z = [0, 0, 0]; su.forEach(function (j) { for (var k = 0; k < 3; k++) z[k] += base[j * 3 + k] / su.length; }); c1[i] = z; }
+      ang = []; for (i = 0; i < 12; i++) { var p = c1[i + 1], o = c1[24 - i], g = Math.atan2(o[0] - p[0], o[2] - p[2]); if (i) { while (g - ang[i - 1] > Math.PI) g -= 6.28318; while (g - ang[i - 1] < -Math.PI) g += 6.28318; } ang.push(g); }
+      rise = []; for (i = 0; i < 12; i++) { var yy = 0, B0 = J.a.map(function (p, j) { return j; }).filter(function (j) { return lvl(J.a[j][0]) === i; }); B0.forEach(function (j) { yy += base[j * 3 + 1] / B0.length; }); rise.push(yy); }
+      function mt(o) { return new T.MeshPhysicalMaterial(Object.assign({ roughness: 0.34, clearcoat: 0.55, clearcoatRoughness: 0.3 }, o)); }
+      function inst(g, mm, c, sh) { var o = new T.InstancedMesh(g, mm, c); o.frustumCulled = false; o.castShadow = o.receiveShadow = !!sh; o.instanceMatrix.setUsage(T.DynamicDrawUsage); S.add(o); return o; }
+      O.at = inst(new T.SphereGeometry(1, E.low ? 14 : 22, E.low ? 10 : 16), mt(), n, 1); O.bo = inst(new T.CylinderGeometry(1, 1, 1, 10), mt(), J.b.length * 2, 1); O.hb = inst(new T.CylinderGeometry(1, 1, 1, 8), new T.MeshBasicMaterial({ color: 0xffffff }), J.h.length * 4); E.pick.push(O.at);
+      [0, 1].forEach(function (d) { helix.push(J.a.map(function (p, i) { return i; }).filter(function (i) { return J.a[i][1] === 3 && side(J.a[i][0]) === d; })); }); O.rb = [0, 1].map(function (d) { return E.mesh(new T.BufferGeometry(), mt({ color: d ? 0x35b6d4 : 0xe8b04a, transparent: true, opacity: 0.42, depthWrite: false }), null, null, false); });
+      O.ring = new T.Group(); S.add(O.ring); for (i = 0; i < 6; i++) { var bl = E.mesh(new T.SphereGeometry(0.62, 24, 18), mt({ color: i % 2 ? 0x9a6bf0 : 0x7c4fe0, transparent: true, opacity: 0.82 }), [Math.cos(i * 1.0472) * 1.02, 0, Math.sin(i * 1.0472) * 1.02], O.ring); bl.scale.set(1, 0.85, 1); }
+      function major(l) { var B = by(l), p = mid(B), x = (c1[l + 1][0] + c1[24 - l][0]) / 2, y = (c1[l + 1][2] + c1[24 - l][2]) / 2; p[3] = [p[0] - x, p[2] - y]; return p; }
+      place(); O.ax = [0, 3.4, 0, [6.2, 13.4]]; O.p6 = function () { return mid([helix[0][4]]); }; var s8 = J.a.map(function (p, i) { return i; }).filter(function (i) { return J.a[i][0] === 17 && J.a[i][2] && J.a[i][1] === 0; }); O.sug = function () { return mid(s8); }; O.at1 = major(4); O.gc1 = major(8); var g = major(6), gl = Math.hypot(g[3][0], g[3][1]); O.gr = [g[3][0] / gl * 1.7, g[1], g[3][1] / gl * 1.7, g[3]]; var e1 = J.a.map(function (p, i) { return i; }).filter(function (i) { return J.a[i][2] && J.a[i][0] === 12; }), e2 = J.a.map(function (p, i) { return i; }).filter(function (i) { return J.a[i][2] && J.a[i][0] === 13; }); O.end = function () { var p = mid(e1.concat(e2)), M = major(11); p[3] = M[3]; p[1] += 0.2; return p; };
+      paint(); draw();
+    });
+  },
+  tap: function (h, E, U) { if (h.instanceId == null || !D) return; var p = D.a[h.instanceId], B = D.q[p[0] - 1]; if (p[2]) U.info(p[1] === 3 ? 'Phosphate' : 'Backbone', 'This ' + EN[p[1]] + ' atom belongs to the ' + (p[1] === 3 ? 'phosphate group' : 'sugar–phosphate chain') + ' of strand ' + (side(p[0]) + 1) + '. Covalent bonds hold the chain together.'); else U.info(NAME[B] + ' (' + B + ')', 'This ' + EN[p[1]] + ' atom belongs to ' + NAME[B].toLowerCase() + ' on strand ' + (side(p[0]) + 1) + '. ' + NAME[B] + ' always pairs with ' + PAIR[B] + '.'); },
+  spots: spots, onspot: function (s, E) { E.ctl.autoRotate = false; if (s) { look = 0; set(s.open, true); E.fly(s.cam, s.look); } },
+  onstep: function (k, E) { hot = k === 'test'; draw(); if (k === 'test') { set(12 * apart()); E.ctl.autoRotate = false; E.fly([2, 1.2, 15.5], [0, 0, 0]); } else if (k === 'challenge') { set(0); E.fly(E.home[0], E.home[1]); } },
+  controls: function (b, E, U) {
+    U.slider(b, 'Separate the strands', 0, 12, want, 1, function (v) { return v + (v === 1 ? ' pair' : ' pairs'); }, function (v) { set(v); }).get = function () { return Math.round(want); };
+    U.btns(b, [['Sticks', function () { look = 0; draw(); }], ['Solid atoms', function () { look = 1; draw(); }], ['Colour by element', function (q) { elem = !elem; q.setAttribute('aria-pressed', elem); q.textContent = elem ? 'Colour by base' : 'Colour by element'; paint(); }], ['Turn slowly', function (q) { E.ctl.autoRotate = !E.ctl.autoRotate; q.setAttribute('aria-pressed', E.ctl.autoRotate); }]]);
+    b.appendChild(U.el('p', 'mute', '<b>Bases:</b> adenine green, thymine pink, guanine orange, cytosine blue. <b>Strands:</b> gold and light blue. <b>By element:</b> carbon grey, nitrogen blue, oxygen red, phosphorus orange.'));
+  },
+  testTitle: 'Test the strength of the pairs', testText: 'Heat separates the two strands. Choose a sample of DNA, then raise the temperature until about half of it has separated, and record. Repeat for all five samples.',
+  model: 'The temperatures come from the rule found by Marmur and Doty in 1962 for long DNA in a salt solution: half has separated at 69.3 °C + 0.41 × (percentage of G and C). Real samples scatter a little round this line. The small molecule on screen opens from one end to show the share that has separated; the opened part is a drawing, not a measurement. In long DNA, parts rich in A and T open first.',
+  test: function (b, E, U) {
+    var rd, tab, sl, msg = U.el('p', 'fb'), bs; msg.setAttribute('aria-live', 'polite');
+    bs = U.btns(b, SM.map(function (s, i) { return [s[0], function () { now = i; temp = 60; sl.value = 60; sl.show(); sh(); msg.textContent = ''; }]; }));
+    function sh() { var f = apart(); [].forEach.call(bs, function (x, i) { x.setAttribute('aria-pressed', String(i === now)); }); rd('g', SM[now][1] + '%'); rd('f', Math.round(f * 100) + '%'); rd('a', (1 + 0.37 * f).toFixed(2)); set(Math.round(12 * f * 10) / 10); }
+    sl = U.slider(b, 'Temperature', 60, 100, temp, 0.5, function (v) { return v.toFixed(1) + ' °C'; }, function (v) { temp = v; sh(); });
+    rd = U.reads(b, [['g', 'G and C bases'], ['f', 'Strands separated'], ['a', 'UV absorbance (start = 1.00)']]);
+    U.btns(b, [['Record', function () { var f = apart(); if (f < 0.4 || f > 0.6) { msg.innerHTML = '<b>Not yet.</b> ' + Math.round(f * 100) + '% has separated. Change the temperature until it is close to 50%.'; return; } msg.textContent = 'Recorded.'; tab.add([SM[now][0], SM[now][1], temp.toFixed(1), 200 + SM[now][1]]); }, 1]]); b.appendChild(msg);
+    tab = U.table(b, [['DNA from', ''], ['G and C', '%'], ['Half separated at', '°C'], ['Hydrogen bonds', 'per 100 pairs']], { x: 1, y: [2], x0: 0, x1: 80, y0: 60, xl: 'Share of G and C bases / %', yl: 'Temperature / °C', fit: function (rows) { var n = rows.length, sx = 0, sy = 0, xx = 0, xy = 0; rows.forEach(function (r) { sx += +r[1]; sy += +r[2]; xx += r[1] * r[1]; xy += r[1] * r[2]; }); var d = n * xx - sx * sx; if (n < 3 || !d) return null; var g = (n * xy - sx * sy) / d, c = (sy - g * sx) / n; return function (x) { return g * x + c; }; } }); sh();
+  },
+  exp: ['Explain strong and easy to open', 'Use your results to explain how DNA keeps its message safe but can still be opened.', ['Strong covalent bonds join the sugars and phosphates along each strand, so the order of the bases is not lost.', 'Only hydrogen bonds hold the two strands together. Each one is weak, so an enzyme such as helicase can separate the strands without breaking them.', 'There are very many hydrogen bonds, so together they keep the molecule stable at body temperature.', 'G–C pairs have three hydrogen bonds and A–T pairs have two. The results show that DNA with more G and C needs a higher temperature to separate. The way neighbouring bases stack on each other also helps to hold G–C-rich DNA together.', 'A pairs only with T, and G only with C, so each separated strand is a pattern for a new partner.']],
+  chTitle: 'Challenge: read the molecule', chText: 'Use the pairing rules. A pencil and paper will help.',
+  challenge: function (b, E, U) { U.quiz(b, [
+    ['A piece of DNA has 20 base pairs: 10 are A–T and 10 are G–C. How many hydrogen bonds hold the strands together?', ['40', '50', '60'], 1, '10 × 2 + 10 × 3 = 50.', 'an A–T pair has two hydrogen bonds and a G–C pair has three.'],
+    ['Helicase works at the fork during replication. Which bonds does it break?', ['Covalent bonds in the backbone', 'Hydrogen bonds between the bases', 'Bonds between sugar and base'], 1, 'The strands separate, but each strand stays whole.', 'which bonds join one strand to the other?'],
+    ['In a sample of DNA, 30% of the bases are adenine. What percentage are guanine?', ['20%', '30%', '40%'], 0, 'Thymine is also 30%. The remaining 40% is shared equally by guanine and cytosine.', 'first work out the percentage of thymine.'],
+    ['One strand reads 5′ ATGCC 3′. What does the other strand read, from 5′ to 3′?', ['5′ TACGG 3′', '5′ GGCAT 3′', '5′ CCGTA 3′'], 1, 'The partner of ATGCC is TACGG, but it runs the opposite way, so from 5′ to 3′ it reads GGCAT.', 'write the partner of each base, then remember that the strands run opposite ways.'],
+    ['A bacterium lives in hot springs. Why would extra G–C pairs in a short, folded piece of its genetic material help?', ['They make it more stable to heat', 'They make it shorter', 'They let it work without enzymes'], 0, 'G–C pairs hold more strongly, so the shape survives higher temperatures. This is seen in the RNA of ribosomes in heat-loving microbes.', 'look at the line on your graph.']]); },
+  can: ['I can describe the structure of DNA and name the parts of a nucleotide.', 'I can use the pairing rules to work out hydrogen bonds and percentages of bases.', 'I can explain why DNA is stable and yet can be opened and copied.']
+});
+})();

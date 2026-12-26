@@ -32,8 +32,9 @@ function set(v, by) {
 function text(c, by) { cap.innerHTML = ''; var a = el('b'); a.textContent = c; var b = el('span'); b.textContent = by; cap.appendChild(a); cap.appendChild(b); }
 function fail(i) { bad[i] = 1; if (tabs.children[i + 1]) tabs.children[i + 1].hidden = true; for (var j = 0; j < L.length; j++) if (!bad[j]) { if (on) show(j); return; } set(false); btn.hidden = true; }
 function show(i) {
-  at = i; var x = L[i]; if (P) P.stop(); pic.hidden = true; vid.pause(); vid.hidden = !!x.pano; [].forEach.call(tabs.children, function (b, j) { if (b !== play) b.setAttribute('aria-pressed', String(j === i + 1)); }); play.hidden = !x.v; text(x.c, 'Film or picture: ' + x.by); box.setAttribute('aria-label', x.c);
+  at = i; var x = L[i]; if (P) P.stop(); pic.hidden = true; vid.pause(); vid.hidden = !!x.pano || !x.v; [].forEach.call(tabs.children, function (b, j) { if (b !== play) b.setAttribute('aria-pressed', String(j === i + 1)); }); play.hidden = !x.v; text(x.c, 'Film or picture: ' + x.by); box.setAttribute('aria-label', x.c);
   if (x.pano) { P = P || pano(); if (!P) { fail(i); return; } P.start(x, function () { fail(i); }); return; }
+  if (!x.v) { pic.hidden = false; pic.alt = x.c; pic.onerror = function () { if (at === i && on) fail(i); }; pic.src = thumb(x.f, small ? 960 : 1280); return; }   // a still photograph among the films
   vid.poster = thumb(x.f, 960); load(x, function () { if (at === i && on && !CALM) go(); else mark(); }, function () { if (at === i) fail(i); });
 }
 /* a point opened while the real view is on: its photograph fills the stage */
@@ -60,7 +61,8 @@ function pano() {
     else { var ld = new T.TextureLoader(); ld.setCrossOrigin('anonymous'); ld.load(thumb(x.f, small ? 1920 : 3840), function (t) { if (at < L.length && L[at].f === key) put(t); }, undefined, no); }
   } };
 }
-VFE.onstep = function (k) { if (!box) build(); if (k === 'question' || k === 'explore') set(true); else if (k === 'test' || k === 'challenge') set(false); };
+VFE.onstep = function (k) { if (!box) build(); if (k === 'question' || k === 'explore') set(!R.model, true);   // R.model: the model itself is measured from the real thing (DNA), so it opens first
+  else if (k === 'test' || k === 'challenge') set(false); };
 VFE.onspot = function (i) { if (box) photo(i); };
 /* the controls in the panel act on the model, so using one brings the model back; walking and VR use the model too */
 document.addEventListener('click', function (e) { if (!on || !e.target.closest) return; if (e.target.closest('#bWalk, #bVR') || e.target.closest('#pbody .btn:not(.say)') && !e.target.closest('.nx, .plist, .hand')) set(false); else if (e.target.closest('#card .btn.sq') && !pic.hidden) show(at); }, true);
