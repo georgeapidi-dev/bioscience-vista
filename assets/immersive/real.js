@@ -5,7 +5,7 @@
 'use strict';
 var R = window.VFE_REAL; if (!R || !(R.pano.length + R.films.length)) return;
 var T = window.THREE, B = 'https://upload.wikimedia.org/wikipedia/commons/', $ = function (q) { return document.querySelector(q); }, CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
-var L = R.pano.map(function (x) { x.pano = 1; return x; }).concat(R.films), box, vid, pic, cap, tabs, play, btn, on = false, at = 0, P = null, bad = {}, small = Math.min(screen.width, screen.height) < 700 || (navigator.connection || {}).saveData;
+R.pano.forEach(function (x) { x.pano = 1; }); var L = R.pano.filter(function (x) { return !x.v; }).concat(R.films, R.pano.filter(function (x) { return x.v; })), box, vid, pic, cap, tabs, play, btn, on = false, at = 0, P = null, bad = {}, small = Math.min(screen.width, screen.height) < 700 || (navigator.connection || {}).saveData;
 function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
 function name(f) { return f.split('/').pop(); }
 function thumb(f, w) { var n = name(f), d = decodeURIComponent(n), e = d.split('.').pop(), v = /^(webm|ogv)$/i.test(e); return B + 'thumb/' + f + '/' + w + 'px-' + (d.length > 160 ? 'thumbnail.' + e : n) + (v ? '.jpg' : ''); }
@@ -54,7 +54,7 @@ function pano() {
   c.addEventListener('wheel', function (e) { e.preventDefault(); zoom(e.deltaY > 0 ? 1.08 : 0.92); }, { passive: false }); c.onkeydown = function (e) { var k = e.key; if (!/Arrow/.test(k)) return; e.preventDefault(); idle = 1; yaw += k === 'ArrowLeft' ? 0.12 : k === 'ArrowRight' ? -0.12 : 0; pit += k === 'ArrowUp' ? 0.1 : k === 'ArrowDown' ? -0.1 : 0; };
   function draw() { if (!run) return; requestAnimationFrame(draw); if (document.hidden || box.hidden) return; if (!idle && !CALM) yaw -= 0.0006; pit = Math.max(-1.45, Math.min(1.45, pit)); cam.rotation.set(pit, yaw, 0, 'YXZ'); r.render(sc, cam); }
   return { stop: function () { run = false; c.hidden = true; }, start: function (x, no) {
-    c.hidden = false; size(); var key = x.f; if (tx && tx.key === key) { run = true; draw(); if (x.v) go(); return; } if (tx) { tx.dispose(); tx = null; } m.map = null; m.color.set(0x05101c); m.needsUpdate = true; run = true; draw(); idle = 0; yaw = 0; pit = 0;
+    c.hidden = false; size(); var key = x.f; if (tx && tx.key === key) { run = true; draw(); if (x.v) go(); return; } if (tx) { tx.dispose(); tx = null; } m.map = null; m.color.set(0x05101c); m.needsUpdate = true; run = true; draw(); idle = x.y != null ? 1 : 0; yaw = x.y || 0; pit = 0;
     function put(t) { t.encoding = T.sRGBEncoding; t.key = key; tx = t; m.color.set(0xffffff); m.map = t; m.needsUpdate = true; }
     if (x.v) load(x, function () { var t = new T.VideoTexture(vid); t.generateMipmaps = false; t.minFilter = T.LinearFilter; put(t); if (!CALM) go(); else mark(); }, no);
     else { var ld = new T.TextureLoader(); ld.setCrossOrigin('anonymous'); ld.load(thumb(x.f, small ? 1920 : 3840), function (t) { if (at < L.length && L[at].f === key) put(t); }, undefined, no); }
