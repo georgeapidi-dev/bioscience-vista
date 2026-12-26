@@ -23,6 +23,7 @@ Disallow: /progress/
 Disallow: /mastery/
 Disallow: /readiness/
 Disallow: /journey/
+Disallow: /my-progress/
 Disallow: /lab-results/
 Disallow: /practice/
 Disallow: /exams/
