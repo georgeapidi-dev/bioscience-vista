@@ -49,7 +49,7 @@
     if (started || !REG[D.lesson.engine] || !allowed() || !$('.sx-st') || !document.getElementById('step1')) return;
     started = true;
     root = document.createElement('section'); root.className = 'ez'; root.setAttribute('aria-label', D.lesson.name); var col = REG[D.lesson.engine].col || {}; Object.keys(col).forEach(function (k) { root.style.setProperty('--' + k, col[k]); }); if (REG[D.lesson.engine].wide) root.classList.add('ez-wide');
-    root.innerHTML = '<header class="ez-h"><div><h3>' + esc(D.lesson.name) + '</h3><p>' + esc(D.syllabus.rule) + '</p></div>' +
+    root.innerHTML = '<header class="ez-h"><div><h3>' + esc(D.lesson.name) + '</h3><p>' + esc(D.lesson.rule || D.syllabus.rule) + '</p></div>' +
       '<div class="ez-hb"><button type="button" class="ez-b l" data-ez="tour">Play the demonstration</button><button type="button" class="ez-b l" data-ez="full" aria-pressed="false">Full screen</button></div></header>' +
       (D.lesson.on === 'all' ? '' : '<p class="ez-prev">Preview for teachers. Students do not see this yet.</p>') +
       '<div class="ez-g"><div class="ez-bench"></div><div class="ez-task"></div></div><p class="ez-live" aria-live="polite"></p>';
