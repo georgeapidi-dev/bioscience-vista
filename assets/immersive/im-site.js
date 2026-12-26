@@ -7,6 +7,26 @@ var P = window.VFE_PAGE, sim = '3d-' + P.key, C = null, U = null, member = false
 function el(t, c, h) { return VFE.UI.el(t, c, h); }
 function uuid() { return window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : r & 3 | 8).toString(16); }); }
 function say(t, link) { document.querySelectorAll('.imsave').forEach(function (e) { e.textContent = t; if (link) { e.appendChild(document.createTextNode(' ')); var a = document.createElement('a'); a.href = '/lab-results/'; a.textContent = 'See my lab results'; e.appendChild(a); } }); }
+/* Premium places (George, 26 Dec 2026): the question and the view are open to everyone; the other steps, walking and VR need Premium. The database decides
+   (immersive_open) and refuses to save without it (lab_save_allowance). A place set by the student's teacher is always open. */
+var locked = false;
+function gate(d) {
+  locked = !!(d && d.premium && !d.ok); document.body.classList.toggle('im-lock', locked); if (!locked) return; ['#bWalk', '#bVR'].forEach(function (q) { var b = document.querySelector(q); if (b) b.style.display = 'none'; });
+  if (VFE.cur && VFE.cur.step && VFE.cur.step !== 'question') lockCard();
+}
+function lockCard() {
+  var c = document.getElementById('card'); c.innerHTML = '<h3>This place is part of Premium</h3><p>You can look at it here. ' + (member ? 'Premium opens every step, walking and VR. The coral reef, the cell and the chemistry lab are free.' : 'Sign in or create an account to see what your plan opens. The coral reef, the cell and the chemistry lab are free with an account.') + '</p>';
+  var r = member ? el('div', 'row', '<a class="btn pri" href="/premium/">See Premium</a><a class="btn" href="/simulations/immersive/">Free places</a>') : links(), x = el('button', 'btn sq', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = function () { c.hidden = true; }; r.appendChild(x); c.appendChild(r); c.hidden = false; r.firstChild.focus();
+}
+document.addEventListener('click', function (e) { if (!locked || !e.target.closest) return; var t = e.target.closest('#steps button, #pbody .btn, #pbody .opt, #bWalk, #bVR'); if (!t || t.dataset.s === 'question' || t.classList.contains('say')) return; e.preventDefault(); e.stopImmediatePropagation(); lockCard(); }, true);
+/* the lessons of the student's own course that this place belongs to (assets/immersive/links.json, from data/immersive_links.py) */
+function lessons(lv, wide) {
+  fetch(window.VFE_BASE + 'links.json' + window.VFE_V).then(function (r) { return r.json(); }).then(function (J) {
+    var mine = J.levels[lv] || [], L = (J.places[P.key] || []).filter(function (x) { return wide || x[2].some(function (c) { return mine.indexOf(c) >= 0; }); }), f = document.querySelector('.imfoot'); if (!L.length || !f || document.querySelector('.imles')) return;
+    var d = el('details', 'imles'); d.appendChild(el('summary', null, wide ? 'Lessons this place belongs to (' + L.length + ')' : L.length === 1 ? 'A lesson in your course that uses this place' : L.length + ' lessons in your course that use this place'));
+    var u = el('ul'); L.forEach(function (x) { var li = el('li'), a = el('a'); a.href = x[0]; a.textContent = x[1]; li.appendChild(a); if (wide) li.appendChild(document.createTextNode(' · ' + x[3])); u.appendChild(li); }); d.appendChild(u); f.parentNode.insertBefore(d, f);
+  }).catch(function () {});
+}
 var now = function () { return new Date().toISOString(); };
 
 /* one row for sim_attempts, in the form that the teacher's report and My lab results already read */
@@ -59,8 +79,9 @@ function restore() {
 function begin() {
   VFE.start(P.id); var n = 0, iv = setInterval(function () {
     var S = window.BVS; if (++n > 80) { clearInterval(iv); known = true; return; } if (!VFE.cur || !VFE.cur.E || !VFE.cur.step || !S || !S.me) return; clearInterval(iv); C = VFE.cur;
+    S.db.rpc('immersive_open', { p_key: P.key }).then(function (r) { gate(r && r.data); }, function () {});
     S.me().then(function (me) { known = true; if (!me || !me.user) return; member = true; U = me.user;
-      var stu = me.profile && me.profile.account_type === 'student'; if (stu) S.db.rpc('my_level').then(function (r) { if (r.data && /^ib-pyp-/.test(r.data.level || '')) location.replace('/simulations/pyptools/'); }, function () {});   // primary children have their own tools
+      var stu = me.profile && me.profile.account_type === 'student'; if (stu) S.db.rpc('my_level').then(function (r) { var v = (r.data && r.data.level) || ''; if (/^ib-pyp-/.test(v)) location.replace('/simulations/pyptools/'); else lessons(v, v === 'check-all'); }, function () {}); else lessons('', true);   // primary children have their own tools
       if (me.view) U = null; if (me.staff || me.school || me.admin) { teacher(); } else { S.db.rpc('is_class_teacher').then(function (r) { if (r && r.data === true) teacher(); }, function () {}); if (me.parent) U = null; else restore(); }
       if (!/question/.test(VFE.cur.step)) VFE.rerender();
     }, function () { known = true; });
