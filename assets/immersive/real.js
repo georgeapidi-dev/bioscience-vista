@@ -1,4 +1,4 @@
-/* EduZella Immersive: real films, 360-degree pictures and photographs in place of the drawn model (George, 26 Dec 2026). Author: EduZella.
+/* EduZella Immersive: real films, 360-degree pictures and photographs in place of the drawn model (George, 26 Dec 2026). Author: George Apidi.
    Data: window.VFE_REAL (data/immersive_real.py). Question and Explore open on the real thing; Test and Challenge need the model, because students measure there.
    The files come from Wikimedia Commons and carry their credit. If one does not load, the model is shown and nothing else changes. */
 (function () {
@@ -20,7 +20,7 @@ function build() {
   box = el('div'); box.id = 'real'; box.hidden = true; vid = el('video'); vid.muted = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.crossOrigin = 'anonymous'; vid.preload = 'auto';
   pic = el('img'); pic.alt = ''; pic.hidden = true; cap = el('div', 'gl rcap'); tabs = el('div', 'rtabs'); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Real films and pictures');
   L.forEach(function (x, i) { var b = el('button', 'btn'); b.type = 'button'; b.textContent = x.n; b.onclick = function () { $('#card').hidden = true; show(i); }; tabs.appendChild(b); });
-  play = el('button', 'btn'); play.type = 'button'; play.textContent = 'Pause'; play.onclick = function () { if (vid.paused) go(); else vid.pause(); }; tabs.appendChild(play);
+  play = el('button', 'btn'); play.type = 'button'; play.textContent = 'Pause'; play.onclick = function () { if (vid.paused) go(); else vid.pause(); }; tabs.insertBefore(play, tabs.firstChild);
   vid.onplay = vid.onpause = mark; vid.ontimeupdate = function () { var x = L[at]; if (x && x.z && vid.currentTime >= x.z) vid.currentTime = x.a; }; vid.onended = function () { vid.currentTime = L[at].a || 0; go(); };
   [vid, pic, cap, tabs].forEach(function (e) { box.appendChild(e); }); var s = $('#stage'); s.insertBefore(box, $('#top'));
   btn = el('button', 'btn'); btn.type = 'button'; btn.id = 'bReal'; btn.onclick = function () { set(!on, true); }; $('#bar').insertBefore(btn, $('#bar').firstChild);
@@ -30,9 +30,9 @@ function set(v, by) {
   if (v) show(at); else { vid.pause(); if (P) P.stop(); }
 }
 function text(c, by) { cap.innerHTML = ''; var a = el('b'); a.textContent = c; var b = el('span'); b.textContent = by; cap.appendChild(a); cap.appendChild(b); }
-function fail(i) { bad[i] = 1; if (tabs.children[i]) tabs.children[i].hidden = true; for (var j = 0; j < L.length; j++) if (!bad[j]) { if (on) show(j); return; } set(false); btn.hidden = true; }
+function fail(i) { bad[i] = 1; if (tabs.children[i + 1]) tabs.children[i + 1].hidden = true; for (var j = 0; j < L.length; j++) if (!bad[j]) { if (on) show(j); return; } set(false); btn.hidden = true; }
 function show(i) {
-  at = i; var x = L[i]; if (P) P.stop(); pic.hidden = true; vid.pause(); vid.hidden = !!x.pano; [].forEach.call(tabs.children, function (b, j) { if (b !== play) b.setAttribute('aria-pressed', String(j === i)); }); play.hidden = !x.v; text(x.c, 'Film or picture: ' + x.by); box.setAttribute('aria-label', x.c);
+  at = i; var x = L[i]; if (P) P.stop(); pic.hidden = true; vid.pause(); vid.hidden = !!x.pano; [].forEach.call(tabs.children, function (b, j) { if (b !== play) b.setAttribute('aria-pressed', String(j === i + 1)); }); play.hidden = !x.v; text(x.c, 'Film or picture: ' + x.by); box.setAttribute('aria-label', x.c);
   if (x.pano) { P = P || pano(); if (!P) { fail(i); return; } P.start(x, function () { fail(i); }); return; }
   vid.poster = thumb(x.f, 960); load(x, function () { if (at === i && on && !CALM) go(); else mark(); }, function () { if (at === i) fail(i); });
 }

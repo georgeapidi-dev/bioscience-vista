@@ -1,4 +1,4 @@
-/* EduZella Immersive on the site: joins the 3D places to the existing accounts and lab record. Author: EduZella (26 Dec 2026).
+/* EduZella Immersive on the site: joins the 3D places to the existing accounts and lab record. Author: George Apidi (26 Dec 2026).
    Uses what the other labs use: sim_attempts (sim = '3d-<page>'), my_todo and assignment_done for set work, is_class_teacher for teacher view.
    Visitors may look round every place; recording, answering and the exam need a free account, as in the other labs. */
 (function () {

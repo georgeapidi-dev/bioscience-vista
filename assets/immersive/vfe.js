@@ -1,4 +1,4 @@
-/* Virtual Field Explorer (EduZella, 26 Dec 2026). Author: EduZella.
+/* Virtual Field Explorer (EduZella, 26 Dec 2026). Author: George Apidi.
    One engine; each world is defined in its own w-*.js file with VFE.world(id, {...}).
    A world has: a 3D scene, numbered points to explore, a measuring tool with a results table and graph,
    and the six steps (question, explore, test, explain, challenge, reflect). */
