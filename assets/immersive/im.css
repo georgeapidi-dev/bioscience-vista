@@ -39,3 +39,5 @@ a{color:var(--cy)}:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
 
 /* without 3D the real picture is the view: the notice must not cover it */
 .im-real #load{display:none}
+
+#pbody .btn[aria-pressed=true]{background:#1d3a72;border-color:var(--cy);color:#fff}
