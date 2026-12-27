@@ -20,7 +20,7 @@ function lockCard() {
   var c = document.getElementById('card'); c.dataset.lock = '1'; c.innerHTML = member ? '<h3>This place is part of Premium</h3><p>You can look at it here. Premium opens every step, walking and VR. Six places are free, among them the coral reef, the cell and the chemistry lab.</p>' : ended ? '<h3>The check account is signed out</h3><p>Its sign-in has ended, so the site treats you as a visitor. Press Back to my admin account and open the check account again.</p>' : '<h3>Sign in to open this step</h3><p>You are not signed in on this device. If you were signed in before, your sign-in has ended: sign in again and the steps open. You can look at the picture and the 3D model without an account.</p>';
   var r = member ? el('div', 'row', '<a class="btn pri" href="/premium/">See Premium</a><a class="btn" href="/simulations/immersive/">Free places</a>') : links(), x = el('button', 'btn sq', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = function () { c.hidden = true; }; r.appendChild(x); c.appendChild(r); c.hidden = false; r.firstChild.focus();
 }
-document.addEventListener('click', function (e) { if (!locked || !e.target.closest) return; var t = e.target.closest('#steps button, #pbody .btn, #pbody .opt, #bWalk, #bVR'); if (!t || t.dataset.s === 'question' || t.classList.contains('say')) return; e.preventDefault(); e.stopImmediatePropagation(); lockCard(); }, true);
+document.addEventListener('click', function (e) { if (!locked || !e.target.closest) return; var t = e.target.closest('#steps button, #pbody .btn, #pbody .opt, #bWalk, #bVR' + (VFE.cur && VFE.cur.step !== 'question' ? ', #pbody .lx-b, #pbody .lx input, #pbody .lx-partner' : '')); if (!t || t.dataset.s === 'question' || t.classList.contains('say')) return; e.preventDefault(); e.stopImmediatePropagation(); lockCard(); }, true);
 /* the lessons of the student's own course that this place belongs to (assets/immersive/links.json, from data/immersive_links.py) */
 function lessons(lv, wide) {
   fetch(window.VFE_BASE + 'links.json' + window.VFE_V).then(function (r) { return r.json(); }).then(function (J) {
@@ -41,12 +41,13 @@ function row(st) {
   if (st.exp) { A.explain = st.exp; Q.push(['explain', P.explain || 'Explanation', 0, [], []]); }
   if (st.exam) (st.exam.marks || []).forEach(function (m, i) { put('e' + (i + 1), m[0], String(m[1]), m[2], m[3], m[4]); });
   else { var Z = st.quiz || {}, zs = Object.keys(Z); zs.forEach(function (n) { var z = Z[n]; put('q' + (+n + 1), z.q, z.a, z.m ? z.got : z.ok ? 1 : 0, z.m || 1, z.r); }); }
+  if (st.lx) { (st.lx.rep || []).forEach(function (x) { A[x[0]] = x[5]; S[x[0]] = x[6]; Q.push(x.slice(0, 5)); score += x[6]; max += x[2]; }); A._learn = Object.assign({}, st.lx, { rep: undefined, D: undefined }); }
   if (st.imp) { A.improve = st.imp; Q.push(['improve', 'One thing I will improve', 0, [], []]); }
-  A._rep = { q: Q, g: g || [] }; A._st = { done: st.done, found: st.found, can: st.can, tabs: st.tabs, quiz: st.quiz, qn: st.qn, best: st.best, pred: st.pred, exp: st.exp, imp: st.imp };
+  A._rep = { q: Q, g: g || [] }; A._st = { done: st.done, found: st.found, can: st.can, tabs: st.tabs, quiz: st.quiz, qn: st.qn, best: st.best, pred: st.pred, exp: st.exp, imp: st.imp, lx: st.lx };
   var r = { id: st.id, student_id: U.id, sim: sim, sim_title: P.title + ' (3D lab)', variables: [], data: data, answers: A, scores: S, score: score, max_score: max, hints: 0, trials: data.length || (st.exam ? 1 : 0), started_at: st.started, updated_at: now() };
   if (st.submitted) r.submitted_at = st.submitted; return r;
 }
-function worth(st) { return Object.keys(st.tabs || {}).some(function (k) { return st.tabs[k].rows.length; }) || Object.keys(st.quiz || {}).length || st.exam; }
+function worth(st) { return Object.keys(st.tabs || {}).some(function (k) { return st.tabs[k].rows.length; }) || Object.keys(st.quiz || {}).length || st.exam || (st.lx && (st.lx.rep || []).length); }
 function keep(st) { try { localStorage.setItem('vl-im-' + C.id, JSON.stringify(st)); } catch (e) {} }
 function send() {
   var st = C && C.st, S = window.BVS; if (!st || !U || !S || !S.db || !worth(st)) return Promise.resolve(false);
@@ -69,7 +70,7 @@ VFE.handin = function (b) {
 function links() { var here = encodeURIComponent(location.pathname), r = el('div', 'row', '<a class="btn pri" href="/register/?next=' + here + '">Create a free account</a><a class="btn" href="/login/?next=' + here + '">Sign in</a>'); return r; }
 /* visitors: looking is free; recording, answering and the exam ask for an account */
 document.addEventListener('click', function (e) {
-  if (member || !known && token()) return; var t = e.target.closest && e.target.closest('#pbody .btn.pri, #pbody .opt'); if (!t || !VFE.cur || !/test|challenge|custom/.test(VFE.cur.step)) return;
+  if (member || !known && token()) return; var t = e.target.closest && e.target.closest('#pbody .btn.pri, #pbody .opt, #pbody .lx-b, #pbody .lx input, #pbody .lx-partner'); if (!t || t.closest('.lx-coach') || !VFE.cur || !/test|challenge|custom/.test(VFE.cur.step)) return;
   if (t.closest('.hand') || t.textContent === 'Mix them' || t.tagName === 'A') return; e.preventDefault(); e.stopPropagation();
   var c = document.getElementById('card'); c.innerHTML = '<h3>Create a free account to carry on</h3><p>You can look round every place without an account. To record results, answer questions and save your work, create a free account. It takes about a minute.</p>'; var r = links(), x = el('button', 'btn sq', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = function () { c.hidden = true; }; r.appendChild(x); c.appendChild(r); c.hidden = false; r.firstChild.focus();
 }, true);

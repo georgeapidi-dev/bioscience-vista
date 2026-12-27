@@ -195,6 +195,7 @@ function showStep(k) {
     b.appendChild(el('h2', null, 'What can you do now?')); var R = cur.st.can || (cur.st.can = {}); w.can.forEach(function (x, i) { var l = el('label', 'chk'), c = el('input'); c.type = 'checkbox'; c.id = 'can' + i; c.checked = !!R[i]; c.onchange = function () { R[i] = c.checked; store.set(cur.id, cur.st); done('reflect', w.can.some(function (_, j) { return R[j]; })); }; l.appendChild(c); l.appendChild(document.createTextNode(x)); b.appendChild(l); }); var l2 = el('label', 'lab', 'One thing I will improve'), a3 = el('textarea'); a3.id = 'imp'; l2.htmlFor = 'imp'; a3.rows = 2; a3.value = cur.st.imp || ''; a3.oninput = function () { cur.st.imp = a3.value; store.set(cur.id, cur.st); }; b.appendChild(l2); b.appendChild(a3); if (VFE.handin) VFE.handin(b);
   }
   var i = STEPS.findIndex(function (s) { return s[0] === k; }); if (STEPS[i + 1]) { var nx = UI.btns(b, [['Next: ' + STEPS[i + 1][1], function () { showStep(STEPS[i + 1][0]); if (innerWidth < 900) { var y = $('#panel').offsetTop - $('#stage').offsetHeight; if (scrollY > y) scrollTo(0, Math.max(0, y)); } else $('#panel').scrollTop = 0; }]]); nx[0].parentNode.classList.add('nx'); }
+  if (w.learn && window.LabLearn) LabLearn.vfe(k);   // the shared learning layer (labs/learn.js)
   if (VFE.onstep) VFE.onstep(k);
 }
 function open(id) {
