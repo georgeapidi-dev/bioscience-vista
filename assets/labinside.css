@@ -85,5 +85,7 @@ html main .lab-next .g>a:hover{box-shadow:0 0 0 2px #8fe9ff}html main .lab-next 
 @media (prefers-reduced-motion:no-preference){#lab .vl-tabs i{transition:background .2s,box-shadow .2s}}
 #lab .li-next[hidden]{display:none}
 /* the keyboard buttons above an answer box: darker, so white words can be read on lime, amber and cyan */
-#lab .bvse-b:is([data-c=keys],[data-c=eq],[data-c=ink],[data-c=pic]){background-image:linear-gradient(rgba(6,16,44,.44),rgba(6,16,44,.44))!important}
+#lab .bvse-b[data-c=keys]{background:#166534!important;color:#fff!important}#lab .bvse-b[data-c=eq]{background:#9a3412!important;color:#fff!important}#lab .bvse-b[data-c=ink]{background:#0f766e!important;color:#fff!important}#lab .bvse-b[data-c=pic]{background:#9d174d!important;color:#fff!important}
 html main .lab-ex .btn:not(.main){background:rgba(255,255,255,.08)!important;color:#fff!important;border-color:#8fe9ff!important}
+/* the folded keyboard button above an answer box */
+#lab .bvse-fold{width:auto;align-self:flex-start;justify-self:start;min-height:44px;padding:0 14px;border:1px solid #cfd8ea;border-radius:11px;background:#eef2fb;color:#0a1234;font-weight:700}#lab .bvse-fold.on{background:#0a1234;color:#fff;border-color:#0a1234}
