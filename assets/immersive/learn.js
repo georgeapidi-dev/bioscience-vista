@@ -62,7 +62,7 @@ function applyBox(L) { var b = el('div', 'lx-box'); b.appendChild(el('h3', null,
 function mark(q, a) {
   var s = String(a == null ? '' : a).trim(); if (s === '') return { got: 0, none: 1 };
   if (q.mc) return { got: +a === q.a ? q.m : 0 };
-  if (q.num) { var t = s.replace(/−/g, '-').replace(/,(?=\d{3})/g, '').replace(/(\d),(\d)/g, '$1.$2').split(/[=≈]/).pop().replace(/\s*[×x*]\s*10\s*\^?\s*([-−⁻]?[\d⁰¹²³⁴-⁹]+)/, function (_, e) { return 'e' + e.replace(/⁻/g, '-').replace(/[⁰¹²³⁴-⁹]/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }); }).match(/-?\d*\.?\d+(e-?\d+)?/i), v = typeof q.num.v === 'function' ? q.num.v() : q.num.v; return { got: t && Math.abs(+t[0] - v) <= Math.abs(v) * (q.num.tol == null ? 0.02 : q.num.tol) + (q.num.abs || 0) + 1e-12 ? q.m : 0 }; }
+  if (q.num) { var t = s.replace(/−/g, '-').replace(/,(?=\d{3})/g, '').replace(/(\d),(\d)/g, '$1.$2').split(/[=≈]/).pop().replace(/\s*[×x*]\s*10\s*\^?\s*([-−⁻]?[\d⁰¹²³⁴-⁹]+)/, function (_, e) { return 'e' + e.replace(/⁻/g, '-').replace(/[⁰¹²³⁴-⁹]/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }); }).match(/-?\d*\.?\d+(e[-+]?\d+)?/i), v = typeof q.num.v === 'function' ? q.num.v() : q.num.v; return { got: t && Math.abs(+t[0] - v) <= Math.abs(v) * (q.num.tol == null ? 0.02 : q.num.tol) + (q.num.abs || 0) + 1e-12 ? q.m : 0 }; }
   var low = s.toLowerCase().replace(/[‘’]/g, "'"), hit = q.pts.map(function (p) { return p[0].test(low); }), n = hit.filter(Boolean).length; return { got: Math.min(q.m, n), hit: hit };
 }
 function question(L, q, kind, i, quiet) {
@@ -88,7 +88,7 @@ function setBox(L, kind) {
 function coach(L, go) {   // guided mode: one step at a time, ticked by the experiment itself
   var b = el('div', 'lx-coach'), St = L.learn.steps, D = L.D, dots = el('div', 'lx-dots', St.map(function () { return '<i></i>'; }).join('')), p = el('p'), r = el('div', 'lx-row'), g = el('button', 'lx-b go', 'Take me there'), k = el('button', 'lx-b', 'Next step'); p.setAttribute('aria-live', 'polite'); g.type = k.type = 'button'; b.appendChild(dots); b.appendChild(p); r.appendChild(g); r.appendChild(k); b.appendChild(r); D.step = Math.min(D.step || 0, St.length);
   function draw() { var i = D.step, s = St[i]; [].forEach.call(dots.children, function (d, j) { d.className = j < i ? 'on' : ''; }); p.innerHTML = s ? '<b>Step ' + (i + 1) + ' of ' + St.length + '.</b> ' + s.t : '<b>All steps done.</b> Now switch to Independent and plan a test of your own.'; g.hidden = !s || !s.sec; k.textContent = s ? 'Next step' : 'Start the steps again'; }
-  g.onclick = function () { go(St[D.step].sec); }; k.onclick = function () { D.step = D.step >= St.length ? 0 : D.step + 1; L.save(); draw(); };
+  g.onclick = function () { if (St[D.step]) go(St[D.step].sec); }; k.onclick = function () { D.step = D.step >= St.length ? 0 : D.step + 1; L.save(); draw(); };
   clearInterval(L.ct); L.ct = setInterval(function () { if (!b.isConnected) return; var s = St[D.step], ok = false; try { ok = s && s.test && s.test(L.ctx()); } catch (e) {} if (ok === true) { D.step++; L.save(); draw(); } }, 700); draw(); return b;
 }
 /* what goes into the record and the report */
