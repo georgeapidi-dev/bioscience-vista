@@ -9,7 +9,7 @@ html main .vl-hero .lp-try{color:#fff;font-weight:700;text-underline-offset:4px}
 .lp-nav{display:flex;gap:6px;margin:14px 0 26px;padding:8px;overflow-x:auto;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #d5ddef,0 10px 26px -18px rgba(10,18,52,.6);scrollbar-width:none}
 .lp-nav::-webkit-scrollbar{display:none}html main .lp-nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:11px;color:#0a1234;font-weight:700;text-decoration:none}html main .lp-nav a:hover{background:#e8eefc}html main .lp-nav a:first-child{background:#0a1234;color:#fff}
 main section[id],main [id="vl-labs"]{scroll-margin-top:120px}.lp-new,.lp-more{scroll-margin-top:120px}
-#vl-labs{margin:0 0 44px}#vl-labs>h2{margin:0 0 4px;font-size:clamp(1.6rem,3.4vw,2.2rem)}
+html main #vl-me{margin:0 0 34px!important;padding:0!important;min-height:0}html main #vl-me h2{margin:0 0 12px}html main #vl-me .vl-rec{align-items:stretch}#vl-labs{margin:0 0 44px;padding-top:0}#vl-labs>h2{margin:0 0 4px;font-size:clamp(1.6rem,3.4vw,2.2rem)}
 html main #vl-labs .vt-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 12px}
 html main #vl-labs .vt-tabs button{display:grid;gap:2px;justify-items:start;padding:14px 16px;border:0;border-radius:18px;background:color-mix(in srgb,var(--k) 11%,#fff);color:#0a1234;font-weight:700;font-size:1.05rem;text-align:left;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--k) 30%,#fff)}
 html main #vl-labs .vt-tabs button i{font-style:normal;font-size:1.7rem;line-height:1.2}html main #vl-labs .vt-tabs button span{margin:0;padding:0;background:none!important;font-size:.88rem;font-weight:500;color:#3b4669}
