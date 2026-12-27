@@ -86,7 +86,7 @@
   }
   function show(n, i, quiet) {
     if (MORE()) while (n > 1 && !stepEl(n) && !stepEl(n - 1)) n--;
-    st.n = n; const b = $(`.sx-st[data-n="${n}"]`); if (b && b.getAttribute('aria-current') !== 'step') b.click();
+    if (n !== st.n || i !== st.i) shownAt = Date.now(); st.n = n; const b = $(`.sx-st[data-n="${n}"]`); if (b && b.getAttribute('aria-current') !== 'step') b.click();
     scenes = build(n); if (i === 'end') i = scenes.length - 1; i = Math.max(0, Math.min(i, scenes.length - 1)); st.i = Math.max(0, i); st.seen[n] = Math.max(st.seen[n] || 0, i + 1); st.path[n] = pathNow(); save();
     $$('.st-now').forEach(e => e.classList.remove('st-now')); $$('.st-t').forEach(e => e.remove()); $$('main>.step').forEach(s => s.classList.remove('st-duo', 'st-big')); const s = scenes[i]; if (!s) return;
     s.nodes.forEach(e => { e.classList.add('st-now'); if (e.tagName === 'DETAILS') e.open = true; }); s.sec.classList.toggle('st-duo', !!s.duo); s.sec.classList.toggle('st-few', s.k === 'learn' && txt(s.nodes[0]).length < 260); $('.st-rev') && $('.st-rev').remove(); $$('.st-look').forEach(e => e.remove()); $$('.st-nocap').forEach(e => e.classList.remove('st-nocap')); if (s.k === 'check') review(s); stopFilm(); if (s.k === 'see') s.nodes[0].matches('.pyp.art') ? wordPic(s) : look(s); if (s.nodes[0].matches('.videos,.sx-watch')) film(s); if (s.k === 'lab' && s.nodes[0].id === 'cbe-labs') labs(s); s.sec.classList.toggle('st-big', !!s.big);
@@ -130,7 +130,7 @@
   const LABP = /^\/simulations\/(?!pyptools\/|immersive\/|example-reports\/)[a-z0-9-]+\/$/, labOf = a => { try { const u = new URL(a.getAttribute('href'), location.href); return u.origin === location.origin && LABP.test(u.pathname) ? u.pathname + u.search : ''; } catch (e) { return ''; } };
   function tidyLab(f) {
     let d; try { d = f.contentDocument; } catch (e) { return; } if (!d || !d.head || !d.body) return;
-    if (!d.getElementById('st-inlab')) { const c = d.createElement('style'); c.id = 'st-inlab'; c.textContent = 'header.top,footer.site,.skip,.lab-hero,main>p:has(>a[href="/simulations/"]:only-child),main>a[href="/simulations/"],nav[aria-label=Breadcrumb],.crumb,.lab-next,.lset,.crumbs,.bv-crumbs,#bvhelp-stack,#bvsc-btn,#bvdock-btn,.wa-fab{display:none!important}html,body{background:#fff!important}main.wrap{padding-top:8px!important;max-width:none!important}'; d.head.append(c); }
+    if (!d.getElementById('st-inlab')) { const c = d.createElement('style'); c.id = 'st-inlab'; c.textContent = 'header.top,footer.site,.skip,.lab-hero,main>p:has(>a[href="/simulations/"]:only-child),main>a[href="/simulations/"],nav[aria-label=Breadcrumb],.crumb,.lab-next,.lset,.crumbs,.bv-crumbs,#bvhelp-stack,#bvsc-btn,#bvdock-btn,#bsv-wa,#bv-check-bar{display:none!important}html,body{background:#fff!important}main.wrap{padding-top:8px!important;max-width:none!important}'; d.head.append(c); }
     if (f.offsetWidth < 620 && !d.__stt) { const x = d.querySelector('.tc-bar button[aria-label*=ide],.tc-bar [data-hide],.tc-bar .tc-x'); if (x) { d.__stt = 1; x.click(); } } if (!d.__stl) { d.__stl = 1; d.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href'); if (/^(#|blob:|data:|javascript:)/.test(h) || a.hasAttribute('download') || labOf(a)) return; a.target = '_blank'; a.rel = 'noopener'; }, true); }
   }
   function frame(host, u, name) {
@@ -153,6 +153,11 @@
     if (o) { if (o.innerHTML !== h) o.innerHTML = h; return; } const e = el('div', 'st-rev st-now', h); s.nodes[0].before(e);
   }
   const speak = t => { const y = window.speechSynthesis; if (!y) return; if (y.speaking) return y.cancel(); const u = new SpeechSynthesisUtterance(t.slice(0, 1200)); u.lang = 'en-GB'; u.rate = .9; y.speak(u); };
+  // an instrument that loads late is added in front of the stage: show it if the student has only just arrived, and otherwise keep the place (27 Dec 2026)
+  let shownAt = 0; const sync = () => {
+    const cur = scenes[st.i]; if (!started || !cur || !cur.nodes[0].isConnected) return; const S = build(st.n); if (S.length === scenes.length && S.every((x, i) => x.nodes[0] === scenes[i].nodes[0] && x.q === scenes[i].q)) return;
+    const j = S.findIndex(x => x.nodes[0] === cur.nodes[0] && x.q === cur.q); if (j < 0) return; if (st.i === 0 && j > 0 && Date.now() - shownAt < 8000 && scrollY < 40 && !cur.q) return show(st.n, 0, 1); scenes = S; st.i = j; save(); paint();
+  };
   const next = () => { if (MORE() && !stepEl(st.n)) return; if (st.i < scenes.length - 1) return show(st.n, st.i + 1); for (let n = st.n + 1; n <= 6; n++) if (build(n).length) return show(n, 0); end(); }, back = () => { if (st.i > 0) show(st.n, st.i - 1); else if (st.n > 1) show(st.n - 1, 'end'); else toCover(); };
 
   const qtext = q => { const c = $('.ql', q).cloneNode(true); $$('.sx-lv,.sx-lvnote', c).forEach(e => e.remove()); $$('button', c).forEach(e => { if (!/\p{L}/u.test(e.textContent)) e.remove(); }); return txt(c).replace(/^(Secure|Developing|Advanced|Foundation)?\s*(\(optional[^)]*\))?\s*/, '').replace(/\s*\[\d+\][^\p{L}]*$/u, '').replace(/\s*not marked\s*$/, ''); };
@@ -286,7 +291,7 @@
     ok.onclick = () => { ok.disabled = true; const w = $('input', d).value, n = c.options[c.selectedIndex].text; m.textContent = 'Setting the lesson…'; d0.rpc('assign_work', { cls: c.value, title: t.slice(0, 160), kind: 'lesson', ref, url: location.pathname, instructions: $('textarea', d).value.trim(), due: w ? new Date(w).toISOString() : null, students: null }).then(x => { if (x.error) return bad(x.error); m.textContent = `Assigned to ${n}. Students see it on their dashboard under To do.`; ok.hidden = true; $('[data-x]', d).textContent = 'Close'; }, bad); };
   }
   function toCover() { started = false; document.body.classList.add('st-cover'); document.body.classList.remove('st-ask'); cover.hidden = false; $('.st-end') && $('.st-end').remove(); drawCover(); scrollTo(0, 0); }
-  function go() { started = true; $$('main figure img[loading=lazy]').forEach(e => { e.loading = 'eager'; }); st.t0 = st.t0 || Date.now(); cover.hidden = true; document.body.classList.remove('st-cover'); show(st.n, st.i); }
+  function go() { started = true; shownAt = Date.now(); $$('main figure img[loading=lazy]').forEach(e => { e.loading = 'eager'; }); st.t0 = st.t0 || Date.now(); cover.hidden = true; document.body.classList.remove('st-cover'); show(st.n, st.i); }
   function end() {
     const N = NM, R = [1, 2, 3, 4, 5].map(n => { const L = st.log[n] || [0, 0], m = Object.values(st.marks || {}).filter(x => x[0] === n), a = m.reduce((s, x) => s + x[1], 0), b = m.reduce((s, x) => s + x[2], 0), f = b ? a / b : L[0] + L[1] ? L[0] / (L[0] + L[1]) : null; return { n, f, a, b, p: st.path[n] || 'C' }; }), w = R.filter(r => r.f !== null).sort((x, y) => x.f - y.f)[0];
     me.last = [{ id: ID, t: txt($('.hero h1')), f: R.some(r => r.f !== null) ? R.reduce((a, r) => a + (r.f || 0), 0) / R.filter(r => r.f !== null).length : null, weak: w && w.f < .7 ? N[w.n - 1] : null, at: Date.now() }].concat(me.last.filter(x => x.id !== ID)).slice(0, 12); save(); document.body.classList.add('st-cover'); cover.hidden = true;
@@ -325,7 +330,7 @@
       else if (d.sc) show(st.n, +d.sc); else if ('ok' in d) msg.remove(); else if (d.undo) { st.hold = 6; st.sc = 0; setPath(d.undo); msg.remove(); show(st.n, st.i); } else if (d.to) { $('.st-end').remove(); started = true; document.body.classList.remove('st-cover'); show(+d.to, 0); } else if ('cover' in d) toCover();
     });
     B.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.st-map g'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (!started) go(); show(+g.dataset.n, 0); } if (e.key === 'Escape') { menu.hidden = true; sheet(null); if (!tut.hidden) openTutor(0); } });
-    B.addEventListener('input', dots); new MutationObserver(() => { clearTimeout(watch.t); watch.t = setTimeout(() => { watch(); const c = scenes[st.i]; if (started && c && !c.nodes[0].isConnected) show(st.n, st.i, 1); }, 250); }).observe($('#lessonmain main'), { subtree: true, childList: true, characterData: true }); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!B.classList.contains('st-on')) return; if (started) paint(); else if (!cover.hidden) { const w = $('.st-mw2', cover); w && (w.innerHTML = map(Math.max(300, w.clientWidth), 1)); } }, 150); });
+    B.addEventListener('input', dots); new MutationObserver(() => { clearTimeout(watch.t); watch.t = setTimeout(() => { watch(); const c = scenes[st.i]; if (started && c && !c.nodes[0].isConnected) show(st.n, st.i, 1); else sync(); }, 250); }).observe($('#lessonmain main'), { subtree: true, childList: true, characterData: true }); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!B.classList.contains('st-on')) return; if (started) paint(); else if (!cover.hidden) { const w = $('.st-mw2', cover); w && (w.innerHTML = map(Math.max(300, w.clientWidth), 1)); } }, 150); });
   }
   window.EZStudio = { start, off, show, state: st, scenes: () => scenes, signal, build, end, go };
   const boot = () => { try { start(); } catch (e) { try { off(); } catch (x) {} setTimeout(() => { throw e; }); } document.documentElement.classList.remove('st-wait'); };   // a fault opens the plain lesson, never a blank page
