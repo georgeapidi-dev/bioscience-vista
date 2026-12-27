@@ -1,0 +1,31 @@
+/* Virtual Labs: the page's order and its "Find a lab" part (labpage.py, 27 Dec 2026). Cards: labcards.css */
+html main .vl-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:34px;align-items:center;margin:18px 0 0;padding:clamp(24px,4vw,46px);border-radius:28px;background:radial-gradient(70% 120% at 100% 0,#2a3f9e,#0a1234 68%);overflow:hidden}
+html main .vl-hero h1{margin:0 0 12px;font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.05;color:#fff}html main .vl-hero p{color:#dbe4ff;font-size:1.08rem;margin:0 0 20px}
+.lp-q{display:flex;gap:8px;margin:0 0 16px;max-width:560px}.lp-q input{flex:1;min-width:0;min-height:54px;padding:0 18px;border:0;border-radius:14px;background:#fff;color:#0a1234;font:inherit;font-size:1.05rem}
+.lp-q button{min-height:54px;padding:0 24px;border:0;border-radius:14px;background:#4be3ff;color:#06102c;font:inherit;font-weight:700;cursor:pointer}.lp-q input:focus-visible,.lp-q button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+html main .vl-hero .lp-try{color:#fff;font-weight:700;text-underline-offset:4px}
+.lp-pics{position:relative;aspect-ratio:1/.82}.lp-pics img{position:absolute;width:62%;height:auto;border-radius:18px;box-shadow:0 0 0 2px rgba(143,233,255,.55),0 24px 44px -18px #000}
+.lp-pics img:nth-child(1){left:0;top:0}.lp-pics img:nth-child(2){right:0;top:27%}.lp-pics img:nth-child(3){left:7%;bottom:0}
+.lp-nav{display:flex;gap:6px;margin:14px 0 26px;padding:8px;overflow-x:auto;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #d5ddef,0 10px 26px -18px rgba(10,18,52,.6);scrollbar-width:none}
+.lp-nav::-webkit-scrollbar{display:none}html main .lp-nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:11px;color:#0a1234;font-weight:700;text-decoration:none}html main .lp-nav a:hover{background:#e8eefc}html main .lp-nav a:first-child{background:#0a1234;color:#fff}
+main section[id],main [id="vl-labs"]{scroll-margin-top:120px}.lp-new,.lp-more{scroll-margin-top:120px}
+#vl-labs{margin:0 0 44px}#vl-labs>h2{margin:0 0 4px;font-size:clamp(1.6rem,3.4vw,2.2rem)}
+html main #vl-labs .vt-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 12px}
+html main #vl-labs .vt-tabs button{display:grid;gap:2px;justify-items:start;padding:14px 16px;border:0;border-radius:18px;background:color-mix(in srgb,var(--k) 11%,#fff);color:#0a1234;font-weight:700;font-size:1.05rem;text-align:left;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--k) 30%,#fff)}
+html main #vl-labs .vt-tabs button i{font-style:normal;font-size:1.7rem;line-height:1.2}html main #vl-labs .vt-tabs button span{margin:0;padding:0;background:none!important;font-size:.88rem;font-weight:500;color:#3b4669}
+html main #vl-labs .vt-tabs button[aria-selected=true]{background:linear-gradient(160deg,color-mix(in srgb,var(--k) 62%,#0a1234),#0a1234);color:#fff;box-shadow:0 0 0 2px var(--k)}html main #vl-labs .vt-tabs button[aria-selected=true] span{color:#dbe4ff}
+.lf-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px;padding:12px;border-radius:18px;background:#eef2fb}
+.lf-k{display:flex;gap:4px;padding:4px;border-radius:13px;background:#fff;box-shadow:inset 0 0 0 1px #cfd8ea}.lf-k button{min-height:42px;padding:0 15px;border:0;border-radius:10px;background:none;color:#0a1234;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.lf-k button[aria-pressed=true]{background:#0a1234;color:#fff}.lf-k button:disabled{color:#6b7694;cursor:default}.lf-k button span{font-weight:500;font-size:.86rem;opacity:.85}
+.lf-bar input[type=search]{flex:1 1 220px;min-width:0}html main .lf-bar input[type=search],html main .lf-bar select{min-height:50px;margin:0;padding:0 14px;border:1px solid #cfd8ea;border-radius:13px;background:#fff;color:#0a1234;font:inherit}html main .lf-bar select{max-width:230px}.lf-bar select:disabled{opacity:.55}
+.lf-n{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px;color:#0a1234;font-weight:700}.lf-n button{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:#e2e9f8;color:#0a1234;font:inherit;font-weight:700;cursor:pointer}.lf-n button[hidden]{display:none}#simn{padding:2px 0}#simn:empty{display:none}
+html main #vl-labs .vt-tabs button span u{text-decoration:none}
+.lf-s,.vl-sh[hidden],#vl-labs .vt-pane>p[hidden]{display:none}.finding .lf-s{display:block;margin:20px 0 0;font-size:1.35rem}.finding .vl-sh:not([hidden]){margin:8px 0 12px}#vl-labs .vt-pane>p{margin:0 0 14px!important;color:#3b4669}
+.lc.lf-cut{display:none!important}
+.lp-new{margin:34px 0 0}.lp-new>h2{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 4px}
+.lp-more{display:grid;gap:12px;margin:40px 0 10px}.lp-more>h2{margin:0}.lp-more details{border-radius:18px;background:#eef2fb;padding:0 20px}.lp-more summary{cursor:pointer;min-height:60px;padding:8px 0;display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.1rem;color:#0a1234;list-style:none}.lp-more summary::-webkit-details-marker{display:none}
+.lp-more summary::after{content:"";margin-left:auto;width:11px;height:11px;border:solid #0a1234;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s}.lp-more details[open] summary::after{transform:rotate(225deg)}.lp-more details>:last-child{margin-bottom:20px}.lp-more section{margin:0!important}
+@media (max-width:900px){html main .vl-hero{grid-template-columns:1fr}.lp-pics{display:none}html main #vl-labs .vt-tabs{grid-template-columns:repeat(6,1fr);gap:8px}html main #vl-labs .vt-tabs button{grid-column:span 2;padding:12px}html main #vl-labs .vt-tabs button:nth-child(n+4){grid-column:span 3}}
+@media (max-width:600px){html main #vl-labs .vt-tabs button{font-size:.96rem}html main #vl-labs .vt-tabs button span u{display:none}.lf-k{width:100%}.lf-k button{flex:1;padding:0 6px;font-size:.93rem}html main .lf-bar select{flex:1 1 130px;max-width:none;min-width:0}.lf-bar input[type=search]{flex-basis:100%}.lp-q button{padding:0 18px}}
+@media print{.lp-nav,.lf-bar{display:none}.lc.lf-cut{display:flex!important}}
+@media (prefers-reduced-motion:reduce){.lp-more summary::after{transition:none}}
