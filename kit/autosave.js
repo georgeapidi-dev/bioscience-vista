@@ -6,7 +6,7 @@
   try { data = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { data = {}; }
   function fields() { return Array.prototype.filter.call(document.querySelectorAll('input, textarea, select'), function (el) {
     var t = (el.type || '').toLowerCase();
-    return t !== 'password' && t !== 'file' && t !== 'button' && t !== 'submit' && t !== 'reset' && t !== 'hidden' && !el.closest('#dlkit-btn');
+    return t !== 'password' && t !== 'file' && t !== 'button' && t !== 'submit' && t !== 'reset' && t !== 'hidden' && !el.closest('#dlkit-btn, #bvn-panel, .ez, .ez-send');   // the notes panel and the lesson instruments save their own work; their boxes have no names, so text could land in the wrong one (27 Dec 2026)
   }); }
   function keyOf(el, i) {
     var t = (el.type || '').toLowerCase(), base = el.getAttribute('data-save') || el.id || el.name || ('#' + i);
