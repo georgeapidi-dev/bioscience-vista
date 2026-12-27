@@ -44,16 +44,17 @@
   const ID = location.pathname, st = Object.assign({ sc: 0, know: null, time: 'full', n: 1, i: 0, log: {}, path: {}, hold: 0, seen: {}, t0: 0, sure: {} }, LS.get(ID, {})), me = Object.assign({ size: 0, last: [] }, LS.get('me', {}));
   const save = () => { LS.set(ID, st); LS.set('me', me); };
   let scenes = [], bar, foot, side, menu, cover, msg, started = false;
+  const MORE = () => document.getElementById('bvpv-more');   // the visitor's sample ends with an invitation to join
   const pathNow = () => document.body.classList.contains('sx-support') ? 'S' : document.body.classList.contains('sx-ext') || document.body.classList.contains('sx-extension') ? 'X' : 'C';
-  const pathBtn = p => $(`.sx-path button[data-path="${PN[p]}" i]`), open = p => { const b = pathBtn(p); return b && !b.disabled && !b.hidden && b.getAttribute('aria-disabled') !== 'true'; };
-  const setPath = p => { const b = pathBtn(p); if (b && pathNow() !== p) b.click(); for (let n = st.n; n <= 6; n++) st.path[n] = p; save(); };
+  const pathBtn = p => $(`.sx-path button[data-path="${PN[p]}" i]`), open = p => { const b = pathBtn(p); if (MORE()) return true; return b && !b.disabled && !b.hidden && b.getAttribute('aria-disabled') !== 'true'; };
+  const setPath = p => { const b = pathBtn(p); if (b && pathNow() !== p) b.click(); else if (MORE()) { document.body.classList.toggle('sx-support', p === 'S'); document.body.classList.toggle('sx-ext', p === 'X'); } for (let n = st.n; n <= 6; n++) st.path[n] = p; save(); };
 
   /* ---------- scenes ---------- */
   const SKIP = '.st-rev,.stephead,.sx-purpose,.sx-nav,.sx-helpta,.sx-tawrap,textarea,.sx-route,.lp-ai,.bvg,script,style,link,.st-t,.bv-say';
   const title = (n, d) => { const h = $('h3', n) || $('summary', n); return (txt(h).replace(/^[^\p{L}\d]+/u, '').replace(/^(In depth|Extension):\s*/i, '') || d).replace(/^[^\p{L}\d]+/u, ''); };
   function build(n) {
     const sec = stepEl(n), S = [], head = sec ? txt($('.stephead h2', sec)) || SN[n - 1] : '', p = pathNow(), short = st.time === 'short';
-    const push = o => S.push(Object.assign({ sec }, o)); if (!sec) return S; let kids = [...sec.children].filter(e => !e.matches(SKIP));
+    const push = o => S.push(Object.assign({ sec }, o)); if (!sec) return MORE() && (n === 1 || stepEl(n - 1)) ? [{ sec: MORE(), k: 'more', nodes: [MORE()], t: '', out: 1 }] : S; let kids = [...sec.children].filter(e => !e.matches(SKIP));
     for (let i = 0; i < kids.length; i++) {
       const e = kids[i], c = e.className && e.className.baseVal === undefined ? e.className : '';
       if (/sx-only-support/.test(c) && p !== 'S' || /sx-only-ext/.test(c) && p !== 'X') continue;
@@ -81,6 +82,7 @@
     return S.filter(x => x.nodes.every(e => e.isConnected) && x.nodes.some(e => txt(e) || $('svg,img,canvas,iframe,video,input,textarea', e)));
   }
   function show(n, i, quiet) {
+    if (MORE()) while (n > 1 && !stepEl(n) && !stepEl(n - 1)) n--;
     st.n = n; const b = $(`.sx-st[data-n="${n}"]`); if (b && b.getAttribute('aria-current') !== 'step') b.click();
     scenes = build(n); if (i === 'end') i = scenes.length - 1; i = Math.max(0, Math.min(i, scenes.length - 1)); st.i = Math.max(0, i); st.seen[n] = Math.max(st.seen[n] || 0, i + 1); st.path[n] = pathNow(); save();
     $$('.st-now').forEach(e => e.classList.remove('st-now')); $$('.st-t').forEach(e => e.remove()); $$('main>.step').forEach(s => s.classList.remove('st-duo', 'st-big')); const s = scenes[i]; if (!s) return;
@@ -96,7 +98,7 @@
     if (o) { if (o.innerHTML !== h) o.innerHTML = h; return; } const e = el('div', 'st-rev st-now', h); s.nodes[0].before(e);
   }
   const speak = t => { const y = window.speechSynthesis; if (!y) return; if (y.speaking) return y.cancel(); const u = new SpeechSynthesisUtterance(t.slice(0, 1200)); u.lang = 'en-GB'; u.rate = .9; y.speak(u); };
-  const next = () => { if (st.i < scenes.length - 1) return show(st.n, st.i + 1); for (let n = st.n + 1; n <= 6; n++) if (build(n).length) return show(n, 0); end(); }, back = () => { if (st.i > 0) show(st.n, st.i - 1); else if (st.n > 1) show(st.n - 1, 'end'); else toCover(); };
+  const next = () => { if (MORE() && !stepEl(st.n)) return; if (st.i < scenes.length - 1) return show(st.n, st.i + 1); for (let n = st.n + 1; n <= 6; n++) if (build(n).length) return show(n, 0); end(); }, back = () => { if (st.i > 0) show(st.n, st.i - 1); else if (st.n > 1) show(st.n - 1, 'end'); else toCover(); };
 
   const qtext = q => { const c = $('.ql', q).cloneNode(true); $$('.sx-lv,.sx-lvnote', c).forEach(e => e.remove()); $$('button', c).forEach(e => { if (!/\p{L}/u.test(e.textContent)) e.remove(); }); return txt(c).replace(/^(Secure|Developing|Advanced|Foundation)?\s*(\(optional[^)]*\))?\s*/, '').replace(/\s*\[\d+\][^\p{L}]*$/u, '').replace(/\s*not marked\s*$/, ''); };
 
@@ -117,11 +119,11 @@
   function map(w, big) {
     const M = big ? 32 : 26, X = i => M + i * (w - 2 * M) / 5, mid = big ? 40 : 30, Y = p => mid + (p === 'S' ? 15 : p === 'X' ? -15 : 0), cur = pathNow(), P6 = [1, 2, 3, 4, 5, 6].map(n => Y(n < st.n ? st.path[n] || 'C' : cur)); let d = `M${X(0)} ${P6[0]}`; for (let i = 1; i < 6; i++) { const m = (X(i - 1) + X(i)) / 2; d += `C${m} ${P6[i - 1]} ${m} ${P6[i]} ${X(i)} ${P6[i]}`; }
     const f = (st.n - 1 + (scenes.length && started ? st.i / scenes.length : 0)) / 5, names = NM, tiny = !big && w < 520;
-    return `<svg class="st-map" viewBox="0 0 ${w} ${big ? 92 : tiny ? 60 : 76}" preserveAspectRatio="none" role="group" aria-label="Your route through the six stages"><path d="M${X(0)} ${mid - 15}H${X(5)}M${X(0)} ${mid}H${X(5)}M${X(0)} ${mid + 15}H${X(5)}" stroke="var(--ln)" stroke-width="1.5" stroke-dasharray="2 6"/><path d="${d}" fill="none" stroke="var(--ln)" stroke-width="7" stroke-linecap="round"/><path d="${d}" pathLength="100" fill="none" stroke="var(--m)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${Math.max(.01, f * 100)} 200"/>${P6.map((y, i) => { const n = i + 1, done = n < st.n, on = n === st.n && started; return `<g role="button" tabindex="0" data-n="${n}" aria-label="${n}: ${names[i]}${on ? ', you are here' : done ? ', done' : ''}"><circle cx="${X(i)}" cy="${y}" r="${on ? 11 : 8}" fill="${on ? 'var(--a)' : done ? 'var(--m)' : 'var(--pg)'}" stroke="${on ? 'var(--pg)' : done ? 'var(--m)' : 'var(--mut)'}" stroke-width="3"/>${tiny && !on ? '' : `<text x="${big ? X(i) : i === 0 ? X(i) - 10 : i === 5 ? X(i) + 10 : X(i)}" y="${tiny ? (y > mid ? 12 : 55) : big ? 84 : 70}" text-anchor="${big ? 'middle' : i === 0 ? 'start' : i === 5 ? 'end' : 'middle'}" font-size="${big ? w < 420 ? 10.5 : 12.5 : 13.5}" font-weight="${on ? 600 : 400}" fill="${on ? 'var(--ink)' : 'var(--mut)'}">${names[i]}</text>`}</g>`; }).join('')}</svg>`;
+    return `<svg class="st-map" viewBox="0 0 ${w} ${big ? 92 : tiny ? 60 : 76}" preserveAspectRatio="none" role="group" aria-label="Your route through the six stages"><path d="M${X(0)} ${mid - 15}H${X(5)}M${X(0)} ${mid}H${X(5)}M${X(0)} ${mid + 15}H${X(5)}" stroke="var(--ln)" stroke-width="1.5" stroke-dasharray="2 6"/><path d="${d}" fill="none" stroke="var(--ln)" stroke-width="7" stroke-linecap="round"/><path d="${d}" pathLength="100" fill="none" stroke="var(--m)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${Math.max(.01, f * 100)} 200"/>${P6.map((y, i) => { const n = i + 1, done = n < st.n && (!MORE() || !!stepEl(n)), on = n === st.n && started; return `<g role="button" tabindex="0" data-n="${n}" aria-label="${n}: ${names[i]}${on ? ', you are here' : done ? ', done' : ''}"><circle cx="${X(i)}" cy="${y}" r="${on ? 11 : 8}" fill="${on ? 'var(--a)' : done ? 'var(--m)' : 'var(--pg)'}" stroke="${on ? 'var(--pg)' : done ? 'var(--m)' : 'var(--mut)'}" stroke-width="3"/>${tiny && !on ? '' : `<text x="${big ? X(i) : i === 0 ? X(i) - 10 : i === 5 ? X(i) + 10 : X(i)}" y="${tiny ? (y > mid ? 12 : 55) : big ? 84 : 70}" text-anchor="${big ? 'middle' : i === 0 ? 'start' : i === 5 ? 'end' : 'middle'}" font-size="${big ? w < 420 ? 10.5 : 12.5 : 13.5}" font-weight="${on ? 600 : 400}" fill="${on ? 'var(--ink)' : 'var(--mut)'}">${names[i]}</text>`}</g>`; }).join('')}</svg>`;
   }
   function paint() {
     const mw = $('.st-mw', bar); mw.innerHTML = map(Math.max(300, mw.clientWidth || 600)); $('[data-pn]', bar).textContent = PN[pathNow()] + W.line; const names = NM;
-    $('p', foot).innerHTML = `<b>${names[st.n - 1]}</b>, ${st.i + 1} of ${scenes.length}<br>${KIND[(scenes[st.i] || {}).k] || ''}`; $('[data-go=n]', foot).textContent = st.n === 6 && st.i === scenes.length - 1 ? 'Finish' : scenes[st.i] && scenes[st.i].k === 'check' ? 'Next stage' : 'Next';
+    $('p', foot).innerHTML = `<b>${names[st.n - 1]}</b>, ${st.i + 1} of ${scenes.length}<br>${KIND[(scenes[st.i] || {}).k] || ''}`; $('[data-go=n]', foot).disabled = (scenes[st.i] || {}).k === 'more'; $('[data-go=n]', foot).textContent = st.n === 6 && st.i === scenes.length - 1 ? 'Finish' : scenes[st.i] && scenes[st.i].k === 'check' ? 'Next stage' : 'Next';
   }
 
   /* ---------- adaptive ---------- */
@@ -228,14 +230,14 @@
   function sheet(e) { $$('.st-sheet').forEach(x => x.classList.remove('st-sheet')); $('.st-x') && $('.st-x').remove(); if (!e) return; e.classList.add('st-sheet'); if (e.tagName === 'DETAILS') e.open = true; $$('details', e).forEach(d => d.open = true); $$('input', e).length && ($('input', e).focus()); const b = el('button', 'st st-btn go st-x', 'Close'); b.type = 'button'; b.dataset.sx = 1; document.body.append(b); b.focus(); window.dispatchEvent(new Event('resize')); }
 
   function start() {
-    if ($('.st-bar') || !$('.sx-st') || !document.getElementById('step6')) return;
+    if ($('.st-bar') || !MORE() && (!$('.sx-st') || !document.getElementById('step6'))) return;
     // older lessons whose HTML closes the frame too early: their last steps are put back in order
     const M0 = $('#lessonmain main') || $('#step1').parentElement; for (let x = $('#lessonmain').previousElementSibling; x; x = x.previousElementSibling) if (x.tagName === 'DIV' && !x.matches('[role=status],.st') && $('a', x)) x.classList.add('ezl-crumbs');
     let cur = null; const put = e => { if (!e) return; e.classList.add('step'); if (e.parentElement !== M0) cur && cur.parentElement === M0 ? cur.after(e) : M0.append(e); cur = e; };
     const loose = []; for (let h = M0; h && h !== document.body; h = h.parentElement) for (let x = h.nextElementSibling; x; x = x.nextElementSibling) if (x.matches('section.step,.card,.notes,.wide,figure,.worked,details,.sx-nav') && !/^(bv|lv-)/.test(x.id)) loose.push(x);
     for (let n = 1; n <= 9; n++) put(stepEl(n));
     let last = $$('section.step,[id^=step].step', M0).filter(e => !e.matches('button')).filter(e => !loose.includes(e)).pop(); loose.forEach(e => { if (e.matches('section.step')) last = e; else if (last && !M0.contains(e)) { const nav = $(':scope>.savecard', last); nav ? nav.before(e) : last.append(e); } });
-    $$('#lv-exam,#lv-dpexam,#cbe-labs').forEach(e => { if (e.parentElement !== M0) M0.append(e); });
+    $$('#lv-exam,#lv-dpexam,#cbe-labs,#bvpv-more').forEach(e => { if (e.parentElement !== M0) M0.append(e); });
     const B = document.body; B.classList.add('st-on', 'st-cover'); B.dataset.sub = SUB; B.dataset.fam = FAM; B.dataset.age = AGE; size(); const fx = $('#sx-focus'); if (fx && !fx.checked) fx.click(); if (st.know) setPath(pathNow());
     bar = el('header', 'st st-bar', `<div><b>${esc(short(txt($('.hero h1'))))}</b><small data-pn></small></div><div class="st-mw"></div><button type="button" class="st-btn" data-menu>Menu</button>`); foot = el('div', 'st st-foot', '<button type="button" class="st-btn" data-go="b">Back</button><p></p><button type="button" class="st-btn go" data-go="n">Next</button>'); side = el('aside', 'st-side', ''); side.id = 'st-side'; menu = el('div', 'st st-menu', '<div></div>'); menu.hidden = true; cover = el('div', 'st st-cv', '');
     tb = el('button', 'st st-btn st-tb', 'Tutor'); tb.type = 'button'; tut = el('aside', 'st st-tu', ''); tut.hidden = true; tut.setAttribute('aria-label', 'Tutor'); B.append(tb, tut); tut.addEventListener('submit', e => { e.preventDefault(); ask($('textarea', tut).value.trim(), e.submitter && e.submitter.value === 'back'); });
