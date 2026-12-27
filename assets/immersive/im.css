@@ -36,3 +36,6 @@ a{color:var(--cy)}:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
 .rtabs{position:absolute;left:12px;right:12px;bottom:68px;display:flex;gap:8px;overflow-x:auto;z-index:2;scrollbar-width:none}.rtabs .btn{white-space:nowrap;flex:none}.rtabs .btn[aria-pressed=true]{background:var(--cy);color:#04172a;border-color:var(--cy)}
 .rfig{margin:0 0 8px}.rfig img{width:100%;max-height:190px;object-fit:cover;border-radius:10px;display:block}.rfig figcaption{font-size:.75rem;color:var(--soft);margin-top:4px}.im-real #stage:has(#card:not([hidden])) .rcap,.im-real #stage:has(#card:not([hidden])) .rtabs{display:none}
 @media(max-width:900px){.im-real #card{max-height:46%;overflow:auto}.rfig img{max-height:88px}.rcap{font-size:.86rem;padding:7px 11px}.rcap span{font-size:.72rem}}
+
+/* without 3D the real picture is the view: the notice must not cover it */
+.im-real #load{display:none}
