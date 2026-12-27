@@ -1,0 +1,55 @@
+/* Virtual Labs: dark picture cards (labcards.py, 27 Dec 2026) */
+.simgrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr))!important;gap:20px!important}
+.simgrid[hidden],.lc[hidden]{display:none!important}
+html main a.lc{--g:color-mix(in srgb,var(--k,#0d9488) 45%,#8fe9ff);display:flex;flex-direction:column;gap:0;padding:0;border:0;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--k) 34%,#0a1234),#0a1234 62%)!important;color:#fff!important;text-decoration:none;box-shadow:0 0 0 1px color-mix(in srgb,var(--k) 55%,#1b2a5c),0 14px 30px -14px rgba(10,18,52,.55);transition:box-shadow .2s,transform .2s}
+.lc-p{position:relative;display:block;aspect-ratio:3/2;background:#0a1234}
+.lc-p img{display:block;width:100%;height:100%;object-fit:cover}
+.lc-p::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,var(--g),transparent)}
+.lc-t,.lc-f{position:absolute;bottom:-13px;z-index:1;padding:4px 12px;box-shadow:0 0 0 4px #0a1234;border-radius:999px;font-size:.8rem;font-weight:700;line-height:1.35}
+.lc-t{left:16px;background:var(--g);color:#06102c}.lc-f{right:78px;background:#56e39f;color:#04231a}
+.lc-go{position:absolute;right:14px;bottom:-21px;z-index:1;width:44px;height:44px;border-radius:50%;background:var(--g);box-shadow:0 0 0 5px #0a1234}
+.lc-go::before{content:"";position:absolute;left:17px;top:13px;border-left:14px solid #06102c;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.lc-b{display:flex;flex-direction:column;gap:7px;padding:25px 16px 17px;flex:1}
+.lc-a{color:var(--g);font-size:.86rem;font-weight:700;}
+html main .lc b{color:#fff;font-size:1.13rem;line-height:1.25;text-wrap:balance}
+.lc-d{color:#d3dcf7;font-size:.92rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lc-l{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:5px}
+.lc-l span{padding:2px 9px;border-radius:7px;background:rgba(255,255,255,.12);color:#eef2ff;font-size:.78rem;font-weight:600}
+.lc-c{display:grid;gap:2px;font-size:.78rem;line-height:1.4;color:#b9c6ee}.lc-c span{overflow-wrap:anywhere}.lc-c i{font-style:normal;font-weight:700;color:#fff}
+@media (hover:hover){html main a.lc:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--g),0 20px 38px -14px color-mix(in srgb,var(--k) 60%,#0a1234)}}
+html main a.lc:focus-visible,html main .lc-big:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+/* only the first cards of a long group, until "Show all" is pressed or the page's search is used */
+.simgrid.cut>.lc:nth-child(n+10){display:none}
+.lc-more{display:block;margin:18px auto 6px;min-height:48px;padding:0 26px;border-radius:14px;border:0;background:#0a1234;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.lc-more:hover{background:#1b2a5c}.lc-more:focus-visible{outline:3px solid #2563eb;outline-offset:3px}.lc-more[hidden]{display:none}
+/* wide picture cards */
+html main a.lc-big{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:300px;max-width:none;border-radius:24px;overflow:hidden;background:#0a1234!important;color:#fff!important;text-decoration:none}
+.lc-big>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.lc-big::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,13,36,.95) 0,rgba(7,13,36,.86) 46%,rgba(7,13,36,.15) 82%)}
+.lc-bb{display:grid;gap:10px;padding:26px 28px;max-width:620px}html main .lc-bb b{color:#fff;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.15}.lc-bb>span{color:#e3eaff}
+html main .lc-bg{justify-self:start;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--k);color:#06102c;font-weight:700}
+/* the six steps: one connected strip, because they are done in order */
+html main ol.vl-steps{gap:0;border-radius:20px;overflow:hidden;background:#0a1234;grid-template-columns:repeat(6,1fr)}
+html main .vl-steps li{--g:color-mix(in srgb,var(--k) 45%,#a5ecff);position:relative;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:22px 16px 20px;align-content:start;gap:4px}
+.vl-steps li::before{content:"";position:absolute;left:0;right:0;top:41px;height:2px;background:var(--g);opacity:.55}
+html main .vl-steps b{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--g);color:#06102c!important;font-size:1.05rem;margin-bottom:8px}
+html main .vl-steps span{color:#fff}html main .vl-steps small{color:#cbd6f6!important;font-size:.88rem}
+/* lab of the week */
+.lotw-c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);column-gap:26px;align-items:center;background:#0a1234!important;background:radial-gradient(90% 140% at 100% 0,#2a3f9e,#0a1234 62%)!important;box-shadow:none!important}
+.lotw-c>*{grid-column:1}.lotw-c>.lotw-p{grid-column:2;grid-row:1/span 5;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 3px rgba(143,233,255,.5)}
+html main .lotw-c .lotw-go{justify-self:start;background:#4be3ff;color:#06102c!important}
+@media (max-width:760px){.simgrid.cut>.lc:nth-child(n+7){display:none}
+html main ol.vl-steps{grid-template-columns:1fr}html main .vl-steps li{grid-template-columns:40px 1fr;column-gap:14px;padding:12px 16px}.vl-steps li::before{left:35px;right:auto;top:0;bottom:0;width:2px;height:auto}html main .vl-steps b{grid-row:1/span 2;margin:0}
+.lotw-c{grid-template-columns:1fr}.lotw-c>*,.lotw-c>.lotw-p{grid-column:1;grid-row:auto}.lotw-c>.lotw-p{margin-bottom:14px}
+html main a.lc-big{min-height:0;display:block}.lc-big>img{position:static;height:auto;aspect-ratio:2/1}.lc-big::before{display:none}.lc-bb{padding:18px 18px 22px}}
+@media (prefers-reduced-motion:reduce){html main a.lc{transition:none;transform:none!important}}
+@media print{.simgrid.cut>.lc{display:flex!important}.lc-more{display:none}}
+/* the library's cards (drawn by learn-centre.js, dressed by labcards.js) and the two short link lists */
+.lc-p.none{display:grid;place-items:center;background:radial-gradient(80% 120% at 80% 0,color-mix(in srgb,var(--k) 62%,#10204f),#0a1234 78%)}
+.lc-p.none>.ic{all:unset;display:grid;place-items:center;font-size:3.4rem;color:var(--g)}.lc-p.none>.ic svg{width:64px;height:64px;stroke:var(--g)}
+html main a.lc .go{color:var(--g)!important;font-weight:700;margin-top:auto;padding-top:5px}
+html main .lc-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));gap:20px}
+html main .lc-res>.card{display:flex;flex-direction:column;gap:8px;margin:0;padding:20px;border:0!important;border-radius:20px;background:radial-gradient(90% 120% at 100% 0,#28409c,#0a1234 72%)!important;color:#fff!important;box-shadow:0 14px 30px -14px rgba(10,18,52,.55)!important}
+html main .lc-res b{color:#fff!important;font-size:1.13rem}html main .lc-res span{color:#d3dcf7!important}
+html main .lc-res .acts{margin-top:auto;padding-top:6px}html main .lc-res .go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#4be3ff!important;color:#06102c!important;font-weight:700;text-decoration:none}
+#library .row2{margin-bottom:18px}
