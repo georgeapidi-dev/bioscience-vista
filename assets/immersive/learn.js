@@ -113,6 +113,7 @@ var V = null;
 function vfe(k) {
   var cur = VFE.cur, w = cur && cur.w, b = document.getElementById('pbody'); if (!w || !w.learn) return; css(); if (!V || V.id !== cur.id) { V = new State(cur.id, w.learn); V.draws = [function () { VFE.rerender(); }]; V.on.push(function () { cur.st.lx = Object.assign(data(V), { rep: rep(V), D: V.D }); if (VFE.changed) VFE.changed(cur); }); }
   var B = cur.st.lx && cur.st.lx.D; if (B && V.D !== B && !Object.keys(V.D.ch).length && !Object.keys(V.D.ex).length && (Object.keys(B.ch || {}).length || Object.keys(B.ex || {}).length)) { Object.assign(V.D, B); V.save(); }   // work done on another device
+  cur.st.lx = Object.assign(data(V), { rep: rep(V), D: V.D });   // the course and its topics go into every record
   V.ctx = function () { return { rows: Object.keys(cur.st.tabs || {}).reduce(function (a, t) { return a.concat(cur.st.tabs[t].rows); }, []), st: cur.st, step: cur.step, lab: w.lab ? w.lab() : {} }; };
   var x = el('div', 'lx dk'), g = V.D.mode === 'guided', first = b.firstChild; function add() { [].forEach.call(arguments, function (e) { x.appendChild(e); }); }
   if (k === 'question') { add(topBar(V), topicBox(V)); b.insertBefore(x, first ? first.nextSibling : null); var y = el('div', 'lx dk'); y.appendChild(knowBox(V)); b.insertBefore(y, b.lastChild); }
