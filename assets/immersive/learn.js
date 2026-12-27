@@ -156,5 +156,54 @@ var kit = {
   /* a box where the student types a value and it is checked */
   guess: function (U, box, id, label, right, tol, ok, no) { var l = U.el('label', 'lab', label), i = U.el('input'), o = U.el('p', 'fb'); i.type = 'text'; i.id = id; l.htmlFor = id; o.setAttribute('aria-live', 'polite'); box.appendChild(l); box.appendChild(i); U.btns(box, [['Check', function () { var v = parseFloat(i.value.replace(/[−–]/g, '-').replace(',', '.')); o.innerHTML = isNaN(v) ? 'Write a value first.' : Math.abs(v - right()) <= Math.abs(right()) * tol ? '<b>Correct.</b> ' + ok() : '<b>Not yet.</b> ' + no; }]]); box.appendChild(o); }
 };
+/* molecules for the 3D places (batch 4): a small reader for structures without rings, their shapes, and drawing.
+   Angles: 109.5° for four groups of electrons (107° round N, 104.5° round O), 120° for three, 180° for two. */
+kit.mol = (function () {
+  var EL = { H: [0xf1f5f9, 0.27, 'Hydrogen', 1, 1, 1, 2.2], C: [0x3b4350, 0.42, 'Carbon', 4, 4, 12, 2.6], N: [0x2f6fe8, 0.4, 'Nitrogen', 3, 5, 14, 3.0], O: [0xe03a32, 0.39, 'Oxygen', 2, 6, 16, 3.4], F: [0xa8e04a, 0.36, 'Fluorine', 1, 7, 19, 4.0], Cl: [0x2fb45a, 0.48, 'Chlorine', 1, 7, 35.5, 3.2], Br: [0xa5452a, 0.52, 'Bromine', 1, 7, 80, 3.0], I: [0x7a3fb0, 0.58, 'Iodine', 1, 7, 127, 2.7], S: [0xecc43a, 0.5, 'Sulfur', 2, 6, 32, 2.6], B: [0xf6a8cf, 0.41, 'Boron', 3, 3, 11, 2.0] }, SUB = '₀₁₂₃₄₅₆₇₈₉';
+  function used(a) { return a.nb.reduce(function (s, b) { return s + b.o; }, 0); }
+  function free(a) { return EL[a.e][3] - used(a); }
+  function join(m, i, j, o) { m[i].nb.push({ j: j, o: o }); m[j].nb.push({ j: i, o: o }); }
+  function add(m, i, e, o) { m.push({ e: e, nb: [] }); if (i != null) join(m, i, m.length - 1, o || 1); return m.length - 1; }
+  function fill(m) { for (var i = 0, n = m.length; i < n; i++) while (m[i].e !== 'H' && free(m[i]) > 0) add(m, i, 'H', 1); return m; }
+  function parse(s) { var m = [], st = [], at = null, o = 1; (s.match(/Cl|Br|[HCNOFSBI]|[=#()]/g) || []).forEach(function (k) { if (k === '(') st.push(at); else if (k === ')') at = st.pop(); else if (k === '=') o = 2; else if (k === '#') o = 3; else { at = add(m, at, k, o); o = 1; } }); return fill(m); }
+  function canon(m) { function enc(i, p) { return m[i].e + '(' + m[i].nb.filter(function (b) { return b.j !== p; }).map(function (b) { return b.o + enc(b.j, i); }).sort().join('') + ')'; } return m.map(function (_, i) { return enc(i, -1); }).sort()[0] || ''; }
+  function count(m) { var c = {}; m.forEach(function (a) { c[a.e] = (c[a.e] || 0) + 1; }); return c; }
+  function sub(n) { return n > 1 ? String(n).replace(/\d/g, function (d) { return SUB[d]; }) : ''; }
+  function formula(c) { var k = Object.keys(c), L = c.C ? ['C', 'H'].concat(k.filter(function (e) { return e !== 'C' && e !== 'H'; }).sort()) : k.sort(function (a, b) { return EL[a][6] - EL[b][6]; }); if (!c.C && c.N && c.H && !c.O) L = ['N', 'H'].concat(k.filter(function (e) { return e !== 'N' && e !== 'H'; })); return L.filter(function (e) { return c[e]; }).map(function (e) { return e + sub(c[e]); }).join(''); }
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  function empirical(c) { var g = Object.keys(c).reduce(function (a, k) { return gcd(a, c[k]); }, 0) || 1, o = {}; Object.keys(c).forEach(function (k) { o[k] = c[k] / g; }); return formula(o); }
+  function mr(c) { return Object.keys(c).reduce(function (s, k) { return s + EL[k][5] * c[k]; }, 0); }
+  function layout(m) {   // sets a.p (position), a.lone and a.open (directions)
+    var T = THREE, X = new T.Vector3(1, 0, 0); if (!m.length) return m;
+    function perp(v, ax) { var q = v.clone().addScaledVector(ax, -v.dot(ax)); return q.lengthSq() > 1e-4 ? q.normalize() : null; }
+    function len(a, b, o) { return (EL[a][1] + EL[b][1]) * 1.05 + 0.5 - 0.1 * (o - 1); }
+    function put(i, p, din, ref) {
+      var a = m[i], v = EL[a.e], kids = a.nb.filter(function (b) { return b.j !== p; }), nf = free(a), lp = Math.max(0, (v[4] - v[3]) / 2), n = a.nb.length + nf + lp, dirs = [], root = p < 0; a.lone = []; a.open = [];
+      if (root) { din = X.clone(); ref = new T.Vector3(0, -1, 0); }
+      var u = perp(ref, din); u = u ? u.negate() : perp(new T.Vector3(0.1, 1, 0.2), din); var w = new T.Vector3().crossVectors(din, u);
+      function at(th, az) { return din.clone().multiplyScalar(Math.cos(th)).addScaledVector(u, Math.sin(th) * Math.cos(az)).addScaledVector(w, Math.sin(th) * Math.sin(az)); }
+      var nb = a.nb.length + nf, th = Math.PI / 180 * (n >= 4 ? (lp === 2 ? 104.5 : lp === 1 ? 107 : 109.4712) : n === 3 ? 120 : 180);
+      if (root) dirs.push(din.clone());
+      if (n >= 4) { var c = Math.cos(th), az = Math.acos(c / (1 + c)); if (lp === 2) [0, 1, -1].forEach(function (k) { dirs.push(k ? at(1.93, k * 2.12) : at(th, 0)); }); else if (lp === 1) { dirs.push(at(th, 0)); dirs.push(at(th, az)); dirs.push(at(1.93, az / 2 + Math.PI)); } else [0, 1, -1].forEach(function (k) { dirs.push(at(th, k * az)); }); }
+      else if (n === 3) { dirs.push(at(th, 0)); dirs.push(at(th, Math.PI)); } else if (n === 2) dirs.push(din.clone().negate());
+      var q = 0; kids.forEach(function (b) { var d = dirs[q++], c = m[b.j]; c.p = a.p.clone().addScaledVector(d, len(a.e, c.e, b.o)); b.d = d; }); for (var k = 0; k < nf; k++) a.open.push(dirs[q++]); while (q < dirs.length && a.lone.length < lp) a.lone.push(dirs[q++]);
+      kids.forEach(function (b) { var o = root ? dirs.filter(function (d) { return d !== b.d; })[0] : din; put(b.j, i, b.d.clone().negate(), o || new T.Vector3(0.1, 1, 0.2)); });
+    }
+    var s = 0; m.forEach(function (a, i) { if (EL[m[s].e][3] < EL[a.e][3]) s = i; }); m[s].p = new T.Vector3(); put(s, -1);
+    var c = new T.Vector3(); m.forEach(function (a) { c.add(a.p); }); c.multiplyScalar(1 / m.length); m.forEach(function (a) { a.p.sub(c); }); return m;
+  }
+  function tools(E) {
+    var T = THREE, sg = new T.SphereGeometry(1, 32, 24), cg = new T.CylinderGeometry(1, 1, 1, 16), M = {}, C = {}, Y = new T.Vector3(0, 1, 0), rm = new T.MeshPhysicalMaterial({ color: 0xb9c6d8, roughness: 0.35, metalness: 0.2 });
+    var o = { mat: function (col, hi) { var k = col + (hi ? 'h' : ''); return M[k] || (M[k] = new T.MeshPhysicalMaterial({ color: col, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.25, emissive: hi ? 0xffb020 : 0, emissiveIntensity: hi ? 0.35 : 0 })); },
+      ball: function (r, col, p, par, hi) { var s = new T.Mesh(sg, col.isMaterial ? col : o.mat(col, hi)); s.scale.setScalar(r); s.position.copy(p); s.castShadow = true; par.add(s); return s; },
+      rod: function (a, b, r, par, m) { var s = new T.Mesh(cg, m || rm); par.add(s); s.fit = function (a, b) { var d = b.clone().sub(a), L = d.length() || 1e-3; s.scale.set(r, L, r); s.position.copy(a).addScaledVector(d, 0.5); s.quaternion.setFromUnitVectors(Y, d.multiplyScalar(1 / L)); }; s.fit(a, b); return s; },
+      bond: function (a, b, n, par) { var d = b.clone().sub(a), z = new T.Vector3(0, 0, 1), sd = new T.Vector3().crossVectors(d, z); if (sd.lengthSq() < 0.01) sd.crossVectors(d, X1); sd.normalize(); var L = []; for (var i = 0; i < n; i++) { var k = (i - (n - 1) / 2) * (n === 3 ? 0.15 : 0.19); L.push([o.rod(a.clone().addScaledVector(sd, k), b.clone().addScaledVector(sd, k), n > 1 ? 0.05 : 0.075, par), sd.clone().multiplyScalar(k)]); } return { fit: function (a, b) { L.forEach(function (q) { q[0].fit(a.clone().add(q[1]), b.clone().add(q[1])); }); } }; },
+      lab: function (txt, p, par, s, col) { var k = txt + (col || ''), tx = C[k] || (C[k] = E.canvas(256, 96, function (x, W, H) { x.font = '700 ' + (txt.length > 6 ? 40 : 60) + 'px Inter,system-ui,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 8; x.strokeStyle = col === '#0b1730' ? 'rgba(255,255,255,.9)' : 'rgba(8,14,30,.85)'; x.strokeText(txt, W / 2, H / 2); x.fillStyle = col || '#ffffff'; x.fillText(txt, W / 2, H / 2); })), sp = new T.Sprite(new T.SpriteMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false })); sp.scale.set(s * 2.67, s, 1); sp.position.copy(p); sp.renderOrder = 9; par.add(sp); return sp; },
+      clear: function (g) { while (g.children.length) { var q = g.children[0]; g.remove(q); if (q.isSprite) q.material.dispose(); } },
+      draw: function (g, m, k) { k = k || {}; var B = [], R = []; m.forEach(function (a, i) { B.push(o.ball(EL[a.e][1], EL[a.e][0], a.p, g, k.sel === i)); B[i].userData.i = i; if (!k.nolab) B[i].tag = o.lab(a.e, a.p, g, a.e === 'H' ? 0.32 : 0.42, a.e === 'H' ? '#0b1730' : ''); }); m.forEach(function (a, i) { a.nb.forEach(function (b) { if (b.j > i) R.push([o.bond(a.p, m[b.j].p, b.o, g), i, b.j]); }); }); return { B: B, R: R }; } }, X1 = new T.Vector3(1, 0, 0);
+    return o;
+  }
+  return { EL: EL, parse: parse, canon: canon, count: count, formula: formula, empirical: empirical, mr: mr, layout: layout, tools: tools, add: add, free: free, fill: fill, sub: sub };
+})();
 window.LabLearn = { kit: kit, picker: picker, vlab: vlab, vfe: vfe, canvas: canvas, loop: loop, calm: calm, mark: mark, COURSES: C, level: function () { return V ? V.lv() : C[mine()][1]; } };
 })();
