@@ -24,7 +24,8 @@ a.btn.alt{background:transparent;color:var(--green);border:1px solid var(--line)
 @media (prefers-color-scheme:dark){a.btn{color:#0d1510}a.btn.alt{color:var(--green)}}
 #wait{color:var(--muted)}
 #seo{max-width:860px;margin:14px auto 0;color:var(--ink)}#seo img{max-width:100%;height:auto}#seo h1{font-size:1.5rem}
-</style></head><body>
+html.bv-in #wait{visibility:hidden}html.bv-in #wait:not([style*=none])~#seo{visibility:hidden}
+</style><script>try{if(Object.keys(localStorage).some(function(k){return/^sb-.+-auth-token$/.test(k)}))document.documentElement.classList.add('bv-in')}catch(e){}</script></head><body>
 <div id="wait">Opening…</div><div id="box" role="alert"></div><main id="seo"><p><a href="/simulations/">← Virtual Science Laboratory</a></p> <p>Virtual laboratory · Environmental science · Air pollution</p><h1>Urban air laboratory: smog, inversions and acid deposition</h1><p>Model a city day of traffic, sun, wind and inversions; record NO2, ozone and particulates, test low-emission zones and measure rain pH downwind.</p> IB DP <a href="/tutor/?mode=guide&topic=Air%20pollution">🤖 Plan it with the AI tutor</a><a href="/tutor/?mode=teach&topic=Air%20pollution">📖 Learn the theory first</a> <p>Loading the laboratory…</p> <h2>After the experiment</h2> <a href="/tutor/?mode=mistake&topic=Air%20pollution"><b>🩹 Check my explanation</b> Paste your conclusion and the tutor points out any wrong ideas. </a><a href="/tutor/?mode=challenge&topic=Air%20pollution"><b>🏔️ Challenge question</b> A harder data or evaluation question on air pollution. </a><a href="/tutor/?mode=realworld&topic=Air%20pollution"><b>🌍 Where this matters</b> Real-world uses of air pollution in health, industry and the environment. </a><a href="/research/"><b>🧪 Turn it into an investigation</b> Plan an IA or EE from this lab in the Research Hub. </a></main>
 <script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script>
 <script>

@@ -24,7 +24,8 @@ a.btn.alt{background:transparent;color:var(--green);border:1px solid var(--line)
 @media (prefers-color-scheme:dark){a.btn{color:#0d1510}a.btn.alt{color:var(--green)}}
 #wait{color:var(--muted)}
 #seo{max-width:860px;margin:14px auto 0;color:var(--ink)}#seo img{max-width:100%;height:auto}#seo h1{font-size:1.5rem}
-</style></head><body>
+html.bv-in #wait{visibility:hidden}html.bv-in #wait:not([style*=none])~#seo{visibility:hidden}
+</style><script>try{if(Object.keys(localStorage).some(function(k){return/^sb-.+-auth-token$/.test(k)}))document.documentElement.classList.add('bv-in')}catch(e){}</script></head><body>
 <div id="wait">Opening…</div><div id="box" role="alert"></div><main id="seo"><p><a href="/simulations/">← Virtual Science Laboratory</a></p> <p>Virtual laboratory · Environmental science · Water</p><h1>Catchment laboratory: rainfall, runoff and flood hydrographs</h1><p>Change land use, soil and rainfall in a catchment and compare the flood hydrographs: peak, lag time and flooding.</p> IB DP <a href="/tutor/?mode=guide&topic=Water">🤖 Plan it with the AI tutor</a><a href="/tutor/?mode=teach&topic=Water">📖 Learn the theory first</a> <p>Loading the laboratory…</p> <h2>After the experiment</h2> <a href="/tutor/?mode=mistake&topic=Water"><b>🩹 Check my explanation</b> Paste your conclusion and the tutor points out any wrong ideas. </a><a href="/tutor/?mode=challenge&topic=Water"><b>🏔️ Challenge question</b> A harder data or evaluation question on water. </a><a href="/tutor/?mode=realworld&topic=Water"><b>🌍 Where this matters</b> Real-world uses of water in health, industry and the environment. </a><a href="/research/"><b>🧪 Turn it into an investigation</b> Plan an IA or EE from this lab in the Research Hub. </a></main>
 <script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script>
 <script>

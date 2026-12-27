@@ -24,7 +24,8 @@ a.btn.alt{background:transparent;color:var(--green);border:1px solid var(--line)
 @media (prefers-color-scheme:dark){a.btn{color:#0d1510}a.btn.alt{color:var(--green)}}
 #wait{color:var(--muted)}
 #seo{max-width:860px;margin:14px auto 0;color:var(--ink)}#seo img{max-width:100%;height:auto}#seo h1{font-size:1.5rem}
-</style></head><body>
+html.bv-in #wait{visibility:hidden}html.bv-in #wait:not([style*=none])~#seo{visibility:hidden}
+</style><script>try{if(Object.keys(localStorage).some(function(k){return/^sb-.+-auth-token$/.test(k)}))document.documentElement.classList.add('bv-in')}catch(e){}</script></head><body>
 <div id="wait">Opening…</div><div id="box" role="alert"></div><main id="seo"><p><a href="/myp/">← MYP Science</a></p> <p>MYP Science</p><h1>🧰 MYP toolkit</h1><p>Guides for students and teachers: how MYP science is marked, the skills behind it, the examination, the Personal Project and the step up to the Diploma.</p> <a href="/myp/toolkit/criteria/"> 🎯 <b>Criteria A to D</b> What each criterion asks for, and how to reach the top levels. Open guide </a><a href="/myp/toolkit/atl-skills/"> 🧠 <b>ATL skills in science</b> The five skill groups and where you practise them. Open guide </a><a href="/myp/toolkit/eassessment/"> 🖥 <b>The on-screen examination</b> The MYP 5 examination: tasks, marks, topics and practice. Open guide </a><a href="/myp/toolkit/personal-project/"> 🛠 <b>Science Personal Project</b> Ideas and the three criteria, for a science or engineering project. Open guide </a><a href="/myp/toolkit/myp-to-dp/"> 🎓 <b>From MYP 5 to the Diploma</b> What changes, what to practise, and SL or HL. Open guide </a></main>
 <script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script>
 <script>

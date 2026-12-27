@@ -24,7 +24,8 @@ a.btn.alt{background:transparent;color:var(--green);border:1px solid var(--line)
 @media (prefers-color-scheme:dark){a.btn{color:#0d1510}a.btn.alt{color:var(--green)}}
 #wait{color:var(--muted)}
 #seo{max-width:860px;margin:14px auto 0;color:var(--ink)}#seo img{max-width:100%;height:auto}#seo h1{font-size:1.5rem}
-</style></head><body>
+html.bv-in #wait{visibility:hidden}html.bv-in #wait:not([style*=none])~#seo{visibility:hidden}
+</style><script>try{if(Object.keys(localStorage).some(function(k){return/^sb-.+-auth-token$/.test(k)}))document.documentElement.classList.add('bv-in')}catch(e){}</script></head><body>
 <div id="wait">Opening…</div><div id="box" role="alert"></div><main id="seo"><p><a href="/pyp/">← IB PYP lessons</a></p> <h1>PYP Discovery Tools</h1><p>Guess first, try it, then say what you found. Made for Grades 1 to 6.</p> <h2>PYP virtual labs</h2><p>Longer tests with results to record and a graph to draw.</p> <a href="/simulations/pypramp/">Ramp laboratory PYP Grades 1–3 </a><a href="/simulations/pypmelt/">Melting laboratory PYP Grades 2–5 </a><a href="/simulations/pypshadow/">Shadow laboratory PYP Grades 2–4 </a><a href="/simulations/pypcircuit/">Circuit workshop PYP Grades 4–6 </a><a href="/simulations/pypdissolve/">Dissolving laboratory PYP Grades 4–6 </a><a href="/simulations/pypchute/">Parachute laboratory PYP Grades 4–6 </a></main>
 <script src="/assets/site-config.js"></script><script src="/assets/supabase.js"></script>
 <script>
