@@ -32,7 +32,7 @@
       else if (old) { old.removeAttribute('style'); p.appendChild(old); }
       while (a.firstChild) w.appendChild(a.firstChild);
       var l = w.querySelector('.label'), d = w.querySelector('.muted'); if (l) { l.className = 'lc-a'; l.removeAttribute('style'); if (from) l.textContent = from.querySelector('.lc-a').textContent; }
-      if (d) { d.className = 'lc-d'; if (!d.textContent && from) d.textContent = from.querySelector('.lc-d').textContent; if (!d.textContent) d.remove(); }
+      if (d) { d.className = 'lc-d'; if (from) d.textContent = from.querySelector('.lc-d').textContent; else d.textContent = d.textContent.replace(/^[\s·]*Subject:.*?Levels:[^.]*(\.\s*|$)/, ''); if (!d.textContent) d.remove(); }
       a.appendChild(p); a.appendChild(w);
     });
     var q = app.querySelector('#q'), s = limit(g, open); if (s) { s.change = function (o) { open = o; }; if (q && q.value.trim()) s.show(true); }
