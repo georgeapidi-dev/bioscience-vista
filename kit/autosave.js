@@ -8,8 +8,16 @@
     var t = (el.type || '').toLowerCase();
     return t !== 'password' && t !== 'file' && t !== 'button' && t !== 'submit' && t !== 'reset' && t !== 'hidden' && !el.closest('#dlkit-btn, #bvn-panel, .ez, .ez-send');   // the notes panel and the lesson instruments save their own work; their boxes have no names, so text could land in the wrong one (27 Dec 2026)
   }); }
+  // a box without a name is known by where it stands: the nearest part of the page that has an id, its own kind and class, and its number there.
+  // Before 27 Dec 2026 it was its number on the whole page: a tool that appeared later moved the numbers, and text landed in the wrong box.
+  var seen;
+  function place(el) {
+    var a = el.parentNode && el.parentNode.closest ? el.parentNode.closest('[id]') : null, c = String(el.className || '').split(/\s+/).filter(function (x) { return x && !/^(sx-big|bvse-)/.test(x); })[0] || '';
+    var k = '@' + (a ? a.id : '') + '/' + el.tagName.toLowerCase() + '.' + c; seen[k] = (seen[k] || 0) + 1; return k + ':' + seen[k];
+  }
   function keyOf(el, i) {
-    var t = (el.type || '').toLowerCase(), base = el.getAttribute('data-save') || el.id || el.name || ('#' + i);
+    if (!i) seen = {};
+    var t = (el.type || '').toLowerCase(), base = el.getAttribute('data-save') || el.id || el.name || place(el);
     return (t === 'radio') ? 'r:' + (el.name || base) + '=' + el.value : base;
   }
   function snapshot() {
