@@ -10,12 +10,14 @@ function say(t, link) { document.querySelectorAll('.imsave').forEach(function (e
 /* Premium places (George, 26 Dec 2026): the question and the view are open to everyone; the other steps, walking and VR need Premium. The database decides
    (immersive_open) and refuses to save without it (lab_save_allowance). A place set by the student's teacher is always open. */
 var locked = false;
+var asked = 0, ended = false; try { ended = !!localStorage.getItem('bv-check-back'); } catch (e) {}   // a check account is open here: if nobody is signed in, its sign-in has ended
+function ask() { var n = ++asked; return window.BVS.db.rpc('immersive_open', { p_key: P.key }).then(function (r) { if (n === asked) gate(r && r.data); }, function () {}); }
 function gate(d) {
-  locked = !!(d && d.premium && !d.ok); document.body.classList.toggle('im-lock', locked); if (!locked) return; ['#bWalk', '#bVR'].forEach(function (q) { var b = document.querySelector(q); if (b) b.style.display = 'none'; });
+  var was = locked; locked = !!(d && d.premium && !d.ok); document.body.classList.toggle('im-lock', locked); if (!locked) { if (was) { var c = document.getElementById('card'); if (c.dataset.lock) c.hidden = true; if (VFE.teacher || !document.querySelector('#bWalk')) return; document.querySelector('#bWalk').style.display = ''; } return; } ['#bWalk', '#bVR'].forEach(function (q) { var b = document.querySelector(q); if (b) b.style.display = 'none'; });
   if (VFE.cur && VFE.cur.step && VFE.cur.step !== 'question') lockCard();
 }
 function lockCard() {
-  var c = document.getElementById('card'); c.innerHTML = '<h3>This place is part of Premium</h3><p>You can look at it here. ' + (member ? 'Premium opens every step, walking and VR. The coral reef, the cell and the chemistry lab are free.' : 'Sign in or create an account to see what your plan opens. The coral reef, the cell and the chemistry lab are free with an account.') + '</p>';
+  var c = document.getElementById('card'); c.dataset.lock = '1'; c.innerHTML = member ? '<h3>This place is part of Premium</h3><p>You can look at it here. Premium opens every step, walking and VR. Six places are free, among them the coral reef, the cell and the chemistry lab.</p>' : ended ? '<h3>The check account is signed out</h3><p>Its sign-in has ended, so the site treats you as a visitor. Press Back to my admin account and open the check account again.</p>' : '<h3>Sign in to open this step</h3><p>You are not signed in on this device. If you were signed in before, your sign-in has ended: sign in again and the steps open. You can look at the picture and the 3D model without an account.</p>';
   var r = member ? el('div', 'row', '<a class="btn pri" href="/premium/">See Premium</a><a class="btn" href="/simulations/immersive/">Free places</a>') : links(), x = el('button', 'btn sq', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = function () { c.hidden = true; }; r.appendChild(x); c.appendChild(r); c.hidden = false; r.firstChild.focus();
 }
 document.addEventListener('click', function (e) { if (!locked || !e.target.closest) return; var t = e.target.closest('#steps button, #pbody .btn, #pbody .opt, #bWalk, #bVR'); if (!t || t.dataset.s === 'question' || t.classList.contains('say')) return; e.preventDefault(); e.stopImmediatePropagation(); lockCard(); }, true);
@@ -79,8 +81,9 @@ function restore() {
 function begin() {
   VFE.start(P.id); var n = 0, iv = setInterval(function () {
     var S = window.BVS; if (++n > 80) { clearInterval(iv); known = true; return; } if (!VFE.cur || !VFE.cur.E || !VFE.cur.step || !S || !S.me) return; clearInterval(iv); C = VFE.cur;
-    S.db.rpc('immersive_open', { p_key: P.key }).then(function (r) { gate(r && r.data); }, function () {});
-    S.me().then(function (me) { known = true; if (!me || !me.user) return; member = true; U = me.user;
+    ask();
+    S.me().then(function (me) { known = true; if (!me || !me.user) return; member = true; U = me.user; ask();   // asked again with the sign-in in place, so a slow start never leaves a member locked out
+     
       var stu = me.profile && me.profile.account_type === 'student'; if (stu) S.db.rpc('my_level').then(function (r) { var v = (r.data && r.data.level) || ''; if (/^ib-pyp-/.test(v)) location.replace('/simulations/pyptools/'); else lessons(v, v === 'check-all'); }, function () {}); else lessons('', true);   // primary children have their own tools
       if (me.view) U = null; if (me.staff || me.school || me.admin) { teacher(); } else { S.db.rpc('is_class_teacher').then(function (r) { if (r && r.data === true) teacher(); }, function () {}); if (me.parent) U = null; else restore(); }
       if (!/question/.test(VFE.cur.step)) VFE.rerender();

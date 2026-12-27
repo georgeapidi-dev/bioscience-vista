@@ -13,6 +13,7 @@ var store = { get: function (k, d) { try { var v = JSON.parse(localStorage.getIt
 function lowPower() {
   try { var k = localStorage.getItem('bv-3d-low'); if (k === '1') return true; if (k === '0') return false; } catch (e) {}
   var n = navigator, c = n.connection || {}; if (/OculusBrowser|Quest|Pico/i.test(n.userAgent)) return true;
+  if (/^(reef|shore|forest|vent|desert)$/.test((window.VFE_PAGE || {}).id) && Math.min(screen.width, screen.height) < 700) return true;   // the outdoor places draw millions of triangles: a phone gets the lighter version
   return !!(c.saveData || (n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4));
 }
 var CALM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -43,7 +44,8 @@ function Env(stage) {
   L.ray = new T.Raycaster(); L.walk = false; L.yaw = 0; L.pitch = 0; L.keys = {}; L.joy = [0, 0];
 }
 var P = Env.prototype;
-P.size = function () { var w = this.stage.clientWidth, h = this.stage.clientHeight; if (!w || !h) return; this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.fov = w / h < 0.95 ? 62 : 48; this.ch = $('#card').hidden; if (w < 700 && !this.ch && !this.xr) this.cam.setViewOffset(w, h, 0, h * 0.21, w, h); else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix(); };
+function hudEnd() { var u = $('#hud'), s = $('#stage'); return u.offsetHeight ? u.getBoundingClientRect().bottom - s.getBoundingClientRect().top + 4 : 0; }   // where the numbers box ends, in pixels from the top of the picture
+P.size = function () { var w = this.stage.clientWidth, h = this.stage.clientHeight; if (!w || !h) return; this.hb = hudEnd(); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.fov = w / h < 0.95 ? 62 : 48; this.ch = $('#card').hidden; if (w < 700 && !this.ch && !this.xr) this.cam.setViewOffset(w, h, 0, h * 0.21, w, h); else if (w < 900 && w / h < 1.5 && !this.xr) { var t = this.hb, bb = $('#bar'), b = bb && bb.offsetHeight ? bb.offsetHeight + 14 : 62, av = Math.max(h * 0.5, h - t - b), z = Math.min(1.5, Math.max(1, h * 0.97 / av)), cy = t + (h - t - b) / 2; this.cam.setViewOffset(w, h, w * (1 - z) / 2, h / 2 - cy * z, w * z, h * z); } else this.cam.clearViewOffset();   /* phone and tablet: the model sits between the numbers box and the buttons */ this.cam.updateProjectionMatrix(); };
 P.view = function (p, t, a, b) { this.cam.position.set(p[0], p[1], p[2]); this.ctl.target.set(t[0], t[1], t[2]); this.ctl.minDistance = a; this.ctl.maxDistance = b; this.home = [p, t]; this.ctl.update(); };
 P.mat = function (hex, o) { var m = new T.MeshStandardMaterial({ color: hex, roughness: 0.65 }); if (o) for (var k in o) { if (k === 'emissive') m.emissive.set(o[k]); else m[k] = o[k]; } if (o && o.opacity < 1) m.transparent = true; return m; };
 P.mesh = function (g, m, p, par, sh) { var o = new T.Mesh(g, m); if (p) o.position.set(p[0], p[1], p[2]); if (sh !== false) { o.castShadow = o.receiveShadow = true; } (par || this.scene).add(o); return o; };
@@ -105,7 +107,7 @@ P.frame = function (dt) {
   if (L.ch !== $('#card').hidden) L.size();
   for (var i = 0; i < L.upd.length; i++) L.upd[i](CALM ? 0 : dt, L.t);
   L.r.render(L.scene, L.cam); L.pins();
-  L.ht = (L.ht || 0) - dt; if (L.ht <= 0 && L.w.hud) { L.ht = 0.25; document.querySelectorAll('#pbody input[type=range]').forEach(function (i) { if (i.get && document.activeElement !== i) { var g = i.get(); if (Math.abs(g - i.value) >= i.step / 2) { i.value = g; i.show(); } } }); var hb = $('#hud'), hv = L.w.hud(L); if (hb.children.length !== hv.length) hb.innerHTML = hv.map(function () { return '<div><span></span><b></b></div>'; }).join(''); hv.forEach(function (q, i) { hb.children[i].firstChild.textContent = q[0]; hb.children[i].lastChild.textContent = q[1]; }); }
+  L.ht = (L.ht || 0) - dt; if (L.ht <= 0 && L.w.hud) { L.ht = 0.25; document.querySelectorAll('#pbody input[type=range]').forEach(function (i) { if (i.get && document.activeElement !== i) { var g = i.get(); if (Math.abs(g - i.value) >= i.step / 2) { i.value = g; i.show(); } } }); var hb = $('#hud'), hv = L.w.hud(L); if (hb.children.length !== hv.length) hb.innerHTML = hv.map(function () { return '<div><span></span><b></b></div>'; }).join(''); hv.forEach(function (q, i) { hb.children[i].firstChild.textContent = q[0]; hb.children[i].lastChild.textContent = q[1]; }); if (L.stage.clientWidth < 900 && Math.abs(hudEnd() - (L.hb || 0)) > 6 && L.ch) L.size(); }
 };
 P.pins = function () {
   var L = this, w = L.stage.clientWidth, h = L.stage.clientHeight, v = new T.Vector3(); if (!L.pin) return;
