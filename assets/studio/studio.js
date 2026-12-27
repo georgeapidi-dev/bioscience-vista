@@ -46,7 +46,7 @@
   let scenes = [], bar, foot, side, menu, cover, msg, started = false;
   const MORE = () => document.getElementById('bvpv-more');   // the visitor's sample ends with an invitation to join
   const pathNow = () => document.body.classList.contains('sx-support') ? 'S' : document.body.classList.contains('sx-ext') || document.body.classList.contains('sx-extension') ? 'X' : 'C';
-  const pathBtn = p => $(`.sx-path button[data-path="${PN[p]}" i]`), open = p => { const b = pathBtn(p); if (MORE()) return true; return b && !b.disabled && !b.hidden && b.getAttribute('aria-disabled') !== 'true'; };
+  const pathBtn = p => $(`.sx-path button[data-path="${{ S: 'support', C: 'core', X: 'extension' }[p]}"]`), open = p => { const b = pathBtn(p); if (MORE()) return true; return b && !b.disabled && !b.hidden && b.getAttribute('aria-disabled') !== 'true'; };
   const setPath = p => { const b = pathBtn(p); if (b && pathNow() !== p) b.click(); else if (MORE()) { document.body.classList.toggle('sx-support', p === 'S'); document.body.classList.toggle('sx-ext', p === 'X'); } for (let n = st.n; n <= 6; n++) st.path[n] = p; save(); };
 
   /* ---------- scenes ---------- */
@@ -200,7 +200,7 @@
     else { const B = best(v)[0]; H.msg.push(B ? { t: `Look at ${names()[B.n - 1]}, at the line that begins ${start4(B.t)}.`, q: 'What does that line tell you about your question?', to: B.n } : { t: 'I cannot find this in the lesson. Sign in to ask the AI tutor, or ask your teacher.' }); }
     if (scn().key === c.key) drawTutor();
   }
-  function openTutor(o) { tut.hidden = !o; document.body.classList.toggle('st-tut', !!o); if (started) paint(); if (o) { if (msg) msg.remove(); drawTutor(); const b = $('[data-hint]:not([disabled]),[data-tx]', tut); b && b.focus(); } else tb.focus(); }
+  function openTutor(o) { tut.hidden = !o; document.body.classList.toggle('st-tut', !!o); if (started) { paint(); setTimeout(paint, 260); } if (o) { if (msg) msg.remove(); drawTutor(); const b = $('[data-hint]:not([disabled]),[data-tx]', tut); b && b.focus(); } else tb.focus(); }
 
   /* ---------- cover, menu, end ---------- */
   const hi = () => { const h = new Date().getHours(), n = (($('#sname') || {}).value || '').trim().split(' ')[0]; return (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + (n ? ', ' + n : ''); };

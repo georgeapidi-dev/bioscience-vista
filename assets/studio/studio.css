@@ -136,3 +136,5 @@ body[data-fam=play] .st-side>div{border-radius:30px}body[data-fam=play] .st-side
 body[data-fam=play] .st-foot p{font-size:16px}.st-on .pyp.st-now{margin:0!important}body[data-fam=play] .st-bar .st-map text{font-size:15px}
 .st-on #bvpv-bar{position:static!important}.st-on main>#bvpv-more.st-now{background:var(--h)!important;color:var(--d)!important;border-radius:28px!important;padding:clamp(22px,4vw,44px)!important;max-width:900px}.st-on #bvpv-more h2{font:700 clamp(26px,3vw,40px)/1.1 Lexend,Inter,sans-serif;color:var(--d)}.st-on #bvpv-more li{border:0}.st-on #bvpv-more .bvpv-go{background:var(--d)!important;color:#fff!important}
 @media(min-width:1180px){.st-on.st-on.st-tut #lessonmain{display:block!important;padding:0 420px 0 0!important;max-width:none!important}.st-on.st-on.st-tut #lessonmain section.step{padding-inline:40px!important}}
+/* the signed-in line stays readable beside the tutor */
+@media(min-width:1180px){body.st-tut>div[role=status][style*="padding: 6px 16px"]{padding-right:440px!important}}
