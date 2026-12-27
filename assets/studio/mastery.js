@@ -1,4 +1,4 @@
-/* EduZella Student Mastery Dashboard · by EduZella (27 Dec 2026)
+/* EduZella Student Mastery Dashboard · by George Apidi (27 Dec 2026)
    "Student Mastery Dashboard: Progress · Skills · Achievements · Recommendations." One page, drawn from the marks that are already saved.
    BVMastery.render(el, raw): raw = { name, items, topics, lessons, progress, badges, certs, weeks, crit }; the rows as the database gives them.
    Nothing is stored and nothing is guessed: a topic has a level only after 3 marked answers, as in progress_passport. */
@@ -32,11 +32,12 @@
   function model(R) {
     var C = {}, T = {}, kids = {}, L = {}, P = {}; (R.progress || []).forEach(function (p) { P[p.lesson_id] = p; });
     (R.lessons || []).slice().sort(function (a, b) { return (a.sort_order || 0) - (b.sort_order || 0); }).forEach(function (l) { (L[l.topic_id] = L[l.topic_id] || []).push(l); });
-    R.topics.forEach(function (t) { T[t.id] = t; if (t.parent_id) kids[t.parent_id] = 1; });
+    var TP = R.topics.slice().sort(function (a, b) { return (a.sort_order == null ? 1e6 : +a.sort_order) - (b.sort_order == null ? 1e6 : +b.sort_order) || String(a.name).localeCompare(String(b.name)); });   // course order
+    TP.forEach(function (t) { T[t.id] = t; if (t.parent_id) kids[t.parent_id] = 1; });
     var I = {}; (R.items || []).forEach(function (i) { if (i.got == null || !(+i.max > 0)) return; (I[i.topic_id] = I[i.topic_id] || []).push(i); });
-    R.topics.forEach(function (t) {
+    TP.forEach(function (t) {
       var its = I[t.id] || [], ls = L[t.id] || [], s = t.subject || ''; if (kids[t.id] && !its.length && !ls.length) return; if (/examinations?\b|unmatched|eAssessment|^videos$/i.test(t.name) && !its.length) return;
-      if (kids[t.id] && !its.length) return;
+      if (kids[t.id] && !its.length || !t.programme && !its.length) return;
       var g = String(t.programme || '').replace('IBDP', 'IB DP'), k = s + '|' + g, c = C[k] = C[k] || { k: k, s: s, g: g, sub: subOf(s), kid: /PYP|Primary/.test(s + g), myp: /MYP/.test(s + g), lines: [], by: {}, items: [], L: its.length };
       var m = /^([^·:]+) · [^:]*: *(.+)$/.exec(t.name), line = m ? m[1] : t.parent_id && T[t.parent_id] ? T[t.parent_id].name : '', nm = m ? m[2] : t.name, code = !m && t.code && nm.indexOf(t.code) === 0 ? t.code : ''; if (code) nm = nm.slice(code.length).trim();
       var a = its.reduce(function (x, i) { x[0] += Math.min(+i.got, +i.max); x[1] += +i.max; return x; }, [0, 0]), pc = a[1] ? Math.round(100 * a[0] / a[1]) : null, n = its.length;
