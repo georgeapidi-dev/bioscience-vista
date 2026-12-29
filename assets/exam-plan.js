@@ -33,7 +33,7 @@ function busy(b, w) { var o = b.innerHTML; b.disabled = true; b.textContent = w;
 function load(focus) {
 return rpc('exam_plan_state', { p_today: today() }).then(function (d) {
 st = d || {}; B.plans = st.plans || []; draw(focus);
-var a = B.plans.filter(function (p) { return p.left >= 0; }); if (tell) tell(!!(st.open && a.length), a[0] || null);
+var a = B.plans.filter(function (p) { return p.left >= 0; }), f = a.filter(function (p) { return p.open; })[0]; if (tell) tell(!!f, f || a[0] || null);
 }, function (e) { say('<h2>My exam plan</h2><p class="err" role="alert">' + E(why(e)) + '</p><div class="xp-row"><button type="button" class="xp-b" data-a="again">Try again</button></div>'); wire(); if (tell) tell(false, null); });
 }
 function cur() { var L = B.plans; return L.filter(function (p) { return p.id === pick; })[0] || L[0]; }
@@ -52,8 +52,8 @@ wire(); if (focus) { var t = box.querySelector('h2[tabindex]'); if (t) t.focus({
 function p1(P) { return P.name + (P.paper ? ', ' + P.paper : ''); }
 function body(P) {
 if (P.left < 0) return '<p>This exam is behind you. What you practised stays in your progress.</p><div class="xp-row"><button type="button" class="xp-b" data-a="gone">Take this exam off my list</button></div>';
-if (!st.open) return '<p>🔒 <b>The daily exam plan is part of Premium.</b> Your exam and its countdown stay here.</p><p class="mu">With it you get the check for your weak topics, a few topics a day with notes and marked questions, and a mixed set the day before.</p><div class="xp-row"><a class="xp-b on" href="/premium/">See the Premium plans</a></div>';
 if (P.left === 0) return '<p><b>Your exam is today, so there are no new topics.</b> Read each question twice and look at how many marks it has.</p>' + ((P.last || []).some(function (x) { return own(x.u); }) ? '<p class="mu">If you want one last look:</p>' + '<div class="xp-row">' + P.last.filter(function (x) { return own(x.u); }).map(function (x) { return '<a class="xp-b" href="' + E(x.u) + '">Notes: ' + E(x.t) + '</a>'; }).join('') + '</div>' : '');
+if (!P.open) return locked();
 var C = P.check || {};
 if (C.need) { var go = C.quiz && !C.done;
 return '<p><b>First, find your weak topics.</b> ' + (C.start ? 'About 15 questions, 10 to 15 minutes. This is also your Starting check for this course.' : 'About 10 questions, around 10 minutes.') + ' It is not a grade.</p><div class="xp-row"><button type="button" class="xp-b on" data-a="check">' + (go ? 'Carry on with the check' : 'Find my weak topics') + '</button><button type="button" class="xp-b" data-a="skip">Skip it, show me topics</button></div>'; }
@@ -66,7 +66,15 @@ if (!todo) h += '<p class="mu">' + (P.left > 1 ? 'New topics come tomorrow. You 
 var pc = function (n) { return P.total ? Math.round(1000 * n / P.total) / 10 : 0; }, nw = Math.max(0, P.total - P.ok - P.weak);
 h += '<div class="xp-bar" aria-hidden="true"><i style="width:' + pc(P.ok) + '%;background:#2DD4BF"></i><i style="width:' + pc(P.weak) + '%;background:#FBBF24"></i></div><p class="mu">' + num(P.total, 'topic') + ' in this exam: ' + P.ok + ' going well, ' + P.weak + ' to work on, ' + nw + ' not tried yet. From your marked answers. Not a grade.</p>';
 if (P.room != null && rest > P.room) h += '<p class="mu">There are more topics than days, so your weakest come first.</p>';
+if (P.free) h += '<p class="mu">This is your free exam plan. ' + (P.free < P.date ? 'It is open until ' + E(dm(P.free)) + '. After that, go on with your next free plan, one a month.' : 'It stays open until your exam.') + '</p>';
 return h;
+}
+function dm(d) { return new Date(d + 'T12:00').toLocaleDateString(undefined, { day: 'numeric', month: 'long' }); }
+function locked() {
+var q = st.quota || {}, prem = '<p class="mu">With Premium, every exam gets its plan.</p>';
+if (+q.left > 0) return '<p><b>You have one free exam plan this month.</b> It gives you the check for your weak topics, then a few topics a day with notes and marked questions, for a month or until the exam.</p>' + (B.plans.filter(function (p) { return p.left >= 0; }).length > 1 ? '<p class="mu">Choose the exam that matters most now. You cannot move it to another exam later.</p>' : '') +
+'<div class="xp-row"><button type="button" class="xp-b on" data-a="free">Use my free plan for this exam</button></div>' + prem.replace('</p>', ' <a href="/premium/">See the plans</a></p>');
+return '<p>🔒 <b>You have used this month’s free exam plan.</b> This exam and its countdown stay here.' + (q.next ? ' Your next free plan comes on ' + E(dm(q.next)) + '.' : '') + '</p>' + prem + '<div class="xp-row"><a class="xp-b on" href="/premium/">See the Premium plans</a></div>';
 }
 function topic(x, i, P) {
 var mix = x.id === 'mix', L = (x.les || []).filter(function (l) { return own(l.u); }), dn = x.state === 'done', n = i + 1;
@@ -92,11 +100,12 @@ var P = B.plans && cur(), no;
 if (a === 'again') { say('<p class="mu">Opening your exam plan…</p>'); load(); }
 else if (a === 'new' || a === 'edit') { open = a; draw(); }
 else if (a === 'pick') { pick = b.getAttribute('data-i'); draw(); var c = box.querySelector('[data-a=pick][aria-pressed=true]'); if (c) c.focus({ preventScroll: true }); }
-else if (a === 'check') { no = busy(b, 'Making your check…'); rpc('exam_plan_check', { p_id: P.id }).then(function (r) { if (!r || !r.quiz) return no({ message: 'The check could not be made. Skip it, or try again.' }); location.href = '/quizzes/#' + r.quiz; }, no); }
+else if (a === 'check') { no = busy(b, 'Making your check…'); rpc('exam_plan_check', { p_id: P.id }).then(function (r) { if (r && r.skip) { pick = P.id; return load(true); } if (!r || !r.quiz) return no({ message: 'The check could not be made. Skip it, or try again.' }); location.href = '/quizzes/#' + r.quiz; }, no); }
 else if (a === 'skip') { no = busy(b, 'Choosing topics…'); rpc('exam_plan_skip', { p_id: P.id }).then(function () { pick = P.id; return load(true); }).catch(no); }
+else if (a === 'free') { no = busy(b, 'Opening your plan…'); rpc('exam_plan_free', { p_id: P.id }).then(function () { pick = P.id; return load(true); }).catch(no); }
 else if (a === 'more') { no = busy(b, 'Choosing a topic…'); rpc('exam_plan_more', { p_id: P.id, p_today: today() }).then(function () { pick = P.id; return load(true); }).catch(no); }
 else if (a === 'go') { no = busy(b, 'Getting the questions…'); rpc('exam_plan_practice', { p_id: P.id, p_topic: b.getAttribute('data-i'), p_today: today() }).then(function (q) { location.href = '/quizzes/#' + q; }, no); }
-else if (a === 'gone') { if (!b.getAttribute('data-sure')) { b.setAttribute('data-sure', '1'); b.classList.add('no'); b.textContent = 'Press again to remove it'; return; }
+else if (a === 'gone') { if (!b.getAttribute('data-sure')) { b.setAttribute('data-sure', '1'); b.classList.add('no'); b.textContent = P.free ? 'Press again to remove it. Your free plan goes with it' : 'Press again to remove it'; return; }
 no = busy(b, 'Removing…'); Promise.resolve(S.db.from('exam_plans').delete().eq('id', P.id)).then(function (r) { if (r.error) return no(r.error); open = pick = null; return load(true); }).catch(no); }
 }
 function form(P) {
@@ -134,7 +143,7 @@ function back() { open = null; draw(true); }
 say('<p class="mu">Opening your exam plan…</p>'); return load();
 };
 
-B.on = function (course, date) { if (!B.plans || !B.open) return null; var d = typeof date === 'string' ? date : iso(date); return B.plans.filter(function (p) { return p.course === course && p.left >= 0 && p.date >= d; })[0] || null; };
+B.on = function (course, date) { if (!B.plans) return null; var d = typeof date === 'string' ? date : iso(date); return B.plans.filter(function (p) { return p.course === course && p.open && p.left >= 0 && p.date >= d; })[0] || null; };
 
 function place() { var c = document.getElementById('xp-dash'), cur = document.querySelector('.sl-side .ds-b[aria-current]'); if (c) c.classList.toggle('xp-off', !!cur && cur.getAttribute('data-ds') !== 'overview'); }
 B.dash = function (me) {
@@ -146,10 +155,10 @@ if (!B.eye && window.MutationObserver) { B.eye = new MutationObserver(place); B.
 return Promise.resolve(S.db.from('exam_plans').select('id').gte('exam_date', today()).limit(1)).then(function (x) {
 if (x.error) return; if (!(x.data || []).length) { put('Is an exam coming up?', 'Get a few topics a day until your exam, starting with your weak ones.', HOME, 'My exam is soon'); return; }
 return rpc('exam_plan_state', { p_today: today() }).then(function (d) {
-B.plans = (d && d.plans) || []; B.open = !!(d && d.open); var L = B.plans.filter(function (p) { return p.left >= 0; }), p = L[0]; if (!p) return;
+B.plans = (d && d.plans) || []; var L = B.plans.filter(function (p) { return p.left >= 0; }), p = L.filter(function (y) { return y.open; })[0] || L[0]; if (!p) return;
 var t = p.today || [], n = t.filter(function (y) { return y.state !== 'done'; }), nm = n.map(function (y) { return y.id === 'mix' ? 'mixed questions' : y.t; }), h = E(p.name + (p.paper ? ', ' + p.paper : '')) + ': ' + (p.left > 1 ? num(p.left, 'day') + ' to go' : p.left === 1 ? 'your exam is tomorrow' : 'your exam is today');
-if (!d.open) put(h, 'The daily exam plan is part of Premium. Your countdown stays here.', HOME, 'Open my exam');
-else if (p.left === 0) put(h, 'No new topics today.', HOME, 'One last look');
+if (p.left === 0) put(h, 'No new topics today.', HOME, 'One last look');
+else if (!p.open) put(h, d.quota && +d.quota.left > 0 ? 'You have one free exam plan this month. Use it for this exam?' : 'Your countdown stays here. A plan for every exam comes with Premium.', HOME, 'Open my exam');
 else if (p.check && p.check.need) put(h, 'First a short check, to find your weak topics.', HOME, p.check.quiz && !p.check.done ? 'Carry on with the check' : 'Find my weak topics');
 else if (n.length) put(h, 'Today: ' + E(nm.join(', ')) + '.' + (L.length > 1 ? ' You have ' + num(L.length, 'exam') + ' on your list.' : ''), HOME, 'Open today’s topics');
 else put(h, 'Today’s topics are done.' + (p.left > 1 ? ' New ones come tomorrow.' : ''), HOME, 'Open my exam plan');
