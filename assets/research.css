@@ -291,7 +291,14 @@ mark.rd-m{background:rgba(250,204,21,.5);color:inherit;border-radius:2px}mark.rd
 /* Phase 5: evidence-linked marking workspace */
 .as-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
 @media (max-width:1000px){.as-split{grid-template-columns:1fr}.as-doc{position:static!important;max-height:60vh!important}}
-.as-doc{position:sticky;top:76px;max-height:84vh;overflow:auto;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff);line-height:1.6}
+.as-left{position:sticky;top:76px;min-width:0}
+.as-left [hidden]{display:none}
+.as-views{margin-bottom:8px}
+.as-orig .rd-pdf{max-height:74vh}
+.as-orig .rd-bar{top:0}
+.as-orig .rd-docx{max-height:78vh;overflow:auto}
+@media (max-width:1000px){.as-left{position:static}.as-orig .rd-pdf,.as-orig .rd-docx{max-height:60vh}}
+.as-doc{max-height:78vh;overflow:auto;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff);line-height:1.6}
 .as-doc ::selection{background:rgba(245,158,11,.35)}
 .as-doc-tip{position:sticky;top:-16px;background:var(--surface,#fff);padding:6px 0;margin-top:-6px;z-index:1}
 .as-right .rh-card{margin-bottom:10px}
@@ -394,3 +401,8 @@ table.pg td{vertical-align:top}
 .rh .ac-tile.on{outline:3px solid #7c3aed;outline-offset:1px}.rh .ac-tile:focus-visible{outline:3px solid #7c3aed}
 .rh .ac-ul{margin:6px 0;padding-left:18px}.rh .ac-ul li{margin:4px 0}
 .rh-timer{font-size:2.4rem;font-variant-numeric:tabular-nums;font-weight:700;margin:6px 0}
+/* upload work to mark (30 Dec 2026) */
+.up-form{display:grid;gap:20px}.up-form fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:12px}.up-form fieldset p,.up-form .rh-field{margin:0}.up-form legend{font-weight:800;font-size:1.08rem;padding:0;margin-bottom:8px}.up-form [hidden]{display:none!important}
+.up-kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.up-kind{display:flex;gap:10px;align-items:flex-start;padding:14px;border:2px solid var(--line);border-radius:12px;cursor:pointer}.up-kind.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--raised))}.up-kind:focus-within{outline:2px solid var(--brand,#7c3aed);outline-offset:2px}.up-kind small{display:block;margin-top:2px}.up-kind input{margin-top:4px}
+.up-drop{display:grid;gap:4px;justify-items:center;text-align:center;padding:22px 14px;border:2px dashed var(--line);border-radius:12px;cursor:pointer;overflow-wrap:anywhere}.up-drop.over,.up-drop.has{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 7%,transparent)}.up-drop:focus-within{outline:2px solid var(--brand,#7c3aed);outline-offset:2px}.up-drop input{position:absolute;opacity:0;width:1px;height:1px}
