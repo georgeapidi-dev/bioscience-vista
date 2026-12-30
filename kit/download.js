@@ -10,6 +10,10 @@
     "#dlkit-btn:hover{background:#14522c}#dlkit-btn:focus-visible{outline:3px solid #f4a261;outline-offset:2px}" +
     "#dlkit-toast{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(116px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:300px;" +
     "background:#1f2a24;color:#fff;border-radius:10px;padding:10px 14px;font:14px/1.4 system-ui,Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25)}" +
+    /* the lesson template (studio): clear of the Next button and the Tutor button, under its menu and sheets, away while the tutor is open (30 Dec 2026) */
+    "html body.st-on:not(.st-cover) #dlkit-btn{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;z-index:44}html body.st-on:not(.st-cover) #dlkit-pdf{bottom:calc(120px + env(safe-area-inset-bottom,0px))!important;z-index:44}" +
+    "@media(max-width:820px){html body.st-on:not(.st-cover) #dlkit-btn{bottom:calc(144px + env(safe-area-inset-bottom,0px))!important}html body.st-on:not(.st-cover) #dlkit-pdf{bottom:calc(188px + env(safe-area-inset-bottom,0px))!important}}" +
+    "html body.st-on.st-tut #dlkit-btn,html body.st-on.st-tut #dlkit-pdf{display:none!important}" +
     "@media print{#dlkit-btn,#dlkit-pdf,#dlkit-toast{display:none}}";
   document.head.appendChild(css);
   var btn = document.createElement("button");
