@@ -409,3 +409,5 @@ table.pg td{vertical-align:top}
 /* AI suggestion used while marking (30 Dec 2026) */
 .as-ai{scroll-margin-top:140px}.rh .as-crit textarea[data-reason],.rh .as-crit textarea[data-comment]{field-sizing:content;max-height:440px}
 .as-figck{margin:8px 0;padding:8px 12px;border-left:4px solid #D97706;border-radius:6px;background:color-mix(in srgb,#D97706 10%,transparent)}.as-figck p{margin:0}.as-seen{margin:8px 0}
+/* whole-text suggestion (31 Dec 2026) */
+.as-sums{margin:8px 0;padding:8px 12px;border-left:4px solid #059669;border-radius:6px;background:color-mix(in srgb,#059669 9%,transparent)}.as-sums p,.as-strands p{margin:0 0 2px}.as-strands>div{margin:8px 0;padding:0 0 0 10px;border-left:3px solid color-mix(in srgb,#7C3AED 45%,var(--line))}.as-com{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.as-com>div{flex:1;min-width:0;overflow-wrap:anywhere}.as-com>input{margin-top:4px}.rh .as-com textarea{width:100%;margin-top:4px;min-height:0;field-sizing:content;font-size:.9rem}
