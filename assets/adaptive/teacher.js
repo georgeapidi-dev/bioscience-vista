@@ -19,7 +19,8 @@
   }
   function open(el, D, db) {
     el.innerHTML = '<p role="status">Loading your class.</p>';
-    return db.from('adaptive_progress').select('student_id,summary,updated_at').eq('lesson', D.id).limit(1000).then(function (r) { if (r.error) throw r.error; var L = r.data || []; if (!L.length) return render(el, D, []);
+    var me = '';   // the teacher's own try of the lesson is not a learner's
+    return Promise.resolve(db.auth && db.auth.getSession ? db.auth.getSession() : null).then(function (s) { me = s && s.data && s.data.session ? s.data.session.user.id : ''; return db.from('adaptive_progress').select('student_id,summary,updated_at').eq('lesson', D.id).limit(1000); }).then(function (r) { if (r.error) throw r.error; var L = (r.data || []).filter(function (x) { return x.student_id !== me; }); if (!L.length) return render(el, D, []);
       return db.from('profiles').select('id,full_name,classes(name)').in('id', L.map(function (x) { return x.student_id; })).then(function (p) { var N = {}; (p.data || []).forEach(function (x) { N[x.id] = x; }); render(el, D, L.map(function (x) { var q = N[x.student_id] || {}; return { name: q.full_name || 'Learner', klass: q.classes && q.classes.name || '', summary: x.summary }; })); }); })
       .catch(function () { el.innerHTML = '<p role="status">Your class could not be loaded. The lesson still works. <button type="button" class="ez-l">Try again</button></p>'; el.querySelector('button').onclick = function () { open(el, D, db); }; });
   }
