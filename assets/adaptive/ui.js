@@ -176,7 +176,7 @@
   try {
     S = local(); if (!C.valid(S, D)) S = C.blank(D); S.own = S.own || {};
     var s1 = $('#step1'), h1 = $('.stephead', s1); put('ezad-0', 1, h1 ? h1.nextElementSibling : s1.firstElementChild);
-    [1, 2, 3, 4, 5, 6].forEach(function (n) { put('ezad-' + n, n, $('#step' + n + '>.savecard')); });
+    [1, 2, 3, 4, 5, 6].forEach(function (n) { put('ezad-' + n, n, $('#step' + n + '>.savecard') || ($('#step' + n + ' button[data-step]') || {}).parentNode); });
     document.body.classList.add('ez-pro'); drawAll();
     document.addEventListener('click', function (ev) {
       var b = ev.target.closest && ev.target.closest('.ezad [data-zback],.ezad [data-zlv],.ezad [data-zmap],.ezad [data-ztry],.ezad [data-zskip],.ezad [data-zst]'); if (!b) { if (ev.target.closest && ev.target.closest('button[data-step]')) [900, 2500].forEach(function (t) { setTimeout(lessonMarks, t); }); return; } var d = b.dataset, h = b.closest('.ezad'), n = +h.id.slice(5);

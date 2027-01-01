@@ -23,9 +23,10 @@
         (tags[i] || []).forEach(function (t) { o += '<text class="gt" x="' + (x + LW + 6) + '" y="' + (Y(t[0]) + 5) + '">' + E(t[1]) + '</text>'; });
         o += '<text class="gl" x="' + (x + LW / 2) + '" y="' + (TOP + H + 22) + '" text-anchor="middle">' + (two && / /.test(L.n) ? '<tspan x="' + (x + LW / 2) + '">' + E(L.n.split(' ')[0]) + '</tspan><tspan x="' + (x + LW / 2) + '" dy="17">' + E(L.n.split(' ').slice(1).join(' ')) + '</tspan>' : E(L.n)) + '</text>';
       });
-      return '<svg class="ez-gel" viewBox="0 0 ' + W + ' ' + h + '" style="--gw:' + W + '" ' + (s.tap != null || s.build != null ? 'role="group"' : 'role="img"') + ' aria-label="' + E(T.gel.text(g)) + '">' + o + '<text class="gw2" x="31" y="' + (TOP - 12) + '">wells</text></svg>';
+      return '<svg class="ez-gel" viewBox="0 0 ' + W + ' ' + h + '" style="--gw:' + W + '" ' + (s.tap != null || s.build != null ? 'role="group"' : 'role="img"') + ' aria-label="' + E(T.gel.text(g, s)) + '">' + o + '<text class="gw2" x="31" y="' + (TOP - 12) + '">wells</text></svg>';
     },
-    text: function (g) { var all = []; g.lanes.forEach(function (L) { L.b.forEach(function (v) { if (all.indexOf(v) < 0) all.push(v); }); }); all.sort(function (a, b) { return a - b; });
+    text: function (g, s) { var all = s && s.build != null ? s.heights.slice() : [];   // the same numbers as on the buttons
+      g.lanes.forEach(function (L) { L.b.forEach(function (v) { if (all.indexOf(v) < 0) all.push(v); }); }); all.sort(function (a, b) { return a - b; });
       return 'A gel. Heights are numbered from the wells down. ' + g.lanes.map(function (L) { return L.n + ': ' + (L.b.length ? 'bands at height ' + L.b.slice().sort(function (a, b) { return a - b; }).map(function (v) { return all.indexOf(v) + 1; }).join(', ') : 'empty'); }).join('. ') + '.'; }
   };
 })();
