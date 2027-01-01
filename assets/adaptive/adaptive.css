@@ -66,6 +66,9 @@ body.ez-pro.st-on{--d:#0d3b66;--a:#b3245b;--f:#eef5fd;--m:#1278c8;--ln:#d4dfec;-
 .ez-pro .st-bar{--ink:#fff;--mut:#a9bfd8;background:#07111f;border-color:#07111f;color:#eaf3ff}.ez-pro .st-bar b{color:#fff}.ez-pro .st-bar small{color:#a9bfd8}.ez-pro .st-bar .st-btn{background:#14263d;border-color:#284462;color:#eaf3ff}.ez-pro .st-foot{background:#07111f;border-color:#07111f}.ez-pro .st-foot p{color:#a9bfd8}.ez-pro .st-foot p b{color:#fff}.ez-pro .st-foot .st-btn{background:#14263d;border-color:#284462;color:#eaf3ff}.ez-pro .st-foot .st-btn.go{background:linear-gradient(95deg,#3fe0c5,#6db4ff);border:0;color:#06182c}
 .ez-pro .step figure img{border-radius:16px}
 body.ez-pro.st-on #bv-level{box-sizing:border-box;max-width:950px;margin:6px auto!important;padding:0 clamp(20px,3vw,32px)}   /* the level line lines up with the lesson, not with the edge of the glass */
+/* and it stands in the empty space under the activity, above the bottom bar, which used to cover it */
+body.ez-pro.st-on:not(.st-cover) #bv-level{margin:-118px auto 84px!important}
+@media (max-width:599px){body.ez-pro.st-on:not(.st-cover) #bv-level{padding-right:124px}}
 /* on a tablet the Tutor button sits in the bottom bar, beside Back, so it never covers words or answers */
 @media (min-width:600px) and (max-width:1400px){body.ez-pro.st-on .st-tb{right:auto;left:calc(clamp(14px,2.4vw,34px) + 120px);bottom:max(10px,env(safe-area-inset-bottom));min-height:44px;padding:0 20px;border-radius:14px;box-shadow:none}}
 @media (min-width:600px) and (max-width:820px){body.ez-pro.st-on .st-tb{left:calc(clamp(14px,2.4vw,34px) + 96px)}}
