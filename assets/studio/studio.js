@@ -8,7 +8,7 @@
   'use strict';
   if (window.EZStudio) return;
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)], txt = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '', esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const SN = ['Question', 'Explore', 'Test', 'Explain', 'Challenge', 'Reflect'], PN = { S: 'Support', C: 'Core', X: 'Extension' };
+  const SN = ['Question', 'Explore', 'Test', 'Explain', 'Challenge', 'Reflect'], PN = { S: 'Foundation', C: 'Core', X: 'Advanced' };
   const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('studio:' + k)) || d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem('studio:' + k, JSON.stringify(v)); } catch (e) {} } };
   const el = (t, c, h) => { const e = document.createElement(t); e.className = c; if (h != null) e.innerHTML = h; return e; };
 
@@ -68,8 +68,8 @@
       else if (e.matches('.sx-myp')) continue;
       else if (e.matches('.savecard')) push({ k: 'check', nodes: [e], t: W.chk, sub: W.chkS });
       else if (e.matches('.card.task')) { const qs = $$('.q', e).filter(x => !x.parentElement.closest('.q')); if (!qs.length) { push({ k: 'do', nodes: [e], t: title(e, head) }); continue; } qs.forEach(q => { q.classList.add('st-q'); }); if (n === 6) push({ k: 'do', nodes: [e].concat(qs), t: 'What can you do now?', sub: 'Be honest. This decides what you revise.' }); else qs.forEach((q, j) => push({ k: 'ask', nodes: [e, q], q, t: '', sub: '', id: n + '.' + j })); }
-      else if (e.matches('.sx-extcard')) push({ k: 'ask', nodes: [e], t: title(e, 'Go further'), sub: 'Extension line', ex: 1 });
-      else if (e.matches('.sx-guided')) push({ k: 'ask', nodes: [e], t: title(e, 'Build the answer'), sub: 'Support line', ex: 1 });
+      else if (e.matches('.sx-extcard')) push({ k: 'ask', nodes: [e], t: title(e, 'Go further'), sub: 'Advanced line', ex: 1 });
+      else if (e.matches('.sx-guided')) push({ k: 'ask', nodes: [e], t: title(e, 'Build the answer'), sub: 'Foundation line', ex: 1 });
       else if (e.matches('.card.notes,.deep')) { if (short && /deep/.test(c)) { while (kids[i + 1] && kids[i + 1].matches('figure,.wide')) i++; continue; } const f = []; while (kids[i + 1] && kids[i + 1].matches('figure,.wide,.pyp.art') && f.length < 1) f.push(kids[++i]); const bare = txt(e).replace(/[^\p{L}\d]/gu, ''), last = S[S.length - 1]; if (!f.length && head.replace(/[^\p{L}\d]/gu, '').includes(bare)) continue; if (!f.length && txt(e).length < 200 && last && last.k === 'learn') { last.nodes.push(e); continue; } push({ k: 'learn', nodes: [e].concat(f), duo: f.length > 0, t: /deep/.test(c) ? title(e, head) : head }); }
       else if (e.matches('figure,.wide,.is-box')) push({ k: 'see', nodes: [e], t: 'Look closely', big: 1 });
       else if (e.matches('.worked')) { if (short && p !== 'S') continue; push({ k: 'work', nodes: [e], t: title(e, 'Worked example') }); }
@@ -187,11 +187,13 @@
   }
 
   /* ---------- adaptive ---------- */
+  const AD = () => window.EZAdapt && EZAdapt.on;   // the Adaptive Lesson Engine sets the line from checked answers, one idea at a time (1 Jan 2027)
   function signal(good, w, why) {
+    if (AD()) return;
     st.sc = Math.max(-3, Math.min(3, st.sc + (good ? w : -w))); const L = st.log[st.n] = st.log[st.n] || [0, 0]; L[good ? 0 : 1] += w; if (st.hold > 0) { st.hold--; save(); return; } save();
     const p = pathNow(); let to = null; if (p !== 'S' && st.sc <= -1.5) to = 'S'; else if (p === 'S' && st.sc >= .5) to = 'C'; else if (p === 'C' && st.sc >= 2.5) to = 'X'; else if (p === 'X' && st.sc <= .5) to = 'C'; if (!to || !open(to)) return;
     setPath(to); if (to === 'S') st.sc = -1; if (to === 'C') st.sc = p === 'S' ? .5 : 1; save(); const keepS = scenes[st.i]; scenes = build(st.n); const j = scenes.findIndex(x => keepS && x.nodes[x.nodes.length - 1] === keepS.nodes[keepS.nodes.length - 1]); if (j >= 0) st.i = j; paint();
-    say(KID ? to === 'S' ? 'Here is some help' : to === 'X' ? 'You are ready for more' : 'Now try on your own' : to === 'S' ? 'You are now on the Support line' : to === 'X' ? 'You are now on the Extension line' : 'You are back on the Core line', KID ? to === 'S' ? 'You will see key words and small steps.' : to === 'X' ? 'You did well. There is an extra challenge.' : 'You did well.' : why + ' ' + (to === 'S' ? 'Next you get key words, sentence starters and a guided question before each task.' : to === 'X' ? 'Next you get real problems that go beyond the lesson, and less repetition.' : p === 'S' ? 'You need fewer hints now.' : 'You see the full lesson again.'), p);
+    say(KID ? to === 'S' ? 'Here is some help' : to === 'X' ? 'You are ready for more' : 'Now try on your own' : to === 'S' ? 'You are now on the Foundation line' : to === 'X' ? 'You are now on the Advanced line' : 'You are back on the Core line', KID ? to === 'S' ? 'You will see key words and small steps.' : to === 'X' ? 'You did well. There is an extra challenge.' : 'You did well.' : why + ' ' + (to === 'S' ? 'Next you get key words, sentence starters and a guided question before each task.' : to === 'X' ? 'Next you get real problems that go beyond the lesson, and less repetition.' : p === 'S' ? 'You need fewer hints now.' : 'You see the full lesson again.'), p);
   }
   function say(t, b, undo, more) { if (msg) msg.remove(); msg = el('div', 'st st-msg', `<b>${esc(t)}</b>${esc(b)}<div><button type="button" class="st-btn go" data-ok>OK</button>${undo ? `<button type="button" class="st-btn" data-undo="${undo}">Go back to ${PN[undo]}</button>` : ''}${more || ''}</div>`); msg.setAttribute('role', 'status'); document.body.append(msg); }
   const done = {}; function watch() {   // answers on the instrument and marks after "Save step"
@@ -264,7 +266,7 @@
 
   /* ---------- cover, menu, end ---------- */
   const hi = () => { const h = new Date().getHours(), e = $('#sname'), n = e && e.readOnly ? e.value.trim().split(' ')[0] : ''; return (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + (n ? ', ' + n : ''); };
-  function why() { const p = pathNow(); return p === 'S' ? 'You start on the Support line: key words, sentence starters and guided steps first.' : p === 'X' ? 'You start on the Extension line: less repetition and real problems that go beyond the lesson.' : 'You start on the Core line: the full lesson, with hints when you ask.'; }
+  function why() { const p = pathNow(); return p === 'S' ? 'You start on the Foundation line: key words, sentence starters and guided steps first.' : p === 'X' ? 'You start on the Advanced line: less repetition and real problems that go beyond the lesson.' : 'You start on the Core line: the full lesson, with hints when you ask.'; }
   const short = t => { t = t.replace(/^.*\bLesson \d+:\s*(?=\p{L})/u, '').replace(/^(?:A?H?SL ?)?(?:(?:HL\.[a-c]|[A-E]\.\d+|[A-ERS]?\d+)(?:\.\d+)*(?:[–-][A-ERS]?\.?\d+(?:\.\d+)*)?)[:\s·]+(?=\p{L})/u, ''); return t.length > 70 && t.includes(': ') ? t.split(': ')[0] : t; };
   function drawCover() {
     const obj = $$('#lessonmain>.card.notes').find(c => /By the end of this lesson|I (will be able|can)|You will/i.test(txt(c))), O = obj ? $$('li', obj).slice(0, 3).map(txt) : [], ez = $('.ez .ez-bench svg,.ez .ez-bench canvas'), pic = ez || KID && $('.pyp.art svg') || $$('main figure svg').find(s => s.viewBox && s.viewBox.baseVal && s.viewBox.baseVal.width > 200 && !s.closest('button,.ez')), back = $('.ezl-crumbs a, body>div a[href^="/"]'), g = txt($('.hero .big')).replace(/^Guiding question:\s*/, ''), last = me.last.filter(x => x.id !== ID)[0], bits = meta.split(' · ').filter(x => !/Prepared by|minutes|lesson \d+ of/i.test(x)).slice(0, 3).join(', ');
@@ -325,11 +327,11 @@
     let air = 0; setInterval(() => { teachBar(); const o = $('#lv-deck .sp-onair'); if (o && !air) { air = 1; say('Your teacher is live', 'The slides now follow your teacher.', 0, '<button type="button" class="st-btn" data-sh="0">Open the slides</button>'); } if (!o) air = 0; }, 3000);
     B.addEventListener('click', e => {
       const b = e.target.closest('button,g[role=button]'); if (!b) { if (e.target === menu) menu.hidden = true; return; } const d = b.dataset;
-      if (b.closest('.st-ch')) { const g = b.closest('.st-ch').dataset.g; if (g === 'know') { st.know = d.v; st.sc = { S: -1, C: 0, X: 1.5 }[d.v]; setPath(d.v); } else st.time = d.v; save(); drawCover(); const q = $(`[data-g=${g}] [data-v=${d.v}]`, cover); q && q.focus(); }
+      if (b.closest('.st-ch')) { const g = b.closest('.st-ch').dataset.g; if (g === 'know') { st.know = d.v; if (!AD()) { st.sc = { S: -1, C: 0, X: 1.5 }[d.v]; setPath(d.v); } } else st.time = d.v; save(); drawCover(); const q = $(`[data-g=${g}] [data-v=${d.v}]`, cover); q && q.focus(); }
       else if (d.tc === 's') sheet($('#lv-deck')); else if (d.tc === 'a') assign(); else if ('start' in d) go(); else if (d.go === 'n') next(); else if (d.go === 'b') back(); else if ('menu' in d) openMenu(); else if ('shut' in d) menu.hidden = true; else if (b.matches('.st-map g')) { if (!started) go(); show(+d.n, 0); }
       else if (d.p && b.closest('.st-menu')) { st.hold = 4; setPath(d.p); menu.hidden = true; if (started) show(st.n, st.i); else drawCover(); }
       else if (d.z !== undefined && b.closest('.st-menu')) { me.size = +d.z; save(); size(); openMenu(); } else if (d.sh !== undefined) { menu.hidden = true; sheet(SHEET[d.sh][1]()); } else if (d.sx) { sheet(null); const c = scenes[st.i]; if (started && c && c.k === 'check') review(c); } else if (d.tl !== undefined) { menu.hidden = true; const t = TOOLS[d.tl][1](); if (t) { t.click(); } } else if (d.kit !== undefined) { menu.hidden = true; $$('.bvn-kit a,.bvn-kit button')[+d.kit].click(); } else if ('old' in d) off();
-      else if (d.sure) { const s = scenes[st.i]; const was = st.sure[s.id]; st.sure[s.id] = +d.sure; panel(s); if (was !== +d.sure && +d.sure !== 2) signal(+d.sure === 3, .5, +d.sure === 3 ? 'You feel sure about your answers.' : 'You said that you are not sure yet.'); }
+      else if (d.sure) { const s = scenes[st.i]; st.sure[s.id] = +d.sure; panel(s); save(); }   // how sure a learner feels never changes the line on its own (George, 31 Dec 2026)
       else if (b === tb) openTutor(tut.hidden); else if ('tx' in d) openTutor(0); else if ('say' in d) { const c = scenes[st.i]; speak(!started ? txt($('.st-hd', cover)) : c.t + '. ' + (c.q ? qtext(c.q) : c.nodes.map(n => plain(n)).join(' '))); } else if ('hint' in d) hint(); else if (d.goto) { const n = +d.goto, L = build(n), j = L.findIndex(x => x.k === (d.kind || 'learn')); openTutor(0); show(n, Math.max(0, j)); }
       else if (d.sc) show(st.n, +d.sc); else if ('ok' in d) msg.remove(); else if (d.undo) { st.hold = 6; st.sc = 0; setPath(d.undo); msg.remove(); show(st.n, st.i); } else if (d.to) { $('.st-end').remove(); started = true; document.body.classList.remove('st-cover'); show(+d.to, 0); } else if ('cover' in d) toCover();
     });
