@@ -19,7 +19,7 @@
       n = document.createElement('p'); n.className = 'ezc small'; n.innerHTML = '🧭 <b>See learning levels for:</b> ' + L.map(function (l) { return '<button type="button" class="btn sm" data-ezl="' + E(l.external_id) + '">' + E(l.title) + '</button>'; }).join(' ');
       n.onclick = function (e) { var b = e.target.closest('[data-ezl]'); if (b) { state.ezOpen = 1; o.pick(b.getAttribute('data-ezl')); } };
     } else {
-      n = document.createElement('details'); n.className = 'ezc panel'; n.open = !!state.ezOpen;
+      n = document.createElement('details'); n.className = 'ezc panel'; n.style.gridTemplateColumns = 'minmax(0,1fr)'; n.open = !!state.ezOpen;
       n.innerHTML = '<summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px"><b>🧭 Learning levels in this lesson</b><span class="small muted">Foundation, Core or Advanced for each idea, who to support, and mix-ups to talk about</span></summary><div data-ezb></div><p class="small muted" style="margin:0"><button type="button" class="btn sm" data-ezr>Refresh</button> Learners can’t see this view of the class.</p>';
       var go = function () { state.ezOpen = n.open ? 1 : 0; if (n.open && !n.ez) { n.ez = 1; load(n.querySelector('[data-ezb]'), cur, o); } };
       n.ontoggle = go; n.querySelector('[data-ezr]').onclick = function () { load(n.querySelector('[data-ezb]'), cur, o); }; if (n.open) go();

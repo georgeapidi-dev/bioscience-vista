@@ -4,12 +4,12 @@ if(function(){var d;try{d=window.localStorage,d.getItem("x")}catch{return}if(win
 
 (function () {
   var L = {"/g9-dna-profiling/": "on"}, p = location.pathname, m = L[p];
-  window.BV = window.BV || {}; BV.adaptive = { on: L, v: 'f42a1820', board: function () {
+  window.BV = window.BV || {}; BV.adaptive = { on: L, v: '56c3a130', board: function () {
     var a = arguments; if (!a[2].lessons.some(function (l) { return L[l.url] === 'on' && a[2].here.indexOf(l.external_id) >= 0; })) return;
-    if (window.EZClass) return EZClass.apply(null, a); var s = document.createElement('script'); s.src = '/assets/adaptive/class.js?v=f42a1820'; s.onload = function () { EZClass.apply(null, a); }; document.head.appendChild(s); } };
+    if (window.EZClass) return EZClass.apply(null, a); var s = document.createElement('script'); s.src = '/assets/adaptive/class.js?v=56c3a130'; s.onload = function () { EZClass.apply(null, a); }; document.head.appendChild(s); } };
   if (!m) return;
   var q = new URLSearchParams(location.search).get('adaptive'); if (q === '0' || (m !== 'on' && q !== '1')) return;
-  var A = '/assets/adaptive/', V = '?v=f42a1820', tries = 0;
+  var A = '/assets/adaptive/', V = '?v=56c3a130', tries = 0;
   function go() {
     if (!(window.SPEC && document.getElementById('step6') && document.querySelector('.sx-path'))) { if (++tries < 80) setTimeout(go, 250); return; }
     var R = document.documentElement; if (R.hasAttribute('data-ezad')) return; R.setAttribute('data-ezad', '1');
