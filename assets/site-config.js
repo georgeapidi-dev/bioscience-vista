@@ -2,4 +2,17 @@ if(function(){var d;try{d=window.localStorage,d.getItem("x")}catch{return}if(win
 
 (function(){var n=document.getElementById("box"),e=document.getElementById("seo"),o=/^\/simulations\/./.test(location.pathname);if(!(!n||!document.getElementById("wait")||!window.MutationObserver)){var m=["Not part of your level","This page is not in your courses","Not open","This page belongs to a class"],l=new MutationObserver(function(){var t=n.querySelector("h1"),s=n.querySelector('a[href="/parent/"]');if(t&&m.indexOf(t.textContent)>=0){l.disconnect(),e&&(e.style.display="none");return}if(!(!t||t.textContent!=="For students"||!s)){l.disconnect(),e&&(e.style.display="none");var a=o&&e&&e.querySelector("h1"),i=a&&a.nextElementSibling,u=a?a.textContent:document.title.replace(/ · EduZella$/,"");if(u&&(t.textContent=u),i&&i.tagName==="P"){var c=document.createElement("p");c.textContent=i.textContent,t.after(c)}var d=s.previousElementSibling;d.textContent="This "+(o?"lab":"page")+" is for students and teachers. See your child's progress on your parent page.",d.style.fontWeight="600";var r=document.createElement("a");r.className="btn alt",r.href=o?"/simulations/":"/catalogue/",r.textContent=o?"See all virtual labs":"See all courses",s.after(r)}});l.observe(n,{childList:!0})}})();
 
+(function () {
+  var L = {"/g9-dna-profiling/": "preview"}, p = location.pathname, m = L[p]; if (!m) return;
+  var q = new URLSearchParams(location.search).get('adaptive'); if (q === '0' || (m !== 'on' && q !== '1')) return;
+  var A = '/assets/adaptive/', V = '?v=d85b68a0', tries = 0;
+  function go() {
+    if (!(window.SPEC && document.getElementById('step6') && document.querySelector('.sx-path'))) { if (++tries < 80) setTimeout(go, 250); return; }
+    var R = document.documentElement; if (R.hasAttribute('data-ezad')) return; R.setAttribute('data-ezad', '1');
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = A + 'adaptive.css' + V; document.head.appendChild(l);
+    ['core.js', 'gel.js', 'lessons' + p.replace(/\/$/, '') + '.js', 'teacher.js', 'ui.js'].forEach(function (f) { var s = document.createElement('script'); s.async = false; s.src = A + f + V; document.head.appendChild(s); });
+  }
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
+})();
+
 (function(){if(window.top!==window.self)return;function go(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='/assets/remind.js?v=80ffcf2f';document.head.appendChild(s)},1500)}if(document.readyState==='complete')go();else window.addEventListener('load',go)})();
