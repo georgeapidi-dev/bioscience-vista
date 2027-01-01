@@ -64,7 +64,7 @@
     function check() {
       var ok = v.pick == null && type === 'one' ? false : right(), fast = Date.now() - v.t0 < 2500, o = type === 'one' && v.pick != null ? it.opts[v.pick] : {}; v.tries++;
       var done = ok || type === 'one' || v.tries >= 3, mv = []; if (ok || v.tries === 1) mv = C.add(S, D, { c: it.c, s: ok ? 1 : type === 'sort' ? .3 : 0, k: kind, h: Math.min(3, v.hint), a: v.tries, m: ok ? null : o.m || it.m, f: fast && !ok, n: it.id }, hold);
-      if (v.sure) S.sure[it.id] = v.sure; (v.moves = (v.moves || []).concat(mv)); v.over = done; v.fb = fb(ok, done); keep(); draw('.ez-fb'); v.ok = ok;
+      if (v.sure) S.sure[it.id] = v.sure; (v.moves = (v.moves || []).concat(mv)); v.over = done; if (done) (S.done.a = S.done.a || {})[it.id] = ok ? 1 : 2; v.fb = fb(ok, done); keep(); draw('.ez-fb'); v.ok = ok;
     }
     box.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-zo],[data-zbin],[data-zsure],[data-zcheck],[data-zhint],[data-zidk],[data-znext],[data-zband]'); if (!b || !box.contains(b)) return; var d = b.dataset, i;
@@ -111,7 +111,7 @@
     var P = D.stages[n], v = view[n] = view[n] || {}, l = v.level = v.level || lev(P.c), A = P[l] || P.core, did = S.done['q'] = S.done['q'] || {};
     var left = A.items.filter(function (x) { return !did[x.id]; }), pool = (D.again[P.c] || []).concat(P.also ? D.again[P.also] : []).filter(function (x) { return !did[x.id]; });
     var opts = C.ORDER.filter(function (x) { return x !== l && allowed(x); });
-    host.innerHTML = head(A.t, A.say, '<div class="ez-lvb">' + chip(l) + (opts.length ? '<details><summary>Change</summary><div>' + opts.map(function (x) { return '<button type="button" data-zlv="' + x + '">' + MARK[x] + '<span><b>' + NAMES[x] + '</b>' + SAY[x] + '</span></button>'; }).join('') + '</div></details>' : '') + '</div>');
+    host.innerHTML = head(A.t, A.guide && left[0] !== A.items[0] ? '' : A.say, '<div class="ez-lvb">' + chip(l) + (opts.length ? '<details><summary>Change</summary><div>' + opts.map(function (x) { return '<button type="button" data-zlv="' + x + '">' + MARK[x] + '<span><b>' + NAMES[x] + '</b>' + SAY[x] + '</span></button>'; }).join('') + '</div></details>' : '') + '</div>');
     if (v.move) { host.insertAdjacentHTML('beforeend', '<div class="ez-mv" role="status"><b>' + (v.move.to === 'foundation' ? 'Next, we take it step by step' : v.move.to === 'advanced' ? 'You are ready for a harder problem' : v.move.from === 'foundation' ? 'You are ready for the standard activity' : 'Back to the standard activity') + '</b><p>' + E(v.move.why) + '</p></div>'); }
     var b = document.createElement('div'); host.appendChild(b); var it = v.extra || left[0];
     if (it) {
@@ -167,7 +167,9 @@
   /* ---------- build, and take away again if anything is wrong ---------- */
   function goStep(n) { var w = window.EZStudio; if (w && document.body.classList.contains('st-on')) { var L = w.build(n), i = L.findIndex(function (x) { return x.k === 'learn'; }); w.show(n, Math.max(0, i)); } else { var t = $('#step' + n + ' .card.notes') || $('#step' + n); t && t.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }
   function put(id, step, before) { var s = document.createElement('section'); s.className = 'ezad'; s.id = id; s.setAttribute('aria-label', 'Adaptive activity'); var sec = $('#step' + step); before && before.parentNode === sec ? sec.insertBefore(s, before) : sec.appendChild(s); return s; }
-  function drawAll() { startCard($('#ezad-0')); [1, 2, 3, 4, 5].forEach(function (n) { place(n); stageCard(n, $('#ezad-' + n)); }); view.q6 = 0; drawMap(); stamp(); }
+  /* a question that was answered, and then the page was closed before Continue, is not asked again */
+  function resume() { var a = S.done.a || {}, q = S.done.q = S.done.q || {}, L = D.start; if (typeof (S.done.start || 0) === 'number') while ((S.done.start || 0) < L.length && a[L[S.done.start || 0].id]) S.done.start = (S.done.start || 0) + 1; Object.keys(a).forEach(function (k) { if (!q[k] && !L.some(function (x) { return x.id === k; })) q[k] = a[k]; }); }
+  function drawAll() { resume(); startCard($('#ezad-0')); [1, 2, 3, 4, 5].forEach(function (n) { place(n); stageCard(n, $('#ezad-' + n)); }); view.q6 = 0; drawMap(); stamp(); }
   function off() { $$('.ezad').forEach(function (e) { e.remove(); }); document.body.classList.remove('ez-pro'); API.on = false; }
   function use(s) { S = C.valid(s, D) ? JSON.parse(JSON.stringify(s)) : C.blank(D); S.own = S.own || {}; view = {}; keep(); drawAll(); line(D.stages[1].c); }
   var API = window.EZAdapt = { on: true, use: use, state: function () { return S; }, off: off, redraw: drawAll, data: D, level: lev, lessonMarks: lessonMarks };
@@ -179,7 +181,7 @@
     document.addEventListener('click', function (ev) {
       var b = ev.target.closest && ev.target.closest('.ezad [data-zback],.ezad [data-zlv],.ezad [data-zmap],.ezad [data-ztry],.ezad [data-zskip],.ezad [data-zst]'); if (!b) { if (ev.target.closest && ev.target.closest('button[data-step]')) [900, 2500].forEach(function (t) { setTimeout(lessonMarks, t); }); return; } var d = b.dataset, h = b.closest('.ezad'), n = +h.id.slice(5);
       if (d.zback) goStep(+d.zback); else if (d.zlv) { var c = D.stages[n].c; C.choose(S, c, d.zlv, 'learner', D); S.own[c] = 2; view[n] = { level: d.zlv }; keep(); stageCard(n, h); line(c); top(h); } else if ('zmap' in d) { var w = window.EZStudio; if (w && document.body.classList.contains('st-on')) { var L = w.build(6), i = L.findIndex(function (x) { return x.nodes[0].id === 'ezad-6'; }); w.show(6, Math.max(0, i)); } else $('#ezad-6').scrollIntoView({ behavior: 'smooth' }); }
-      else if (d.ztry) tryIdea(d.ztry); else if ('zskip' in d) { S.done.start = 'skip'; keep(); startCard(h); } else if (d.zst === '0') { S.done.start = 0; keep(); startCard(h); }
+      else if (d.ztry) tryIdea(d.ztry); else if ('zskip' in d) { S.done.start = 'skip'; keep(); startCard(h); } else if (d.zst === '0') { S.done.start = 0; D.start.forEach(function (x) { if (S.done.a) delete S.done.a[x.id]; }); keep(); startCard(h); }
     });
     window.BV_TEACHER ? classView() : document.addEventListener('bv-teacher', classView);
     window.BV_STUDENT ? account() : document.addEventListener('bv-signed-in', account); addEventListener('pagehide', function () { if (saveT) { clearTimeout(saveT); push(); } });

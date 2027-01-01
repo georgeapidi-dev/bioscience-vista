@@ -5,7 +5,7 @@ if(function(){var d;try{d=window.localStorage,d.getItem("x")}catch{return}if(win
 (function () {
   var L = {"/g9-dna-profiling/": "preview"}, p = location.pathname, m = L[p]; if (!m) return;
   var q = new URLSearchParams(location.search).get('adaptive'); if (q === '0' || (m !== 'on' && q !== '1')) return;
-  var A = '/assets/adaptive/', V = '?v=d85b68a0', tries = 0;
+  var A = '/assets/adaptive/', V = '?v=f2feb955', tries = 0;
   function go() {
     if (!(window.SPEC && document.getElementById('step6') && document.querySelector('.sx-path'))) { if (++tries < 80) setTimeout(go, 250); return; }
     var R = document.documentElement; if (R.hasAttribute('data-ezad')) return; R.setAttribute('data-ezad', '1');
