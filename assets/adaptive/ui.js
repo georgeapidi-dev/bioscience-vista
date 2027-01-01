@@ -175,6 +175,14 @@
   var API = window.EZAdapt = { on: true, use: use, state: function () { return S; }, off: off, redraw: drawAll, data: D, level: lev, lessonMarks: lessonMarks };
   try {
     S = local(); if (!C.valid(S, D)) S = C.blank(D); S.own = S.own || {};
+    /* a save card whose opening tag was typed wrongly shows its code as words on the page: only those exact letters go, and the card is a card again, as in the other steps */
+    $$('section.step').forEach(function (s) {
+      var b = $('button[data-step]', s), r = b && b.parentNode; if (!r || r.parentNode !== s) return;
+      [].slice.call(s.childNodes).forEach(function (t) {
+        if (t.nodeType !== 3 || t.nodeValue.trim() !== 'class="card task savecard">' || r.parentNode !== s) return;
+        var c = document.createElement('div'), f = $('#fb' + b.dataset.step); c.className = 'card task savecard'; s.insertBefore(c, r); c.appendChild(r); if (f && f.parentNode === s) c.appendChild(f); t.nodeValue = '\n';
+      });
+    });
     var s1 = $('#step1'), h1 = $('.stephead', s1); put('ezad-0', 1, h1 ? h1.nextElementSibling : s1.firstElementChild);
     [1, 2, 3, 4, 5, 6].forEach(function (n) { put('ezad-' + n, n, $('#step' + n + '>.savecard') || ($('#step' + n + ' button[data-step]') || {}).parentNode); });
     document.body.classList.add('ez-pro'); drawAll();

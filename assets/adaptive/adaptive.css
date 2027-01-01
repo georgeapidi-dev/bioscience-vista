@@ -65,6 +65,10 @@
 body.ez-pro.st-on{--d:#0d3b66;--a:#b3245b;--f:#eef5fd;--m:#1278c8;--ln:#d4dfec;--ink:#0b1a2b;--mut:#4c6079;--h:#9fe9dd;background-color:#f6f9fd!important}
 .ez-pro .st-bar{--ink:#fff;--mut:#a9bfd8;background:#07111f;border-color:#07111f;color:#eaf3ff}.ez-pro .st-bar b{color:#fff}.ez-pro .st-bar small{color:#a9bfd8}.ez-pro .st-bar .st-btn{background:#14263d;border-color:#284462;color:#eaf3ff}.ez-pro .st-foot{background:#07111f;border-color:#07111f}.ez-pro .st-foot p{color:#a9bfd8}.ez-pro .st-foot p b{color:#fff}.ez-pro .st-foot .st-btn{background:#14263d;border-color:#284462;color:#eaf3ff}.ez-pro .st-foot .st-btn.go{background:linear-gradient(95deg,#3fe0c5,#6db4ff);border:0;color:#06182c}
 .ez-pro .step figure img{border-radius:16px}
+body.ez-pro.st-on #bv-level{box-sizing:border-box;max-width:950px;margin:6px auto!important;padding:0 clamp(20px,3vw,32px)}   /* the level line lines up with the lesson, not with the edge of the glass */
+/* on a tablet the Tutor button sits in the bottom bar, beside Back, so it never covers words or answers */
+@media (min-width:600px) and (max-width:1400px){body.ez-pro.st-on .st-tb{right:auto;left:calc(clamp(14px,2.4vw,34px) + 120px);bottom:max(10px,env(safe-area-inset-bottom));min-height:44px;padding:0 20px;border-radius:14px;box-shadow:none}}
+@media (min-width:600px) and (max-width:820px){body.ez-pro.st-on .st-tb{left:calc(clamp(14px,2.4vw,34px) + 96px)}}
 /* teacher's view */
 .ez-stk{display:flex;gap:3px;height:12px;margin:12px 0}.ez-stk i{border-radius:4px}.ez-stk .secure{background:var(--fo)}.ez-stk .near{background:var(--co)}.ez-stk .next{background:var(--am)}.ez-stk .none{background:#ffffff26}.ez-obj li.none i{border-style:dashed}
 .ez-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.ez-tri section{padding:16px 18px;border-radius:18px;background:#ffffff0a;border:1px solid var(--ln)}.ez-tri ul{display:grid;gap:12px}.ez-tri p{margin:2px 0 0;color:var(--mu);font-size:16px}
