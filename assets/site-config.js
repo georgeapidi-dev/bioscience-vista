@@ -4,13 +4,13 @@ if(function(){var d;try{d=window.localStorage,d.getItem("x")}catch{return}if(win
 
 (function () {
   var X = {"/g9-dna-profiling/": "on", "/pyp1-sci-1/": "on", "/pyp3-maths-3/": "on", "/pyp3-fre-1/": "on", "/a11-lesson1/": "on", "/a11-lesson2/": "on", "/a11-lesson3/": "on", "/edx-igchem-1a/": "on", "/edx-igchem-1e/": "on", "/edx-igchem-2c/": "on"}, PYP = 'on', p = location.pathname, is = function (u) { return X[u] || (PYP && /^\/pyp[1-6]-(sci|maths|eng|fre|ger|swa)-[1-6](-[2-4])?\/$/.test(u) ? PYP : undefined); }, m = is(p);
-  window.BV = window.BV || {}; BV.adaptive = { is: is, url: function (id) { return {"DP1-A1.1-L1": "/a11-lesson1/", "DP1-A1.1-L2": "/a11-lesson2/", "DP1-A1.1-L3": "/a11-lesson3/", "PYP1-SCI-L1": "/pyp1-sci-1/", "PYP3-MATHS-L3": "/pyp3-maths-3/", "PYP3-FRE-L1": "/pyp3-fre-1/"}[id] || '/' + String(id).toLowerCase().replace(/^(pyp\d-[a-z]+)-l(\d)/, '$1-$2') + '/'; }, v: 'ce27f757', board: function () {
+  window.BV = window.BV || {}; BV.adaptive = { is: is, url: function (id) { return {"DP1-A1.1-L1": "/a11-lesson1/", "DP1-A1.1-L2": "/a11-lesson2/", "DP1-A1.1-L3": "/a11-lesson3/", "PYP1-SCI-L1": "/pyp1-sci-1/", "PYP3-MATHS-L3": "/pyp3-maths-3/", "PYP3-FRE-L1": "/pyp3-fre-1/"}[id] || '/' + String(id).toLowerCase().replace(/^(pyp\d-[a-z]+)-l(\d)/, '$1-$2') + '/'; }, v: '3acaf964', board: function () {
     var a = arguments; if (!a[2].lessons.some(function (l) { return is(l.url) === 'on' && a[2].here.indexOf(l.external_id) >= 0; })) return;
-    if (window.EZClass) return EZClass.apply(null, a); var s = document.createElement('script'); s.src = '/assets/adaptive/class.js?v=ce27f757'; s.onload = function () { EZClass.apply(null, a); }; document.head.appendChild(s); } };
-  BV.adaptive.link = function () { return window.EZLink ? Promise.resolve(EZLink) : BV.adaptive.l = BV.adaptive.l || new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = '/assets/adaptive/link.js?v=ce27f757'; s.onload = function () { ok(window.EZLink); }; s.onerror = function () { BV.adaptive.l = null; bad(); }; document.head.appendChild(s); }); };
+    if (window.EZClass) return EZClass.apply(null, a); var s = document.createElement('script'); s.src = '/assets/adaptive/class.js?v=3acaf964'; s.onload = function () { EZClass.apply(null, a); }; document.head.appendChild(s); } };
+  BV.adaptive.link = function () { return window.EZLink ? Promise.resolve(EZLink) : BV.adaptive.l = BV.adaptive.l || new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = '/assets/adaptive/link.js?v=3acaf964'; s.onload = function () { ok(window.EZLink); }; s.onerror = function () { BV.adaptive.l = null; bad(); }; document.head.appendChild(s); }); };
   if (!m) return;
   var q = new URLSearchParams(location.search).get('adaptive'); if (q === '0' || (m !== 'on' && q !== '1')) return;
-  var A = '/assets/adaptive/', V = '?v=ce27f757', tries = 0;
+  var A = '/assets/adaptive/', V = '?v=3acaf964', tries = 0;
   function go() {
     if (!(window.SPEC && document.getElementById('step6') && document.querySelector('.sx-path'))) { if (++tries < 80) setTimeout(go, 250); return; }
     var R = document.documentElement; if (R.hasAttribute('data-ezad')) return; R.setAttribute('data-ezad', '1');
