@@ -41,7 +41,10 @@ function row(st) {
   if (st.exp) { A.explain = st.exp; Q.push(['explain', P.explain || 'Explanation', 0, [], []]); }
   if (st.exam) (st.exam.marks || []).forEach(function (m, i) { put('e' + (i + 1), m[0], String(m[1]), m[2], m[3], m[4]); });
   else { var Z = st.quiz || {}, zs = Object.keys(Z); zs.forEach(function (n) { var z = Z[n]; put('q' + (+n + 1), z.q, z.a, z.m ? z.got : z.ok ? 1 : 0, z.m || 1, z.r); }); }
-  if (st.lx) { (st.lx.rep || []).forEach(function (x) { A[x[0]] = x[5]; S[x[0]] = x[6]; Q.push(x.slice(0, 5)); score += x[6]; max += x[2]; }); A._learn = Object.assign({}, st.lx, { rep: undefined, D: undefined }); }
+  if (st.lx) { (st.lx.rep || []).forEach(function (x) { A[x[0]] = x[5]; S[x[0]] = x[6]; Q.push(x.slice(0, 5)); score += x[6]; max += x[2]; }); A._learn = Object.assign({}, st.lx, { rep: undefined, D: undefined, qn: undefined }); }
+  /* questions answered and questions in the lab, beside the mark (2 Jan 2027). Known once the student has opened the Challenge step */
+  if (st.exam) A._q = [(st.exam.marks || []).filter(function (m) { return !/^\s*$|^(no answer|blank|-|–|—)$/i.test(String(m[1])); }).length, (st.exam.marks || []).length];
+  else if (st.qn != null) { var lq = (st.lx && st.lx.qn) || [0, 0], zn = Object.keys(st.quiz || {}).length; A._q = [zn + lq[0], Math.max(st.qn, zn) + lq[1]]; }
   if (st.imp) { A.improve = st.imp; Q.push(['improve', 'One thing I will improve', 0, [], []]); }
   A._rep = { q: Q, g: g || [] }; A._st = { done: st.done, found: st.found, can: st.can, tabs: st.tabs, quiz: st.quiz, qn: st.qn, best: st.best, pred: st.pred, exp: st.exp, imp: st.imp, lx: st.lx };
   var r = { id: st.id, student_id: U.id, sim: sim, sim_title: P.title + ' (3D lab)', variables: [], data: data, answers: A, scores: S, score: score, max_score: max, hints: 0, trials: data.length || (st.exam ? 1 : 0), started_at: st.started, updated_at: now() };
