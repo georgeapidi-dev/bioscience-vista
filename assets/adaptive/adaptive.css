@@ -133,3 +133,5 @@ body.ez-pro.st-on:not(.st-cover) #bv-level{margin:-118px auto 84px!important}
 html.a11y-hc .ez-cv,html.a11y-hc .ez-plan li{background:#000;color:#fff;border-color:#fff}html.a11y-hc .ez-plan p{color:#fff}
 .ez-bio .bk{stroke:#eaf3ff;stroke-width:3;fill:none}.ez-bio .bk.on2{stroke:#3fe0c5;stroke-width:4}
 .ez-free [data-zmap]{display:none!important}
+/* what the last lesson showed (Kenya CBE, 2 Jan 2027) */
+.ez-past{margin:14px 0 0;padding:14px 16px;border-radius:14px;border:1px solid #c6d9ee;background:#fff;color:#0f2740;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}.ez-past p{margin:0;flex:1 1 240px;color:inherit}.ez-past a.ez-b{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}.ezad .ez-past a.ez-b{color:var(--tx)!important}.ezad .ez-past{border-color:var(--ln);background:#ffffff0d;color:var(--tx)}html.a11y-hc .ez-past{background:#000;color:#fff;border-color:#fff}
