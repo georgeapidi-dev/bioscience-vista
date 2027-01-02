@@ -132,3 +132,4 @@ body.ez-pro.st-on:not(.st-cover) #bv-level{margin:-118px auto 84px!important}
 @media(max-width:520px){.ez-plan li{grid-template-columns:auto minmax(0,1fr)}.ez-plan span{grid-column:2;justify-self:start}}
 html.a11y-hc .ez-cv,html.a11y-hc .ez-plan li{background:#000;color:#fff;border-color:#fff}html.a11y-hc .ez-plan p{color:#fff}
 .ez-bio .bk{stroke:#eaf3ff;stroke-width:3;fill:none}.ez-bio .bk.on2{stroke:#3fe0c5;stroke-width:4}
+.ez-free [data-zmap]{display:none!important}
